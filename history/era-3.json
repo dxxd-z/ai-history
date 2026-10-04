@@ -1,0 +1,147 @@
+{
+  "era": {
+    "id": 3,
+    "name": "深度学习前夜",
+    "range": "2000-2011",
+    "headline": "在 SVM 统治的统计学习时代里，深度学习靠新数据、新算力、新激活函数悄悄攒齐了全部条件，直到 2012 年才被世界看见。",
+    "color": "#8f7cc0"
+  },
+  "events": [
+    {
+      "date": "2000",
+      "title": "统计机器翻译确立主导地位",
+      "cat": "基础理论",
+      "type": "milestone",
+      "what": "IBM 研究团队自 1980 年代末推动的统计机器翻译（Statistical Machine Translation）路线，到 2000 年前后以 n-gram 语言模型和词对齐模型全面取代规则驱动的翻译系统。IBM 语音识别先驱 Frederick Jelinek 那句名言是这条路线的方法论宣言：\"Every time I fire a linguist, my translation improves.\"",
+      "why": "它确立了整整一代 AI 的基本信念——放弃手工写规则，改用数据和概率。这个信念后来原封不动地长成了 ImageNet、Transformer 和大语言模型；只是此时的主力算法还是 n-gram 加最大熵，而不是神经网络。"
+    },
+    {
+      "date": "2000-2001",
+      "title": "互联网泡沫破裂，AI 转入低预算时代",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "纳斯达克指数在 2000 年 3 月见顶后崩盘，互联网公司大规模倒闭，风险资本对一切带 \"dot-com\" 标签的项目断崖式收缩。研究型 AI 失去 1990 年代的硬件投资叙事（专用 LISP 机、并行机），经费收缩到只够支撑少数几个学术小组。",
+      "why": "这十年决定了一批后来赢家的性格：没有钱买算力，就必须想办法用便宜的现有硬件训练网络——这正是 2006 年后 GPU 路线和 2009 年众包标注路线的直接动机。Deep Blue 的故事也说明，单点胜利带来的热度救不了长期研究经费。"
+    },
+    {
+      "date": "2002-07",
+      "title": "BLEU：机器翻译有了自动评测",
+      "cat": "基础理论",
+      "type": "breakthrough",
+      "what": "IBM 的 Kishore Papineni、Salim Roukos、Todd Ward、Wei-Jing Zhu 在 ACL 第 40 届年会上提出 BLEU（Bilingual Evaluation Understudy），用 n-gram 重合度加长度惩罚自动打分，取代人工逐句评估。论文至今被引用近 2 万次。",
+      "why": "自动评测让机器学习的高频迭代成为可能——研究者可以一天跑几十次实验而不用请人读句子。这一整套\"造数据—训模型—自动打分\"的闭环，正是后来 ImageNet 竞赛和 NLP 基准文化的模板。"
+    },
+    {
+      "date": "2002-09",
+      "title": "iRobot Roomba 让机器人进入家庭",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "MIT 人工智能实验室出身的 Rodney Brooks、Colin Angle、Helen Greiner 于 1990 年创立的 iRobot 发布 Roomba，售价 199.95 美元，导航策略是朴素的 \"bump-and-turn\" 碰撞随机行走。上市 18 个月售出约 15 万台，2004 年累计突破 100 万台，截至 2011 年 2 月全球累计销量超过 600 万台。",
+      "why": "它证明了一件事：机器人不需要足够聪明，足够有用就够了。这条\"够用即商品\"的产品哲学此后才被无数 AI 应用复用，也是今天消费级 AI 硬件的起点。"
+    },
+    {
+      "date": "2004-2005",
+      "title": "DARPA Grand Challenge：自动驾驶从失败走向完赛",
+      "cat": "推理能力",
+      "type": "breakthrough",
+      "what": "2004 年首届 DARPA Grand Challenge 要求无人车完成 132 英里沙漠赛程，参赛车辆全部中途抛锚，最好成绩仅 7.4 英里。2005 年 10 月 8 日，Sebastian Thrun 领导的 Stanford 车队以 \"Stanley\" 完赛夺冠，用时约 6 小时 47 分。2007 年 DARPA 追加 Urban Challenge 考城市路况。",
+      "why": "这是感知—规划—控制整条链路第一次在真实户外环境被端到端验证，随后直接催生 Google 无人驾驶项目（2009）并改变了整个自动驾驶行业的资本叙事。Thrun 门下培养的 Andrew Ng 则是几年后深度学习大规模训练的推动者。"
+    },
+    {
+      "date": "2006-07",
+      "title": "Hinton 提出深度信念网络，\"深度学习\"正名",
+      "cat": "基础理论",
+      "type": "breakthrough",
+      "what": "Geoffrey Hinton、Simon Osindero、Yee-Whye Teh 在 Neural Computation 18(7) 发表 A Fast Learning Algorithm for Deep Belief Nets，提出把受限玻尔兹曼机（RBM）逐层贪心无监督预训练、再整体反向传播微调的两阶段流程，在 MNIST 上把错误率降到 1.25%，优于当时 SVM 的约 1.4%。Hinton 有意使用 \"deep learning\" 而非 \"neural networks\" 这个已被污名化的词。",
+      "why": "这被公认为\"深度学习元年\"：它第一次给出可执行的深层网络训练配方，把 1995 年 Vapnik 的 SVM 理论优势打了个对穿。\"先无标签预训练、再少量标签微调\"的两段式流程，正是后来 GPT、BERT、CLIP 预训练范式的祖宗。"
+    },
+    {
+      "date": "2006-07-28",
+      "title": "深度自编码器登上《Science》",
+      "cat": "基础理论",
+      "type": "breakthrough",
+      "what": "Hinton 与 Ruslan Salakhutdinov 在 Science 313(5786):504-507 发表仅四页的短文 Reducing the Dimensionality of Data with Neural Networks，展示九层深度自编码器把 MNIST 均方重建误差从 PCA 的 62.5 降到 8.0。《Science》为其配了卷首 Perspective，24 小时内上百家媒体报道。",
+      "why": "在一片 SVM 与图模型的领地里，Hinton 绕过机器学习会议、直接把论文投给物理学界，等于公开宣示\"神经网络仍有未来\"。这篇短文被 ML 社区称为\"深度学习的赦免令\"，它把 \"deep learning\" 这个词从 15 年的嘲笑中拉回学术中心。"
+    },
+    {
+      "date": "2006-2007",
+      "title": "NVIDIA 发布 CUDA，GPU 可做通用计算",
+      "cat": "算力",
+      "type": "milestone",
+      "what": "NVIDIA 于 2006 年推出 CUDA 平台与编程模型，2007 年 6 月发布 CUDA 1.0 正式版，允许程序员绕过图形流水线直接用 C/C++ 在 GPU 上做通用并行计算。同期还有 2000 年 9 月发布的 GeForce 256——英伟达首次提出 \"GPU\" 这个词。",
+      "why": "神经网络训练需要的正是海量并行乘加运算，GPU 天生擅长这件事。CUDA 让显卡从\"只能画图的死硬件\"变成可编程的算力平台，这是深度学习能规模化、也是 AlexNet 能用两张游戏显卡跑起来的前提。"
+    },
+    {
+      "date": "2007",
+      "title": "Checkers 被彻底解决",
+      "cat": "推理能力",
+      "type": "milestone",
+      "what": "阿尔伯塔大学 Jonathan Schaefer 的团队完成 checkers 的完整求解：把博弈抽象为图并使用 retrograde analysis 配合预计算，得到一个可保证不输的策略；同时用并行搜索穷举了 5×10^20 量级的局面。这是人类在\"通用\"棋类博弈求解上首次达到理论最优。",
+      "why": "它和 1997 年 Deep Blue 掀起的路线分道扬镳——不是靠更快搜索，而是靠把整个博弈空间建图。同一时期 IBM Research 在推进 Blue Brain 项目（2005 启动，模拟大脑分子级细节），两者共同构成\"用算力换智能\"的另一条支线。"
+    },
+    {
+      "date": "2009",
+      "title": "ImageNet 发布：李飞飞给计算机视觉造数据",
+      "cat": "基础理论",
+      "type": "milestone",
+      "what": "李飞飞团队在 CVPR 2009 发表 ImageNet: A Large-Scale Hierarchical Image Database 并开源数据集，按 WordNet 语义层级组织，含 14,197,122 张人工标注图像、21,841 个类别。标注靠 Amazon Mechanical Turk 众包：2008 年 7 月至 2010 年 4 月间动员约 4.9 万名来自 167 个国家的标注者，从超过 1.6 亿张候选图中筛出并逐张多重标注。2010 年李飞飞用其中约 120 万张、1000 类图像发起 ILSVRC 竞赛。该论文 2019 年获 CVPR 十年影响力奖。",
+      "why": "在模型优先的年代，李飞飞押的是相反的方向：视觉的瓶颈不是算法不够聪明，而是数据不够丰富。ImageNet 让\"大数据 + 深度学习\"第一次具备了可比较的公共基准——2010、2011 两届竞赛冠军都是 SVM 和手工特征，前景一片黯淡，但弹药已经备好。"
+    },
+    {
+      "date": "2009",
+      "title": "深度网络拿下语音识别，学术走向产业",
+      "cat": "推理能力",
+      "type": "breakthrough",
+      "what": "Hinton 与博士生 George Dahl、Abdel-rahman Mohamed 用深度信念网络加卷积结构在 TIMIT 语音识别基准上大幅降低词错误率（ICML 2009 / ICASSP 2010）。2010 年，微软研究院的 Li Deng 邀请 Hinton 团队把这套方法用到工业规模数据上。",
+      "why": "语音是深度学习第一个走出学术实验室的战场：在这里，数据和算力都真实存在（微软有 TB 级录音和大规模计算集群）。随后 2011 年微软语音识别错误率的显著下降成为工业界转向深度学习的第一个信号。"
+    },
+    {
+      "date": "2010",
+      "title": "ReLU：让深网络真正训得动",
+      "cat": "架构",
+      "type": "breakthrough",
+      "what": "Nair 与 Hinton 在 ICML 2010 发表 Rectified Linear Units Improve Restricted Boltzmann Machines，把 ReLU 引入受限玻尔兹曼机并配以恰当初始化，显著加快深层前馈网络的训练。",
+      "why": "ReLU 把激活函数的导数变成常数 1，直接缓解了深层网络的梯度消失问题，并且比 tanh/sigmoid 便宜得多。它是 2006 年 RBM 预训练方案之外，第一块让深层网络可训练的通用积木——后来 AlexNet 正是靠它把训练速度提升数倍。"
+    },
+    {
+      "date": "2010",
+      "title": "吴恩达用 GPU 训练大规模深度网络",
+      "cat": "算力",
+      "type": "breakthrough",
+      "what": "吴恩达（Andrew Ng）与 Rajat Raina 在 ICML 2010 发表 Large-scale Deep Unsupervised Learning using GPUs，用 16 块 GPU 训练一个约 14 层、7 万神经元的深度网络，在同一台机器上 GPU 训练速度约为 CPU 的 70 倍。",
+      "why": "这篇论文第一次用硬数字说明：深度学习的瓶颈不是模型，而是算力，而 GPU 是那个能买到的答案。它同时验证了\"无监督逐层预训练在大规模数据和并行硬件上确实 work\"，直接预告了两年后 Google Brain 用 16000 块 CPU 训练视频模型的那条路线。"
+    },
+    {
+      "date": "2010",
+      "title": "DeepMind 成立",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "Demis Hassabis、Shane Legg、Mustafa Suleyman 在伦敦创立 DeepMind Technologies，明确目标是\"从神经科学原理出发开发通用人工智能\"，采用\"通过学习来掌握复杂领域中的规律\"这一研究立场。",
+      "why": "这是这一时期少数几家把深度学习当作 AGI 主线而非副业的新公司。此后深度学习从学术议题变成公司战略，也第一次让资本市场开始为还没有产品的 AI 研究定价。"
+    },
+    {
+      "date": "2011-02",
+      "title": "IBM Watson 赢下 Jeopardy!",
+      "cat": "推理能力",
+      "type": "breakthrough",
+      "what": "2011 年 2 月 14-16 日，IBM Watson 在 Jeopardy! 击败冠军 Ken Jennings（74 连胜纪录保持者）与 Brad Rutter（历史奖金最高者），终局比分 77147 : 24000 : 21600。系统名为 DeepQA，运行在 90 台 IBM Power 750 服务器、2880 个处理器核心、16 TB 内存上，赛间可读取约 100 万册书的量级。",
+      "why": "它证明了两件事：自然语言理解可以做到电视直播级别；以及\"集成大量弱方法\"往往比单一强方法更能赢。此后 Watson 成为 IBM 乃至企业 AI 的门面，Ken Jennings 那句 \"I for one welcome our new computer overlords\" 则成为公众想象机器智能的分界线——但它本质上仍是规则与统计检索的组合，不是深度学习。"
+    },
+    {
+      "date": "2011-10",
+      "title": "Siri 随 iPhone 4S 发布",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "2010 年 2 月 Siri 作为独立 App 上架 App Store，同年 4 月被苹果以约 2 亿美元收购；2011 年 10 月 4 日随 iPhone 4S 正式集成为系统级功能。它源自 SRI International 承担的 DARPA CALO 项目（2003 年启动，五年投入约 1.5 亿美元），由 Dag Kittlaus、Adam Cheyer、Tom Gruber 于 2007 年孵化出 Siri Inc.。",
+      "why": "AI 第一次真正进入亿级用户的日常设备，把语音识别、自然语言理解和任务执行（OpenTable、Wolfram Alpha 等第三方服务调用）串成一个能\"做事\"的助手。这一战也把语音助手指南针打向 Google Now、Cortana 和后来的 Alexa。"
+    },
+    {
+      "date": "2011",
+      "title": "Google Brain 成立",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "Andrew Ng 与 Jeff Dean 在 Google 内部组建 Google Brain，专注于大规模深度学习研究，把 2009-2010 年学界积累的 GPU 训练、逐层预训练和无监督特征学习经验引入工业界的基础设施。",
+      "why": "这是\"深度学习从论文走向工业级算力工程\"的起点信号。真正引爆公众视野的猫脸识别实验是 2012 年，属于下一段历史——但组织、代码和人力的准备，都在这 2011 年完成。"
+    }
+  ]
+}

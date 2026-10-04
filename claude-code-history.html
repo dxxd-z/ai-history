@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Claude Code 完整发布历程 · 从研究预览到 Agent 平台</title>
+<style>
+  :root{
+    --bg:#1b1a17; --bg2:#23211d; --bg3:#2b2822; --bg4:#332f28;
+    --line:#3a362e; --line2:#4c473a;
+    --ink:#f5efe4; --ink2:#cdc6b6; --ink3:#8b8475; --ink4:#6b6558;
+    --orange:#d97757; --orange2:#eba87b; --orange3:#f5cba6;
+    --soft:#3a2a22;
+    --green:#7ab87a; --blue:#7ba7d9; --purple:#b08fd9; --red:#d96e6e; --yellow:#d9b357;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --shadow:0 16px 40px -14px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{background:
+      radial-gradient(1100px 550px at 88% -8%, #3d2b21 0%, transparent 58%),
+      radial-gradient(800px 480px at -5% 5%, #2c2721 0%, transparent 55%),
+      var(--bg); min-height:100vh}
+  ::selection{background:var(--orange);color:#1a120a}
+  .wrap{max-width:1240px;margin:0 auto;padding:44px 26px 90px}
+
+  /* ---- HERO ---- */
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);
+    border-radius:999px;background:var(--bg2);font-size:12px;letter-spacing:.04em;color:var(--ink2);width:max-content}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(217,119,87,.18)}
+  h1{font-size:42px;line-height:1.1;margin:14px 0 0;font-weight:700;letter-spacing:-.025em}
+  h1 .g{background:linear-gradient(110deg,var(--orange) 0%,var(--orange2) 55%,var(--orange3) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:16.5px;color:var(--ink2);max-width:820px;line-height:1.6;margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:26px 0 8px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stat .n{font-size:26px;font-weight:700;color:var(--orange);font-family:var(--mono);letter-spacing:-.02em}
+  .stat .l{font-size:12px;color:var(--ink3);margin-top:4px}
+
+  /* ---- TABS ---- */
+  .tabs{display:flex;gap:5px;border:1px solid var(--line);background:var(--bg2);border-radius:13px;
+    padding:5px;width:max-content;margin:26px 0 24px;flex-wrap:wrap}
+  .tab{padding:9px 15px;border-radius:9px;font-size:13.5px;color:var(--ink2);cursor:pointer;border:none;
+    background:transparent;font-family:inherit;transition:.15s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--orange);color:#1a120a;font-weight:600}
+
+  /* ---- ERA NAV ---- */
+  .eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin-bottom:28px}
+  .era{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:16px 18px;cursor:pointer;
+    transition:.18s;position:relative;overflow:hidden}
+  .era::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ec,var(--orange))}
+  .era:hover{background:var(--bg3);border-color:var(--line2)}
+  .era.active{background:var(--bg3);border-color:var(--ec,var(--orange))}
+  .era .ed{font-size:11px;font-family:var(--mono);color:var(--ec,var(--orange));letter-spacing:.05em;margin-bottom:5px}
+  .era .et{font-size:15px;font-weight:600;margin-bottom:5px}
+  .era .es{font-size:12px;color:var(--ink3);line-height:1.5}
+
+  /* ---- TIMELINE ---- */
+  .tl{position:relative;padding:4px 0 24px}
+  .tl::before{content:"";position:absolute;left:112px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--line) 4%,var(--line) 96%,transparent)}
+  .row{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start;margin-bottom:12px;scroll-margin-top:20px}
+  .rdate{position:relative;padding-top:15px;font-size:11.5px;color:var(--ink4);font-family:var(--mono);
+    text-align:right;line-height:1.5}
+  .rdate::after{content:"";position:absolute;right:-14px;top:20px;width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--line2);box-shadow:0 0 0 4px var(--bg)}
+  .row.major .rdate::after{background:var(--orange);border-color:var(--orange);width:13px;height:13px;right:-15px;top:19px}
+  .row.major .rdate{color:var(--ink2);font-weight:600}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px 18px;cursor:pointer;transition:.16s}
+  .card:hover{background:var(--bg3);border-color:var(--line2)}
+  .card.open{background:var(--bg3);border-color:var(--orange)}
+  .row.major .card{border-left:3px solid var(--orange)}
+  .ctop{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+  .cver{font-family:var(--mono);font-size:12.5px;color:var(--orange);font-weight:600;background:#0e0d0b;
+    padding:2px 8px;border-radius:5px;border:1px solid var(--line)}
+  .ctitle{font-size:15.5px;font-weight:600;flex:1;min-width:200px}
+  .cmodel{font-size:11px;font-family:var(--mono);color:var(--purple);background:rgba(176,143,217,.09);
+    border:1px solid rgba(176,143,217,.28);padding:2px 8px;border-radius:5px}
+  .cdesc{font-size:13px;color:var(--ink2);line-height:1.55}
+  .ctags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .tag{font-size:10.5px;padding:2.5px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink3);font-family:var(--mono)}
+
+  /* ---- DETAIL ---- */
+  .detail{background:var(--bg2);border:1px solid var(--line);border-radius:17px;overflow:hidden;
+    margin-bottom:34px;box-shadow:var(--shadow)}
+  .dhead{padding:26px 30px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--bg3),var(--bg2))}
+  .dver{font-family:var(--mono);font-size:13px;color:var(--orange);font-weight:600;margin-bottom:7px}
+  .dtitle{font-size:25px;font-weight:700;margin:0 0 8px;letter-spacing:-.015em}
+  .dmeta{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink3);font-size:12.5px;margin-bottom:12px}
+  .dmeta b{color:var(--ink2);font-weight:500}
+  .dsum{color:var(--ink2);font-size:14.5px;line-height:1.65;max-width:780px;margin:0}
+  .dnav{display:flex;gap:7px;margin-top:18px}
+  .navb{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);
+    cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
+  .navb:hover:not(:disabled){border-color:var(--orange);color:var(--ink)}
+  .navb:disabled{opacity:.3;cursor:not-allowed}
+
+  .dbody{padding:6px 30px 28px}
+  .sec{padding:20px 0;border-bottom:1px dashed var(--line)}
+  .sec:last-child{border-bottom:none}
+  .sh{font-size:11px;font-family:var(--mono);letter-spacing:.12em;color:var(--ink4);margin-bottom:14px;text-transform:uppercase}
+  .fitem{display:grid;grid-template-columns:40px 1fr;gap:15px;margin-bottom:16px}
+  .fitem:last-child{margin-bottom:0}
+  .ficon{width:38px;height:38px;border-radius:11px;background:var(--bg3);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:19px}
+  .fitem h5{margin:0 0 5px;font-size:15px;font-weight:600}
+  .fitem p{margin:0 0 9px;color:var(--ink2);font-size:13.5px;line-height:1.62}
+  .fwhy{background:#131210;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+    font-size:13px;line-height:1.7;color:var(--ink2)}
+  .fwhy b{color:var(--orange2);font-weight:600}
+  .fwhy code,.fitem code{background:#0b0a09;padding:2px 7px;border-radius:5px;color:var(--orange2);
+    font-family:var(--mono);font-size:12px;border:1px solid var(--line)}
+
+  /* ---- CAPABILITY GRID ---- */
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:34px}
+  .cap{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .caph{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .caph .ci{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg3);border:1px solid var(--line)}
+  .caph h4{margin:0;font-size:15.5px;font-weight:600}
+  .caph .cs2{font-size:11px;color:var(--ink4);font-family:var(--mono);margin-top:2px}
+  .capline{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:flex-start}
+  .capline:last-child{border-bottom:none}
+  .capline .when{font-family:var(--mono);font-size:11px;color:var(--orange);min-width:78px;flex-shrink:0;padding-top:1px}
+  .capline .what{color:var(--ink2);line-height:1.5}
+  .capline .what b{color:var(--ink);font-weight:600}
+
+  /* ---- MODEL TABLE ---- */
+  .mwrap{overflow-x:auto;margin-bottom:34px;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px;background:var(--bg2)}
+  thead th{background:var(--bg3);text-align:left;padding:13px 16px;font-size:11px;font-family:var(--mono);
+    letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;border-bottom:1px solid var(--line);font-weight:600}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:var(--bg3)}
+  .mname{font-family:var(--mono);color:var(--ink);font-weight:600}
+  .mctx{font-family:var(--mono);font-size:12px;color:var(--purple)}
+  .mprice{font-family:var(--mono);font-size:12px;color:var(--yellow)}
+  .mdef{font-size:11px;color:#0e1f0e;background:var(--green);padding:1.5px 7px;border-radius:5px;font-weight:600}
+
+  /* ---- QUIZ ---- */
+  .quiz{background:var(--bg2);border:1px solid var(--line);border-radius:17px;padding:28px 30px;margin-bottom:34px}
+  .quiz h3{margin:0 0 6px;font-size:21px}
+  .quiz .lead{color:var(--ink2);font-size:14px;margin:0 0 22px}
+  .qc{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:13px}
+  .qn{font-size:10.5px;color:var(--ink4);font-family:var(--mono);letter-spacing:.1em}
+  .qt{font-size:15.5px;margin:6px 0 12px;line-height:1.5}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--ink2);transition:.14s}
+  .opt:hover{border-color:var(--line2);color:var(--ink)}
+  .opt .ltr{width:22px;height:22px;border-radius:6px;background:var(--bg3);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:11.5px;font-family:var(--mono);color:var(--ink3);flex-shrink:0;margin-top:1px}
+  .opt.done{cursor:default}
+  .opt.right{border-color:var(--green);background:rgba(122,184,122,.1);color:var(--ink)}
+  .opt.right .ltr{background:var(--green);color:#0e1f0e;border-color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:rgba(217,110,110,.1)}
+  .opt.wrong .ltr{background:var(--red);color:#1f0e0e;border-color:var(--red)}
+  .expl{display:none;margin-top:12px;padding:12px 14px;background:#131210;border:1px solid var(--line);
+    border-radius:10px;font-size:13px;line-height:1.65;color:var(--ink2)}
+  .expl.show{display:block}
+  .expl b{color:var(--orange2)}
+  .sbar{display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border:1px solid var(--line);
+    border-radius:12px;padding:14px 20px;margin-top:18px}
+  .sc{font-size:27px;font-weight:700;color:var(--orange);font-family:var(--mono)}
+  .sc small{font-size:14px;color:var(--ink3);font-weight:400;margin-left:6px;font-family:inherit}
+  .rst{background:transparent;border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:8px;
+    cursor:pointer;font-size:13px;font-family:inherit}
+  .rst:hover{border-color:var(--orange);color:var(--ink)}
+
+  .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink4);
+    text-align:center;line-height:1.8}
+  .foot a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line2)}
+
+  @media (max-width:820px){
+    h1{font-size:31px}
+    .tl::before{left:56px}
+    .row{grid-template-columns:56px 1fr;gap:15px}
+    .rdate{font-size:10px;padding-top:14px}
+    .rdate::after{right:-10px;top:16px}
+    .row.major .rdate::after{right:-11px;top:15px}
+    .dhead{padding:22px 18px 18px}
+    .dbody{padding:4px 18px 24px}
+    .fitem{grid-template-columns:1fr;gap:10px}
+    .quiz{padding:22px 18px}
+    .wrap{padding:26px 15px 60px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section>
+    <div class="badge"><span class="dot"></span>Claude Code · 完整发布历程 · 2025.02 → 2026.10</div>
+    <h1>一年半，从<span class="g">终端里的 AI 助手</span><br/>到可编程的 Agent 平台</h1>
+    <p class="lede">397 个版本，6 个阶段。这份历程记录的不是版本号，而是 Claude Code 一次次回答同一个问题：<b>怎么让 AI 真正接手工作，而不只是聊天。</b>点开任一节点，看功能、看它解决了什么。</p>
+    <div class="stats">
+      <div class="stat"><div class="n">397</div><div class="l">已发布版本</div></div>
+      <div class="stat"><div class="n">19</div><div class="l">个月</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">大版本 (1.0/2.0/2.1)</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">演进阶段</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">代模型上线</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-m="journey">🗺 演进旅程</button>
+      <button class="tab" data-m="caps">🧩 能力地图</button>
+      <button class="tab" data-m="models">🤖 模型谱系</button>
+      <button class="tab" data-m="quiz">🧠 阶段测验</button>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="v-journey">
+    <div class="eras" id="eras"></div>
+    <div class="tl" id="tl"></div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="v-caps" style="display:none">
+    <div class="capgrid" id="capgrid"></div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="v-models" style="display:none">
+    <div class="mwrap">
+      <table>
+        <thead><tr><th>模型</th><th>上线时间</th><th>上下文</th><th>价格 / Mtok</th><th>成为默认</th></tr></thead>
+        <tbody id="mtbody"></tbody>
+      </table>
+    </div>
+    <div class="cap" style="margin-bottom:34px">
+      <div class="caph"><div class="ci">⚠️</div><div><h4>为什么"默认模型"变了这么多次</h4><div class="cs2">THE MODEL CHURN</div></div></div>
+      <p style="color:var(--ink2);font-size:13.5px;line-height:1.7;margin:0">
+        19 个月里默认模型换了 4 次：Opus 4.7 → Opus 4.8 → Sonnet 5 → Opus 5.5。每次换默认，Pro / Max / Team / Enterprise 各计划命中的档位不同，
+        所以"我用的模型突然变了"是常态。<b style="color:var(--orange2)">/model 是唯一的事实来源</b>——
+        别靠记忆判断自己在哪一档，跑一下就知道。另外 <code style="background:#0b0a09;padding:2px 7px;border-radius:5px;color:var(--orange2);font-family:var(--mono);font-size:12px">/effort</code>
+        可以在不改模型的前提下调推理强度，2.1.111 之后还能用 xhigh。
+      </p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz" id="v-quiz" style="display:none">
+    <h3>🧠 8 题 · 你是哪个阶段的用户？</h3>
+    <p class="lead">从 v0.2 到 v2.1，18 个月。答完看看你对 Claude Code 的演进理解到了哪一层。</p>
+    <div id="qlist"></div>
+    <div class="sbar">
+      <div><span class="sc" id="sc">0</span><small>/ 8 已答</small></div>
+      <button class="rst" id="rst">重新作答</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    数据整理自 Anthropic 官方 changelog 与 <a href="https://code.claude.com/docs/en/changelog" target="_blank">code.claude.com</a>、GitHub anthropics/claude-code<br/>
+    整理时间：2026-10-02 · 覆盖 v0.2.21（2025-04）→ v2.1.286（2026-09-30）
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   DATA
+   ======================================================================= */
+const ERAS = [
+  {id:"e1", color:"#8b8475", date:"2025.02 — 2025.05", name:"研究预览期", sub:"v0.2.x · 100+ 版本。终端里的 AI 会写代码了。",
+   feat:"初步形态：能读写文件、跑命令、实时被你打断引导。"},
+  {id:"e2", color:"#7ba7d9", date:"2025.05 — 2025.09", name:"1.0 GA 与奠基期", sub:"v1.0.x · 从玩具到生产工具。",
+   feat:"Hooks、subagents、MCP、Skills 全部在这一阶段成型。"},
+  {id:"e3", color:"#d97757", date:"2025.09 — 2025.12", name:"2.0 自主化与多端", sub:"v2.0.x · 敢于放手让它干活。",
+   feat:"Checkpoints 时光机、原生 VS Code 扩展、Desktop App、插件系统。"},
+  {id:"e4", color:"#b08fd9", date:"2026.01 — 2026.03", name:"2.1 早期：可编程 Agent", sub:"v2.1.0 — v2.1.98",
+   feat:"Skill 热重载、context: fork、1M 上下文、Agent Skills 2.0。"},
+  {id:"e5", color:"#7ab87a", date:"2026.04 — 2026.07", name:"2.1 中期：能力分级", sub:"v2.1.100 — v2.1.270",
+   feat:"Effort 等级、Dynamic Workflows、Fable 分级、Auto Mode 成熟。"},
+  {id:"e6", color:"#d9b357", date:"2026.09 — 至今", name:"2.1 近期：模型换代与管控", sub:"v2.1.271 — v2.1.286",
+   feat:"Opus 5.5 / Sonnet 5.5 上位、团队模型管控、prompt-audit。"}
+];
+
+const VERSIONS = [
+  {era:"e1", ver:"v0.2.21", date:"2025-04-02", model:null, title:"首个公开版本", major:false,
+   desc:"Claude Code 公开亮相。终端原生 Agent 形态确立：直接在你的项目目录里跑，读文件、改代码、执行命令。",
+   tags:["terminal","agent","研究预览"],
+   features:[
+     {icon:"🚪", t:"从 Anthropic 内部走到公开", b:"Anthropic 内部用了近一年（2024-09 起步）的工具，第一次对外发布。",
+      w:"<b>意义</b>：你不再需要申请内测资格。<br/><b>适合</b>：所有想试试的人。<br/><b>注意</b>：API 额度有限，早期经常排队。"},
+     {icon:"⌨️", t:"实时 steering（边跑边纠正）", b:"Claude 干活的时候你还能打字打断、纠正方向。",
+      w:"<b>为什么是里程碑</b>：这是「协作」和「等待」的分界线。以前的 AI 工具是提交-等待-收货，现在是对话。"},
+     {icon:"📋", t:"Todo 列表与消息排队", b:"复杂任务自动拆解成待办清单；你连续发的多条消息会排队而不是互相覆盖。",
+      w:"<b>现实用法</b>：一口气把需求说清楚，Claude 边执行边勾选清单，你随时插话。"}
+   ]},
+
+  {era:"e1", ver:"v0.2.21 — v0.2.108", date:"2025-04 → 2025-06", model:null, title:"基础能力飞速补齐", major:false,
+   desc:"不到两个月，v0.2 从 21 跳到 108。fuzzy 命令匹配、Vim 绑定、自定义斜杠命令、MCP、thinking mode、@ 文件提及、图片粘贴、Web 搜索、会话恢复——现在你熟悉的很多东西都在这里出现。",
+   tags:["mcp","vim","@mention","web-search","resume"],
+   features:[
+     {icon:"🔌", t:"MCP 协议接入", b:"Model Context Protocol 让 Claude 能连外部系统：Google Drive、Figma、Slack、数据库。",
+      w:"<b>为什么是分水岭</b>：Claude 从「只会你的代码」变成「能查你的代码在哪」。<br/><b>配置</b>：<code>claude mcp add</code>。<br/><b>现在</b>：MCP 已成 Claude Code 生态的核心扩展点。"},
+     {icon:"🧠", t:"Thinking mode", b:"让 Claude 先推理再动手，解决「不思考就乱改」的问题。",
+      w:"<b>怎么用</b>：<code>Tab</code> 切换。2.0 之后这条能力被 Ultracode / Effort 等级体系取代。"},
+     {icon:"🔤", t:"Vim 模式 + fuzzy 命令匹配", b:"<code>hjkl</code> 导航、<code>/pattern</code> 搜索输出、命令名模糊匹配。",
+      w:"<b>适合谁</b>：终端老手。500 行测试结果里 <code>/FAIL</code> 直接跳到失败行。"}
+   ]},
+
+  {era:"e2", ver:"v1.0.0", date:"2025-05-22", model:"Claude Sonnet 4 / Opus 4", title:"正式发布（GA）", major:true,
+   desc:"同一天 Code with Claude 大会召开，Claude 4 家族（Sonnet 4 / Opus 4）上线，Claude Code 转为正式产品。从这天起它有 SLA、有文档、有企业版。",
+   tags:["GA","Claude 4","vscode"],
+   features:[
+     {icon:"🎉", t:"从研究预览到生产可用", b:"版本号从 0.2 直接跳到 1.0。",
+      w:"<b>意义</b>：1.0 意味着接口和配置格式开始稳定，你的配置不会因为下一个版本全废。<br/><b>验证速度</b>：发布一周内 10 万用户。"},
+     {icon:"🖥", t:"原生 VS Code 扩展", b:"侧边栏直接调用 Claude，改动实时同步到编辑器。",
+      w:"<b>适合谁</b>：不习惯终端的团队。<br/><b>今天</b>：VS Code 扩展功能远超当年，v2.1.286 还加了书签。"},
+     {icon:"🔙", t:"/rewind 与 /usage", b:"这两个命令从 1.0 就是刚需：一个是后悔药，一个是账本。",
+      w:"<b>/rewind</b>：回退代码改动。<br/><b>/usage</b>：看当前计费周期的额度消耗。"}
+   ]},
+
+  {era:"e2", ver:"v1.0.30+", date:"2025-06", model:null, title:"Hooks 系统登场", major:false,
+   desc:"Hooks 是 Claude Code 从「工具」变成「平台」的第一个关键。让你在特定生命周期事件上挂 shell 命令，Claude 自己触发。",
+   tags:["hooks","automation","lifecycle"],
+   features:[
+     {icon:"🪝", t:"在事件上挂自动动作", b:"Claude 改完文件自动跑测试、提交前自动 lint——不用每次手动提醒。",
+      w:"<b>怎么用</b>：在 <code>settings.json</code> 里配 events → commands。<br/><b>典型场景</b>：PostToolUse 跑测试、PreToolUse 拦截危险命令、UserPromptSubmit 设置会话标题。"},
+     {icon:"📈", t:"从「响应」到「可编排」", b:"Hooks 之前你只能等它做完；之后你能定义它在什么节点做什么。",
+      w:"<b>今天</b>：Hooks 已有 10+ 种事件类型，Agent / Skill / Subagent 都能挂 Hooks，形成分层治理体系。"}
+   ]},
+
+  {era:"e2", ver:"v1.0.50+", date:"2025-07", model:null, title:"原生 Windows 支持 + MCP 强化", major:false,
+   desc:"Windows 摆脱了对 Git Bash 的依赖；同时 MCP 的多配置文件支持让不同项目能挂不同的外部服务。",
+   tags:["windows","mcp","cross-platform"],
+   features:[
+     {icon:"🪟", t:"Windows 成为一等公民", b:"原生支持，不再需要 WSL 折腾。",
+      w:"<b>今天</b>：Windows 上还可以完全不用 Git for Windows，回退到 PowerShell 作为 shell 工具。"},
+     {icon:"🧩", t:"MCP 多配置文件", b:"按项目/按用户配置不同的 MCP server。",
+      w:"<b>用法</b>：项目级 <code>.mcp.json</code>，用户级 <code>~/.claude.json</code>。"}
+   ]},
+
+  {era:"e2", ver:"v1.0.77 — v1.0.126", date:"2025-09 → 2025-10", model:"Opus 4.1", title:"上下文可视化与记忆编辑", major:false,
+   desc:"Output styles、PDF 阅读、/context 上下文可视化、/memory 编辑——你能第一次「看见」Claude 到底装了什么进上下文。",
+   tags:["context","memory","output-styles"],
+   features:[
+     {icon:"📊", t:"/context 可视化", b:"看清上下文窗口被什么占满了：CLAUDE.md、工具定义、对话历史各占多少。",
+      w:"<b>为什么必须</b>：1M 上下文听起来很大，但填满它的速度比你想的快。<br/><b>配 /compact</b>：主动压缩，保留关键信息。"},
+     {icon:"🧠", t:"/memory 交互式编辑", b:"直接改 CLAUDE.md，不用手搓文件。",
+      w:"<b>为什么关键</b>：CLAUDE.md 是 Claude Code 的宪法。改一行，效果可能比换模型还大。"}
+   ]},
+
+  {era:"e3", ver:"v2.0.0", date:"2025-09-29", model:"Sonnet 4.5", title:"2.0 大版本：敢放手让它干活", major:true,
+   desc:"1096 次提交的大改版。三件事：全新原生 VS Code 扩展、终端界面重做、Checkpoints 时光机。同时 SDK 更名为 Claude Agent SDK。",
+   tags:["checkpoint","vscode","agent-sdk","rewind"],
+   features:[
+     {icon:"⏪", t:"Checkpoints：按两下 Esc 回到过去", b:"每次改动前自动保存代码状态，Esc Esc 或 <code>/rewind</code> 瞬间回退。",
+      w:"<b>回退时可选</b>：只恢复代码 / 只恢复对话 / 两者都恢复。<br/><b>意义</b>：试错成本从「不敢试」变成「随便试」。这是 2.0 最重要的更新。<br/><b>限制</b>：只覆盖 Claude 的编辑，不含你自己的改动和 bash 命令；建议配合 git。"},
+     {icon:"🖥", t:"全新原生 VS Code 扩展", b:"不再是桥接，是重写。侧边栏 + 内联 diff 实时显示 Claude 改了什么。",
+      w:"<b>适合谁</b>：团队里有 IDE 依赖的人。<br/><b>今天</b>：v2.1.286 给它加了书签，可以钉住 Claude 的回复。"},
+     {icon:"🔀", t:"Subagents / Hooks / 后台任务三件套", b:"并行开发 + 自动触发 + 长任务不阻塞。",
+      w:"<b>组合用法</b>：Subagent 拆任务并行 → Hooks 在改动后自动验证 → 后台任务跑 dev server。<br/><b>今天</b>：Subagent 已能再生成 Subagent，后台链路上限 5 层。"},
+     {icon:"📦", t:"SDK 更名 Claude Agent SDK", b:"从「Claude Code 的 SDK」升格为「Agent 平台 SDK」。",
+      w:"<b>为什么改名</b>：它开始支持 subagents 和 hooks，能构建你工作流之外的定制 Agent，不只是脚本 Claude Code。"}
+   ]},
+
+  {era:"e3", ver:"v2.0.51", date:"2025-11", model:"Claude Opus 4.5", title:"Opus 4.5 + Desktop App", major:false,
+   desc:"Opus 4.5 上线，Claude Code Desktop 桌面应用发布。Plan Mode 增强、Foundry 支持、后台 agent 成熟。",
+   tags:["opus-4.5","desktop","plan-mode"],
+   features:[
+     {icon:"🧠", t:"Opus 4.5 成新默认", b:"能力显著提升，Pro 用户也能用上。",
+      w:"<b>适合</b>：复杂重构、架构决策。<br/><b>不适合</b>：简单改个 typo——<code>/model</code> 切回 Sonnet 省钱。"},
+     {icon:"🖥", t:"Desktop App 登场", b:"图形界面的 Claude Code，后来长出内置浏览器、iOS 模拟器面板、弹窗分离。",
+      w:"<b>适合谁</b>：不常用终端的团队成员。<br/><b>今天</b>：v2.1.285 的 <code>claude --desktop</code> 可以从终端直达桌面。"},
+     {icon:"📋", t:"Plan Mode 成熟", b:"Shift+Tab 两次进入只读规划模式，先生成 markdown 计划再动手。",
+      w:"<b>为什么关键</b>：把「规划」和「执行」拆开，Claude 不会再自作主张改一通你再纠正。<br/><b>适合</b>：大型 monorepo 重构、跨子系统修改。"}
+   ]},
+
+  {era:"e3", ver:"v2.0.52 — v2.0.74", date:"2025-12", model:null, title:"插件系统发布", major:false,
+   desc:"原生插件架构上线：自定义命令、agents、hooks 打包成可分发的单元。TypeScript / Python SDK 也在这期间发布。",
+   tags:["plugins","sdk","distribution"],
+   features:[
+     {icon:"🧩", t:"插件：从个人配置到团队分发", b:"把命令、agent、hook 打包，一键装到所有同事机器上。",
+      w:"<b>意义</b>：CLAUDE.md 之外，团队有了「可版本化的能力包」。<br/><b>今天</b>：v2.1.269 加了 <code>claude plugin eval</code>，插件也能跑评测套件了。"},
+     {icon:"⚙️", t:"官方 TypeScript / Python SDK", b:"用代码定义 Agent 和工作流，而不只是配置。",
+      w:"<b>适合</b>：要把 Claude Code 嵌进自己的系统的团队。"}
+   ]},
+
+  {era:"e4", ver:"v2.1.0", date:"2026-01-07", model:null, title:"Skills 热重载 + context: fork", major:true,
+   desc:"2.1 大版本。Skill 可以边跑边改立即生效；context: fork 让 Skill 跑在独立的子 agent 上下文里，不污染主对话。还加了多语言输出设置和 Shift+Enter 换行。",
+   tags:["skills","fork","hot-reload","shift-enter"],
+   features:[
+     {icon:"♻️", t:"Skill 热重载：改了立刻生效", b:"保存 SKILL.md，运行中会话的 skill 立即更新，不用重启。",
+      w:"<b>开发流</b>：编辑 → 保存 → <code>/skill-name</code> → 见效果。<br/><b>意义</b>：Skill 从静态配置变成可以像代码一样迭代的行为模块。"},
+     {icon:"🌿", t:"context: fork：Skill 跑在独立上下文", b:"Skill 的 markdown 变成子 agent 的任务提示词，它有自己 200K 上下文，结果汇总回主对话。",
+      w:"<b>解决什么</b>：Skill 干脏活时主对话不会塞满。<br/><b>适合</b>：跑测试、扫代码、批量分析这类输出巨大的任务。"},
+     {icon:"⇧", t:"Shift+Enter 开箱即用", b:"多行输入不用再手搓 <code>\\n</code>。",
+      w:"<b>支持</b>：iTerm2、Kitty、Ghostty、WezTerm 默认支持；其他终端用 <code>\\+Enter</code>。<br/><b>为什么值得记</b>：这是全网呼声最高的功能之一。"}
+   ]},
+
+  {era:"e4", ver:"v2.1.32", date:"2026-02-12", model:"Claude Opus 4.6", title:"1M 上下文 Beta + Agent Teams", major:false,
+   desc:"Opus 4.6 上线，1M 上下文窗口进入 beta。Agent Teams 预览版让多个 Claude Code 实例协同。同时引入 Auto Memory——自动学习你的偏好。",
+   tags:["1m-context","agent-teams","auto-memory"],
+   features:[
+     {icon:"📏", t:"1M 上下文窗口（beta）", b:"从 200K 直接跳到 100 万 token。",
+      w:"<b>现实意义</b>：中型代码库（10-50 万行）能一次性装下，不用反复 compact。<br/><b>3 月 13 日</b> 转为 GA。"},
+     {icon:"👥", t:"Agent Teams（预览）", b:"一个 orchestrator agent 给多个专职 agent 分配任务。",
+      w:"<b>典型配置</b>：安全 agent + 测试 agent + 性能 agent + 风格 agent 并行跑，汇总成报告。<br/><b>今天</b>：这个方向演化成 Dynamic Workflows。"},
+     {icon:"🧠", t:"Auto Memory", b:"Claude 自动学习你的编码风格、项目结构、命名约定。",
+      w:"<b>省事</b>：不用反复交代「我们用 const 不用 let」。<br/><b>风险</b>：学错就错了，<code>/memory</code> 记得定期检查。"}
+   ]},
+
+  {era:"e4", ver:"v2.1.78", date:"2026-03-19", model:null, title:"Agent Skills 2.0：Skill 从说明变成程序", major:false,
+   desc:"社区称之为「Agent Skills 2.0」。命令与 Skill 统一；Skill 可执行子 agent、注入动态数据、限定工具权限、覆盖模型、挂 hooks。还有 Agent Skills 开放标准（agentskills.io）。",
+   tags:["skills-2.0","open-standard","dynamic-injection"],
+   features:[
+     {icon:"📦", t:"Skill 从「指令」变成「程序」", b:"每个 Skill 是一个独立目录：SKILL.md 为主，其余文件按需加载。",
+      w:"<b>结构</b>：<code>my-skill/SKILL.md</code> + <code>reference.md</code> + <code>scripts/</code>。<br/><b>好处</b>：主指令保持精简，复杂资料随取随用。"},
+     {icon:"❗", t:"动态上下文注入：!`command`", b:"在 Skill 里写 <code>!`git branch`</code>，Claude 收到提示词前先执行并把真实输出填进去。",
+      w:"<b>效果</b>：Claude 拿到的不是过时的文本，而是当下真实的分支、diff、测试结果。"},
+     {icon:"🔒", t:"细粒度权限", b:"三个 frontmatter 字段控制谁能调用、能用什么工具。",
+      w:"<code>disable-model-invocation: true</code> 只有你能触发；<code>user-invocable: false</code> 只有 Claude 能自动触发；<code>allowed-tools</code> 限制工具集。"},
+     {icon:"🌐", t:"开放标准 agentskills.io", b:"Skill 格式跨工具通用，不再被 Claude Code 锁死。",
+      w:"<b>意义</b>：你的 Skill 投资可以带到别的 AI 工具上。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.111", date:"2026-04-16", model:"Claude Opus 4.7", title:"xhigh effort + 交互式 /effort 滑杆", major:false,
+   desc:"Opus 4.7 上线，引入 xhigh 最高努力等级。/effort 变成可交互滑块，/ultrareview 和 /fewer-permission-prompts 一同登场。",
+   tags:["effort","xhigh","ultrareview"],
+   features:[
+     {icon:"🎚", t:"/effort 交互式滑杆", b:"推理强度从「开关」变成连续可调。",
+      w:"<b>怎么选</b>：日常 medium；难重构 high；最难的任务 xhigh。<br/><b>代价</b>：等级越高越慢越贵。<br/><b>今天</b>：滑杆的按键可以在 <code>keybindings.json</code> 里重绑。"},
+     {icon:"🔍", t:"/ultrareview：深度代码审查", b:"拉起一个专职 agent 深挖代码。",
+      w:"<b>区别于 /code-review</b>：后者报正确性 bug（今天已改成后台 subagent），ultrareview 更偏全面审查。"},
+     {icon:"🔕", t:"/fewer-permission-prompts", b:"扫你的历史记录，自动生成一份权限白名单。",
+      w:"<b>怎么用</b>：跑一次，把结果写进 <code>.claude/settings.json</code>，从此少弹窗。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.113 — v2.1.119", date:"2026-04-17 → 04-23", model:null, title:"原生二进制成为默认安装", major:false,
+   desc:"安装包从打包的 JavaScript 换成原生编译二进制。启动快、内存省、跨平台行为一致。同期加上原生 bfs/ugrep 工具。",
+   tags:["native-binary","performance"],
+   features:[
+     {icon:"⚡", t:"原生二进制默认", b:"启动速度、内存占用全面改善。",
+      w:"<b>怎么装</b>：<code>curl -fsSL https://claude.ai/install.sh | sh</code>。<br/><b>更新</b>：原生安装会在后台自动更新；Homebrew 和 WinGet 不会。"},
+     {icon:"⚙️", t:"/config 持久化", b:"设置改动立刻生效，不用重启会话。",
+      w:"<b>小细节</b>：Tab 在设置列表里现在不会误改值了。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.154", date:"2026-05-28", model:"Claude Opus 4.8", title:"Dynamic Workflows + Ultracode + Fast Mode", major:true,
+   desc:"这一版把「一个 Claude 干很多事」变成「Claude 编排几十上百个子 agent」。Fast Mode 提速且成本降到 1/3。",
+   tags:["workflows","ultracode","fast-mode"],
+   features:[
+     {icon:"🕸", t:"Dynamic Workflows：脚本驱动的编排", b:"Claude 自己写脚本来编排几十到上百个 subagent。",
+      w:"<b>适合</b>：全库审计、大规模迁移、批量生成变体。<br/><b>用</b>：<code>/workflows</code>。<br/><b>注意</b>：当时是研究预览。"},
+     {icon:"⚡", t:"Fast Mode 便宜到 1/3", b:"输出更快，且不降级到小模型。",
+      w:"<b>适合</b>：大量简单改动。<br/><b>限制</b>：仅 Anthropic Console 与订阅用户可用，第三方端点用不了。"},
+     {icon:"🔥", t:"Ultracode 模式", b:"让 Claude 写「workflow」关键词时自动触发动态编排。",
+      w:"<b>今天</b>：v2.1.160 起 ultracode 成了正式触发词，v2.1.284 起它独立成 <code>/effort</code> 里的开关，不再依附于任何 effort 等级。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.157 — v2.1.170", date:"2026-05 → 06-09", model:"Claude Fable 5", title:"插件系统 + Fable 新模型档位", major:false,
+   desc:"v2.1.157 强化插件系统；v2.1.170 引入 Fable 5——一个比 Opus 4.8 更高的新档位（<code>/model fable</code>）。同期有 Safe Mode 和 <code>/cd</code>。",
+   tags:["plugins","fable","safe-mode"],
+   features:[
+     {icon:"🪜", t:"模型能力阶梯成形", b:"Haiku（快）→ Sonnet（均衡）→ Opus（强）→ Fable（最强）。",
+      w:"<b>今天</b>：Fable 已到 5.1，1M 上下文，Week 36 在 Claude Code 上线。<br/><b>选型逻辑</b>：按任务难度选，别默认用最贵的。"},
+     {icon:"🛡", t:"Safe Mode", b:"危险操作前先确认。",
+      w:"<b>适合</b>：让 Claude 在你不太熟的仓库里跑。<br/><b>今天</b>：Auto Mode 已在服务端接管大量这类判断。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.166 — v2.1.198", date:"2026-06 → 07-01", title:"容错与后台化", major:false,
+   desc:"v2.1.166 加了最多三级 fallbackModel 和 deny 规则里的 glob 模式。v2.1.197 上线 Claude Sonnet 5（原生 1M 上下文）。v2.1.198 起 subagent 默认在后台运行，Claude in Chrome 转正 GA。",
+   tags:["fallback","glob-deny","sonnet-5","background-agents"],
+   features:[
+     {icon:"🪂", t:"fallbackModel：最多三级降级", b:"主模型不可用时自动切备胎，不会直接罢工。",
+      w:"<b>适合</b>：生产环境。<br/><b>怎么配</b>：<code>fallbackModel</code> 设置，可配最多 3 个。"},
+     {icon:"🌀", t:"Subagent 默认后台运行", b:"不再阻塞主对话。",
+      w:"<b>怎么用</b>：<code>/tasks</code> 查看后台任务；还支持后台任务完成时提醒（v2.1.278 起的改进）。"},
+     {icon:"🧩", t:"Sonnet 5：原生 1M 上下文", b:"不需要 <code>[1m]</code> 后缀就能用百万上下文。",
+      w:"<b>今天</b>：Sonnet 5.5 在 v2.1.284 上位成为默认 Sonnet，$2/$10 per Mtok。"}
+   ]},
+
+  {era:"e5", ver:"v2.1.207", date:"2026-07-11", model:"Opus 4.8", title:"Auto Mode 走遍各家云", major:false,
+   desc:"Auto Mode 不再需要云厂商的 opt-in，铺到 Bedrock / Vertex / Foundry。同一批云平台默认模型改成 Opus 4.8。",
+   tags:["auto-mode","bedrock","vertex"],
+   features:[
+     {icon:"🤖", t:"Auto Mode：权限判断交给模型", b:"一个分类器模型审查每个动作，替代你逐个批准。",
+      w:"<b>意义</b>：权限弹窗从「你决定」变成「模型建议」，少打断但更省心。<br/><b>今天</b>：v2.1.278 起 API / Enterprise 默认走服务端分类器，不额外收费。"},
+     {icon:"☁️", t:"三家云平台齐头并进", b:"Bedrock、Google Cloud Agent Platform、Claude Platform on AWS 默认模型统一到 Opus 4.8。",
+      w:"<b>要记住的代价</b>：这些端点没有 Fast Mode、Advisor、Channels、Analytics dashboard，也不支持需要 claude.ai 订阅的功能（Desktop / Cloud sessions / Remote Control 等）。"}
+   ]},
+
+  {era:"e6", ver:"v2.1.269 — v2.1.278", date:"2026-09-11 → 09-19", model:null, title:"插件评测 + 网关计费 + AGENTS.md", major:false,
+   desc:"claude plugin eval 让插件也能跑评测套件；网关统一计价与自动费率匹配；AGENTS.md 在没有 CLAUDE.md 时被读取；Auto Mode 转为服务端分类器。",
+   tags:["plugin-eval","gateway","agents-md"],
+   features:[
+     {icon:"🧪", t:"claude plugin eval：插件可测", b:"跑一套测试用例、评分结果、与无插件基线对比。",
+      w:"<b>怎么用</b>：<code>claude plugin eval init</code> 让它起草用例和评分器。<br/><b>意义</b>：插件从「感觉还行」变成有可复现的分数。"},
+     {icon:"📄", t:"AGENTS.md 兼容", b:"项目里没有 CLAUDE.md 时，Claude Code 直接读 AGENTS.md。",
+      w:"<b>为什么重要</b>：和别的 AI 工具共享的仓库可以只维护一份指令文件。<br/><b>注意</b>：Bedrock / Vertex / Foundry 暂不支持。"},
+     {icon:"💰", t:"网关支出上限带金额", b:"<code>/usage</code> 和状态栏显示「$271.40 / $500.00 本月已花」。",
+      w:"<b>适合</b>：需要控成本的团队。"}
+   ]},
+
+  {era:"e6", ver:"v2.1.280", date:"2026-09-22", model:"Claude Opus 5.5", title:"Opus 5.5 上位 · 1M 上下文成默认", major:false,
+   desc:"Opus 5.5 成为默认 Opus 模型。1M 上下文、$4 / $20 per Mtok、缓存读 $0.20/Mtok。Pro 和 Team Standard 计划也从 Sonnet 升到 Opus 默认。",
+   tags:["opus-5.5","1m-context","default-model"],
+   features:[
+     {icon:"🧠", t:"Opus 5.5：1M 上下文", b:"<code>claude-opus-5-5</code> 成为默认 Opus 模型。",
+      w:"<b>意味着</b>：「用 opus」现在就是 5.5；<code>claude-opus-4-6[1m]</code> 这类标记不再必要。<br/><b>算账</b>：比 Sonnet 贵约 3 倍，<code>/model</code> 该切就切。"},
+     {icon:"🖱", t:"全屏模式鼠标可用", b:"滚轮滚列表，<code>/plugin</code> 里的技能状态点一下就切。",
+      w:"<b>快捷键</b>：<code>Ctrl+T</code> 进出全屏。"}
+   ]},
+
+  {era:"e6", ver:"v2.1.284", date:"2026-09-28", model:"Claude Sonnet 5.5", title:"Sonnet 5.5 上位 + 默认 Auto Mode", major:false,
+   desc:"Sonnet 5.5 成为 Anthropic API 的默认 Sonnet（1M 上下文，$2/$10 per Mtok）。Ultracode 独立成开关。未配置权限模式时会话默认进入 Auto Mode。",
+   tags:["sonnet-5.5","ultracode","auto-mode-default"],
+   features:[
+     {icon:"🚀", t:"Sonnet 5.5 成为默认 Sonnet", b:"1M 上下文、$2 / $10 per Mtok、缓存读 $0.20/Mtok。",
+      w:"<b>意味着</b>：「用 sonnet」默认就是 5.5，整個中型代码库能一次塞下。<br/><b>切回旧版</b>：<code>/model</code> 选 <code>claude-sonnet-4-5</code>。"},
+     {icon:"⚡", t:"Ultracode 独立成开关", b:"不再依附任何 effort 等级，任意等级下都能开。",
+      w:"<b>在哪开</b>：<code>/effort</code> 里 Tab 过去。<br/><b>适合</b>：写大 feature、写测试、改架构。<br/><b>代价</b>：慢一点，贵一点。"},
+     {icon:"🤖", t:"未配置权限时默认 Auto Mode", b:"新用户第一天不用配权限就能干活。",
+      w:"<b>想关掉</b>：<code>/config</code> 设为 default 或 accept-edits。<br/><b>今天</b>：<code>/insights</code> 会告诉你最近多少次权限弹窗 auto mode 本可以自己处理。"}
+   ]},
+
+  {era:"e6", ver:"v2.1.286", date:"2026-09-30", model:null, title:"当前最新", major:false,
+   desc:"VSCode 扩展书签、全屏模式鼠标滚动、权限请求堆积时显示计数。",
+   tags:["vscode","fullscreen","permissions"],
+   features:[
+     {icon:"🔖", t:"VSCode 书签保存回复", b:"把 Claude 的长回复钉在原地，写代码时随时回看。"},
+     {icon:"🖱", t:"全屏列表支持鼠标", b:"<code>/skills</code> 等长列表可滚轮滚动。"},
+     {icon:"📊", t:"权限请求显示计数", b:"连续多个权限弹窗时会显示「X 个待批准」，避免漏点卡住。"}
+   ]}
+];
+
+/* ---------- capabilities ---------- */
+const CAPS = [
+  {icon:"📖", name:"上下文与记忆", sub:"MEMORY & CONTEXT", color:"#7ba7d9", lines:[
+    {w:"CLAUDE.md 项目指令", t:"<b>2025-05</b> · 1.0 起。项目的宪法，<code>/memory</code> 交互式编辑"},
+    {w:"/context 可视化", t:"<b>2025-10</b> · v1.0.77+。看清上下文被什么占满"},
+    {w:"1M 上下文窗口", t:"<b>2026-02 beta → 03 GA</b> · v2.1.32"},
+    {w:"Auto Memory", t:"<b>2026-02</b> · v2.1.32。自动学你的风格"},
+    {w:"AGENTS.md 兼容", t:"<b>2026-09</b> · v2.1.277。跨工具共享指令文件"},
+    {w:"/doctor prompt-audit", t:"<b>2026-09</b> · v2.1.283。扫描 CLAUDE.md 里的过期写法"}
+  ]},
+  {icon:"🤖", name:"Agent 编排", sub:"ORCHESTRATION", color:"#b08fd9", lines:[
+    {w:"Subagents", t:"<b>2025-07</b> · 专职 agent 拆任务并行"},
+    {w:"后台任务 / /tasks", t:"<b>2025-12</b> · v2.0.60 长任务不阻塞"},
+    {w:"Skill 热重载", t:"<b>2026-01</b> · v2.1.0。改了立即生效"},
+    {w:"context: fork", t:"<b>2026-01</b> · v2.1.0。Skill 跑在独立上下文"},
+    {w:"Agent Teams", t:"<b>2026-02</b> · v2.1.32 预览。多实例协同"},
+    {w:"Dynamic Workflows", t:"<b>2026-05</b> · v2.1.154。编排几十到上百 subagent"},
+    {w:"默认后台运行", t:"<b>2026-07</b> · v2.1.198"},
+    {w:"Ultracode 独立开关", t:"<b>2026-09</b> · v2.1.284"}
+  ]},
+  {icon:"🛡", name:"权限与安全", sub:"PERMISSIONS", color:"#d96e6e", lines:[
+    {w:"/permissions", t:"<b>2025-07</b> · v1.0.x。通配符规则 <code>Bash(npm *)</code>"},
+    {w:"Checkpoints / Esc×2", t:"<b>2025-09</b> · v2.0.0。后悔药"},
+    {w:"deny 规则 glob 模式", t:"<b>2026-06</b> · v2.1.166"},
+    {w:"Safe Mode", t:"<b>2026-06</b> · v2.1.170"},
+    {w:"Auto Mode", t:"<b>2026-07 起</b> · 分类器模型替你判断"},
+    {w:"服务端分类器", t:"<b>2026-09</b> · v2.1.278。API / Enterprise 不额外收费"},
+    {w:"团队模型管控", t:"<b>2026-09</b> · v2.1.283。<code>availableModelsMatch</code> / <code>deniedModels</code>"}
+  ]},
+  {icon:"⚙️", name:"自动化与扩展", sub:"EXTENSIBILITY", color:"#7ab87a", lines:[
+    {w:"MCP 协议", t:"<b>2025-04</b> · v0.2.x。接外部系统"},
+    {w:"Hooks 生命周期", t:"<b>2025-06</b> · v1.0.30+。10+ 种事件"},
+    {w:"Claude Agent SDK", t:"<b>2025-09</b> · v2.0.0 更名。TS / Python"},
+    {w:"插件系统", t:"<b>2025-12</b> · v2.0.52"},
+    {w:"Agent Skills 2.0", t:"<b>2026-03</b> · v2.1.78。Skill 从指令变程序"},
+    {w:"插件评测", t:"<b>2026-09</b> · v2.1.269。<code>claude plugin eval</code>"}
+  ]},
+  {icon:"🖥", name:"运行界面", sub:"SURFACES", color:"#d97757", lines:[
+    {w:"终端 CLI", t:"<b>2025-02</b> · 始终是第一现场"},
+    {w:"原生 VS Code 扩展", t:"<b>2025-05</b> · 1.0 首版；v2.0.0 重写；v2.1.286 加书签"},
+    {w:"Claude Code Desktop", t:"<b>2025-11</b> · v2.0.51"},
+    {w:"Claude Code on the web", t:"<b>2025-12 起</b> · Cloud sessions"},
+    {w:"会话传送", t:"<b>2026-01</b> · v2.1.0 <code>/teleport</code>"},
+    {w:"Chrome 扩展 GA", t:"<b>2026-07</b> · v2.1.198"},
+    {w:"Routines 定时 agent", t:"<b>2026 下半年</b> · 按计划/GitHub 事件/API 触发"},
+    {w:"全屏 + 鼠标", t:"<b>2026-09</b> · v2.1.280 起"}
+  ]},
+  {icon:"💰", name:"成本与限额", sub:"COST CONTROL", color:"#d9b357", lines:[
+    {w:"/usage", t:"<b>2025-05</b> · v1.0。看计费周期额度"},
+    {w:"/cost", t:"<b>2026-04</b> · v2.1.92。分模型 + 缓存命中拆解"},
+    {w:"Fast Mode 降价", t:"<b>2026-05</b> · v2.1.154。成本降到 1/3"},
+    {w:"/effort 等级", t:"<b>2026-04</b> · v2.1.111。xhigh 最贵"},
+    {w:"maxEffortLevel", t:"<b>2026-09</b> · v2.1.267。给每个服务商封顶"},
+    {w:"网关支出上限", t:"<b>2026-09</b> · v2.1.284。<code>/usage</code> 显示金额"},
+    {w:"fallbackModel", t:"<b>2026-06</b> · v2.1.166。最多三级降级"},
+    {w:"/insights", t:"<b>2026 下半年</b> · 估算 auto mode 本可拦下多少次弹窗"}
+  ]}
+];
+
+const MODELS = [
+  {n:"Claude Opus 4.1", w:"2025-10", ctx:"200K", p:"$15 / $75", def:false},
+  {n:"Claude Sonnet 4.5", w:"2025-09", ctx:"200K", p:"$3 / $15", def:true, note:"v2.0.0 默认"},
+  {n:"Claude Opus 4.5", w:"2025-11", ctx:"200K", p:"$5 / $25", def:true, note:"v2.0.51 起默认"},
+  {n:"Claude Opus 4.6", w:"2026-02", ctx:"1M", p:"$5 / $25", def:false, note:"1M 上下文 beta"},
+  {n:"Claude Opus 4.7", w:"2026-04", ctx:"1M", p:"$5 / $25", def:true, note:"Max / Team Premium 默认，引入 xhigh"},
+  {n:"Claude Opus 4.8", w:"2026-05", ctx:"1M", p:"$5 / $25", def:true, note:"Max / Team / Enterprise / API 默认"},
+  {n:"Claude Fable 5", w:"2026-06", ctx:"1M", p:"—", def:false, note:"新档位，高于 Opus 4.8，需显式选择"},
+  {n:"Claude Sonnet 5", w:"2026-06-30", ctx:"1M 原生", p:"$3 / $15", def:true, note:"Pro / Team Standard / Enterprise 订阅默认"},
+  {n:"Claude Sonnet 5.5", w:"2026-09-28", ctx:"1M", p:"$2 / $10", def:true, note:"Anthropic API 默认 Sonnet，缓存读 $0.20"},
+  {n:"Claude Opus 5.5", w:"2026-09-22", ctx:"1M", p:"$4 / $20", def:true, note:"默认 Opus，缓存读 $0.20"},
+  {n:"Claude Fable 5.1", w:"2026-09", ctx:"1M", p:"—", def:false, note:"Week 36 上线，需显式选择"}
+];
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+  {q:"Claude Code 从研究预览转为正式发布（GA）是哪个版本？",
+   o:[{t:"v0.2.0，2025年2月",ok:false,e:"那是研究预览亮相，不是 GA。"},
+      {t:"v1.0.0，2025-05-22",ok:true,e:"正确。同日 Code with Claude 大会召开，Claude 4 家族上线。"},
+      {t:"v2.0.0，2025-09-29",ok:false,e:"2.0 是自主化大改版，GA 早在五个月前的 1.0。"}]},
+  {q:"哪个功能让 Claude Code 从「等它做完」变成「敢放手让它试」？",
+   o:[{t:"Checkpoints（Esc×2 回退）",ok:true,e:"正确。v2.0.0 引入，能只恢复代码 / 只恢复对话 / 两者都恢复，试错成本归零。"},
+      {t:"MCP 协议",ok:false,e:"MCP 是接外部数据源，和敢放手干活无关。"},
+      {t:"Vim 绑定",ok:false,e:"纯编辑器体验优化。"}]},
+  {q:"context: fork 这个能力解决的核心问题是什么？",
+   o:[{t:"让 Claude 并行处理多个任务",ok:false,e:"并行是 Subagents 干的。fork 解决的是上下文污染。"},
+      {t:"让 Skill 跑在独立上下文，不污染主对话",ok:true,e:"正确。v2.1.0 引入，Skill 拿到自己的 200K 上下文，结果汇总回主对话。"},
+      {t:"让 Claude 从 Git 分叉出新分支",ok:false,e:"和 Git 无关。"}]},
+  {q:"「Agent Skills 2.0」相比之前的 Skill 最本质的变化是？",
+   o:[{t:"Skill 从「指令」变成了「程序」",ok:true,e:"正确。可执行子 agent、注入动态数据、限定权限、挂 hooks——是程序不是提示词。"},
+      {t:"Skill 可以用 TypeScript 编写",ok:false,e:"Skill 主体还是 Markdown + YAML frontmatter。"},
+      {t:"Skill 被 Claude Code 独占，不再开放",ok:false,e:"恰恰相反，v2.1.78 推出了跨工具开放标准 agentskills.io。"}]},
+  {q:"/effort 的 xhigh 等级是哪个版本引入的？",
+   o:[{t:"v2.1.111（2026-04-16）",ok:true,e:"正确。同版本上 Claude Opus 4.7，并把 /effort 改成交互式滑杆。"},
+      {t:"v2.0.154（2026-05-28）",ok:false,e:"2.1.154 是 Dynamic Workflows 和 Fast Mode，effort 等级在那之前就有了。"},
+      {t:"v2.1.284（2026-09-28）",ok:false,e:"2.1.284 是把 Ultracode 独立成开关，不是引入 xhigh。"}]},
+  {q:"哪个功能是 2026 年 3 月的 Agent Skills 2.0 带来的？",
+   o:[{t:"动态上下文注入：!`command`",ok:true,e:"正确。在 Skill 里写 !`git branch`，Claude 收到提示词前先执行并填入真实输出。"},
+      {t:"/batch 批量命令",ok:false,e:"/batch 是随 Skills 2.0 附带的内置 skill，把大改动拆成 5-30 个独立单元。"},
+      {t:"/simplify 三路并行审查",ok:false,e:"也是 2.0 的内置 skill，跟动态注入是两回事。"}]},
+  {q:"如果你的团队在 AWS Bedrock 上跑 Claude Code，以下哪个功能用不了？",
+   o:[{t:"Subagents",ok:false,e:"Subagents、Hooks、Skills、Plugins 这些本地能力在所有 provider 上都能用。"},
+      {t:"Fast Mode",ok:true,e:"正确。Fast Mode 仅 Anthropic Console 与订阅用户可用，Bedrock / Vertex / Foundry 都没有。"},
+      {t:"MCP 协议",ok:false,e:"MCP 是本地能力，不受 provider 影响。"}]},
+  {q:"v2.1.283 引入的 /doctor prompt-audit 是干什么的？",
+   o:[{t:"检查磁盘空间够不够",ok:false,e:"磁盘提醒是另一个功能（v2.1.274）。"},
+      {t:"扫描 CLAUDE.md 和 skills 里的过期提示写法",ok:true,e:"正确。找出为老模型写的 workaround、过期 API 引用，帮 CLAUDE.md 瘦身。"},
+      {t:"检查项目依赖有没有漏洞",ok:false,e:"那是安全审查的范畴，不是 prompt-audit。"}]}
+];
+
+/* =======================================================================
+   RENDER
+   ======================================================================= */
+const $ = s => document.querySelector(s);
+let cur = 0;
+
+function eraOf(id){ return ERAS.find(e=>e.id===id) || ERAS[0] }
+
+function renderEras(){
+  $("#eras").innerHTML = ERAS.map(e=>`
+    <div class="era" data-era="${e.id}" style="--ec:${e.color}">
+      <div class="ed">${e.date}</div>
+      <div class="et">${e.name}</div>
+      <div class="es">${e.sub}<br/>${e.feat}</div>
+    </div>`).join("");
+  document.querySelectorAll('.era').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const i = VERSIONS.findIndex(v=>v.era===el.dataset.era);
+      if(i>=0){ cur=i; renderTl(); renderDetail(true); }
+    });
+  });
+}
+
+function renderTl(){
+  $("#tl").innerHTML = VERSIONS.map((v,i)=>`
+    <div class="row ${v.major?'major':''}" data-i="${i}" id="v-${i}">
+      <div class="rdate">${v.date}</div>
+      <div class="card ${i===cur?'open':''}" data-i="${i}">
+        <div class="ctop">
+          <span class="cver">${v.ver}</span>
+          <span class="ctitle">${v.title}</span>
+          ${v.model?`<span class="cmodel">${v.model}</span>`:''}
+        </div>
+        <div class="cdesc">${v.desc}</div>
+        <div class="ctags">${v.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click', ()=>{ cur=+c.dataset.i; renderTl(); renderDetail(true); });
+  });
+  markEra();
+}
+
+function markEra(){
+  const e = eraOf(VERSIONS[cur].era);
+  document.querySelectorAll('.era').forEach(el=>
+    el.classList.toggle('active', el.dataset.era===e.id));
+}
+
+function renderDetail(doScroll){
+  const v = VERSIONS[cur], e = eraOf(v.era);
+  $("#detail").innerHTML = `
+    <div class="dhead">
+      <div class="dver">${v.ver}</div>
+      <h2 class="dtitle">${v.title}</h2>
+      <div class="dmeta">
+        <span><b>日期</b> ${v.date}</span>
+        <span><b>阶段</b> ${e.name}</span>
+        ${v.model?`<span><b>模型</b> ${v.model}</span>`:''}
+      </div>
+      <p class="dsum">${v.desc}</p>
+      <div class="dnav">
+        <button class="navb" id="p" ${cur===0?'disabled':''}>← 上一个</button>
+        <button class="navb" id="n" ${cur===VERSIONS.length-1?'disabled':''}>下一个 →</button>
+      </div>
+    </div>
+    <div class="dbody">
+      <div class="sec">
+        <div class="sh">核心变更</div>
+        ${v.features.map(f=>`
+          <div class="fitem">
+            <div class="ficon">${f.icon}</div>
+            <div>
+              <h5>${f.t}</h5>
+              <p>${f.b}</p>
+              <div class="fwhy">${f.w}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  $("#p").onclick = ()=>{ if(cur>0){cur--;renderTl();renderDetail(true);} };
+  $("#n").onclick = ()=>{ if(cur<VERSIONS.length-1){cur++;renderTl();renderDetail(true);} };
+  if(doScroll) $("#detail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderCaps(){
+  $("#capgrid").innerHTML = CAPS.map(c=>`
+    <div class="cap">
+      <div class="caph">
+        <div class="ci">${c.icon}</div>
+        <div><h4>${c.name}</h4><div class="cs2">${c.sub}</div></div>
+      </div>
+      ${c.lines.map(l=>`
+        <div class="capline">
+          <div class="when">${l.w}</div>
+          <div class="what"><b>${l.t.split("·")[0].replace(/<[^>]+>/g,"")}</b>${l.t.includes("·")?" · "+l.t.split("·").slice(1).join("·"):""}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function renderModels(){
+  $("#mtbody").innerHTML = MODELS.map(m=>`
+    <tr>
+      <td class="mname">${m.n}</td>
+      <td>${m.w}</td>
+      <td class="mctx">${m.ctx}</td>
+      <td class="mprice">${m.p}</td>
+      <td>${m.def?'<span class="mdef">曾为默认</span>':''}${m.note?'<div style="font-size:11.5px;color:var(--ink3);margin-top:4px">'+m.note+'</div>':''}</td>
+    </tr>`).join("");
+}
+
+function renderQuiz(){
+  $("#qlist").innerHTML = QUIZ.map((q,i)=>`
+    <div class="qc" data-q="${i}">
+      <div class="qn">QUESTION ${String(i+1).padStart(2,"0")}</div>
+      <div class="qt">${q.q}</div>
+      <div class="opts">
+        ${q.o.map((o,j)=>`
+          <div class="opt" data-q="${i}" data-j="${j}">
+            <div class="ltr">${String.fromCharCode(65+j)}</div><div>${o.t}</div>
+          </div>`).join('')}
+      </div>
+      <div class="expl"><b>解析：</b>${q.o.find(x=>x.ok).e}</div>
+    </div>`).join("");
+  $("#sc").textContent = "0";
+  let n = 0;
+  document.querySelectorAll('#qlist .opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('done')) return;
+      const qi=+el.dataset.q, ji=+el.dataset.j;
+      const card = document.querySelector(`.qc[data-q="${qi}"]`);
+      card.querySelectorAll('.opt').forEach(x=>x.classList.add('done'));
+      if(QUIZ[qi].o[ji].ok) el.classList.add('right');
+      else {
+        el.classList.add('wrong');
+        card.querySelector(`.opt[data-j="${QUIZ[qi].o.findIndex(x=>x.ok)}"]`).classList.add('right');
+      }
+      card.querySelector('.expl').classList.add('show');
+      n++; $("#sc").textContent = n;
+    });
+  });
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const m = t.dataset.m;
+    ["journey","caps","models","quiz"].forEach(k=>{
+      $("#v-"+k).style.display = (k===m) ? "" : "none";
+    });
+    if(m==="caps") renderCaps();
+    if(m==="models") renderModels();
+    if(m==="quiz") renderQuiz();
+    window.scrollTo({top:document.querySelector(".tabs").offsetTop-20, behavior:"smooth"});
+  });
+});
+
+/* ---------- init ---------- */
+renderEras();
+renderTl();
+renderDetail(false);
+</script>
+</body>
+</html>
