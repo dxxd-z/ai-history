@@ -119,6 +119,55 @@ const QUIZ = [
 
 const quizJSON = JSON.stringify(QUIZ);
 
+/* ---------- 术语表：浅显解释，供页面弹出卡片使用 ---------- */
+const GLOSSARY = [
+  { id: 'turing-test', terms: ['图灵测试'], title: '图灵测试', plain: '不打开机器内部，只看对话：如果人分不清对面是人还是程序，就说它「通过」了测试。它测的是表现，不是是否真有意识。' },
+  { id: 'perceptron', terms: ['感知机', 'Perceptron'], title: '感知机', plain: '最早的一层人工神经元分类器，像用一条直线把两类数据分开。它只能处理「线性可分」的问题，遇到 XOR 这类弯弯绕绕的关系就会卡住。' },
+  { id: 'xor', terms: ['XOR'], title: 'XOR（异或）', plain: '一种「相同为假、不同为真」的逻辑关系。单层感知机画不出合适的分界线，因此成了早期神经网络的经典难题。' },
+  { id: 'backprop', terms: ['反向传播'], title: '反向传播', plain: '训练神经网络的核心方法：先算出预测错在哪里，再从输出端往输入端一层层回传，告诉每个参数该往哪边拧一点。' },
+  { id: 'nn', terms: ['神经网络'], title: '神经网络', plain: '把许多简单的「人工神经元」连成网络，从数据里自动学规律。今天的深度学习，就是它的多层加强版。' },
+  { id: 'dl', terms: ['深度学习'], title: '深度学习', plain: '用很多层神经网络从数据里自动提取特征的方法。层数变深后，模型能学到更抽象的概念，但也更吃算力。' },
+  { id: 'ml', terms: ['机器学习'], title: '机器学习', plain: '不靠人写死全部规则，而是让程序从例子中自己改进表现。深度学习是其中发展最快的一支。' },
+  { id: 'connectionism', terms: ['连接主义', 'connectionism'], title: '连接主义', plain: '主张智能来自大量简单单元互联与学习，而不是手写规则。现代深度学习属于这条路线。' },
+  { id: 'symbolism', terms: ['符号主义', '符号 AI'], title: '符号主义', plain: '用明确的符号、逻辑和规则来表达知识与推理。早期专家系统多走这条路，优点是可解释，短板是规则难穷尽现实。' },
+  { id: 'expert-system', terms: ['专家系统'], title: '专家系统', plain: '把领域专家的经验写成「如果…那么…」规则，让程序像顾问一样给建议。曾在医疗、配置等领域短暂商业成功。' },
+  { id: 'ai-winter', terms: ['AI 寒冬', '人工智能寒冬'], title: 'AI 寒冬', plain: '期望过高、成果跟不上时，资金与关注度骤降的低谷期。历史上较著名的有 1970 年代与 1980 年代末两次。' },
+  { id: 'combinatorial', terms: ['组合爆炸'], title: '组合爆炸', plain: '可选路径随步骤成倍增加，很快多到算不过来。早期符号搜索常撞上这个问题。' },
+  { id: 'cnn', terms: ['卷积神经网络', '卷积网络', 'CNN'], title: '卷积神经网络（CNN）', plain: '擅长从图像里抓局部图案（边缘、纹理、物体部件）的网络。滑动「小窗口」扫过画面，是深度学习视觉革命的主角之一。' },
+  { id: 'rnn', terms: ['循环神经网络', 'RNN'], title: '循环神经网络（RNN）', plain: '按时间一步步读序列的网络，适合文字、语音这类有先后的数据。缺点是难并行，长距离记忆也容易丢。' },
+  { id: 'lstm', terms: ['LSTM'], title: 'LSTM', plain: '带「遗忘门 / 输入门 / 输出门」的 RNN 改进版，更擅长记住较长上下文，曾是序列模型的主流选择。' },
+  { id: 'gradient', terms: ['梯度消失'], title: '梯度消失', plain: '误差信号在深层网络里越传越弱，前面的层几乎学不动。像对远处喊话，声音传到时已经听不清了。' },
+  { id: 'transformer', terms: ['Transformer'], title: 'Transformer', plain: '2017 年提出的架构，用自注意力一次看完整段输入，训练可以高度并行。后来几乎成为大语言模型的标准骨架。' },
+  { id: 'attention', terms: ['自注意力', '注意力机制'], title: '自注意力', plain: '让模型自己决定：当前这个词更该关注句子里的哪些词。关系远近不再只靠「挨着坐」，而靠「相关性」。' },
+  { id: 'gpu', terms: ['GPU'], title: 'GPU', plain: '原本为图像设计的并行计算芯片，很适合神经网络里大量相似的乘法累加。深度学习起飞，很大程度上靠它降成本、提速度。' },
+  { id: 'tpu', terms: ['TPU'], title: 'TPU', plain: '谷歌为神经网络定制的加速芯片，目标是在训练与推理上比通用 GPU 更省、更快。' },
+  { id: 'pretrain', terms: ['预训练'], title: '预训练', plain: '先在海量通用数据上把模型「打底」，学语言与世界常识；之后再针对具体任务做少量适配。' },
+  { id: 'finetune', terms: ['指令微调', '微调'], title: '微调', plain: '在已经预训练好的模型上，再用更小、更针对性的数据继续训练，让它更会完成某类任务或更听话。' },
+  { id: 'rlhf', terms: ['RLHF'], title: 'RLHF', plain: '全称大致是「基于人类反馈的强化学习」：用人的偏好当裁判，奖励更有用、更安全的回答，惩罚差的回答。' },
+  { id: 'scaling', terms: ['Scaling Laws', 'scaling laws'], title: 'Scaling Laws', plain: '一组经验规律：在一定范围内，模型越大、数据越多、算力越多，表现往往可预测地变好。让「做大」从直觉变成可预算的工程。' },
+  { id: 'chinchilla', terms: ['Chinchilla'], title: 'Chinchilla', plain: '一项重要纠正：只堆参数不够，参数量与训练数据量要大致匹配。同样算力下，「均衡扩展」往往优于「只把模型做大」。' },
+  { id: 'token', terms: ['token', 'Token'], title: 'Token', plain: '模型读写文本的最小块，可能是词、字或更小的片段。计费、上下文长度常按 token 数计算。' },
+  { id: 'params', terms: ['参数规模', '模型参数'], title: '参数', plain: '模型内部可学习的数字「旋钮」。参数越多，通常表达能力越强，但也更吃数据与算力。' },
+  { id: 'compute', terms: ['算力'], title: '算力', plain: '训练和运行模型所需的计算能力。芯片、集群、电费与调度，都会变成实际瓶颈。' },
+  { id: 'multimodal', terms: ['多模态'], title: '多模态', plain: '不止处理文字，还能理解或生成图像、音频、视频等多种信息形态。' },
+  { id: 'llm', terms: ['大语言模型', '大模型'], title: '大模型', plain: '参数多、用海量数据预训练出来的通用模型。常见能力包括对话、写作、摘要、代码与简单推理。' },
+  { id: 'agent', terms: ['Agent'], title: 'Agent', plain: '不只回答问题，还能拆解目标、调用工具、观察结果并继续行动的系统。关键是「会做」，而不只是「会说」。' },
+  { id: 'tooluse', terms: ['工具调用', '函数调用', 'function calling'], title: '工具调用', plain: '模型在需要时调用搜索、代码执行、日历等外部能力，再把结果接回回答。让模型从「只会说」变成「能办事」。' },
+  { id: 'moe', terms: ['混合专家', 'MoE'], title: '混合专家（MoE）', plain: '模型里有多组「专家」子网络，每次只激活其中一部分。目标是：总参数可以很大，但单次计算不必同样贵。' },
+  { id: 'alignment', terms: ['对齐'], title: '对齐', plain: '让模型行为更符合人类意图与安全约束：有用、诚实、尽量不造成伤害。方法包括微调、偏好学习与安全策略等。' },
+  { id: 'hallucination', terms: ['幻觉'], title: '幻觉', plain: '模型把不实内容说得很自信。听起来像真的，但不等于有依据——重要事实仍需核对。' },
+  { id: 'rag', terms: ['RAG'], title: 'RAG', plain: '先检索相关资料，再据此生成回答。像开卷考试：先找书，再作答，有助于减少瞎编。' },
+  { id: 'quantize', terms: ['量化'], title: '量化', plain: '用更少的位数存储模型权重（例如从高精度换成低精度），换取更小体积与更快推理，通常会有一点精度代价。' },
+  { id: 'distill', terms: ['蒸馏'], title: '知识蒸馏', plain: '让较小的「学生」模型学习较大「教师」模型的本领，争取在更低成本下接近大模型表现。' },
+  { id: 'ttc', terms: ['推理时计算', 'test-time compute', 'test-time'], title: '推理时计算', plain: '模型在回答问题时多花一些计算（多想几步），也可以换来更高准确率。性能不再只取决于训练时砸了多少算力。' },
+  { id: 'export', terms: ['出口管制'], title: '出口管制', plain: '政府限制先进芯片、软件或模型对外出售与使用的政策工具。它会直接影响谁能训练、部署和访问前沿系统。' },
+  { id: 'swebench', terms: ['SWE-Bench', 'SWE-Bench Pro'], title: 'SWE-Bench', plain: '用真实软件仓库里的缺陷来测试模型能否定位并修复代码的基准。分数越高，通常意味着工程落地能力越强。' },
+  { id: 'mcp', terms: ['MCP'], title: 'MCP', plain: 'Model Context Protocol 的缩写：一种让 AI 应用用较统一的方式连接外部工具与数据源的协议，减少每次都定制接口。' },
+  { id: 'agi', terms: ['AGI'], title: 'AGI', plain: 'Artificial General Intelligence（通用人工智能）的缩写：希望在多数认知任务上达到或超过人类水平的长期目标概念，不是某一个已交付产品的名字。' },
+  { id: 'benchmark', terms: ['benchmark', 'Benchmark'], title: 'Benchmark', plain: '用来横评模型能力的标准测试集。方便比较，但分数不等于真实场景的全部表现，口径也常有差异。' },
+];
+
+const glossaryJSON = JSON.stringify(GLOSSARY);
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -187,6 +236,17 @@ button{color:inherit}a{color:var(--acc)}
 .sbar{background:var(--deep);color:var(--card);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:20px}.sbar b{font:500 1.8rem var(--mono)}.score-label{font-size:.76rem;color:#b7c9be}.score-actions{display:flex;gap:16px;align-items:center}.score-actions span{font-size:.8rem;color:#b7c9be}.sbar .btn{background:var(--card);color:var(--deep)}.pbar{height:4px;background:#60766b;border-radius:3px;overflow:hidden;margin-top:12px;width:180px}.pbar i{display:block;height:100%;background:#e9b29b;transition:width .2s}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:16px}.qm{display:flex;justify-content:space-between;margin-bottom:12px}.qn{font:.72rem var(--mono);color:var(--tx3)}.qt{font-size:.7rem;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--tx2)}.qtext{font-size:1rem;font-weight:600;margin-bottom:20px;line-height:1.8}.opts{display:flex;flex-direction:column;gap:8px}.opt{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px 16px;text-align:left;color:var(--tx2);font-size:.87rem;display:flex;gap:12px;line-height:1.8}.opt:hover:not(.d){background:var(--bg2);border-color:#9aaba0}.opt .k{font:.75rem/2 var(--mono);color:var(--tx3);flex-shrink:0}.opt.ok{background:#edf4ed;border-color:var(--ok);color:var(--ok)}.opt.no{background:#fbefea;border-color:var(--no);color:var(--no)}.opt.d{cursor:default}.exp{margin-top:16px;padding:16px;background:var(--bg2);border-left:2px solid var(--acc);border-radius:0 6px 6px 0;font-size:.85rem;color:var(--tx2);display:none;line-height:1.9}.exp.show{display:block}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:var(--tx3);font-size:.74rem;line-height:1.9}.footer-label{font:.68rem var(--mono);letter-spacing:.08em;color:var(--acc);margin-bottom:8px}.upd{font-size:.76rem;color:var(--tx3);padding-top:16px}.upd b{color:var(--tx2)}
+.term{display:inline;margin:0;padding:0;border:none;background:none;color:inherit;font:inherit;line-height:inherit;border-bottom:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:0;cursor:help;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.term:hover,.term[aria-expanded="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.term-pop{position:fixed;z-index:40;width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(36,44,41,.12),0 2px 8px rgba(36,44,41,.06);padding:18px 18px 16px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.term-pop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.term-pop-kicker{font:.68rem var(--mono);letter-spacing:.08em;color:var(--acc);margin-bottom:8px}
+.term-pop h3{font-size:1.02rem;font-weight:650;letter-spacing:-.02em;line-height:1.4;margin-bottom:10px;padding-right:28px}
+.term-pop-body{font-size:.84rem;color:var(--tx2);line-height:1.85}
+.term-pop-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border:none;background:transparent;color:var(--tx3);font-size:1.2rem;line-height:1;border-radius:6px}
+.term-pop-close:hover{background:var(--bg2);color:var(--tx)}
+.term-hint{font-size:.75rem;color:var(--tx3)}
+@media(prefers-reduced-motion:reduce){.term-pop{transition:none}}
 @media(min-width:1000px){.phase h3{white-space:nowrap}}
 @media(max-width:1000px){.hero{gap:32px}.wrap{padding:0 28px 40px}.roadmap{grid-template-columns:repeat(3,1fr)}.phase{border-bottom:1px solid var(--line)}.phase:nth-child(3){border-right:0}.phase:nth-child(n+4){border-bottom:0}.milestones{grid-template-columns:repeat(2,1fr)}.dimgrid{grid-template-columns:repeat(2,1fr)}.stat{padding:0 20px}.erh .ec2{display:none}}
 @media(max-width:640px){.wrap{padding:0 20px 32px}.masthead{padding:20px 0}.edition{font-size:.65rem}.hero{grid-template-columns:1fr;padding:32px 0 28px;gap:24px}.hero h1{font-size:2.15rem}.hero .sub{font-size:.87rem}.hero-map{display:none}.stats{grid-template-columns:repeat(2,1fr);gap:20px 0;padding:20px 0}.stat{padding:0 16px}.stat:nth-child(3){border:0;padding-left:0}.stat b{font-size:1.5rem}.stat span{font-size:.7rem}.tabs{gap:0;justify-content:space-between;margin-bottom:24px}.tab{font-size:.78rem;padding:12px 0}.tab-num{display:none}.section-head{align-items:start;margin:28px 0 16px}.section-head h2{font-size:1.15rem}.section-head p{font-size:.74rem}.section-link{font-size:.73rem}.roadmap{grid-template-columns:1fr}.phase{padding:16px 20px 16px 64px;border-right:0;border-bottom:1px solid var(--line)!important}.phase:last-child{border-bottom:0!important}.phase-step{position:absolute;left:20px;top:20px;width:auto;padding:0}.phase-dot{display:none}.phase .range{font-size:.68rem;margin-bottom:4px}.phase h3{margin-bottom:4px}.phase small{padding-top:8px}.milestone{padding:20px 16px}.mile-year{font-size:1.4rem;margin-bottom:16px}.milestone h3{font-size:.89rem}.milestone p{font-size:.74rem;-webkit-line-clamp:4}.mile-label{font-size:.65rem}.winter-note{gap:8px 16px}.winter-note b{width:100%}.recent{padding:20px}.quarters{grid-template-columns:1fr;gap:20px}.searchbar{align-items:stretch;flex-wrap:wrap}.searchbox{flex-basis:100%}.searchbar .btn{font-size:.75rem;padding:8px 12px}.chip{font-size:.71rem;padding:5px 9px}.filter-row{gap:6px}.lab{width:100%;margin:0}.erh{padding:16px;gap:12px}.erh .en{font-size:.9rem}.erh .ecn{font-size:.63rem;margin-left:auto}.erb{padding-left:12px;margin-left:16px}.ev-h{flex-wrap:wrap;gap:6px 10px;padding:12px}.ev-d{min-width:0;width:100%;font-size:.67rem}.ev-t{font-size:.83rem;flex-basis:70%}.tag{font-size:.6rem}.ev-h .chevron{display:none}.ev-b{padding:0 12px 16px;font-size:.83rem}.dimgrid{grid-template-columns:1fr}.dim{padding:20px}.narr{font-size:.83rem;padding-left:16px}.qbox{padding:20px}.qtext{font-size:.9rem}.opt{font-size:.82rem;padding:10px 12px}.sbar{padding:20px}.score-actions{flex-wrap:wrap}.resultbar{font-size:.69rem}.resultbar span:last-child{display:none}}
@@ -247,7 +307,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:v
   <div class="section-head"><div><span class="section-index">02 / TIMELINE</span><h2>沿时间，读懂每一步</h2><p>搜索关键词，或按阶段与事件类型筛选。展开事件查看背景与意义。</p></div></div>
   <div class="searchbar"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索事件" placeholder="搜索事件、模型、机构或关键词…"></label><button class="btn secondary" id="expand-all" aria-expanded="false">展开全部阶段</button><button class="btn secondary" id="clear-filters">重置筛选</button></div>
   <div class="fbar" id="fb"></div>
-  <div class="resultbar"><strong id="result-count" role="status" aria-live="polite"></strong><span>✦ 技术突破 · 点击事件展开详情</span></div>
+  <div class="resultbar"><strong id="result-count" role="status" aria-live="polite"></strong><span class="term-hint">✦ 技术突破 · 展开详情后，虚线术语可点开解释</span></div>
   <div id="tl"></div>
 </section>
 
@@ -277,17 +337,91 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:v
 </footer>
 </div>
 
+<div id="term-pop" class="term-pop" hidden role="dialog" aria-modal="false" aria-labelledby="term-pop-title">
+  <button type="button" class="term-pop-close" id="term-pop-close" aria-label="关闭术语解释">×</button>
+  <p class="term-pop-kicker">术语解释</p>
+  <h3 id="term-pop-title"></h3>
+  <p class="term-pop-body" id="term-pop-body"></p>
+</div>
+
 <script>
 const DATA = ${data};
 const DIMS = ${JSON.stringify(DIMS)};
 const DIMC = ${JSON.stringify(DIMC)};
 const QUIZ = ${quizJSON};
 const MILES = ${JSON.stringify(MILES)};
+const GLOSSARY = ${glossaryJSON};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const KG={b:'技术突破',m:'里程碑',e:'事件'};
 let fE=null,fK=null,query='';
 const motion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+
+/* 术语弹出卡片：按词长优先匹配，英文用词界，中文直接匹配 */
+const TERM_LOOKUP=(()=>{const m=new Map();GLOSSARY.forEach(g=>g.terms.forEach(t=>m.set(t,g)));return m;})();
+const TERM_RE=(()=>{
+  const parts=GLOSSARY.flatMap(g=>g.terms).sort((a,b)=>b.length-a.length).map(t=>{
+    const e=t.replace(/[.*+?^\${}()|[\\]\\\\]/g,'\\\\$&');
+    return /^[A-Za-z]/.test(t)?'\\\\b'+e+'\\\\b':e;
+  });
+  return new RegExp('('+parts.join('|')+')','g');
+})();
+let termAnchor=null;
+function annotateText(text){
+  return String(text).replace(TERM_RE,m=>{
+    const g=TERM_LOOKUP.get(m);if(!g)return m;
+    return '<span class="term" data-term="'+g.id+'" tabindex="0" role="button" aria-expanded="false" aria-haspopup="dialog">'+m+'</span>';
+  });
+}
+function annotateHtml(html){
+  return String(html).replace(/(<[^>]+>)|([^<]+)/g,(all,tag,text)=>tag?tag:annotateText(text));
+}
+function annotatePlain(s){return annotateText(esc(s))}
+function closeTermPop(){
+  const pop=$('term-pop');if(!pop||pop.hidden)return;
+  pop.classList.remove('show');pop.hidden=true;
+  if(termAnchor){termAnchor.setAttribute('aria-expanded','false');termAnchor=null}
+}
+function placeTermPop(anchor){
+  const pop=$('term-pop');const r=anchor.getBoundingClientRect();
+  const pw=pop.offsetWidth||320,ph=pop.offsetHeight||160;
+  let left=r.left+r.width/2-pw/2;let top=r.bottom+10;
+  left=Math.max(12,Math.min(left,window.innerWidth-pw-12));
+  if(top+ph>window.innerHeight-12&&r.top>ph+20)top=r.top-ph-10;
+  pop.style.left=left+'px';pop.style.top=Math.max(12,top)+'px';
+}
+function openTermPop(anchor){
+  const g=GLOSSARY.find(x=>x.id===anchor.dataset.term);if(!g)return;
+  if(termAnchor&&termAnchor!==anchor)termAnchor.setAttribute('aria-expanded','false');
+  termAnchor=anchor;anchor.setAttribute('aria-expanded','true');
+  $('term-pop-title').textContent=g.title;
+  $('term-pop-body').textContent=g.plain;
+  const pop=$('term-pop');pop.hidden=false;placeTermPop(anchor);
+  requestAnimationFrame(()=>pop.classList.add('show'));
+}
+function toggleTerm(el){
+  if(termAnchor===el&&!$('term-pop').hidden){closeTermPop();return}
+  openTermPop(el);
+}
+function bindTerms(root){
+  (root||document).querySelectorAll('.term').forEach(el=>{
+    if(el.dataset.bound)return;el.dataset.bound='1';
+    el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleTerm(el)});
+    el.addEventListener('keydown',e=>{
+      if(e.key!=='Enter'&&e.key!==' ')return;
+      e.preventDefault();e.stopPropagation();toggleTerm(el);
+    });
+  });
+}
+document.addEventListener('click',e=>{
+  const pop=$('term-pop');if(pop.hidden)return;
+  if(pop.contains(e.target)||(termAnchor&&termAnchor.contains(e.target)))return;
+  closeTermPop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTermPop()});
+window.addEventListener('resize',()=>{if(termAnchor&&!$('term-pop').hidden)placeTermPop(termAnchor)});
+window.addEventListener('scroll',()=>{if(termAnchor&&!$('term-pop').hidden)placeTermPop(termAnchor)},true);
+$('term-pop-close').onclick=e=>{e.stopPropagation();closeTermPop()};
 
 function eraColor(id){const e=DATA.ERAS.find(x=>x.id===id);return e?e.color:'#3d3730'}
 
@@ -333,10 +467,11 @@ function renderOverview(){
 }
 
 function renderNarr(){
-  $('narr').innerHTML='<p><b>83 年里，AI 两次被高估、两次被放弃、两次复活。</b>规律高度一致：<b>每次寒冬都始于承诺超出了当时算力与数据能兑现的范围</b>——1973 年 Lighthill 报告断言组合爆炸无解，1987 年 Lisp 机市场在通用工作站面前数月蒸发。<b>每次突破都始于算力或算法跨过了一个此前不可及的门槛</b>——1969 年被判不可行的多层网络，靠 1986 年反向传播工程化与 2010 年后的 GPU 算力两次解锁，直到 2012 年 AlexNet 才真正兑现。</p>'
+  $('narr').innerHTML=annotateHtml('<p><b>83 年里，AI 两次被高估、两次被放弃、两次复活。</b>规律高度一致：<b>每次寒冬都始于承诺超出了当时算力与数据能兑现的范围</b>——1973 年 Lighthill 报告断言组合爆炸无解，1987 年 Lisp 机市场在通用工作站面前数月蒸发。<b>每次突破都始于算力或算法跨过了一个此前不可及的门槛</b>——1969 年被判不可行的多层网络，靠 1986 年反向传播工程化与 2010 年后的 GPU 算力两次解锁，直到 2012 年 AlexNet 才真正兑现。</p>'
   +'<p><b>但真正的主线不是年份，而是少数几类可被证明的算法洞察。</b>按技术维度看，' + DIMS.length + ' 个维度中推理能力、架构、基础理论、训练方法四类吃掉了大部分突破，而<b>算力只有寥寥几条、治理监管几乎是空白</b>。算力不是主线而是<b>闸门</b>——它稀缺，正因为它一直是瓶颈。</p>'
   +'<p><b>2024 年 9 月的 o1 是这条曲线上唯一一次换轴。</b>在它之前，性能只从训练时算力来；之后，训练完成后在推理时投入额外计算同样能换准确率。这不是把曲线拉长，是<b>新增一条正交轴</b>。</p>'
-  +'<p><b>而 2026 年是这条曲线第一次被外力强行折断。</b>出口管制直接作用于已商用的模型（上线 3 天即全球下线）、DeepSeek 把缓存输入压到 $0.003/百万 token、Anthropic 招股材料显示算力已从可变成本变成 ' + DATA.REC.filter(r=>r.kg==='e').length + ' 条事件都无法改变的多年期固定负债。技术仍在沿轴前进，但<b>决定谁能前进的不再只有技术</b>。</p>';
+  +'<p><b>而 2026 年是这条曲线第一次被外力强行折断。</b>出口管制直接作用于已商用的模型（上线 3 天即全球下线）、DeepSeek 把缓存输入压到 $0.003/百万 token、Anthropic 招股材料显示算力已从可变成本变成 ' + DATA.REC.filter(r=>r.kg==='e').length + ' 条事件都无法改变的多年期固定负债。技术仍在沿轴前进，但<b>决定谁能前进的不再只有技术</b>。</p>');
+  bindTerms($('narr'));
 }
 
 function renderFilters(){
@@ -364,14 +499,16 @@ function renderTL(){
     h+=evs.map(({r,rid})=>'<article class="ev'+(r.kg==='b'?' bt':'')+'" id="event-'+rid+'" style="border-left-color:'+eraColor(r.eid)+'">'
       +'<button class="ev-h" aria-expanded="false" aria-controls="event-body-'+rid+'"><span class="ev-d">'+esc(r.dl)+'</span><span class="ev-t">'+esc(r.ti)+'</span>'
       +'<span class="tag">'+esc(r.oc)+'</span><span class="chevron" aria-hidden="true">›</span></button>'
-      +'<div class="ev-b" id="event-body-'+rid+'"><p>'+esc(r.wh)+'</p><div class="why"><b>为什么重要 · </b>'+esc(r.wy)+'</div></div></article>').join('');
+      +'<div class="ev-b" id="event-body-'+rid+'"><p>'+annotatePlain(r.wh)+'</p><div class="why"><b>为什么重要 · </b>'+annotatePlain(r.wy)+'</div></div></article>').join('');
     h+='</div></div>';
   });
   $('tl').innerHTML=h||'<div class="empty"><b>没有找到匹配的事件</b><p>试试其他关键词，或清除阶段与类型筛选。</p><button class="btn secondary" id="empty-reset">重置筛选</button></div>';
   $('result-count').textContent='找到 '+count+' 条 / 共 '+DATA.REC.length+' 条事件';
   document.querySelectorAll('.erh,.ev-h').forEach(x=>x.onclick=()=>{
     const opened=x.parentElement.classList.toggle('open');x.setAttribute('aria-expanded',String(opened));syncExpandButton();
+    if(!opened)closeTermPop();
   });
+  bindTerms($('tl'));
   if($('empty-reset'))$('empty-reset').onclick=resetFilters;
   syncExpandButton();
 }
@@ -392,9 +529,10 @@ $('expand-all').onclick=()=>{
 };
 
 function renderDims(){
-  $('dmnarr').innerHTML='<p><b>把 83 年按技术维度重排，而不是按时间。</b>时间线会把「表达能力」的阶梯切碎——感知机、反向传播、CNN、LSTM、残差网络、Transformer 分散在 40 年里，但它们是同一件事的连续台阶：<b>每一级都解决了上一级的一个物理障碍</b>（梯度消失 → 优化不可行 → 无法并行 → 深度退化）。</p>'
+  $('dmnarr').innerHTML=annotateHtml('<p><b>把 83 年按技术维度重排，而不是按时间。</b>时间线会把「表达能力」的阶梯切碎——感知机、反向传播、CNN、LSTM、残差网络、Transformer 分散在 40 年里，但它们是同一件事的连续台阶：<b>每一级都解决了上一级的一个物理障碍</b>（梯度消失 → 优化不可行 → 无法并行 → 深度退化）。</p>'
     +'<p>另一条清晰的链是<b>规模如何从赌博变成工程</b>：AlexNet 证明深度可扩展 → Scaling Laws 让「做大」可预算 → Chinchilla 纠正算力最优配比。第三条是<b>从「会说」到「会想」到「会做」</b>：预训练 → 指令微调与 RLHF → 工具调用 → Agent Skills → 2026 年的 gated 分发。</p>'
-    +'<p>注意维度分布的不均衡：<b>治理监管几乎没有突破条目</b>，而 2026 年它却是决定性因素。这个反差本身就是这一年最重要的变化。</p>';
+    +'<p>注意维度分布的不均衡：<b>治理监管几乎没有突破条目</b>，而 2026 年它却是决定性因素。这个反差本身就是这一年最重要的变化。</p>');
+  bindTerms($('dmnarr'));
   const tot=DATA.REC.filter(r=>r.kg==='b').length;
   const stats=DIMS.map(d=>({d,n:DATA.REC.filter(r=>r.kg==='b'&&r.ca===d).length}));
   const mx=Math.max(...stats.map(s=>s.n));
@@ -412,9 +550,10 @@ function renderDims(){
 let ans=0,cor=0;
 function renderQ(){
   $('qz').innerHTML=QUIZ.map((q,i)=>'<div class="qbox"><div class="qm"><span class="qn">Q'+(i+1)+' / '+QUIZ.length+'</span><span class="qt">'+esc(q.tag)+'</span></div>'
-    +'<h3 class="qtext">'+q.q+'</h3><div class="opts">'
-    +q.o.map((o,j)=>'<button class="opt" data-i="'+i+'" data-j="'+j+'"><span class="k">'+'ABCD'[j]+'</span><span>'+o+'</span></button>').join('')
+    +'<h3 class="qtext">'+annotatePlain(q.q)+'</h3><div class="opts">'
+    +q.o.map((o,j)=>'<button class="opt" data-i="'+i+'" data-j="'+j+'"><span class="k">'+'ABCD'[j]+'</span><span>'+annotatePlain(o)+'</span></button>').join('')
     +'</div><div class="exp" id="x'+i+'" role="status"></div></div>').join('');
+  bindTerms($('qz'));
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,j=+b.dataset.j,box=b.closest('.qbox');
     if(box.dataset.d)return;box.dataset.d=1;
@@ -422,7 +561,8 @@ function renderQ(){
     ans++;if(j===QUIZ[i].a)cor++;
     $('sc').textContent=cor+' / '+ans;$('pct').textContent='已答 '+ans+' · 答对 '+cor;
     $('pfill').style.width=(ans?cor/ans*100:0)+'%';
-    const ex=$('x'+i);ex.innerHTML=(j===QUIZ[i].a?'✅ ':'❌ ')+QUIZ[i].e;ex.classList.add('show');
+    const ex=$('x'+i);ex.innerHTML=(j===QUIZ[i].a?'✅ ':'❌ ')+annotateHtml(QUIZ[i].e);ex.classList.add('show');
+    bindTerms(ex);
   });
 }
 $('reset').onclick=()=>{ans=0;cor=0;$('sc').textContent='0 / 0';$('pct').textContent='已答 0';$('pfill').style.width='0%';renderQ()};
