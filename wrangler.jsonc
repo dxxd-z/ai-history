@@ -1,0 +1,11 @@
+{
+  // Workers Builds：连接本 GitHub 仓库，构建命令 npm run build，部署命令 npx wrangler deploy。
+  // Pages：构建命令 npm run build，构建输出目录 dist。Pages 不读取这里的 assets 字段。
+  "name": "ai-history",
+  "compatibility_date": "2026-10-16",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 发展学习档案</title>
+<style>
+:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 72px}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line);gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:650;letter-spacing:.02em}
+.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
+.edition{font-size:.75rem;color:var(--tx3);letter-spacing:.04em}
+.hero{padding:48px 0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:14px}
+h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:650;letter-spacing:-.04em;line-height:1.3;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--tx2);font-size:.95rem;max-width:38rem}
+.toc{border-top:1px solid var(--line);margin-top:12px}
+.entry{display:grid;grid-template-columns:3.2rem 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.entry:hover h2{color:var(--acc)}
+.num{font:.75rem var(--mono);color:var(--acc)}
+.entry h2{font-size:1.12rem;font-weight:650;letter-spacing:-.02em;line-height:1.4}
+.entry p{color:var(--tx2);font-size:.84rem;margin-top:4px}
+.range{font:.72rem var(--mono);color:var(--tx3);white-space:nowrap}
+footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
+@media(max-width:640px){
+  .wrap{padding:0 20px 48px}
+  .entry{grid-template-columns:2.4rem 1fr;gap:8px 12px}
+  .range{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="brand"><span class="brandmark">AI</span><span>发展学习档案</span></div>
+  <span class="edition">1943—2026</span>
+</header>
+<section class="hero">
+  <p class="eyebrow">CONTENTS</p>
+  <h1>先选一份档案，<br><em>再顺着时间读下去。</em></h1>
+  <p class="sub">总览、分期、2026 年行业事件，以及 Claude Code 的版本记录，都在这个站点里。页面是静态的，打开即可阅读。</p>
+</section>
+<nav class="toc" aria-label="档案目录">
+  <a class="entry" href="ai-history.html">
+    <span class="num">01</span>
+    <span><h2>发展全景</h2><p>关键里程碑、完整时间线、九个技术维度和知识测验。</p></span>
+    <span class="range">1943—2026</span>
+  </a>
+  <a class="entry" href="history.html">
+    <span class="num">02</span>
+    <span><h2>历史分期</h2><p>五个时代、99 个节点。1943 到 2025 的阅读页。</p></span>
+    <span class="range">1943—2025</span>
+  </a>
+  <a class="entry" href="events/ai-2026.html">
+    <span class="num">03</span>
+    <span><h2>2026 年行业事件</h2><p>1 月到 9 月的事件档案，可按季度筛选。</p></span>
+    <span class="range">2026</span>
+  </a>
+  <a class="entry" href="events/ai-q3-2026.html">
+    <span class="num">04</span>
+    <span><h2>2026 第三季度</h2><p>只看第三季度的单季版本。</p></span>
+    <span class="range">Q3</span>
+  </a>
+  <a class="entry" href="claude-code-history.html">
+    <span class="num">05</span>
+    <span><h2>Claude Code 历史</h2><p>从研究预览到日常工作流的演进记录。</p></span>
+    <span class="range">Claude Code</span>
+  </a>
+  <a class="entry" href="claude-code-versions.html">
+    <span class="num">06</span>
+    <span><h2>Claude Code 版本</h2><p>按版本整理的变更档案。</p></span>
+    <span class="range">Versions</span>
+  </a>
+</nav>
+<footer>学习档案。事件页中的来源与待核标记仍保留在原文里。</footer>
+</div>
+</body>
+</html>
