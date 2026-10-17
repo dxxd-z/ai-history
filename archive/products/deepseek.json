@@ -51,7 +51,13 @@
       "name": "DeepSeek V4.1-Flash",
       "note": "552B MoE / 8B 激活，缓存输入压至每百万 token $0.003，Terminal-Bench 2.1 报 90.6 分，倒逼全球降价。",
       "source": "events/README.md"
+    },
+    {
+      "date": "2026-10-15",
+      "name": "全局算力过载中断与 API 全额退费补偿",
+      "note": "10 月首周 OpenRouter 数据显示以 DeepSeek 为首的国产模型单周 token 调用达 86.74 万亿；10 月 15 日因全球需求剧增与算力承载极限导致全端服务中断近 5 小时，官方致歉并全额退费补偿 10 月 8 日至 14 日 API 消耗额度。",
+      "source": "https://www.deepseek.com/news/service-update-2026-10"
     }
   ],
-  "watch": "DeepSeek 在 2026 年验证了在受限算力环境下依托算法革新实现极限降本的可行性。后续观察点在于其超长上下文工程方案（Engram）在生产环境中的表现，以及国产算力集群规模化承载全球并发的能力。"
+  "watch": "10 月中旬的宕机与全额退费直接反映了超高调用量与有限算力供给之间的张力。后续观察点在于其国产集群的跨地域调度冗余能力，以及具身智能（Winverse AI）新方向的技术迁移。"
 }

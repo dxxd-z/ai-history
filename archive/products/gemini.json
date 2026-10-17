@@ -45,7 +45,13 @@
       "name": "Gemini agent",
       "note": "Google Cloud 博客中的工作代理，不是又一款模型名。一个提示框承接提问、文书、图像和代码，并在 Gmail、Drive、Docs、Slides、Sheets、Chat、Calendar 里沿用同一套记忆与控制。文中写底层可以在 Gemini 系列和 Claude 之间选择。",
       "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    },
+    {
+      "date": "2026-10-14",
+      "name": "Gemini 4 Argon",
+      "note": "正式发布新一代前沿模型 gemini-4-argon，具备 100 万 token 上下文，专攻高难度编码、高等数学与多步骤 Agent 任务，全面进入 API、Studio 与 Search。宣布 11 月起 Pro 及 Argon 仅向 $19.99/月及以上订阅开放。",
+      "source": "https://blog.google/technology/ai/gemini-4-argon"
     }
   ],
-  "watch": "5 月底的档案口径仍是月活约 6.62 亿、全球 AI 助手 MAU 份额 27.7%。10 月 8 日之后要看的是：Gemini 这个名字指模型，还是指会自己选模型的代理。"
+  "watch": "10 月中旬发布 Gemini 4 Argon 并上调高级模型订阅门槛后，Gemini 形成了底层 Argon/Pro 高端与 Flash/Flash-Lite 高通量明确分层。重点关注工作代理跨软件调用与 1M 上下文长程推理表现。"
 }

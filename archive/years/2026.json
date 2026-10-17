@@ -1,8 +1,8 @@
 {
   "year": 2026,
   "status": "open",
-  "asOf": "2026-10-17",
-  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-10-17，只收已核对的官方发布页",
+  "asOf": "2026-10-16",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-10-16，收录经核对的官方发布与关键进展",
   "title": "从堆资源走到算总账",
   "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开，目前看到的是小模型继续降价，以及把模型收进工作代理。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
@@ -47,8 +47,8 @@
     },
     {
       "id": "Q4",
-      "name": "小模型降价与工作代理",
-      "body": "季度进行到 10 月 17 日。Haiku 5.5 补上 Claude 5.5 的小模型一档，Sonnet 5.5 缓存读取降到每百万 token $0.10。同周 Anthropic 启动 Cyber Mission，Google Cloud 推出会在 Gemini 与 Claude 之间选模型的 Gemini agent。11 月和 12 月还没有记录。"
+      "name": "小模型降价、工作代理与算力承载边界",
+      "body": "季度进行到 10 月 16 日。Haiku 5.5 补齐小模型档位，Sonnet 5.5 缓存读取降至 $0.10。Google 发布 Gemini 4 Argon 并推出跨应用的 Gemini agent；OpenAI 全面推开 GPT-6、上线 Slides 与原生视觉广告；DeepSeek 遭遇算力承载极限宕机并退费，同时领投具身智能 Winverse AI。11 月和 12 月还没有记录。"
     }
   ],
   "keyEvents": [
@@ -160,6 +160,30 @@
       "title": "Google Cloud 的 Gemini agent",
       "why": "Gemini at Work 2026 的主题演讲稿介绍单一工作代理：一个提示框处理提问、文书和代码，并在 Workspace 里沿用同一套记忆与控制。文中写它可以在 Gemini 与 Claude 之间选择底层模型。",
       "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    },
+    {
+      "date": "2026-10-12",
+      "title": "OpenAI 全球全量上线 GPT-6 并推出 ChatGPT 视觉广告",
+      "why": "GPT-6 全量推向所有免费与付费用户，上线协作幻灯片 ChatGPT Slides 与对话原生视觉广告，年化收入预期调整至 500 亿美元。",
+      "source": "https://openai.com/index/chatgpt-october-2026-updates"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Google 发布 Gemini 4 Argon 前沿模型",
+      "why": "发布 100 万上下文的新一代旗舰模型，专攻复杂代码与多步骤 Agent，并宣布 11 月起 Pro 及 Argon 仅限高阶订阅。",
+      "source": "https://blog.google/technology/ai/gemini-4-argon"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Anthropic 披露 Q3 单季营收 168 亿美元并转盈",
+      "why": "实现季度盈利并向国会游说前沿 AI 安全立法，内部自研 Scion 系统承载每日超 3 万次 Agent 代码合并。",
+      "source": "https://www.anthropic.com/news"
+    },
+    {
+      "date": "2026-10-15",
+      "title": "DeepSeek 领投具身智能 Winverse 并应对算力过载宕机",
+      "why": "4 亿美元领投具身智能初创团队，同周因单周数百亿 token 访问峰值导致服务中断 5 小时，官方承诺全额退费补偿。",
+      "source": "https://www.deepseek.com/news/service-update-2026-10"
     }
   ]
 }

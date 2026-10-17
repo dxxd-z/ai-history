@@ -66,6 +66,13 @@
       "what": "Sol $2 / $10，Luna $0.10 / $0.50，每百万 token。月志称这不是限时促销。",
       "why": "和当天的 Claude Opus 5.5 一起，被写成价格而不是跑分的发布。",
       "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-10-12",
+      "title": "GPT-6 全量落地、会话广告商业化与收购 Pathway",
+      "what": "官方宣布 GPT-6 全球全量面向全体免费与付费用户开放；正式推出 ChatGPT 原生对话视觉广告格式；以 4 亿美元全股票收购数据流创企 Pathway，年化收入预期调整至约 500 亿美元。",
+      "why": "模型在完成全面普及后，商业化重心正式转向会话内广告分发与数据基础设施整合。",
+      "source": "https://openai.com/index/chatgpt-october-2026-updates"
     }
   ],
   "people": [

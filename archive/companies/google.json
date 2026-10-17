@@ -80,6 +80,13 @@
       "what": "Google Cloud 在 Gemini at Work 2026 推出工作代理，打通 Workspace 办公套件，并支持在 Gemini 与 Claude 之间自主选择底层模型。",
       "why": "产品重心从单一模型切换为能跨模型调度的集成 Agent 平台。",
       "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "发布 Gemini 4 Argon 并重构订阅权限",
+      "what": "正式发布 100 万上下文的前沿模型 gemini-4-argon，全面落地 API 与搜索生态；宣布 11 月起仅 $19.99/月及以上订阅可访问 Pro/Argon。",
+      "why": "前沿旗舰模型与高通量快模型的产品隔离与商业化阶梯进一步收窄加固。",
+      "source": "https://blog.google/technology/ai/gemini-4-argon"
     }
   ],
   "people": [
