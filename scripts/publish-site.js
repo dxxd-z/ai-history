@@ -16,7 +16,6 @@ const ROOT_FILES = [
   'ai-history.html',
   'history.html',
   'claude-code-history.html',
-  'claude-code-versions.html',
 ];
 
 const HEADERS = `/*

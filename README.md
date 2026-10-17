@@ -10,7 +10,7 @@
 - `products/`：产品档案。数据在 `archive/products/`。
 - `research/`：前沿研究。数据在 `archive/research/`。
 - `history.html`：1943–2025 历史分期。
-- `claude-code-history.html`、`claude-code-versions.html`：Claude Code 专档。
+- `claude-code-history.html`：Claude Code 完整研究与演进历史专档（含逐版本变更与核心功能官方手册直链）。
 - `events/ai-2026.html`、`events/ai-q3-2026.html`：2026 年事件全档。
 
 HTML 页面可以在浏览器中直接打开，无需安装应用依赖。站点根目录的 `index.html` 是档案目录。

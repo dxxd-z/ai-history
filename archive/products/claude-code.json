@@ -2,10 +2,9 @@
   "id": "claude-code",
   "name": "Claude Code",
   "maker": "Anthropic",
-  "summary": "Claude Code 是本档案里记录最细的产品。阶段划分和逐版本说明已经在两份专档里，这一页只保留能够把产品放回公司史的节点，并链到专档。",
+  "summary": "Claude Code 是本档案里记录最细的产品。其完整的研发历程、阶段划分、逐版本变更及官方手册链接已全部收束至专档。",
   "detail": [
-    {"href": "claude-code-history.html", "label": "阶段史", "note": "从研究预览到 v2.1.286"},
-    {"href": "claude-code-versions.html", "label": "版本档", "note": "官方 changelog 整理，截至 2026-09-30 的最近版本为 v2.1.286"}
+    {"href": "claude-code-history.html", "label": "Claude Code 完整研究与演进历史", "note": "从有限研究预览、1.0 GA、2.0 自主化到 2.1 可编程 Agent 的逐版本演进记录，核心功能直链官方手册"}
   ],
   "versions": [
     {
@@ -40,9 +39,9 @@
     },
     {
       "date": "2026-09-30",
-      "name": "v2.1.285 与 v2.1.286",
-      "note": "月志写 2.1.285：claude --desktop 打通终端与桌面，企业侧增加模型白名单。版本档把同一天的最近版本记为 v2.1.286，9 月专档范围收到 v2.1.286。两条记录都保留。10 月以后的版本号还没有写进版本档。",
-      "source": "events/2026-09.md"
+      "name": "v2.1.280 — v2.1.286",
+      "note": "Opus 5.5 与 Sonnet 5.5 全面换代为默认模型，1M 上下文标配；终端直达桌面（claude --desktop）、企业级模型管控与 /doctor prompt-audit、VS Code 书签回复。逐版本变更与官方手册直链均收录于专档。",
+      "source": "claude-code-history.html"
     }
   ],
   "watch": "2026-06-05 前后，Claude Code 与 Claude.ai、API 一起出现在错误率升高的事件里。工程师回应称是基础设施故障。调查结论为未发现数据泄露，正式事后复盘没有发布。"
