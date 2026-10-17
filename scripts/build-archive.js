@@ -176,6 +176,8 @@ function yearPage(year) {
   const quarters = year.quarters.map(item => `<article class="card"><p class="qmark">${esc(item.id)}</p><h3>${esc(item.name)}</h3><p>${esc(item.body)}</p></article>`).join('');
   const events = year.keyEvents.map(eventCard).join('');
   const since = year.sinceLog ? `<h2><span class="sec">AFTER THE LOG</span>${esc(year.sinceLog.label)}</h2><p class="note">${esc(year.sinceLog.note)}</p><ol class="tl">${year.sinceLog.items.map(eventCard).join('')}</ol>` : '';
+  const quarterClass = year.quarters.length > 3 ? 'grid-2' : 'grid-3';
+  const quarterHeading = year.quarters.length === 4 ? '四个季度' : '季度';
   const rollover = open
     ? `<section class="closing"><h3>这一年还没收进全景结论</h3><p>发展全景仍会收录这一年的事件时间线。方向、重点和判断先写在本页，地址固定为 <code>year/${year.year}.html</code>。年终把本文件的 <code>status</code> 改成 <code>closed</code>，再运行 <code>node scripts/close-year.js ${year.year}</code>，然后 <code>npm run build</code>。脚本会把本页的判断写进 <code>history/closed-years/</code>，发展全景下次生成时放进「已收束的年度」，并链回这一页。</p><p class="note">未改成 closed 就运行，脚本会拒绝写入。新的一年开始后，年内发展首页会改指新的一年，这一页仍保留。</p></section>`
     : `<section class="closing"><h3>这一年已经收束</h3><p>结论应已写入发展全景的「已收束的年度」。新的一年请在 <code>archive/years/</code> 新建文件。</p></section>`;
@@ -189,7 +191,7 @@ function yearPage(year) {
     mark: String(year.year),
     body: `<p class="note">${esc(year.coverage)} · 来源 ${esc(year.source)} · <a href="../${esc(year.fullLog)}">完整事件档</a></p>
 <h2><span class="sec">DIRECTIONS</span>这一年要盯住的方向</h2><div class="grid-2">${directions}</div>
-<h2><span class="sec">QUARTERS</span>三个季度</h2><div class="grid-3">${quarters}</div>
+<h2><span class="sec">QUARTERS</span>${quarterHeading}</h2><div class="${quarterClass}">${quarters}</div>
 <h2><span class="sec">KEY EVENTS</span>重点事件</h2><ol class="tl">${events}</ol>
 ${since}
 <h2><span class="sec">ROLLOVER</span>跨年之后</h2>${rollover}`,

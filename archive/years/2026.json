@@ -2,9 +2,9 @@
   "year": 2026,
   "status": "open",
   "asOf": "2026-10-17",
-  "coverage": "1–9 月完整月志 183 条；10 月只收已核对的官方发布页",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-10-17，只收已核对的官方发布页",
   "title": "从堆资源走到算总账",
-  "thesis": "这九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。",
+  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开，目前看到的是小模型继续降价，以及把模型收进工作代理。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
   "fullLog": "events/ai-2026.html",
   "directions": [
@@ -44,6 +44,11 @@
       "id": "Q3",
       "name": "成本决战与治理三线",
       "body": "7 月 open-weight 被管制催出反弹。8 月 17 日 DeepSeek 缓存输入涨价，同期 Gemini 3.7 Flash 腰斩。9 月 Anthropic 招股材料写明未来数年算力承诺 5180 亿美元，占运营费用 58%。"
+    },
+    {
+      "id": "Q4",
+      "name": "小模型降价与工作代理",
+      "body": "季度进行到 10 月 17 日。Haiku 5.5 补上 Claude 5.5 的小模型一档，Sonnet 5.5 缓存读取降到每百万 token $0.10。同周 Anthropic 启动 Cyber Mission，Google Cloud 推出会在 Gemini 与 Claude 之间选模型的 Gemini agent。11 月和 12 月还没有记录。"
     }
   ],
   "keyEvents": [
@@ -137,30 +142,24 @@
       "title": "白宫《超级智能协议》",
       "why": "六家实验室签署单页自愿承诺。月志把它和欧盟问询、加州第三方审计并成三条并行的规则。",
       "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-10-07",
+      "title": "Claude Haiku 5.5，以及 Sonnet 5.5 缓存读取降价",
+      "why": "Q4 第一条已核对的官方发布。官方页称这是迄今最便宜、最快的小模型，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取从每百万 token $0.20 降到 $0.10。",
+      "source": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "Anthropic Cyber Mission",
+      "why": "官方新闻把它写成面向防御方的长期计划，起步包括关键基础设施防御项目和开源项目可加入的 OSS Scanner。",
+      "source": "https://www.anthropic.com/news/anthropic-cyber-mission"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "Google Cloud 的 Gemini agent",
+      "why": "Gemini at Work 2026 的主题演讲稿介绍单一工作代理：一个提示框处理提问、文书和代码，并在 Workspace 里沿用同一套记忆与控制。文中写它可以在 Gemini 与 Claude 之间选择底层模型。",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
     }
-  ],
-  "sinceLog": {
-    "label": "10 月以来",
-    "note": "月志仍收到 9 月 30 日。下面三条来自已经打开的官方页面，不是 10 月完整日志。没打开原文的汇总标题不写入。",
-    "items": [
-      {
-        "date": "2026-10-07",
-        "title": "Claude Haiku 5.5，以及 Sonnet 5.5 缓存读取降价",
-        "why": "官方页称这是迄今最便宜、最快的小模型，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取从每百万 token $0.20 降到 $0.10。",
-        "source": "https://www.anthropic.com/claude-haiku-5-5"
-      },
-      {
-        "date": "2026-10-08",
-        "title": "Anthropic Cyber Mission",
-        "why": "官方新闻把它写成面向防御方的长期计划，起步包括关键基础设施防御项目和开源项目可加入的 OSS Scanner。",
-        "source": "https://www.anthropic.com/news/anthropic-cyber-mission"
-      },
-      {
-        "date": "2026-10-08",
-        "title": "Google Cloud 的 Gemini agent",
-        "why": "Gemini at Work 2026 的主题演讲稿介绍单一工作代理：一个提示框处理提问、文书和代码，并在 Workspace 里沿用同一套记忆与控制。文中写它可以在 Gemini 与 Claude 之间选择底层模型。",
-        "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
-      }
-    ]
-  }
+  ]
 }
