@@ -169,6 +169,14 @@ const GLOSSARY = [
 
 const glossaryJSON = JSON.stringify(GLOSSARY);
 
+function loadClosedYears() {
+  const dir = path.join(HI, 'closed-years');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort().map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
+}
+const CLOSED = loadClosedYears();
+const closedHtml = CLOSED.length ? `<section class="reading-note" aria-label="已收束的年度"><h2>已收束的年度</h2>${CLOSED.map(year => `<article class="narr"><p><b>${T(year.year)} · ${T(year.title || '')}</b></p><p>${T(year.thesis || '')}</p><p>${(year.directions || []).map(item => T(item.title)).join(' · ')}</p><p class="term-hint">来源 ${T(year.source || '')}。重点事件 ${ (year.keyEvents || []).length } 条。<a href="year/${T(year.year)}.html">${T(year.year)} 年内发展</a>仍保留原记录。</p></article>`).join('')}</section>` : '';
+
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -188,6 +196,7 @@ button{color:inherit}a{color:var(--acc)}
 .brand{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:650;letter-spacing:.02em}
 .brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
 .edition{font-size:.75rem;color:var(--tx3);letter-spacing:.04em}.edition a{color:inherit;text-decoration:none}.edition a:hover{color:var(--acc)}
+.sitenav{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0 0;font-size:.82rem}.sitenav a{color:var(--tx2);text-decoration:none}.sitenav a[aria-current=page]{color:var(--acc);font-weight:650}
 .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:center;padding:52px 0 36px}
 .eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:16px}
 .hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.3;margin-bottom:20px}
@@ -260,6 +269,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:v
   <div class="brand"><span class="brandmark">AI</span><span>发展全景 <span style="font-weight:400;color:var(--tx3)">/ ATLAS</span></span></div>
   <span class="edition"><a href="index.html">档案首页</a> · 1943—2026</span>
 </header>
+<nav class="sitenav" aria-label="档案分区"><a href="ai-history.html" aria-current="page">发展全景</a><a href="year/index.html">年内发展</a><a href="companies/index.html">公司档案</a><a href="products/index.html">产品档案</a></nav>
 <section class="hero" aria-label="AI 历史导读">
   <div>
     <p class="eyebrow">THE EVOLUTION OF ARTIFICIAL INTELLIGENCE</p>
@@ -300,7 +310,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:v
     <div class="quarters" id="quarters"></div>
   </section>
   <details class="reading-note"><summary>阅读手记 · 如何理解这些转折</summary><div class="narr" id="narr"></div></details>
-  <p class="upd"><b>阅读提示：</b>事件数量表示本档案的收录密度。近期内容沿用原始资料；标注「⚠ 待核」的条目请在引用前复核。</p>
+  ${closedHtml}
+  <p class="upd"><b>阅读提示：</b>这一年还在变化的判断写在 <a href="year/index.html">年内发展</a>。年终收束后，会出现在上面的「已收束的年度」。事件数量表示本档案的收录密度；标注「⚠ 待核」的条目请在引用前复核。</p>
 </section>
 
 <section class="panel" id="p-tl" aria-label="详细时间线">

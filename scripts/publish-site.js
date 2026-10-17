@@ -39,6 +39,15 @@ fs.mkdirSync(DIST, { recursive: true });
 
 for (const rel of ROOT_FILES) copyFile(rel);
 
+for (const dir of ['year', 'companies', 'products']) {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) throw new Error('缺少生成目录 ' + dir + '，请先运行 node scripts/build-archive.js');
+  for (const name of fs.readdirSync(abs)) {
+    if (!name.endsWith('.html')) continue;
+    copyFile(path.join(dir, name));
+  }
+}
+
 const eventsDir = path.join(ROOT, 'events');
 for (const name of fs.readdirSync(eventsDir)) {
   if (name.startsWith('.')) continue;
@@ -48,7 +57,26 @@ for (const name of fs.readdirSync(eventsDir)) {
 
 fs.writeFileSync(path.join(DIST, '_headers'), HEADERS);
 
-const required = ['index.html', '404.html', 'ai-history.html', 'history.html', 'events/ai-2026.html', 'events/2026-01.md', '_headers'];
+const required = [
+  'index.html',
+  '404.html',
+  'ai-history.html',
+  'history.html',
+  'year/index.html',
+  'year/2026.html',
+  'companies/index.html',
+  'companies/openai.html',
+  'companies/anthropic.html',
+  'products/index.html',
+  'products/chatgpt.html',
+  'products/gemini.html',
+  'products/claude-code.html',
+  'products/grok.html',
+  'products/manus.html',
+  'events/ai-2026.html',
+  'events/2026-01.md',
+  '_headers',
+];
 for (const rel of required) {
   if (!fs.existsSync(path.join(DIST, rel))) {
     throw new Error('发布目录缺少 ' + rel);

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code · 产品档案</title>
+<style>
+:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 80px}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font-weight:650}
+.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
+.sitenav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 8px;font-size:.84rem}
+.sitenav a{color:var(--tx2)}
+.sitenav a[aria-current="page"]{color:var(--acc);font-weight:650;text-decoration:none}
+.hero{padding:36px 0 12px}
+.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:12px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.3;margin-bottom:12px}
+h2{font-size:1.15rem;font-weight:650;margin:32px 0 12px}
+.sub,.note{color:var(--tx2);font-size:.95rem}
+.note{font-size:.84rem;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.card h3{font-size:1rem;line-height:1.5}
+.meta{font:.75rem var(--mono);color:var(--tx3);margin-bottom:6px}
+.pending{display:inline-block;margin-left:8px;font-size:.68rem;letter-spacing:.04em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 6px;vertical-align:2px}
+.src{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--tx3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;color:var(--tx2)}
+.entry{display:block;color:inherit;border-top:1px solid var(--line);padding:20px 0}
+.entry:hover h2{color:var(--acc)}
+.entry h2{margin:0 0 4px;font-size:1.15rem}
+.entry p{color:var(--tx2);font-size:.88rem}
+footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
+@media(max-width:640px){.wrap{padding:0 20px 56px}.sitenav{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a></nav>
+<section class="hero">
+  <p class="eyebrow">PRODUCT</p>
+  <h1>Claude Code</h1>
+  <p class="sub">Claude Code 是本档案里记录最细的产品。阶段划分和逐版本说明已经在两份专档里，这一页只保留能够把产品放回公司史的节点，并链到专档。</p>
+</section>
+<p class="note">Anthropic</p>
+<h2>更细的专档</h2><a class="entry" href="../claude-code-history.html"><h2>阶段史</h2><p>从研究预览到 v2.1.286</p></a><a class="entry" href="../claude-code-versions.html"><h2>版本档</h2><p>官方 changelog 整理，截至 2026-09-30 的最近版本为 v2.1.286</p></a>
+<h2>版本与节点</h2><article class="card">
+  <p class="meta">2025-02-24</p>
+  <h3>有限研究预览</h3>
+  <p>与 Claude 3.7 Sonnet 同日发布。终端里代理执行软件工程任务。</p>
+  
+  <span class="src">history/era-5.json</span>
+</article><article class="card">
+  <p class="meta">2025-05-22</p>
+  <h3>正式可用，v1.0</h3>
+  <p>专档把 2025-05 到 2025-09 称为 1.0 GA。同日有 VS Code 与 JetBrains 插件。</p>
+  
+  <span class="src">claude-code-history.html</span>
+</article><article class="card">
+  <p class="meta">2025-09 — 2025-12</p>
+  <h3>2.0</h3>
+  <p>专档称为自主化与多端，v2.0.x。</p>
+  
+  <span class="src">claude-code-history.html</span>
+</article><article class="card">
+  <p class="meta">2026-01 — 2026-03</p>
+  <h3>2.1 早期</h3>
+  <p>专档范围 v2.1.0 到 v2.1.98，称为可编程 Agent。</p>
+  
+  <span class="src">claude-code-history.html</span>
+</article><article class="card">
+  <p class="meta">2026-04 — 2026-07</p>
+  <h3>2.1 中期</h3>
+  <p>专档范围 v2.1.100 到 v2.1.270，称为能力分级。</p>
+  
+  <span class="src">claude-code-history.html</span>
+</article><article class="card">
+  <p class="meta">2026-09-30</p>
+  <h3>v2.1.286</h3>
+  <p>版本档记录的最近版本。专档把 2026-09 起称为模型换代与管控，范围 v2.1.271 到 v2.1.286。</p>
+  
+  <span class="src">claude-code-versions.html</span>
+</article>
+
+<h2>继续看</h2><p>2026-06-05 前后，Claude Code 与 Claude.ai、API 一起出现在错误率升高的事件里。工程师回应称是基础设施故障。调查结论为未发现数据泄露，正式事后复盘没有发布。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

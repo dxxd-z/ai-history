@@ -29,6 +29,9 @@ h1 em{font-style:normal;color:var(--acc)}
 .entry p{color:var(--tx2);font-size:.84rem;margin-top:4px}
 .range{font:.72rem var(--mono);color:var(--tx3);white-space:nowrap}
 footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
+.more{margin-top:22px;color:var(--tx2);font-size:.86rem}
+.more summary{cursor:pointer;color:var(--tx3)}
+.more a{color:var(--acc)}
 @media(max-width:640px){
   .wrap{padding:0 20px 48px}
   .entry{grid-template-columns:2.4rem 1fr;gap:8px 12px}
@@ -45,41 +48,35 @@ footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
 </header>
 <section class="hero">
   <p class="eyebrow">CONTENTS</p>
-  <h1>先选一份档案，<br><em>再顺着时间读下去。</em></h1>
-  <p class="sub">总览、分期、2026 年行业事件，以及 Claude Code 的版本记录，都在这个站点里。页面是静态的，打开即可阅读。</p>
+  <h1>先选一条线，<br><em>再顺着它更新。</em></h1>
+  <p class="sub">发展全景保留行业的长时段。年内发展跟踪还没结束的这一年。公司和产品分开建档，避免把一次发布会同时写成三条互相复制的历史。</p>
 </section>
 <nav class="toc" aria-label="档案目录">
   <a class="entry" href="ai-history.html">
     <span class="num">01</span>
-    <span><h2>发展全景</h2><p>关键里程碑、完整时间线、九个技术维度和知识测验。</p></span>
-    <span class="range">1943—2026</span>
+    <span><h2>发展全景</h2><p>1943 年以来的行业长时段：里程碑、时间线、技术维度和测验。已收束的年份会回到这里。</p></span>
+    <span class="range">1943—</span>
   </a>
-  <a class="entry" href="history.html">
+  <a class="entry" href="year/index.html">
     <span class="num">02</span>
-    <span><h2>历史分期</h2><p>五个时代、99 个节点。1943 到 2025 的阅读页。</p></span>
-    <span class="range">1943—2025</span>
-  </a>
-  <a class="entry" href="events/ai-2026.html">
-    <span class="num">03</span>
-    <span><h2>2026 年行业事件</h2><p>1 月到 9 月的事件档案，可按季度筛选。</p></span>
+    <span><h2>年内发展</h2><p>2026 年还在发生的方向和重点事件。跨年之后，把判断收进发展全景。</p></span>
     <span class="range">2026</span>
   </a>
-  <a class="entry" href="events/ai-q3-2026.html">
+  <a class="entry" href="companies/index.html">
+    <span class="num">03</span>
+    <span><h2>公司档案</h2><p>OpenAI 与 Anthropic 的决策，以及档案里已经写明的人。</p></span>
+    <span class="range">Companies</span>
+  </a>
+  <a class="entry" href="products/index.html">
     <span class="num">04</span>
-    <span><h2>2026 第三季度</h2><p>只看第三季度的单季版本。</p></span>
-    <span class="range">Q3</span>
-  </a>
-  <a class="entry" href="claude-code-history.html">
-    <span class="num">05</span>
-    <span><h2>Claude Code 历史</h2><p>从研究预览到日常工作流的演进记录。</p></span>
-    <span class="range">Claude Code</span>
-  </a>
-  <a class="entry" href="claude-code-versions.html">
-    <span class="num">06</span>
-    <span><h2>Claude Code 版本</h2><p>按版本整理的变更档案。</p></span>
-    <span class="range">Versions</span>
+    <span><h2>产品档案</h2><p>ChatGPT、Gemini、Claude Code、Grok / Grok Bot、Manus 的版本和节点。</p></span>
+    <span class="range">Products</span>
   </a>
 </nav>
+<details class="more">
+  <summary>原有专档</summary>
+  <p><a href="history.html">历史分期</a> · <a href="events/ai-2026.html">2026 事件全档</a> · <a href="events/ai-q3-2026.html">2026 第三季度</a> · <a href="claude-code-history.html">Claude Code 阶段史</a> · <a href="claude-code-versions.html">Claude Code 版本档</a></p>
+</details>
 <footer>学习档案。事件页中的来源与待核标记仍保留在原文里。</footer>
 </div>
 </body>

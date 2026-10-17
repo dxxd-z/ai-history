@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 年内发展 · AI 发展学习档案</title>
+<style>
+:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 80px}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font-weight:650}
+.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
+.sitenav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 8px;font-size:.84rem}
+.sitenav a{color:var(--tx2)}
+.sitenav a[aria-current="page"]{color:var(--acc);font-weight:650;text-decoration:none}
+.hero{padding:36px 0 12px}
+.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:12px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.3;margin-bottom:12px}
+h2{font-size:1.15rem;font-weight:650;margin:32px 0 12px}
+.sub,.note{color:var(--tx2);font-size:.95rem}
+.note{font-size:.84rem;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.card h3{font-size:1rem;line-height:1.5}
+.meta{font:.75rem var(--mono);color:var(--tx3);margin-bottom:6px}
+.pending{display:inline-block;margin-left:8px;font-size:.68rem;letter-spacing:.04em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 6px;vertical-align:2px}
+.src{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--tx3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;color:var(--tx2)}
+.entry{display:block;color:inherit;border-top:1px solid var(--line);padding:20px 0}
+.entry:hover h2{color:var(--acc)}
+.entry h2{margin:0 0 4px;font-size:1.15rem}
+.entry p{color:var(--tx2);font-size:.88rem}
+footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
+@media(max-width:640px){.wrap{padding:0 20px 56px}.sitenav{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html" aria-current="page">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a></nav>
+<section class="hero">
+  <p class="eyebrow">YEAR IN PROGRESS · 截至 2026-10-02</p>
+  <h1>从堆资源走到算总账</h1>
+  <p class="sub">这九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。</p>
+</section>
+<p class="note">1–9 月，183 条事件 · 来源 events/README.md · <a href="../events/ai-2026.html">完整事件档</a></p>
+<h2>这一年要盯住的方向</h2><article class="card"><h3>后训练和长程任务</h3><p>档案里的跨月趋势把能力跃迁的主战场从预训练转到后训练。GLM-5.3、Gemini 3.7 Flash 和 Grok 4.6 被记成同一件事的不同路径：基座可以不动，分数和价格靠后训练与 Agent 行为拉开。</p><span class="src">events/README.md</span></article><article class="card"><h3>已商用模型的出口管制</h3><p>6 月 12 日，出口管制第一次直接作用在已经商用的模型上。Fable 5 / Mythos 5 上线三天后全球下线。这一年要继续看的是：这是个案，还是发布流程的新默认。</p><span class="src">events/2026-06.md</span></article><article class="card"><h3>价格与开放权重</h3><p>8 月 17 日前后，中国厂商涨价、美国厂商降价被记成唯一分水岭。9 月 DeepSeek 又以极低价格回到战场。开放权重和价格战是这一年还没走完的方向。</p><span class="src">events/README.md</span></article><article class="card"><h3>公开市场检验</h3><p>OpenAI 与 Anthropic 在 6 月相继秘密递交 S-1。档案把上市窗口记成市场预期中的 2026 年秋季，财务细节当时并未公开。跨年时要把「递交」和「是否上市」分开归档。</p><span class="src">events/2026-06.md</span></article>
+<h2>三个季度</h2><article class="card"><p class="meta">Q1</p><h3>算力绑定与 Agent 立法</h3><p>软银 410 亿锁定 OpenAI 11%，Cerebras 750MW，Anthropic 一轮 300 亿。同期新加坡出现全球首个 Agentic AI 治理框架，科罗拉多算法歧视法生效。</p></article><article class="card"><p class="meta">Q2</p><h3>平台之争与出口管制</h3><p>4 月亚马逊与谷歌四天内各押 Anthropic 数百亿，换走合计 10GW 算力。5 月 xAI 解散并入 SpaceX，Anthropic 单季转盈。6 月 12 日一道指令让刚拿下高分的模型上线三天即全球下线。</p></article><article class="card"><p class="meta">Q3</p><h3>成本决战与治理三线</h3><p>7 月 open-weight 被管制催出反弹。8 月 17 日 DeepSeek 缓存输入涨价，同期 Gemini 3.7 Flash 腰斩。9 月 Anthropic 招股材料写明未来数年算力承诺 5180 亿美元，占运营费用 58%。</p></article>
+<h2>重点事件</h2><article class="card">
+  <p class="meta">2026-01-02</p>
+  <h3>Meta 同意收购 Manus</h3>
+  <p>档案把这笔交易记成 Meta 把可分发的 Agent 产品纳入版图。4 月 27 日中国外资安审办叫停。</p>
+  
+  <span class="src">events/2026-01.md</span>
+</article><article class="card">
+  <p class="meta">2026-02-05</p>
+  <h3>英伟达 H200 对华许可卡在「了解你的客户」</h3>
+  <p>档案把这件事写成 6 月出口管制的前链：行政令开绿灯，国会装门闩。</p>
+  
+  <span class="src">events/README.md</span>
+</article><article class="card">
+  <p class="meta">2026-03-05</p>
+  <h3>黄仁勋称对 OpenAI 的 300 亿「可能是最后一笔」</h3>
+  <p>股权换算力的绑定开始被记成系统性收缩。</p>
+  
+  <span class="src">events/README.md</span>
+</article><article class="card">
+  <p class="meta">2026-04-27</p>
+  <h3>微软与 OpenAI 结束云独家；Manus 收购被叫停</h3>
+  <p>捆绑松动和跨境投资红线出现在同一天。</p>
+  
+  <span class="src">events/2026-04.md</span>
+</article><article class="card">
+  <p class="meta">2026-05-05</p>
+  <h3>五大实验室全部纳入模型上线前安全审查</h3>
+  <p>OpenAI、Anthropic、Google、微软、xAI 都进入 NIST 下属 CAISI 的上线前评估。</p>
+  
+  <span class="src">events/2026-05.md</span>
+</article><article class="card">
+  <p class="meta">2026-05-07</p>
+  <h3>xAI 解散并入 SpaceX，更名 SpaceXAI</h3>
+  <p>Grok 品牌与 X 平台 AI 业务转入 SpaceX。11 位联合创始人全部离职写在同一条记录里。</p>
+  
+  <span class="src">events/2026-05.md</span>
+</article><article class="card">
+  <p class="meta">2026-05-19<span class="pending">待核</span></p>
+  <h3>白宫吹风会与行政令草案</h3>
+  <p>流传的「90 天」版本未能独立核实。</p>
+  
+  <span class="src">events/README.md</span>
+</article><article class="card">
+  <p class="meta">2026-06-09</p>
+  <h3>Claude Fable 5 与 Mythos 5 发布</h3>
+  <p>同底座、不同护栏。三天后被出口管制指令全球下线。</p>
+  
+  <span class="src">events/2026-06.md</span>
+</article><article class="card">
+  <p class="meta">2026-06-12</p>
+  <h3>已商用模型被要求停止向外国公民开放</h3>
+  <p>Anthropic 称无法按国籍实时分流，于是对全部用户关停这两款模型。</p>
+  
+  <span class="src">events/2026-06.md</span>
+</article><article class="card">
+  <p class="meta">2026-06-24</p>
+  <h3>OpenAI 与博通发布推理芯片 Jalapeño</h3>
+  <p>档案把这记成 OpenAI 第一次把推理算力握在自己手里。训练仍由 Nvidia 承担。</p>
+  
+  <span class="src">events/2026-06.md</span>
+</article><article class="card">
+  <p class="meta">2026-08-17</p>
+  <h3>中美价格方向反转</h3>
+  <p>DeepSeek 缓存输入高峰价上涨，同期 Gemini 3.7 Flash 降价。档案称这是九个月里的价格分水岭。</p>
+  
+  <span class="src">events/README.md</span>
+</article><article class="card">
+  <p class="meta">2026-09-25</p>
+  <h3>Anthropic 招股材料中的算力承诺</h3>
+  <p>未来数年云与算力合同 5180 亿美元，占运营费用 58%。这是「固定负债」这个判断的数字来源。</p>
+  
+  <span class="src">events/2026-09.md</span>
+</article>
+<h2>跨年之后</h2><section class="card"><h3>这一年还没收进全景结论</h3><p>发展全景仍会收录这一年的事件时间线。方向、重点和判断先写在本页，地址固定为 <code>year/2026.html</code>。年终把本文件的 <code>status</code> 改成 <code>closed</code>，再运行 <code>node scripts/close-year.js 2026</code>，然后 <code>npm run build</code>。脚本会把本页的判断写进 <code>history/closed-years/</code>，发展全景下次生成时放进「已收束的年度」，并链回这一页。</p><p class="note">未改成 closed 就运行，脚本会拒绝写入，避免把还在变化的一年说成已经收束。新的一年开始后，年内发展首页会改指新的一年，这一页仍保留。</p></section>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

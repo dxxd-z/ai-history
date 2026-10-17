@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grok / Grok Bot · 产品档案</title>
+<style>
+:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 80px}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font-weight:650}
+.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
+.sitenav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 8px;font-size:.84rem}
+.sitenav a{color:var(--tx2)}
+.sitenav a[aria-current="page"]{color:var(--acc);font-weight:650;text-decoration:none}
+.hero{padding:36px 0 12px}
+.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:12px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.3;margin-bottom:12px}
+h2{font-size:1.15rem;font-weight:650;margin:32px 0 12px}
+.sub,.note{color:var(--tx2);font-size:.95rem}
+.note{font-size:.84rem;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.card h3{font-size:1rem;line-height:1.5}
+.meta{font:.75rem var(--mono);color:var(--tx3);margin-bottom:6px}
+.pending{display:inline-block;margin-left:8px;font-size:.68rem;letter-spacing:.04em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 6px;vertical-align:2px}
+.src{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--tx3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;color:var(--tx2)}
+.entry{display:block;color:inherit;border-top:1px solid var(--line);padding:20px 0}
+.entry:hover h2{color:var(--acc)}
+.entry h2{margin:0 0 4px;font-size:1.15rem}
+.entry p{color:var(--tx2);font-size:.88rem}
+footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
+@media(max-width:640px){.wrap{padding:0 20px 56px}.sitenav{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a></nav>
+<section class="hero">
+  <p class="eyebrow">PRODUCT</p>
+  <h1>Grok / Grok Bot</h1>
+  <p class="sub">档案已经写明的产品是 Grok 模型系列和 Grok Build。Grok Bot 这个名字只出现在一条收购后续报道里，还没有被记成已发布版本。</p>
+</section>
+<p class="note">xAI，2026-05 起记入 SpaceXAI</p>
+
+<h2>版本与节点</h2><article class="card">
+  <p class="meta">2026-02-17<span class="pending">待核</span></p>
+  <h3>Grok 4.20</h3>
+  <p>4 Agent 并行推理，上下文记为 1M token。3 月 22 日的月志又用「发布 Grok 4.20」写了四智能体和 X 实时数据。两处都保留，是否同一次发布未核对。</p>
+  
+  <span class="src">events/2026-02.md</span>
+</article><article class="card">
+  <p class="meta">2026-05-07</p>
+  <h3>公司归属变化</h3>
+  <p>xAI 解散并入 SpaceX，更名 SpaceXAI。Grok 品牌与 X 平台 AI 业务同步转入。</p>
+  
+  <span class="src">events/2026-05.md</span>
+</article><article class="card">
+  <p class="meta">2026-07-08</p>
+  <h3>Grok 4.5 与 Grok Build</h3>
+  <p>1.5 万亿参数。定价每百万 token 输入 2 美元、输出 6 美元，上下文 50 万 token。配套编码工具同日推出。</p>
+  
+  <span class="src">events/2026-07.md</span>
+</article><article class="card">
+  <p class="meta">2026-08-12</p>
+  <h3>Grok 4.6</h3>
+  <p>同一 1.5T 基座上的后训练升级，面向长时运行 Agent。50 万 token，新增 xhigh 推理档。</p>
+  
+  <span class="src">events/2026-08.md</span>
+</article><article class="card">
+  <p class="meta">2026-08-14<span class="pending">待核</span></p>
+  <h3>Grok Bot（名称，未记成发布）</h3>
+  <p>SpaceX 完成对 Cursor 母公司的收购后，有报道称 Cursor 品牌未来数月可能被逐步替换为通用 Agent，内部代号 Sand，可能以 Grok Bot 名义推出。现有编辑器暂不改名。这不是版本发布记录。</p>
+  
+  <span class="src">events/2026-08.md</span>
+</article>
+
+<h2>继续看</h2><p>截至 2026 年 5 月底，Grok 在全球 AI 助手 MAU 份额的档案口径是不足 5%。3 月还记下 Grok 因虚假色情内容被多国监管机构调查。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

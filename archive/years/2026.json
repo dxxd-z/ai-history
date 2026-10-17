@@ -1,0 +1,124 @@
+{
+  "year": 2026,
+  "status": "open",
+  "asOf": "2026-10-02",
+  "coverage": "1–9 月，183 条事件",
+  "title": "从堆资源走到算总账",
+  "thesis": "这九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。",
+  "source": "events/README.md",
+  "fullLog": "events/ai-2026.html",
+  "directions": [
+    {
+      "title": "后训练和长程任务",
+      "body": "档案里的跨月趋势把能力跃迁的主战场从预训练转到后训练。GLM-5.3、Gemini 3.7 Flash 和 Grok 4.6 被记成同一件事的不同路径：基座可以不动，分数和价格靠后训练与 Agent 行为拉开。",
+      "source": "events/README.md"
+    },
+    {
+      "title": "已商用模型的出口管制",
+      "body": "6 月 12 日，出口管制第一次直接作用在已经商用的模型上。Fable 5 / Mythos 5 上线三天后全球下线。这一年要继续看的是：这是个案，还是发布流程的新默认。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "title": "价格与开放权重",
+      "body": "8 月 17 日前后，中国厂商涨价、美国厂商降价被记成唯一分水岭。9 月 DeepSeek 又以极低价格回到战场。开放权重和价格战是这一年还没走完的方向。",
+      "source": "events/README.md"
+    },
+    {
+      "title": "公开市场检验",
+      "body": "OpenAI 与 Anthropic 在 6 月相继秘密递交 S-1。档案把上市窗口记成市场预期中的 2026 年秋季，财务细节当时并未公开。跨年时要把「递交」和「是否上市」分开归档。",
+      "source": "events/2026-06.md"
+    }
+  ],
+  "quarters": [
+    {
+      "id": "Q1",
+      "name": "算力绑定与 Agent 立法",
+      "body": "软银 410 亿锁定 OpenAI 11%，Cerebras 750MW，Anthropic 一轮 300 亿。同期新加坡出现全球首个 Agentic AI 治理框架，科罗拉多算法歧视法生效。"
+    },
+    {
+      "id": "Q2",
+      "name": "平台之争与出口管制",
+      "body": "4 月亚马逊与谷歌四天内各押 Anthropic 数百亿，换走合计 10GW 算力。5 月 xAI 解散并入 SpaceX，Anthropic 单季转盈。6 月 12 日一道指令让刚拿下高分的模型上线三天即全球下线。"
+    },
+    {
+      "id": "Q3",
+      "name": "成本决战与治理三线",
+      "body": "7 月 open-weight 被管制催出反弹。8 月 17 日 DeepSeek 缓存输入涨价，同期 Gemini 3.7 Flash 腰斩。9 月 Anthropic 招股材料写明未来数年算力承诺 5180 亿美元，占运营费用 58%。"
+    }
+  ],
+  "keyEvents": [
+    {
+      "date": "2026-01-02",
+      "title": "Meta 同意收购 Manus",
+      "why": "档案把这笔交易记成 Meta 把可分发的 Agent 产品纳入版图。4 月 27 日中国外资安审办叫停。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "date": "2026-02-05",
+      "title": "英伟达 H200 对华许可卡在「了解你的客户」",
+      "why": "档案把这件事写成 6 月出口管制的前链：行政令开绿灯，国会装门闩。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-03-05",
+      "title": "黄仁勋称对 OpenAI 的 300 亿「可能是最后一笔」",
+      "why": "股权换算力的绑定开始被记成系统性收缩。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-04-27",
+      "title": "微软与 OpenAI 结束云独家；Manus 收购被叫停",
+      "why": "捆绑松动和跨境投资红线出现在同一天。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-05-05",
+      "title": "五大实验室全部纳入模型上线前安全审查",
+      "why": "OpenAI、Anthropic、Google、微软、xAI 都进入 NIST 下属 CAISI 的上线前评估。",
+      "source": "events/2026-05.md"
+    },
+    {
+      "date": "2026-05-07",
+      "title": "xAI 解散并入 SpaceX，更名 SpaceXAI",
+      "why": "Grok 品牌与 X 平台 AI 业务转入 SpaceX。11 位联合创始人全部离职写在同一条记录里。",
+      "source": "events/2026-05.md"
+    },
+    {
+      "date": "2026-05-19",
+      "title": "白宫吹风会与行政令草案",
+      "why": "流传的「90 天」版本未能独立核实。",
+      "source": "events/README.md",
+      "pending": true
+    },
+    {
+      "date": "2026-06-09",
+      "title": "Claude Fable 5 与 Mythos 5 发布",
+      "why": "同底座、不同护栏。三天后被出口管制指令全球下线。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-06-12",
+      "title": "已商用模型被要求停止向外国公民开放",
+      "why": "Anthropic 称无法按国籍实时分流，于是对全部用户关停这两款模型。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-06-24",
+      "title": "OpenAI 与博通发布推理芯片 Jalapeño",
+      "why": "档案把这记成 OpenAI 第一次把推理算力握在自己手里。训练仍由 Nvidia 承担。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-08-17",
+      "title": "中美价格方向反转",
+      "why": "DeepSeek 缓存输入高峰价上涨，同期 Gemini 3.7 Flash 降价。档案称这是九个月里的价格分水岭。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Anthropic 招股材料中的算力承诺",
+      "why": "未来数年云与算力合同 5180 亿美元，占运营费用 58%。这是「固定负债」这个判断的数字来源。",
+      "source": "events/2026-09.md"
+    }
+  ]
+}

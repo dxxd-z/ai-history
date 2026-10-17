@@ -1,0 +1,39 @@
+{
+  "id": "gemini",
+  "name": "Gemini",
+  "maker": "Google",
+  "summary": "Gemini 在本档案里从 2023 年 12 月的多模态系列，走到 2024 年的百万上下文，再在 2026 年成为份额上升、并且把 computer use 收进快模型的产品线。",
+  "versions": [
+    {
+      "date": "2023-12-06",
+      "name": "Gemini Ultra / Pro / Nano",
+      "note": "原生文本、图像、音频与视频。同月进入 Bard 与 Vertex AI。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-02-15",
+      "name": "Gemini 1.5 Pro",
+      "note": "Mixture-of-Experts，最高 100 万 token 上下文。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-03-20",
+      "name": "Gemini 3.1 Ultra",
+      "note": "出现在 3 月「三周内五家实验室各交一答」的综述里，没有单独展开规格。",
+      "source": "events/2026-03.md"
+    },
+    {
+      "date": "2026-06-24",
+      "name": "Gemini 3.5 Flash 内置 computer use",
+      "note": "computer use 从独立模型改成与代码执行、搜索、function calling 并列的工具。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-08",
+      "name": "Gemini 3.7 Flash",
+      "note": "档案把它写成约三周一代、同一基座、价格腰斩，并与 8 月 17 日的涨价反转对照。",
+      "source": "events/README.md"
+    }
+  ],
+  "watch": "截至 2026 年 5 月底，档案记 Gemini 月活约 6.62 亿，全球 AI 助手 MAU 份额 27.7%。"
+}

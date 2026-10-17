@@ -7,7 +7,8 @@
 - 先理解现有结构，说明任务和关键假设；优先小改动，遵循本地风格。
 - 只修改本次任务需要的文件，不附带无关重构、格式整理或新依赖。
 - `ai-history.html` 由 `build-ai-history.js` 生成。界面修改应修改生成脚本，再生成 HTML；事件内容修改应修改对应源数据。
-- Cloudflare 发布目录是 `dist/`。更新页面后运行 `npm run build`，它会重新生成 `ai-history.html` 并刷新 `dist/`。
+- Cloudflare 发布目录是 `dist/`。更新页面后运行 `npm run build`，它会重新生成发展全景、年内发展、公司档案、产品档案，并刷新 `dist/`。
+- 年内发展、公司档案、产品档案的可编辑来源在 `archive/`。跨年收束使用 `node scripts/close-year.js <年份>`，且该年 `status` 必须已是 `closed`。
 - 保留来源、待核标记和事件的事实边界，不把未经核验的内容写成已确认事实。
 - 完成后说明修改、验证结果和剩余风险；未执行的检查应说明原因。
 

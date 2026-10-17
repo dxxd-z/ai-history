@@ -1,0 +1,64 @@
+{
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "maker": "OpenAI",
+  "summary": "ChatGPT 在本档案里是 2022 年 11 月面向大众的产品，不是某一代模型的名字。下面的版本线只收录档案已经写明、并和这个产品绑在一起的发布。",
+  "versions": [
+    {
+      "date": "2022-11-30",
+      "name": "ChatGPT 研究预览",
+      "note": "基于 GPT-3.5。5 天用户破 100 万。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-03-14",
+      "name": "GPT-4",
+      "note": "档案记其支持图像输入，并自报约 90 分位通过律师资格考试。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-06-13",
+      "name": "Function Calling",
+      "note": "7 月面向 ChatGPT 推出插件。模型开始调用外部函数。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-11-06",
+      "name": "GPTs、Assistants API、GPT-4 Turbo",
+      "note": "DevDay。128K 上下文，用户可以零代码定制机器人。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-05-13",
+      "name": "GPT-4o",
+      "note": "单一模型处理文本、图像、音频与视频。档案记语音响应延迟约 0.3 秒。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-09-12",
+      "name": "o1-preview 与 o1-mini",
+      "note": "推理时计算进入产品。12 月档案另记完整 o1 与 ChatGPT Pro。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-01-23",
+      "name": "Operator",
+      "note": "基于 CUA 的浏览器操作 agent，研究预览。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-03-05",
+      "name": "GPT-5.4",
+      "note": "3 月综述把它和桌面操作放在同一周的模型发布里。产品界面是否同步改名，档案没有另写。",
+      "source": "events/2026-03.md"
+    },
+    {
+      "date": "2026-06-26",
+      "name": "GPT-5.6 Sol / Terra / Luna",
+      "note": "6 月记录为有限预览。7 月记录又出现 7 月 9 日的 GPT-5.6。两个日期都留在月志里，尚未核对成同一次发布。",
+      "source": "events/2026-06.md",
+      "pending": true
+    }
+  ],
+  "watch": "2026 年 5 月底，Sensor Tower 记 ChatGPT 全球 AI 助手 MAU 份额 46.4%，月活仍超过 11 亿。份额下降和用户人数下降不是同一句话。"
+}
