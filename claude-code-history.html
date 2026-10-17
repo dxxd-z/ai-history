@@ -1,220 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Code 完整研究与演进历史 · 从研究预览到可编程 Agent 平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#1b1a17; --bg2:#23211d; --bg3:#2b2822; --bg4:#332f28;
-    --line:#3a362e; --line2:#4c473a;
-    --ink:#f5efe4; --ink2:#cdc6b6; --ink3:#8b8475; --ink4:#6b6558;
-    --orange:#d97757; --orange2:#eba87b; --orange3:#f5cba6;
-    --soft:#3a2a22;
-    --green:#7ab87a; --blue:#7ba7d9; --purple:#b08fd9; --red:#d96e6e; --yellow:#d9b357;
+    --bg:#efe6d4; --bg2:#e7dcc6; --card:#f7f1e4; --card2:#e5dcc8;
+    --line:#d3c6ae; --line2:#baa98d;
+    --ink:#1c1914; --tx:#1c1914; --tx2:#4a4338; --tx3:#74685a;
+    --acc:#9d341f; --acc2:#ba4730; --acc-soft:rgba(157,52,31,.09);
+    --deep:#24352c; --deep2:#324a3e;
+    --ok:#326548; --warn:#946816; --bad:#ac3737;
+    --code-bg:#ece2ce;
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+    --display:'Fraunces','Noto Serif SC',serif;
     --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
-    --shadow:0 16px 40px -14px rgba(0,0,0,.7);
+    --shadow:0 8px 24px -10px rgba(28,25,20,.12);
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",Inter,system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  body{background:
-      radial-gradient(1100px 550px at 88% -8%, #3d2b21 0%, transparent 58%),
-      radial-gradient(800px 480px at -5% 5%, #2c2721 0%, transparent 55%),
-      var(--bg); min-height:100vh}
-  ::selection{background:var(--orange);color:#1a120a}
-  .wrap{max-width:1240px;margin:0 auto;padding:36px 26px 90px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.12),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px);
+    min-height:100vh;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;opacity:.32;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  ::selection{background:var(--acc);color:#fff}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 40px 96px;position:relative}
 
-  /* ---- NAV BACK ---- */
-  .crumbs{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:13px;color:var(--ink3)}
-  .crumbs a{color:var(--orange2);text-decoration:none;transition:.15s}
-  .crumbs a:hover{color:var(--orange)}
-  .crumbs .sep{color:var(--ink4)}
+  /* ---- MASTHEAD & NAV ---- */
+  .masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+  .brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+  .brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+  .edition{font-size:.78rem;color:var(--tx3);letter-spacing:.04em}
+  .edition a{color:inherit;text-decoration:none}
+  .edition a:hover{color:var(--acc)}
+  .sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+  .sitenav a{color:var(--tx2);text-decoration:none}
+  .sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+
+  .crumbs{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:.85rem;color:var(--tx3)}
+  .crumbs a{color:var(--acc);text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+  .crumbs .sep{color:var(--line2)}
 
   /* ---- HERO ---- */
-  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);
-    border-radius:999px;background:var(--bg2);font-size:12px;letter-spacing:.04em;color:var(--ink2);width:max-content}
-  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(217,119,87,.18)}
-  h1{font-size:42px;line-height:1.15;margin:14px 0 0;font-weight:700;letter-spacing:-.025em}
-  h1 .g{background:linear-gradient(110deg,var(--orange) 0%,var(--orange2) 55%,var(--orange3) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:16.5px;color:var(--ink2);max-width:860px;line-height:1.65;margin-top:14px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:26px 0 8px}
-  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .stat .n{font-size:26px;font-weight:700;color:var(--orange);font-family:var(--mono);letter-spacing:-.02em}
-  .stat .l{font-size:12px;color:var(--ink3);margin-top:4px}
+  .hero{padding:28px 0 12px}
+  .eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(157,52,31,.2)}
+  h1{font-family:var(--serif);font-size:clamp(2.1rem,4.4vw,3.3rem);font-weight:650;letter-spacing:-.03em;line-height:1.22;color:var(--tx)}
+  h1 em{font-style:normal;color:var(--acc)}
+  .sub{color:var(--tx2);font-size:1.02rem;max-width:880px;line-height:1.8;margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:28px 0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .n{font-size:26px;font-weight:700;color:var(--acc);font-family:var(--display);line-height:1.15;letter-spacing:-.03em}
+  .stat .l{font-size:12px;color:var(--tx3);margin-top:6px}
 
   /* ---- TABS ---- */
-  .tabs{display:flex;gap:5px;border:1px solid var(--line);background:var(--bg2);border-radius:13px;
-    padding:5px;width:max-content;margin:26px 0 24px;flex-wrap:wrap}
-  .tab{padding:9px 15px;border-radius:9px;font-size:13.5px;color:var(--ink2);cursor:pointer;border:none;
-    background:transparent;font-family:inherit;transition:.15s;white-space:nowrap}
-  .tab:hover{color:var(--ink)}
-  .tab.active{background:var(--orange);color:#1a120a;font-weight:600}
+  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:28px 0 24px;flex-wrap:wrap}
+  .tab{padding:11px 18px;font-size:.92rem;color:var(--tx3);cursor:pointer;border:none;background:transparent;
+    font-family:var(--serif);border-bottom:3px solid transparent;margin-bottom:-2px;transition:.15s;white-space:nowrap}
+  .tab:hover{color:var(--tx)}
+  .tab.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:650}
 
   /* ---- ERA NAV ---- */
-  .eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin-bottom:28px}
-  .era{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:16px 18px;cursor:pointer;
-    transition:.18s;position:relative;overflow:hidden}
-  .era::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ec,var(--orange))}
-  .era:hover{background:var(--bg3);border-color:var(--line2)}
-  .era.active{background:var(--bg3);border-color:var(--ec,var(--orange))}
-  .era .ed{font-size:11px;font-family:var(--mono);color:var(--ec,var(--orange));letter-spacing:.05em;margin-bottom:5px}
-  .era .et{font-size:15px;font-weight:600;margin-bottom:5px}
-  .era .es{font-size:12px;color:var(--ink3);line-height:1.5}
+  .eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:28px}
+  .era{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer;
+    transition:.18s;position:relative;border-left:4px solid var(--ec,var(--acc));box-shadow:var(--shadow)}
+  .era:hover{background:var(--card2);border-color:var(--line2)}
+  .era.active{background:var(--card2);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+  .era .ed{font-size:11px;font-family:var(--mono);color:var(--acc);letter-spacing:.05em;margin-bottom:4px;font-weight:600}
+  .era .et{font-size:15.5px;font-weight:650;margin-bottom:5px;font-family:var(--serif);color:var(--tx)}
+  .era .es{font-size:12.5px;color:var(--tx2);line-height:1.6}
 
-  /* ---- TIMELINE ---- */
-  .tl{position:relative;padding:4px 0 24px}
-  .tl::before{content:"";position:absolute;left:112px;top:10px;bottom:10px;width:2px;
-    background:linear-gradient(180deg,transparent,var(--line) 4%,var(--line) 96%,transparent)}
-  .row{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start;margin-bottom:12px;scroll-margin-top:20px}
-  .rdate{position:relative;padding-top:15px;font-size:11.5px;color:var(--ink4);font-family:var(--mono);
-    text-align:right;line-height:1.5}
-  .rdate::after{content:"";position:absolute;right:-14px;top:20px;width:11px;height:11px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--line2);box-shadow:0 0 0 4px var(--bg)}
-  .row.major .rdate::after{background:var(--orange);border-color:var(--orange);width:13px;height:13px;right:-15px;top:19px}
-  .row.major .rdate{color:var(--ink2);font-weight:600}
-  .card{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px 18px;cursor:pointer;transition:.16s}
-  .card:hover{background:var(--bg3);border-color:var(--line2)}
-  .card.open{background:var(--bg3);border-color:var(--orange)}
-  .row.major .card{border-left:3px solid var(--orange)}
-  .ctop{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:6px}
-  .cver{font-family:var(--mono);font-size:12.5px;color:var(--orange);font-weight:600;background:#0e0d0b;
-    padding:2px 8px;border-radius:5px;border:1px solid var(--line)}
-  .ctitle{font-size:15.5px;font-weight:600;flex:1;min-width:200px}
-  .cmodel{font-size:11px;font-family:var(--mono);color:var(--purple);background:rgba(176,143,217,.09);
-    border:1px solid rgba(176,143,217,.28);padding:2px 8px;border-radius:5px}
-  .cdesc{font-size:13px;color:var(--ink2);line-height:1.55}
-  .ctags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-  .tag{font-size:10.5px;padding:2.5px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink3);font-family:var(--mono)}
-
-  /* ---- DETAIL ---- */
-  .detail{background:var(--bg2);border:1px solid var(--line);border-radius:17px;overflow:hidden;
-    margin-bottom:34px;box-shadow:var(--shadow)}
+  /* ---- DETAIL VIEW (CURRENT VERSION) ---- */
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    margin-bottom:32px;box-shadow:var(--shadow)}
   .dhead{padding:26px 30px 20px;border-bottom:1px solid var(--line);
-    background:linear-gradient(180deg,var(--bg3),var(--bg2))}
-  .dver{font-family:var(--mono);font-size:13px;color:var(--orange);font-weight:600;margin-bottom:7px}
-  .dtitle{font-size:25px;font-weight:700;margin:0 0 8px;letter-spacing:-.015em}
-  .dmeta{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink3);font-size:12.5px;margin-bottom:12px}
-  .dmeta b{color:var(--ink2);font-weight:500}
-  .dsum{color:var(--ink2);font-size:14.5px;line-height:1.65;max-width:820px;margin:0}
-  .dnav{display:flex;gap:7px;margin-top:18px}
-  .navb{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);
-    cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
-  .navb:hover:not(:disabled){border-color:var(--orange);color:var(--ink)}
-  .navb:disabled{opacity:.3;cursor:not-allowed}
+    background:linear-gradient(180deg,rgba(255,255,255,.35),transparent)}
+  .dver{font-family:var(--mono);font-size:13px;color:var(--acc);font-weight:600;margin-bottom:6px;letter-spacing:.04em}
+  .dtitle{font-size:24px;font-family:var(--serif);font-weight:650;margin:0 0 8px;letter-spacing:-.02em;color:var(--tx)}
+  .dmeta{display:flex;gap:16px;flex-wrap:wrap;color:var(--tx3);font-size:12.5px;margin-bottom:12px}
+  .dmeta b{color:var(--tx);font-weight:600}
+  .dsum{color:var(--tx2);font-size:14.5px;line-height:1.75;max-width:880px;margin:0}
+  .dnav{display:flex;gap:8px;margin-top:18px}
+  .navb{height:34px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);
+    cursor:pointer;font-size:13px;font-family:var(--sans);font-weight:550;transition:.15s}
+  .navb:hover:not(:disabled){border-color:var(--acc);color:var(--acc);background:var(--card)}
+  .navb:disabled{opacity:.35;cursor:not-allowed}
 
   .dbody{padding:6px 30px 28px}
   .sec{padding:20px 0;border-bottom:1px dashed var(--line)}
   .sec:last-child{border-bottom:none}
-  .sh{font-size:11px;font-family:var(--mono);letter-spacing:.12em;color:var(--ink4);margin-bottom:14px;text-transform:uppercase}
-  .fitem{display:grid;grid-template-columns:40px 1fr;gap:15px;margin-bottom:18px}
+  .sh{font-size:11px;font-family:var(--display);letter-spacing:.14em;color:var(--acc);margin-bottom:16px;font-weight:600;text-transform:uppercase}
+  .fitem{display:grid;grid-template-columns:40px 1fr;gap:16px;margin-bottom:18px}
   .fitem:last-child{margin-bottom:0}
-  .ficon{width:38px;height:38px;border-radius:11px;background:var(--bg3);border:1px solid var(--line);
+  .ficon{width:38px;height:38px;border-radius:6px;background:var(--code-bg);border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;font-size:19px}
   .fitem-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px}
-  .fitem h5{margin:0;font-size:15.5px;font-weight:600}
-  .fitem p{margin:0 0 9px;color:var(--ink2);font-size:13.5px;line-height:1.62}
-  .fwhy{background:#131210;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
-    font-size:13px;line-height:1.7;color:var(--ink2)}
-  .fwhy b{color:var(--orange2);font-weight:600}
-  .fwhy code,.fitem code{background:#0b0a09;padding:2px 7px;border-radius:5px;color:var(--orange2);
+  .fitem h5{margin:0;font-size:15.5px;font-weight:650;font-family:var(--serif);color:var(--tx)}
+  .fitem p{margin:0 0 9px;color:var(--tx2);font-size:13.5px;line-height:1.68}
+  .fwhy{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:12px 15px;
+    font-size:13px;line-height:1.72;color:var(--tx2)}
+  .fwhy b{color:var(--acc);font-weight:600}
+  .fwhy code,.fitem code{background:rgba(255,255,255,.7);padding:2px 6px;border-radius:4px;color:var(--acc);
     font-family:var(--mono);font-size:12px;border:1px solid var(--line)}
 
-  /* ---- OFFICIAL DOC BADGES & LINKS ---- */
-  .doc-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:6px;
-    background:rgba(217,119,87,.12);color:var(--orange2);border:1px solid rgba(217,119,87,.35);
-    text-decoration:none;font-family:var(--mono);transition:.15s}
-  .doc-link:hover{background:var(--orange);color:#1a120a;border-color:var(--orange)}
+  /* ---- OFFICIAL DOC BADGE ---- */
+  .doc-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:4px;
+    background:var(--acc-soft);color:var(--acc);border:1px solid rgba(157,52,31,.3);
+    text-decoration:none;font-family:var(--mono);font-weight:600;transition:.15s}
+  .doc-link:hover{background:var(--acc);color:#fff;border-color:var(--acc);text-decoration:none}
+
+  /* ---- TIMELINE ---- */
+  .tl{position:relative;padding:8px 0 32px}
+  .tl::before{content:"";position:absolute;left:116px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--line) 4%,var(--line) 96%,transparent)}
+  .row{display:grid;grid-template-columns:116px 1fr;gap:22px;align-items:start;margin-bottom:14px;scroll-margin-top:24px}
+  .rdate{position:relative;padding-top:14px;font-size:12px;color:var(--tx3);font-family:var(--mono);
+    text-align:right;line-height:1.5;font-weight:550}
+  .rdate::after{content:"";position:absolute;right:-15px;top:19px;width:10px;height:10px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--tx3);box-shadow:0 0 0 4px var(--bg)}
+  .row.major .rdate::after{background:var(--acc);border-color:var(--acc);width:12px;height:12px;right:-16px;top:18px}
+  .row.major .rdate{color:var(--acc);font-weight:650}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px 18px;cursor:pointer;transition:.16s;box-shadow:var(--shadow)}
+  .card:hover{background:var(--card2);border-color:var(--line2)}
+  .card.open{background:var(--card2);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+  .row.major .card{border-left:3px solid var(--acc)}
+  .ctop{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:6px}
+  .cver{font-family:var(--mono);font-size:12.5px;color:var(--acc);font-weight:650;background:var(--code-bg);
+    padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+  .ctitle{font-size:15.5px;font-weight:650;flex:1;min-width:200px;font-family:var(--serif);color:var(--tx)}
+  .cmodel{font-size:11px;font-family:var(--mono);color:var(--deep);background:rgba(36,53,44,.08);
+    border:1px solid rgba(36,53,44,.25);padding:2px 8px;border-radius:4px;font-weight:600}
+  .cdesc{font-size:13px;color:var(--tx2);line-height:1.6}
+  .ctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:3px;background:var(--bg);border:1px solid var(--line);color:var(--tx3);font-family:var(--mono)}
 
   /* ---- CAPABILITY GRID ---- */
-  .capgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:34px}
-  .cap{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .caph{display:flex;align-items:center;gap:11px;margin-bottom:14px}
-  .caph .ci{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg3);border:1px solid var(--line)}
-  .caph h4{margin:0;font-size:15.5px;font-weight:600}
-  .caph .cs2{font-size:11px;color:var(--ink4);font-family:var(--mono);margin-top:2px}
+  .capgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-bottom:34px}
+  .cap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:var(--shadow)}
+  .caph{display:flex;align-items:center;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .caph .ci{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--code-bg);border:1px solid var(--line)}
+  .caph h4{margin:0;font-size:16px;font-weight:650;font-family:var(--serif);color:var(--tx)}
+  .caph .cs2{font-size:11px;color:var(--tx3);font-family:var(--display);margin-top:2px;letter-spacing:.08em}
   .capline{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:flex-start}
   .capline:last-child{border-bottom:none}
-  .capline .when{font-family:var(--mono);font-size:11px;color:var(--orange);min-width:78px;flex-shrink:0;padding-top:1px}
-  .capline .what{color:var(--ink2);line-height:1.5;flex:1}
-  .capline .what b{color:var(--ink);font-weight:600}
+  .capline .when{font-family:var(--mono);font-size:11px;color:var(--acc);min-width:80px;flex-shrink:0;padding-top:1px;font-weight:600}
+  .capline .what{color:var(--tx2);line-height:1.6;flex:1}
+  .capline .what b{color:var(--tx);font-weight:650}
 
   /* ---- MODEL TABLE ---- */
-  .mwrap{overflow-x:auto;margin-bottom:34px;border:1px solid var(--line);border-radius:14px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px;background:var(--bg2)}
-  thead th{background:var(--bg3);text-align:left;padding:13px 16px;font-size:11px;font-family:var(--mono);
-    letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;border-bottom:1px solid var(--line);font-weight:600}
-  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  .mwrap{overflow-x:auto;margin-bottom:34px;border:1px solid var(--line);border-radius:6px;background:var(--card);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+  thead th{background:var(--card2);text-align:left;padding:13px 16px;font-size:11px;font-family:var(--display);
+    letter-spacing:.1em;color:var(--tx);text-transform:uppercase;border-bottom:1px solid var(--line);font-weight:600}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--tx2);vertical-align:top}
   tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover td{background:var(--bg3)}
-  .mname{font-family:var(--mono);color:var(--ink);font-weight:600}
-  .mctx{font-family:var(--mono);font-size:12px;color:var(--purple)}
-  .mprice{font-family:var(--mono);font-size:12px;color:var(--yellow)}
-  .mdef{font-size:11px;color:#0e1f0e;background:var(--green);padding:1.5px 7px;border-radius:5px;font-weight:600}
+  tbody tr:hover td{background:var(--bg)}
+  .mname{font-family:var(--mono);color:var(--tx);font-weight:650}
+  .mctx{font-family:var(--mono);font-size:12px;color:var(--deep);font-weight:600}
+  .mprice{font-family:var(--mono);font-size:12px;color:var(--acc);font-weight:600}
+  .mdef{font-size:11px;color:#fff;background:var(--ok);padding:2px 7px;border-radius:3px;font-weight:600}
 
   /* ---- DOCS DIRECTORY TAB ---- */
-  .doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:34px}
-  .doc-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-  .doc-card:hover{border-color:var(--line2);background:var(--bg3)}
+  .doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:16px;margin-bottom:34px}
+  .doc-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .doc-card:hover{border-color:var(--line2);background:var(--card2)}
   .doc-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .doc-card-head h4{margin:0;font-size:16px;color:var(--ink);font-weight:600}
-  .doc-card p{margin:0;color:var(--ink2);font-size:13px;line-height:1.6}
-  .doc-card .cmd{background:#0e0d0b;padding:6px 10px;border-radius:6px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--orange2)}
-  .doc-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3)}
+  .doc-card-head h4{margin:0;font-size:16px;color:var(--tx);font-weight:650;font-family:var(--serif)}
+  .doc-card p{margin:0;color:var(--tx2);font-size:13px;line-height:1.68}
+  .doc-card .cmd{background:var(--code-bg);padding:7px 11px;border-radius:4px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--acc)}
+  .doc-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--tx3)}
 
   /* ---- QUIZ ---- */
-  .quiz{background:var(--bg2);border:1px solid var(--line);border-radius:17px;padding:28px 30px;margin-bottom:34px}
-  .quiz h3{margin:0 0 6px;font-size:21px}
-  .quiz .lead{color:var(--ink2);font-size:14px;margin:0 0 22px}
-  .qc{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:13px}
-  .qn{font-size:10.5px;color:var(--ink4);font-family:var(--mono);letter-spacing:.1em}
-  .qt{font-size:15.5px;margin:6px 0 12px;line-height:1.5}
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin-bottom:34px;box-shadow:var(--shadow)}
+  .quiz h3{margin:0 0 6px;font-size:21px;font-family:var(--serif);font-weight:650}
+  .quiz .lead{color:var(--tx2);font-size:14px;margin:0 0 22px}
+  .qc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:14px}
+  .qn{font-size:11px;color:var(--acc);font-family:var(--display);letter-spacing:.12em;font-weight:600}
+  .qt{font-size:15.5px;margin:6px 0 12px;line-height:1.55;font-weight:600;font-family:var(--serif);color:var(--tx)}
   .opts{display:grid;gap:8px}
-  .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--bg);border:1px solid var(--line);
-    border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--ink2);transition:.14s}
-  .opt:hover{border-color:var(--line2);color:var(--ink)}
-  .opt .ltr{width:22px;height:22px;border-radius:6px;background:var(--bg3);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font-size:11.5px;font-family:var(--mono);color:var(--ink3);flex-shrink:0;margin-top:1px}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--card);border:1px solid var(--line);
+    border-radius:5px;cursor:pointer;font-size:13.5px;color:var(--tx2);transition:.14s}
+  .opt:hover{border-color:var(--acc);color:var(--tx)}
+  .opt .ltr{width:22px;height:22px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:11.5px;font-family:var(--mono);color:var(--tx3);flex-shrink:0;margin-top:1px}
   .opt.done{cursor:default}
-  .opt.right{border-color:var(--green);background:rgba(122,184,122,.1);color:var(--ink)}
-  .opt.right .ltr{background:var(--green);color:#0e1f0e;border-color:var(--green)}
-  .opt.wrong{border-color:var(--red);background:rgba(217,110,110,.1)}
-  .opt.wrong .ltr{background:var(--red);color:#1f0e0e;border-color:var(--red)}
-  .expl{display:none;margin-top:12px;padding:12px 14px;background:#131210;border:1px solid var(--line);
-    border-radius:10px;font-size:13px;line-height:1.65;color:var(--ink2)}
+  .opt.right{border-color:var(--ok);background:rgba(50,101,72,.1);color:var(--tx)}
+  .opt.right .ltr{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:rgba(172,55,55,.1)}
+  .opt.wrong .ltr{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .expl{display:none;margin-top:12px;padding:12px 14px;background:var(--code-bg);border:1px solid var(--line);
+    border-radius:5px;font-size:13px;line-height:1.7;color:var(--tx2)}
   .expl.show{display:block}
-  .expl b{color:var(--orange2)}
-  .sbar{display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border:1px solid var(--line);
-    border-radius:12px;padding:14px 20px;margin-top:18px}
-  .sc{font-size:27px;font-weight:700;color:var(--orange);font-family:var(--mono)}
-  .sc small{font-size:14px;color:var(--ink3);font-weight:400;margin-left:6px;font-family:inherit}
-  .rst{background:transparent;border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:8px;
-    cursor:pointer;font-size:13px;font-family:inherit}
-  .rst:hover{border-color:var(--orange);color:var(--ink)}
+  .expl b{color:var(--acc);font-weight:600}
+  .sbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:6px;padding:14px 20px;margin-top:18px}
+  .sc{font-size:27px;font-weight:700;color:var(--acc);font-family:var(--display)}
+  .sc small{font-size:14px;color:var(--tx3);font-weight:400;margin-left:6px;font-family:var(--sans)}
+  .rst{background:transparent;border:1px solid var(--line);color:var(--tx2);padding:8px 14px;border-radius:4px;
+    cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
+  .rst:hover{border-color:var(--acc);color:var(--acc)}
 
-  .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink4);
+  .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--tx3);
     text-align:center;line-height:1.8}
-  .foot a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line2)}
+  .foot a{color:var(--tx2);text-decoration:none;border-bottom:1px dashed var(--line2)}
+  .foot a:hover{color:var(--acc)}
 
   @media (max-width:820px){
-    h1{font-size:31px}
+    .wrap{padding:20px 18px 60px}
+    h1{font-size:28px}
     .tl::before{left:56px}
     .row{grid-template-columns:56px 1fr;gap:15px}
     .rdate{font-size:10px;padding-top:14px}
     .rdate::after{right:-10px;top:16px}
     .row.major .rdate::after{right:-11px;top:15px}
-    .dhead{padding:22px 18px 18px}
-    .dbody{padding:4px 18px 24px}
+    .dhead{padding:20px 18px 16px}
+    .dbody{padding:4px 18px 22px}
     .fitem{grid-template-columns:1fr;gap:10px}
-    .quiz{padding:22px 18px}
-    .wrap{padding:26px 15px 60px}
+    .quiz{padding:20px 16px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brandmark">AI</span> 发展学习档案</a>
+    <span class="edition"><a href="products/claude-code.html">Claude Code 专档</a> · 2025–2026</span>
+  </header>
+  <nav class="sitenav" aria-label="档案分区">
+    <a href="ai-history.html">发展全景</a>
+    <a href="year/index.html">年内发展</a>
+    <a href="companies/index.html">公司档案</a>
+    <a href="products/index.html" aria-current="page">产品档案</a>
+    <a href="research/index.html">前沿研究</a>
+  </nav>
 
   <nav class="crumbs">
     <a href="products/claude-code.html">← 返回 Claude Code 产品档案</a>
@@ -224,14 +259,14 @@
     <a href="index.html">档案首页</a>
   </nav>
 
-  <section>
-    <div class="badge"><span class="dot"></span>Claude Code · 完整研究与演进历史专档 · 2025.02 → 2026.10</div>
-    <h1>一年半，从<span class="g">终端里的 AI 助手</span><br/>到可编程的 Agent 平台</h1>
-    <p class="lede">全量记录 Claude Code 从最初有限研究预览、1.0 GA 生产奠基、2.0 深度自主化到 2.1 可编程 Agent 平台的完整研发与版本演进史。记录每一个关键版本与变更细节，核心功能直链 Anthropic 官方手册与规范标准。</p>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>PRODUCT DOSSIER · CLAUDE CODE 完整演进</div>
+    <h1>一年半，从<em>终端里的 AI 助手</em><br/>到可编程的 Agent 平台</h1>
+    <p class="sub">全量追踪 Claude Code 从最初有限研究预览、1.0 GA 生产奠基、2.0 深度自主化到 2.1 可编程 Agent 平台的演进全记录。系统记录每一个关键版本与变更细节，核心功能直链 Anthropic 官方权威手册与开放标准规范。</p>
     <div class="stats">
-      <div class="stat"><div class="n">397+</div><div class="l">已发布版本</div></div>
-      <div class="stat"><div class="n">19</div><div class="l">个月历程</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">大版本 (1.0/2.0/2.1)</div></div>
+      <div class="stat"><div class="n">400+</div><div class="l">已发布版本</div></div>
+      <div class="stat"><div class="n">20</div><div class="l">个月完整历程</div></div>
+      <div class="stat"><div class="n">v2.1.302</div><div class="l">当前最新版本 (2026-10)</div></div>
       <div class="stat"><div class="n">6</div><div class="l">演进阶段</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">核心功能直链官方手册</div></div>
     </div>
@@ -267,19 +302,19 @@
     </div>
     <div class="cap" style="margin-bottom:34px">
       <div class="caph"><div class="ci">⚠️</div><div><h4>为什么"默认模型"变了这么多次</h4><div class="cs2">THE MODEL CHURN</div></div></div>
-      <p style="color:var(--ink2);font-size:13.5px;line-height:1.7;margin:0">
-        19 个月里默认模型换了 4 次：Opus 4.7 → Opus 4.8 → Sonnet 5 → Opus 5.5。每次换默认，Pro / Max / Team / Enterprise 各计划命中的档位不同，
-        所以"我用的模型突然变了"是常态。<b style="color:var(--orange2)">/model 是唯一的事实来源</b>——
-        别靠记忆判断自己在哪一档，跑一下就知道。另外 <code style="background:#0b0a09;padding:2px 7px;border-radius:5px;color:var(--orange2);font-family:var(--mono);font-size:12px">/effort</code>
-        可以在不改模型的前提下调推理强度，2.1.111 之后还能用 xhigh。
+      <p style="color:var(--tx2);font-size:13.5px;line-height:1.75;margin:0">
+        20 个月里默认模型经历了多次切换：Opus 4.7 → Opus 4.8 → Sonnet 5 → Opus 5.5 / Sonnet 5.5。每次换默认，Pro / Max / Team / Enterprise 各计划命中的档位不同，
+        所以"我用的模型突然变了"是常态。<b style="color:var(--acc)">/model 是唯一的事实来源</b>——
+        别靠记忆判断自己在哪一档，跑一下就知道。另外 <code style="background:var(--code-bg);padding:2px 7px;border-radius:4px;color:var(--acc);font-family:var(--mono);font-size:12px;border:1px solid var(--line)">/effort</code>
+        可以在不改模型的前提下调推理强度，2.1.111 之后还能用 xhigh，2.1.284 之后 Ultracode 成为独立开关。
       </p>
     </div>
   </section>
 
   <!-- OFFICIAL DOCS INDEX -->
   <section id="v-docs" style="display:none">
-    <h2 style="font-size:22px;margin:0 0 10px;font-weight:700">官方手册与核心功能索引</h2>
-    <p style="color:var(--ink2);font-size:14px;margin:0 0 24px;line-height:1.6">
+    <h2 style="font-size:22px;margin:0 0 10px;font-weight:650;font-family:var(--serif)">官方手册与核心功能索引</h2>
+    <p style="color:var(--tx2);font-size:14px;margin:0 0 24px;line-height:1.6">
       直链 Anthropic 官方文档与开放标准。涵盖安装配置、命令行交互、记忆体系、MCP、智能体编排与企业管控。
     </p>
     <div class="doc-grid" id="docgrid"></div>
@@ -288,7 +323,7 @@
   <!-- QUIZ -->
   <section class="quiz" id="v-quiz" style="display:none">
     <h3>🧠 8 题 · 你是哪个阶段的用户？</h3>
-    <p class="lead">从 v0.2 到 v2.1，19 个月。答完看看你对 Claude Code 的演进理解到了哪一层。</p>
+    <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对 Claude Code 的演进理解到了哪一层。</p>
     <div id="qlist"></div>
     <div class="sbar">
       <div><span class="sc" id="sc">0</span><small>/ 8 已答</small></div>
@@ -298,27 +333,27 @@
 
   <div class="foot">
     数据整理自 Anthropic 官方 changelog 与 <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">code.claude.com/docs/en/changelog</a>、GitHub anthropics/claude-code<br/>
-    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.286（2026-09-30）完整演进
+    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.302（2026-10-16）完整演进 · 后续持续跟踪更新
   </div>
 </div>
 
 <script>
 /* =======================================================================
-   DATA
+   DATA: ERAS, VERSIONS, CAPABILITIES, MODELS, DOCS, QUIZ
    ======================================================================= */
 const ERAS = [
-  {id:"e1", color:"#8b8475", date:"2025.02 — 2025.05", name:"研究预览期", sub:"v0.2.x · 100+ 版本。终端里的 AI 会写代码了。",
+  {id:"e1", color:"#74685a", date:"2025.02 — 2025.05", name:"研究预览期", sub:"v0.2.x · 100+ 版本。终端里的 AI 会写代码了。",
    feat:"初步形态：能读写文件、跑命令、实时被你打断引导。"},
-  {id:"e2", color:"#7ba7d9", date:"2025.05 — 2025.09", name:"1.0 GA 与奠基期", sub:"v1.0.x · 从玩具到生产工具。",
+  {id:"e2", color:"#24352c", date:"2025.05 — 2025.09", name:"1.0 GA 与奠基期", sub:"v1.0.x · 从玩具到生产工具。",
    feat:"Hooks、subagents、MCP、Skills 全部在这一阶段成型。"},
-  {id:"e3", color:"#d97757", date:"2025.09 — 2025.12", name:"2.0 自主化与多端", sub:"v2.0.x · 敢于放手让它干活。",
+  {id:"e3", color:"#9d341f", date:"2025.09 — 2025.12", name:"2.0 自主化与多端", sub:"v2.0.x · 敢于放手让它干活。",
    feat:"Checkpoints 时光机、原生 VS Code 扩展、Desktop App、插件系统。"},
-  {id:"e4", color:"#b08fd9", date:"2026.01 — 2026.03", name:"2.1 早期：可编程 Agent", sub:"v2.1.0 — v2.1.98",
+  {id:"e4", color:"#5a4674", date:"2026.01 — 2026.03", name:"2.1 早期：可编程 Agent", sub:"v2.1.0 — v2.1.98",
    feat:"Skill 热重载、context: fork、1M 上下文、Agent Skills 2.0。"},
-  {id:"e5", color:"#7ab87a", date:"2026.04 — 2026.07", name:"2.1 中期：能力分级", sub:"v2.1.100 — v2.1.270",
+  {id:"e5", color:"#326548", date:"2026.04 — 2026.07", name:"2.1 中期：能力分级", sub:"v2.1.100 — v2.1.270",
    feat:"Effort 等级、Dynamic Workflows、Fable 分级、Auto Mode 成熟。"},
-  {id:"e6", color:"#d9b357", date:"2026.09 — 至今", name:"2.1 近期：模型换代与管控", sub:"v2.1.271 — v2.1.286",
-   feat:"Opus 5.5 / Sonnet 5.5 上位、团队模型管控、prompt-audit。"}
+  {id:"e6", color:"#9d341f", date:"2026.09 — 至今", name:"2.1 近期：换代与企业管控", sub:"v2.1.271 — v2.1.302",
+   feat:"Opus 5.5 / Sonnet 5.5 默认、模型管控、空闲压缩、端侧 Auto Mode 分离。"}
 ];
 
 const VERSIONS = [
@@ -429,7 +464,7 @@ const VERSIONS = [
       w:"<b>选型建议</b>：复杂架构用 Opus 4.5；日常小改动用 <code>/model</code> 切到 Sonnet 节省额度。",
       doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
      {icon:"🖥", t:"Claude Code Desktop 登场", b:"官方图形化桌面客户端，集成内置浏览器预览、模拟器联动与可视化会话管理。",
-      w:"<b>今天</b>：v2.1.285 引入了 <code>claude --desktop</code>，实现终端与桌面客户端无缝接力。",
+      w:"<b>今天</b>：引入了 <code>claude --desktop</code>，实现终端与桌面客户端无缝接力。",
       doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
      {icon:"📋", t:"Plan Mode 只读规划模式", b:"连按两次 Shift+Tab 切换为只读分析规划，先产出系统方案再执行改动。",
       w:"<b>为什么关键</b>：彻底隔离「架构思考」与「代码修改」，防止 Agent 未审慎规划就盲目编辑。",
@@ -646,7 +681,7 @@ const VERSIONS = [
       doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"}
    ]},
 
-  {era:"e6", ver:"v2.1.286", date:"2026-09-30", model:null, title:"VSCode 书签 & 全屏体验打磨（当前最新）", major:false,
+  {era:"e6", ver:"v2.1.286", date:"2026-09-30", model:null, title:"VSCode 书签 & 全屏体验打磨", major:false,
    desc:"VS Code 扩展支持书签保存回复；全屏模式下鼠标滚轮滚动长列表；权限请求堆积时展现待处理总数计数器。",
    tags:["vscode-bookmarks","fullscreen-scroll","permissions-counter"],
    features:[
@@ -659,6 +694,48 @@ const VERSIONS = [
      {icon:"📊", t:"连续权限弹窗堆积计数提示", b:"当批量任务在极短时间内产生多条权限确认诉求时，头部明确提示「X 个请求等待批准」。",
       w:"<b>保障</b>：彻底避免遗漏未决弹窗而导致子任务误判超时挂起。",
       doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"}
+   ]},
+
+  {era:"e6", ver:"v2.1.300", date:"2026-10-14", model:null, title:"Virtual Text 模组支持 & 智能体轨迹透视", major:false,
+   desc:"模组支持 virtualText 提示框渲染；$.ui.view 呼出子智能体交互轨迹；OpenTelemetry 引入缓存寿命遥测指标；AWS 平台集成 Advisor 审核工具。",
+   tags:["virtualText","transcript-view","opentelemetry","advisor"],
+   features:[
+     {icon:"🪟", t:"模组扩展：virtualText 输入装饰", b:"新增 <code>virtualText</code> 接口，允许模组与插件在终端输入框内渲染指引与占位文本，且绝不混入草稿或实际发送的 Prompt。",
+      w:"<b>意义</b>：插件作者可以提供类似 IDE ghost text 的优雅引导体验，不破坏原有命令缓冲区。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"},
+     {icon:"📜", t:"$.ui.view({ agentId }) 轨迹即时透视", b:"主界面允许直接呼出任意 Subagent 的完整执行流水与 Tool Call 记录，调用 <code>$.ui.view({})</code> 平滑返回原视图。",
+      w:"<b>调试利器</b>：再也不用盲目猜测子智能体在后台卡在哪个外部调用环节。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents"},
+     {icon:"⏱", t:"OpenTelemetry 缓存分级指标", b:"在遥测事件中拆分 <code>cache_creation_5m_tokens</code> 与 <code>cache_creation_1h_tokens</code>，精确度量短/长缓存生命周期。",
+      w:"<b>企业价值</b>：帮助工程团队精细化分析 Prompt Cache 经济学效益与复用率。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
+   ]},
+
+  {era:"e6", ver:"v2.1.301", date:"2026-10-15", model:null, title:"跨模型切换上下文额度保护", major:false,
+   desc:"修复在会话中从大上下文窗口模型切换走时、意外触发无必要总结并产生额外信用额度开销的边界缺陷。",
+   tags:["credit-fix","model-switch","cost-safety"],
+   features:[
+     {icon:"🛡", t:"模型切换额度防护", b:"彻底杜绝从大上下文窗口模型（如 1M Opus）切回低成本模型时因隐式自动总结导致的非预期额度扣减。",
+      w:"<b>价值</b>：消除开发者的费用焦虑，确保 <code>/model</code> 切换操作纯粹无额外隐形成本。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"}
+   ]},
+
+  {era:"e6", ver:"v2.1.302", date:"2026-10-16", model:null, title:"端侧独立 Auto Mode 分离 & 空闲自动压缩（当前最新）", major:true,
+   desc:"新增 CLAUDE_CODE_AUTO_MODE_MODEL 环境变量支持端侧独立分类模型；/config 引入空闲上下文压缩开关；Read 工具 128MB 保护防止内存崩溃；多云诊断与异步配置竞态全量修复。",
+   tags:["v2.1.302","auto-mode-model","idle-compact","read-safety","multi-cloud-fix"],
+   features:[
+     {icon:"🎛", t:"CLAUDE_CODE_AUTO_MODE_MODEL 端侧模型分离", b:"新增环境变量，允许为客户端本地 Auto Mode 权限评估指定专属轻量模型，与服务端 Auto Mode 模型完全解耦独立。",
+      w:"<b>适用场景</b>：在私有环境或特定提供商端点上，可自由指定轻快小模型负责权限放行推断，进一步压降延迟与费用。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"},
+     {icon:"🧹", t:"/config 空闲上下文自动压缩 (Idle Compaction)", b:"在 <code>/config</code> 中增加 Idle Compaction 开关行，当终端会话进入空闲时在后台智能整理上下文并给出操作提示。",
+      w:"<b>体验提升</b>：长会话在休息后重回终端时，上下文窗口已处于最精简高效状态。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"},
+     {icon:"🚨", t:"Read 工具 128 MB 巨型文件与设备管道防护", b:"对于超过 128 MB 的巨型图片或被命名为图片扩展名的系统设备管道进行前置拦截，彻底消除进程 OOM 风险。",
+      w:"<b>工程稳健性</b>：防范在意外扫描全盘构建产物或特殊虚拟文件系统时引发的致命崩溃。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+     {icon:"🛠", t:"多云切换诊断与异步配置竞态修复", b:"修复会话中途切换至 Vertex/Bedrock 时的 Extra inputs 误报；修复网关前缀（anthropic/claude-opus-4-1）导致 /autocompact 和 /effort 记错模型；修复命令行子命令退出时设置未及落盘的问题；修复 Git reftable 格式下插件版本未知缺陷。",
+      w:"<b>企业多云就绪</b>：大幅提升跨云平台（AWS / GCP / Console）无缝切换与高并发脚本调用的稳定性。",
+      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
    ]}
 ];
 
@@ -670,7 +747,8 @@ const CAPS = [
     {w:"1M 上下文窗口", t:"<b>2026-02 beta → 03 GA</b> · v2.1.32，现已在 Opus/Sonnet 标配"},
     {w:"Auto Memory", t:"<b>2026-02</b> · v2.1.32。自动习得开发者编码规范与风格"},
     {w:"AGENTS.md 规范兼容", t:"<b>2026-09</b> · v2.1.277。跨 AI 编程框架共享唯一指导文件"},
-    {w:"/doctor prompt-audit", t:"<b>2026-09</b> · v2.1.283。智能体检，排查 CLAUDE.md 中过时写法"}
+    {w:"/doctor prompt-audit", t:"<b>2026-09</b> · v2.1.283。智能体检，排查 CLAUDE.md 中过时写法"},
+    {w:"空闲上下文压缩", t:"<b>2026-10</b> · v2.1.302。<code>/config</code> 可选空闲自动压缩上下文"}
   ]},
   {icon:"🤖", name:"Agent 编排与多智能体", sub:"ORCHESTRATION", color:"#b08fd9", lines:[
     {w:"Subagents 子智能体", t:"<b>2025-07</b> · 专职 agent 拆任务并行推进"},
@@ -680,7 +758,8 @@ const CAPS = [
     {w:"Agent Teams 协同", t:"<b>2026-02</b> · v2.1.32 预览。多实例协调与任务分发"},
     {w:"Dynamic Workflows", t:"<b>2026-05</b> · v2.1.154。代码驱动编排数十至上百 subagents"},
     {w:"默认后台静默执行", t:"<b>2026-07</b> · v2.1.198。消除繁琐等待，随时状态监管"},
-    {w:"Ultracode 独立开关", t:"<b>2026-09</b> · v2.1.284。<code>/effort</code> 自由启闭高阶推理编排"}
+    {w:"Ultracode 独立开关", t:"<b>2026-09</b> · v2.1.284。<code>/effort</code> 自由启闭高阶推理编排"},
+    {w:"智能体轨迹透视", t:"<b>2026-10</b> · v2.1.300。<code>$.ui.view({ agentId })</code> 即时呼出执行轨迹"}
   ]},
   {icon:"🛡", name:"权限控制与企业管控", sub:"PERMISSIONS & GOVERNANCE", color:"#d96e6e", lines:[
     {w:"/permissions 规则体系", t:"<b>2025-07</b> · v1.0.x。通配符匹配如 <code>Bash(npm *)</code>"},
@@ -690,7 +769,8 @@ const CAPS = [
     {w:"Auto Mode 智能风控", t:"<b>2026-07 起</b> · 独立轻量分类模型替人工逐个批准"},
     {w:"服务端零成本风控", t:"<b>2026-09</b> · v2.1.278。API / Enterprise 不额外消耗 token 计费"},
     {w:"企业级模型白/黑名单", t:"<b>2026-09</b> · v2.1.283。<code>availableModelsMatch</code> 与 <code>deniedModels</code>"},
-    {w:"权限堆积总数展示", t:"<b>2026-09</b> · v2.1.286。清晰统计待批准总数，杜绝漏点卡死"}
+    {w:"权限堆积总数展示", t:"<b>2026-09</b> · v2.1.286。清晰统计待批准总数，杜绝漏点卡死"},
+    {w:"端侧 Auto Mode 分离", t:"<b>2026-10</b> · v2.1.302。<code>CLAUDE_CODE_AUTO_MODE_MODEL</code> 独立指定分类器"}
   ]},
   {icon:"⚙️", name:"扩展生态与开放标准", sub:"EXTENSIBILITY & STANDARDS", color:"#7ab87a", lines:[
     {w:"MCP 开放协议", t:"<b>2025-04</b> · v0.2.x。打通外部系统、数据库与云盘"},
@@ -698,7 +778,8 @@ const CAPS = [
     {w:"Claude Agent SDK", t:"<b>2025-09</b> · v2.0.0。以 TypeScript / Python 编排自定义 Agent"},
     {w:"原生插件系统 Plugins", t:"<b>2025-12</b> · v2.0.52。能力打包与团队标准化分发"},
     {w:"Agent Skills 2.0", t:"<b>2026-03</b> · v2.1.78。目录化规范、动态注入与 agentskills.io 标准"},
-    {w:"claude plugin eval", t:"<b>2026-09</b> · v2.1.269。插件自动化评测套件，量化打分对比"}
+    {w:"claude plugin eval", t:"<b>2026-09</b> · v2.1.269。插件自动化评测套件，量化打分对比"},
+    {w:"Virtual Text 模组支持", t:"<b>2026-10</b> · v2.1.300。插件可在输入框内优雅渲染引导文本"}
   ]},
   {icon:"🖥", name:"运行界面与交互多端", sub:"SURFACES & MULTI-PLATFORM", color:"#d97757", lines:[
     {w:"终端 CLI 原生交互", t:"<b>2025-02</b> · 始于终端，原生二进制分发与极速响应"},
@@ -714,7 +795,8 @@ const CAPS = [
     {w:"Fast Mode 极速低成本", t:"<b>2026-05</b> · v2.1.154。高吞吐低单价，成本仅约原先 1/3"},
     {w:"/effort 推理滑杆", t:"<b>2026-04</b> · v2.1.111。low/medium/high/xhigh 精准匹配难度"},
     {w:"网关预算金额直显", t:"<b>2026-09</b> · v2.1.284。直观呈现「$271.40 / $500.00」当月预算进度"},
-    {w:"fallbackModel 自动容灾", t:"<b>2026-06</b> · v2.1.166。平滑降级，兼顾可用性与单价"}
+    {w:"fallbackModel 自动容灾", t:"<b>2026-06</b> · v2.1.166。平滑降级，兼顾可用性与单价"},
+    {w:"跨模型切换额度保护", t:"<b>2026-10</b> · v2.1.301。修复从大上下文模型切走时的非必要损耗"}
   ]}
 ];
 
@@ -740,7 +822,7 @@ const OFFICIAL_DOCS = [
     desc: "Claude Code 的整体定位、安装方式（curl 原生二进制）、命令行基础参数及环境配置指南。",
     url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview",
     cmd: "curl -fsSL https://claude.ai/install.sh | sh",
-    ver: "v0.2 → v2.1"
+    ver: "v0.2 → v2.1.302"
   },
   {
     cat: "交互与控制",
@@ -777,10 +859,10 @@ const OFFICIAL_DOCS = [
   {
     cat: "智能体扩展",
     title: "Subagents 子智能体与多代理协同",
-    desc: "专职子智能体定义、后台并行执行、Agent Teams 协同架构与任务状态 /tasks 监管规范。",
+    desc: "专职子智能体定义、后台并行执行、Agent Teams 协同架构、$.ui.view 轨迹查看与 /tasks 监管规范。",
     url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents",
-    cmd: "/tasks",
-    ver: "v2.0.0+"
+    cmd: "/tasks · $.ui.view({ agentId })",
+    ver: "v2.0.0 → v2.1.300+"
   },
   {
     cat: "生命周期编排",
@@ -809,10 +891,10 @@ const OFFICIAL_DOCS = [
   {
     cat: "风控与安全决策",
     title: "Permissions、Auto Mode 与安全管控",
-    desc: "细粒度权限白名单、服务端 Auto Mode 智能风控分类器、Safe Mode 与企业黑白名单管控设置。",
+    desc: "细粒度权限白名单、服务端 Auto Mode 智能风控分类器、CLAUDE_CODE_AUTO_MODE_MODEL 端侧分离与安全管控设置。",
     url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions",
-    cmd: "availableModelsMatch · deniedModels",
-    ver: "v1.0.0+"
+    cmd: "CLAUDE_CODE_AUTO_MODE_MODEL · deniedModels",
+    ver: "v1.0.0 → v2.1.302"
   },
   {
     cat: "动态编排与自动化",
@@ -828,7 +910,7 @@ const OFFICIAL_DOCS = [
     desc: "微软 VS Code 原生扩展应用市场主页：集成内联差异对比、侧边栏即时协同与长回复书签钉选功能。",
     url: "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
     cmd: "ext install anthropic.claude-code",
-    ver: "v1.0.0 → v2.1.286"
+    ver: "v1.0.0 → v2.1.286+"
   },
   {
     cat: "程序化构建 SDK",
@@ -841,10 +923,10 @@ const OFFICIAL_DOCS = [
   {
     cat: "配置与企业策略",
     title: "Configuration & Managed Settings 配置",
-    desc: "用户级与项目级 settings.json 参数详析、环境变量（如禁用联网抓取）与集中式策略分发说明。",
+    desc: "用户级与项目级 settings.json 参数详析、环境变量、空闲上下文压缩与集中式策略分发说明。",
     url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration",
     cmd: "/config · .claude/settings.json",
-    ver: "v1.0.0+"
+    ver: "v1.0.0 → v2.1.302"
   },
   {
     cat: "官方逐版发布记录",
@@ -852,7 +934,7 @@ const OFFICIAL_DOCS = [
     desc: "Anthropic 官方实时更新的逐版本发布日志与补丁说明，核查最新版本与功能变动的权威事实来源。",
     url: "https://code.claude.com/docs/en/changelog",
     cmd: "code.claude.com/docs/en/changelog",
-    ver: "全量追踪"
+    ver: "全量追踪至 v2.1.302"
   }
 ];
 
@@ -882,10 +964,10 @@ const QUIZ = [
    o:[{t:"动态上下文注入：!`command`",ok:true,e:"正确。在 Skill 里声明 !`git status`，Agent 收到请求前在本地优先执行并填入实时输出。"},
       {t:"/batch 批量脚本命令",ok:false,e:"/batch 是随技能规范配套的内置功能，不是底层语法特性。"},
       {t:"/simplify 简化审查工具",ok:false,e:"那是内置的代码简化技能，与动态上下文注入机制不同。"}]},
-  {q:"如果你的团队在第三方云平台（如 AWS Bedrock）上运行 Claude Code，以下哪个功能受限？",
-   o:[{t:"Subagents 子智能体",ok:false,e:"Subagents、Hooks、Skills、Plugins 均为本地 Agent 端能力，全平台通用。"},
-      {t:"Fast Mode 极速低成本模式",ok:true,e:"正确。Fast Mode 目前仅支持 Anthropic Console 原生接入与官方订阅用户。"},
-      {t:"MCP 协议外部连接",ok:false,e:"MCP 协议由本地终端调度，不受后端云厂商提供商制约。"}]},
+  {q:"在最新的 v2.1.302 中，新增的环境变量 CLAUDE_CODE_AUTO_MODE_MODEL 的核心用途是？",
+   o:[{t:"彻底关闭服务端的 Auto Mode 权限审查",ok:false,e:"关闭 Auto Mode 需在设置中将 defaultMode 设为 default 或 accept-edits。"},
+      {t:"允许为客户端本地 Auto Mode 决策单独指定分类器模型",ok:true,e:"正确。可指定轻量独立模型负责本地权限判定，与服务端 Auto Mode 模型完全解耦，压降成本。"},
+      {t:"指定运行终端的操作系统平台类型",ok:false,e:"操作系统由环境原生探测，无需通过该变量指定。"}]},
   {q:"v2.1.283 引入的 /doctor prompt-audit 命令的核心用途是？",
    o:[{t:"检查系统本地磁盘空间与内存占用",ok:false,e:"磁盘告警属于运行环境状态自检功能。"},
       {t:"扫描 CLAUDE.md 与 skills 中的过时提示技巧并协助瘦身",ok:true,e:"正确。定位为老版本模型编写的失效 workaround 与过期 API 引用，保持规则精炼。"},
@@ -893,7 +975,7 @@ const QUIZ = [
 ];
 
 /* =======================================================================
-   RENDER
+   RENDER LOGIC
    ======================================================================= */
 const $ = s => document.querySelector(s);
 let cur = 0;
@@ -1002,7 +1084,7 @@ function renderModels(){
       <td>${m.w}</td>
       <td class="mctx">${m.ctx}</td>
       <td class="mprice">${m.p}</td>
-      <td>${m.def?'<span class="mdef">曾为默认</span>':''}${m.note?'<div style="font-size:11.5px;color:var(--ink3);margin-top:4px">'+m.note+'</div>':''}</td>
+      <td>${m.def?'<span class="mdef">曾为默认</span>':''}${m.note?'<div style="font-size:11.5px;color:var(--tx3);margin-top:4px">'+m.note+'</div>':''}</td>
     </tr>`).join("");
 }
 
@@ -1074,10 +1156,13 @@ document.querySelectorAll('.tab').forEach(t=>{
   });
 });
 
-/* ---------- init ---------- */
+/* ---------- init: select latest version by default ---------- */
 renderEras();
 renderTl();
+// 默认选在最新版本 (VERSIONS.length-1)
+cur = VERSIONS.length - 1;
 renderDetail(false);
+renderTl();
 </script>
 </body>
 </html>
