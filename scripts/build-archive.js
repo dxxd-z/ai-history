@@ -63,7 +63,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;b
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-.wrap{max-width:980px;margin:0 auto;padding:28px 32px 88px;position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
 .masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
 .brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
 .brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
@@ -74,7 +74,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
 h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
 .sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
-.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.5rem,12vw,7.5rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin-bottom:-6px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
 h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
 h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
 .note{color:var(--tx2);font-size:.92rem;margin-top:10px}
@@ -86,16 +86,20 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .card p{margin-top:8px;color:var(--tx2)}
 .qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
 .tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
-.tl li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:0 0 22px 18px;position:relative}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
 .tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
 .tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
 .tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
 .dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
 .dossier h2{margin:0 0 4px;font-size:1.35rem}
 .dossier p{color:var(--tx2)}
 .dossier:hover h2{color:var(--acc)}
-.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;white-space:nowrap}
-.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
@@ -109,8 +113,9 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .closing p,.closing .note{color:#e4d8c4}
 .closing code{font-family:var(--display);font-size:.92rem}
 footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
-@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem}.tl li{grid-template-columns:1fr;gap:4px}}
-@media(max-width:640px){.wrap{padding:20px 18px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -140,6 +145,17 @@ function writePage(rel, html) {
   const dest = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
+}
+
+function personCard(person) {
+  return `<li class="person">
+  <div>
+    <h3>${esc(person.name)}${pending(person)}</h3>
+    <p class="role">${esc(person.role)}</p>
+    <p>${esc(person.note)}</p>
+    ${sourceLine(person.source)}
+  </div>
+</li>`;
 }
 
 function eventCard(item) {
@@ -182,7 +198,7 @@ ${since}
 
 function companyPage(company) {
   const decisions = company.decisions.map(eventCard).join('');
-  const people = (company.people || []).map(person => `<li><p class="meta">${esc(person.role)}${pending(person)}</p><div><h3>${esc(person.name)}</h3><p>${esc(person.note)}</p>${sourceLine(person.source)}</div></li>`).join('');
+  const people = (company.people || []).map(personCard).join('');
   const chips = company.focus.map(item => `<span>${esc(item)}</span>`).join('');
   return shell({
     title: `${company.name} · 公司档案`,
@@ -201,7 +217,7 @@ function companyPage(company) {
 
 function productPage(product) {
   const versions = product.versions.map(item => eventCard({ ...item, title: item.name })).join('');
-  const people = (product.people || []).map(person => `<li><p class="meta">${esc(person.role)}${pending(person)}</p><div><h3>${esc(person.name)}</h3><p>${esc(person.note)}</p>${sourceLine(person.source)}</div></li>`).join('');
+  const people = (product.people || []).map(personCard).join('');
   const detail = (product.detail || []).map(item => `<a class="dossier" href="../${esc(item.href)}"><h2>${esc(item.label)}</h2><p>${esc(item.note)}</p></a>`).join('');
   return shell({
     title: `${product.name} · 产品档案`,
