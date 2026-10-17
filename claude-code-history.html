@@ -38,8 +38,40 @@
   ::selection{background:var(--acc);color:#fff}
   a{color:var(--acc);text-decoration:none}
   a:hover{text-decoration:underline}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-  .wrap{max-width:1300px;margin:0 auto;padding:28px 40px 96px;position:relative}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  .wrap{max-width:1320px;margin:0 auto;padding:28px 40px 96px;position:relative}
+
+  /* ---- TYPOGRAPHY BEST PRACTICES (Modern Web Guidance) ---- */
+  h1, h2, h3, .sec-title, .dtitle, .arch-card h3, .failure-card h4, .caph h4, .doc-card-head h4, .quiz h3 {
+    text-wrap: balance;
+  }
+  .sub, .sec-desc, .dsum, .fitem p, .failure-card p, .arch-card p, .econ-box p, .capline .what {
+    text-wrap: pretty;
+  }
+  p, .fwhy, .expl {
+    max-width: 82ch;
+  }
+
+  /* ---- STANDARD SCROLLBAR (Modern Web Guidance) ---- */
+  .tl-list, .mwrap, .tabs {
+    --scrollbar-thumb: var(--line2);
+    --scrollbar-track: transparent;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+  @supports not (scrollbar-color: auto) {
+    .tl-list::-webkit-scrollbar, .mwrap::-webkit-scrollbar, .tabs::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .tl-list::-webkit-scrollbar-thumb, .mwrap::-webkit-scrollbar-thumb, .tabs::-webkit-scrollbar-thumb {
+      background: var(--line2);
+      border-radius: 4px;
+    }
+    .tl-list::-webkit-scrollbar-track, .mwrap::-webkit-scrollbar-track, .tabs::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
 
   /* ---- MASTHEAD & NAV ---- */
   .masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
@@ -58,26 +90,43 @@
   .crumbs .sep{color:var(--line2)}
 
   /* ---- HERO ---- */
-  .hero{padding:24px 0 16px}
+  .hero{padding:20px 0 14px}
   .eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:12px;display:flex;align-items:center;gap:8px}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(157,52,31,.2)}
   h1{font-family:var(--serif);font-size:clamp(2.1rem,4.2vw,3.2rem);font-weight:650;letter-spacing:-.03em;line-height:1.24;color:var(--tx)}
   h1 em{font-style:normal;color:var(--acc)}
   .sub{color:var(--tx2);font-size:1.02rem;max-width:920px;line-height:1.8;margin-top:14px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:26px 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:24px 0 10px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
   .stat .n{font-size:26px;font-weight:700;color:var(--acc);font-family:var(--display);line-height:1.15;letter-spacing:-.03em}
   .stat .l{font-size:12px;color:var(--tx3);margin-top:6px}
 
-  /* ---- TABS ---- */
-  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:26px 0 24px;flex-wrap:wrap}
-  .tab{padding:11px 18px;font-size:.92rem;color:var(--tx3);cursor:pointer;border:none;background:transparent;
-    font-family:var(--serif);border-bottom:3px solid transparent;margin-bottom:-2px;transition:.15s;white-space:nowrap}
-  .tab:hover{color:var(--tx)}
-  .tab.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:650}
+  /* ---- STICKY TABS HEADER ---- */
+  .tabs-sticky{
+    position:sticky;top:0;z-index:90;
+    background:rgba(239,230,212,.94);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:2px solid var(--line);
+    margin:22px 0 24px;padding:6px 0 0;
+    box-shadow:0 4px 16px -8px rgba(28,25,20,.1);
+  }
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;white-space:nowrap}
+  .tab{
+    padding:10px 16px;font-size:.88rem;color:var(--tx3);cursor:pointer;border:none;background:transparent;
+    font-family:var(--serif);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s ease;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border-radius:4px 4px 0 0;
+  }
+  .tab:hover{color:var(--tx);background:rgba(255,255,255,.3)}
+  .tab.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:650;background:rgba(255,255,255,.5)}
+  .tab-badge{
+    font-size:10.5px;font-family:var(--mono);padding:1px 6px;border-radius:10px;
+    background:var(--code-bg);border:1px solid var(--line);color:var(--tx2);
+  }
+  .tab.active .tab-badge{background:var(--acc-soft);color:var(--acc);border-color:rgba(157,52,31,.3)}
 
   /* ---- SECTION HEADERS ---- */
-  .sec-title{font-family:var(--serif);font-size:1.55rem;font-weight:650;color:var(--tx);margin:32px 0 10px}
+  .sec-title{font-family:var(--serif);font-size:1.55rem;font-weight:650;color:var(--tx);margin:28px 0 10px}
   .sec-desc{color:var(--tx2);font-size:.95rem;line-height:1.75;max-width:880px;margin-bottom:22px}
 
   /* ---- ERA CARDS ---- */
@@ -93,7 +142,7 @@
   .era .es{font-size:12px;color:var(--tx2);line-height:1.55}
 
   /* ---- FILTER BAR ---- */
-  .era-filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;
+  .era-filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;
     background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 16px;box-shadow:var(--shadow)}
   .filter-label{font-size:.8rem;font-family:var(--display);color:var(--tx3);letter-spacing:.08em;font-weight:600}
   .filter-pills{display:flex;gap:6px;flex-wrap:wrap}
@@ -103,21 +152,40 @@
   .filter-pill.active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 
   /* ---- MASTER-DETAIL SPLIT GRID ---- */
-  .journey-split{display:grid;grid-template-columns:390px 1fr;gap:26px;align-items:start}
+  .journey-split{display:grid;grid-template-columns:410px 1fr;gap:26px;align-items:start}
 
   /* ---- LEFT COLUMN: TIMELINE NAVIGATOR ---- */
   .journey-nav{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:var(--shadow)}
-  .nav-toolbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+
+  /* SEARCH & JUMP BAR */
+  .search-wrap{position:relative;margin-bottom:10px}
+  .search-input{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:5px;
+    padding:8px 32px 8px 12px;font-size:12.5px;font-family:var(--sans);color:var(--tx);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .search-input:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(157,52,31,.15);background:#fff}
+  .search-clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    background:none;border:none;font-size:13px;color:var(--tx3);cursor:pointer;padding:4px;line-height:1;
+  }
+  .search-clear:hover{color:var(--acc)}
+
+  .quick-jumps{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .jump-btn{
+    font-size:11px;padding:2px 7px;background:transparent;border:1px dashed var(--line);
+    border-radius:3px;color:var(--tx3);cursor:pointer;transition:all .15s;font-family:var(--sans);
+  }
+  .jump-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--bg)}
+
+  .nav-toolbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
   .nav-count{font-family:var(--display);font-weight:650;color:var(--acc);font-size:12.5px}
-  .nav-tip{font-size:11px;color:var(--tx3)}
+  .kbd-hint{font-size:11px;color:var(--tx3);display:inline-flex;align-items:center;gap:3px}
+  kbd{font-family:var(--mono);background:var(--code-bg);border:1px solid var(--line);border-radius:3px;padding:1px 4px;font-size:10px;box-shadow:0 1px 0 rgba(0,0,0,.1)}
 
-  .tl-list{display:flex;flex-direction:column;gap:9px;max-height:calc(100vh - 180px);overflow-y:auto;padding-right:4px}
-  .tl-list::-webkit-scrollbar{width:5px}
-  .tl-list::-webkit-scrollbar-track{background:transparent}
-  .tl-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-  .tl-list::-webkit-scrollbar-thumb:hover{background:var(--line2)}
+  .tl-list{display:flex;flex-direction:column;gap:9px;max-height:calc(100vh - 200px);overflow-y:auto;padding-right:4px}
 
-  /* ---- COMPACT VERSION CARD (NO TRUNCATION) ---- */
+  /* ---- COMPACT VERSION CARD ---- */
   .tl-card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;transition:.15s;position:relative}
   .tl-card:hover{background:var(--card2);border-color:var(--line2)}
   .tl-card.active{background:var(--card2);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);border-left:4px solid var(--acc)}
@@ -137,22 +205,25 @@
   .tag{font-size:10.5px;padding:1px 6px;border-radius:3px;background:var(--bg);border:1px solid var(--line);color:var(--tx3);font-family:var(--mono)}
 
   /* ---- RIGHT COLUMN: STICKY DETAIL VIEW ---- */
-  .journey-detail{position:sticky;top:20px}
+  .journey-detail{position:sticky;top:68px}
   .detail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
   .dhead{padding:24px 28px 18px;border-bottom:1px solid var(--line);
     background:linear-gradient(180deg,rgba(255,255,255,.4),transparent)}
-  .dhead-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .dhead-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px;flex-wrap:wrap}
   .dver{font-family:var(--mono);font-size:13.5px;color:var(--acc);font-weight:650;letter-spacing:.04em}
-  .dnav{display:flex;gap:6px}
+  .dnav{display:flex;gap:6px;align-items:center}
   .navb{height:30px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);
-    cursor:pointer;font-size:12px;font-family:var(--sans);font-weight:550;transition:.15s}
+    cursor:pointer;font-size:12px;font-family:var(--sans);font-weight:550;transition:.15s;display:inline-flex;align-items:center;gap:4px}
   .navb:hover:not(:disabled){border-color:var(--acc);color:var(--acc);background:var(--card)}
   .navb:disabled{opacity:.35;cursor:not-allowed}
+  .copy-btn{height:30px;padding:0 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);
+    cursor:pointer;font-size:12px;font-family:var(--sans);font-weight:550;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+  .copy-btn:hover{border-color:var(--acc);color:var(--acc)}
 
   .dtitle{font-size:22px;font-family:var(--serif);font-weight:650;margin:0 0 8px;letter-spacing:-.02em;color:var(--tx)}
   .dmeta{display:flex;gap:14px;flex-wrap:wrap;color:var(--tx3);font-size:12px;margin-bottom:10px}
   .dmeta b{color:var(--tx);font-weight:600}
-  .dsum{color:var(--tx2);font-size:14px;line-height:1.72;max-width:880px;margin:0}
+  .dsum{color:var(--tx2);font-size:14px;line-height:1.75;max-width:880px;margin:0}
 
   .dbody{padding:4px 28px 24px}
   .sec{padding:18px 0;border-bottom:1px dashed var(--line)}
@@ -164,7 +235,7 @@
     display:flex;align-items:center;justify-content:center;font-size:18px}
   .fitem-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
   .fitem h5{margin:0;font-size:15px;font-weight:650;font-family:var(--serif);color:var(--tx)}
-  .fitem p{margin:0 0 8px;color:var(--tx2);font-size:13px;line-height:1.65}
+  .fitem p{margin:0 0 8px;color:var(--tx2);font-size:13px;line-height:1.68}
   .fwhy{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:11px 14px;
     font-size:12.5px;line-height:1.7;color:var(--tx2)}
   .fwhy b{color:var(--acc);font-weight:600}
@@ -189,12 +260,13 @@
   /* ---- FAILURE BOUNDARY MATRIX ---- */
   .failure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin-bottom:34px}
   .failure-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;border-top:3px solid var(--bad);box-shadow:var(--shadow)}
+  .failure-tag{display:inline-block;font-size:10.5px;font-family:var(--mono);color:var(--bad);background:rgba(172,55,55,.1);border:1px solid rgba(172,55,55,.25);padding:1px 6px;border-radius:3px;margin-bottom:8px;font-weight:600}
   .failure-card h4{font-family:var(--serif);font-size:1.15rem;font-weight:650;color:var(--tx);margin-bottom:8px}
   .failure-card p{color:var(--tx2);font-size:13px;line-height:1.7;margin-bottom:10px}
   .failure-card .mitigation{background:rgba(50,101,72,.08);border:1px solid rgba(50,101,72,.25);border-radius:5px;padding:8px 12px;font-size:12.5px;color:var(--ok);line-height:1.6}
   .failure-card .mitigation b{color:var(--ok)}
 
-  /* ---- ECONOMICS BREAKDOWN ---- */
+  /* ---- ECONOMICS BREAKDOWN & INTERACTIVE SIMULATOR ---- */
   .econ-wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:34px;box-shadow:var(--shadow)}
   .econ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
   .econ-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px}
@@ -202,7 +274,33 @@
   .econ-box p{color:var(--tx2);font-size:13px;line-height:1.65}
   .econ-box .price-tag{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:650;margin:6px 0}
 
-  /* ---- CAPABILITY GRID ---- */
+  /* SIMULATOR WIDGET */
+  .sim-widget{background:var(--code-bg);border:1px solid var(--line2);border-radius:8px;padding:22px;margin:24px 0 10px}
+  .sim-head{margin-bottom:16px}
+  .sim-head h4{font-family:var(--serif);font-size:1.15rem;font-weight:650;color:var(--tx);margin-bottom:4px}
+  .sim-head p{font-size:13px;color:var(--tx2);line-height:1.6}
+  .sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:20px;background:var(--bg);padding:16px;border-radius:6px;border:1px solid var(--line)}
+  .sim-ctrl label{display:block;font-size:12px;font-family:var(--display);color:var(--tx3);letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+  .sim-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .sim-chip{font-size:12px;padding:5px 11px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--tx2);cursor:pointer;font-family:var(--mono);transition:.15s}
+  .sim-chip:hover{border-color:var(--acc);color:var(--acc)}
+  .sim-chip.active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+  .sim-slider-row{display:flex;align-items:center;gap:12px}
+  .sim-range{flex:1;accent-color:var(--acc);cursor:pointer}
+  .sim-val{font-family:var(--mono);font-weight:700;color:var(--acc);font-size:14px;min-width:44px}
+  .sim-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .sim-res-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;text-align:center}
+  .sim-res-model{font-family:var(--serif);font-weight:650;font-size:14px;color:var(--tx);margin-bottom:6px}
+  .sim-res-price{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--acc);line-height:1.1}
+  .sim-res-sub{font-size:11px;color:var(--tx3);margin-top:4px}
+  .sim-res-save{font-size:12px;color:var(--ok);background:rgba(50,101,72,.1);border:1px solid rgba(50,101,72,.25);padding:2px 6px;border-radius:3px;margin-top:8px;font-weight:600}
+
+  /* ---- CAPABILITY GRID & FILTER ---- */
+  .caps-filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;background:var(--card);padding:10px 16px;border-radius:6px;border:1px solid var(--line)}
+  .caps-pill{background:transparent;border:1px solid var(--line);color:var(--tx2);padding:4px 12px;border-radius:4px;font-size:12px;cursor:pointer;font-family:var(--sans);font-weight:550;transition:.15s}
+  .caps-pill:hover{border-color:var(--acc);color:var(--acc)}
+  .caps-pill.active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+
   .capgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-bottom:34px}
   .cap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:var(--shadow)}
   .caph{display:flex;align-items:center;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -235,13 +333,20 @@
   .doc-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .doc-card-head h4{margin:0;font-size:16px;color:var(--tx);font-weight:650;font-family:var(--serif)}
   .doc-card p{margin:0;color:var(--tx2);font-size:13px;line-height:1.68}
-  .doc-card .cmd{background:var(--code-bg);padding:7px 11px;border-radius:4px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--acc)}
+  .cmd-box{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--code-bg);padding:6px 10px;border-radius:4px;border:1px solid var(--line)}
+  .cmd-box code{font-family:var(--mono);font-size:12px;color:var(--acc);word-break:break-all}
+  .cmd-copy-btn{background:none;border:none;font-size:11px;color:var(--tx3);cursor:pointer;font-family:var(--sans);padding:2px 6px;border-radius:3px;border:1px solid transparent;transition:.15s;flex-shrink:0}
+  .cmd-copy-btn:hover{color:var(--acc);border-color:var(--line2);background:var(--bg)}
   .doc-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--tx3)}
 
   /* ---- QUIZ ---- */
   .quiz{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin-bottom:34px;box-shadow:var(--shadow)}
   .quiz h3{margin:0 0 6px;font-size:21px;font-family:var(--serif);font-weight:650}
-  .quiz .lead{color:var(--tx2);font-size:14px;margin:0 0 22px}
+  .quiz .lead{color:var(--tx2);font-size:14px;margin:0 0 18px}
+  
+  .quiz-progress-wrap{background:var(--bg);height:8px;border-radius:4px;overflow:hidden;margin-bottom:22px;border:1px solid var(--line)}
+  .quiz-progress-bar{height:100%;width:0%;background:var(--acc);transition:width .25s ease}
+
   .qc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:14px}
   .qn{font-size:11px;color:var(--acc);font-family:var(--display);letter-spacing:.12em;font-weight:600}
   .qt{font-size:15.5px;margin:6px 0 12px;line-height:1.55;font-weight:650;font-family:var(--serif);color:var(--tx)}
@@ -260,10 +365,12 @@
     border-radius:5px;font-size:13px;line-height:1.7;color:var(--tx2)}
   .expl.show{display:block}
   .expl b{color:var(--acc);font-weight:600}
+  
   .sbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);
     border-radius:6px;padding:14px 20px;margin-top:18px}
+  .sc-group{display:flex;align-items:baseline;gap:8px}
   .sc{font-size:27px;font-weight:700;color:var(--acc);font-family:var(--display)}
-  .sc small{font-size:14px;color:var(--tx3);font-weight:400;margin-left:6px;font-family:var(--sans)}
+  .sc-rate{font-size:13px;color:var(--ok);font-family:var(--mono);font-weight:600}
   .rst{background:transparent;border:1px solid var(--line);color:var(--tx2);padding:8px 14px;border-radius:4px;
     cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
   .rst:hover{border-color:var(--acc);color:var(--acc)}
@@ -273,12 +380,18 @@
   .foot a{color:var(--tx2);text-decoration:none;border-bottom:1px dashed var(--line2)}
   .foot a:hover{color:var(--acc)}
 
+  /* MOBILE VIEW TOGGLE */
+  .mobile-view-toggle{display:none;margin-bottom:12px;gap:8px}
+  .mobile-view-btn{flex:1;padding:8px;font-size:13px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--tx2);cursor:pointer;font-family:var(--sans)}
+  .mobile-view-btn.active{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+
   @media (max-width:960px){
     .wrap{padding:20px 18px 60px}
-    h1{font-size:28px}
+    h1{font-size:26px}
     .journey-split{grid-template-columns:1fr}
-    .journey-detail{position:static;margin-bottom:24px}
-    .tl-list{max-height:480px}
+    .journey-detail{position:static;margin-top:16px}
+    .tl-list{max-height:420px}
+    .mobile-view-toggle{display:flex}
   }
 </style>
 </head>
@@ -316,18 +429,21 @@
       <div class="stat"><div class="n">4 维</div><div class="l">实证边界与失效包线</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">系统调用直链权威规范</div></div>
     </div>
-
-    <div class="tabs">
-      <button class="tab active" data-m="journey">🗺 演进旅程 (Master-Detail)</button>
-      <button class="tab" data-m="arch">🏛 架构解构 (The Agent OS)</button>
-      <button class="tab" data-m="bound">⚡ 失效包线与物理极限</button>
-      <button class="tab" data-m="econ">💰 算力经济学与提供商博弈</button>
-      <button class="tab" data-m="caps">🧩 能力地图</button>
-      <button class="tab" data-m="models">🤖 模型谱系</button>
-      <button class="tab" data-m="docs">📖 官方手册与协议规范</button>
-      <button class="tab" data-m="quiz">🧠 架构深度测验</button>
-    </div>
   </section>
+
+  <!-- STICKY TABS BAR -->
+  <nav class="tabs-sticky" aria-label="核心专栏导航">
+    <div class="tabs">
+      <button class="tab active" data-m="journey"><span>🗺 演进旅程</span><span class="tab-badge" id="badge-journey">27</span></button>
+      <button class="tab" data-m="arch"><span>🏛 架构解构</span><span class="tab-badge">4代</span></button>
+      <button class="tab" data-m="bound"><span>⚡ 失效包线</span><span class="tab-badge">4项</span></button>
+      <button class="tab" data-m="econ"><span>💰 算力经济</span><span class="tab-badge">推演器</span></button>
+      <button class="tab" data-m="caps"><span>🧩 能力地图</span><span class="tab-badge" id="badge-caps">8类</span></button>
+      <button class="tab" data-m="models"><span>🤖 模型谱系</span><span class="tab-badge">11款</span></button>
+      <button class="tab" data-m="docs"><span>📖 官方规约</span><span class="tab-badge">16部</span></button>
+      <button class="tab" data-m="quiz"><span>🧠 架构测验</span><span class="tab-badge">8题</span></button>
+    </div>
+  </nav>
 
   <!-- TAB 1: JOURNEY (Master-Detail) -->
   <section id="v-journey">
@@ -338,16 +454,33 @@
       <div class="filter-pills" id="filter-pills"></div>
     </div>
 
+    <div class="mobile-view-toggle">
+      <button class="mobile-view-btn active" id="mob-btn-list">📋 版本列表清单</button>
+      <button class="mobile-view-btn" id="mob-btn-detail">📖 当前版本详情</button>
+    </div>
+
     <div class="journey-split">
-      <aside class="journey-nav">
+      <aside class="journey-nav" id="pane-list">
+        <div class="search-wrap">
+          <input type="text" id="ver-search" class="search-input" placeholder="🔍 搜索版本、代号、特性 (如: v2.1, Auto Mode, 128MB)..." />
+          <button id="search-clear" class="search-clear" style="display:none" title="清空搜索">✕</button>
+        </div>
+
+        <div class="quick-jumps">
+          <button class="jump-btn" data-target="latest">⚡ 最新 v2.1.302</button>
+          <button class="jump-btn" data-target="v2.0">📦 2.0 自主化</button>
+          <button class="jump-btn" data-target="v1.0">🎉 1.0 GA</button>
+          <button class="jump-btn" data-target="v0.2">🚪 最初起点</button>
+        </div>
+
         <div class="nav-toolbar">
           <span class="nav-count" id="nav-count">显示 27 个版本</span>
-          <span class="nav-tip">点击卡片 原地查看详情</span>
+          <span class="kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> 切换 · <kbd>/</kbd> 搜索</span>
         </div>
         <div class="tl-list" id="tl"></div>
       </aside>
 
-      <main class="journey-detail">
+      <main class="journey-detail" id="pane-detail">
         <div class="detail" id="detail"></div>
       </main>
     </div>
@@ -400,24 +533,28 @@
 
     <div class="failure-grid">
       <div class="failure-card">
+        <span class="failure-tag">BLIND SPOT · 认知盲区</span>
         <h4>1. 跨微服务隐式依赖与反射调用盲区</h4>
         <p>当项目大量依赖动态反射、元编程、跨 RPC 隐式服务通信或跨 Git 仓库契约时，AST 静态分析工具与 Grep 检索无法构建正确的调用图谱。Agent 会在第 3 轮工具调用后误判模块无关性，产生破坏性错误推断。</p>
         <div class="mitigation"><b>工程缓解对策</b>：必须在 CLAUDE.md 中显式声明模块依赖字典，禁止 Agent 自行推测跨服务签名。</div>
       </div>
 
       <div class="failure-card">
+        <span class="failure-tag">DEGRADATION · 语义退化</span>
         <h4>2. Prompt Cache 缓存击穿与注意力衰退 (Context Rotting)</h4>
         <p>虽然支持 1M 百万 Token，但在持续多轮的大型重构中，大量编译输出、测试 Trace 会迅速把有效指令推挤至注意力死角。一旦会话中途新增 MCP 工具或动态环境变量，前缀 Prompt Cache 将彻底失效，导致延迟骤增 5 倍且成本暴增。</p>
         <div class="mitigation"><b>系统级防御</b>：v2.1.302 引入的 Idle Compaction 与 <code>context: fork</code> 正是用于强制在后台裁剪僵尸上下文。</div>
       </div>
 
       <div class="failure-card">
+        <span class="failure-tag">RACE CONDITION · 竞态死锁</span>
         <h4>3. 非幂等命令并发竞争与锁死</h4>
         <p>当 Dynamic Workflows 编排数十个 Subagent 并行执行时，若子智能体共享未加文件锁的配置文件（如 <code>package.json</code> 或共享 DB 迁移），将产生经典的分布式写入竞态条件。曾多次导致会话异常挂起或留下 <code>.tmp</code> 垃圾锁。</p>
         <div class="mitigation"><b>v2.1.302 修复实证</b>：官方在 v2.1.302 紧急修补了配置异步持久化落盘机制，防止子进程提前退出导致状态丢失。</div>
       </div>
 
       <div class="failure-card">
+        <span class="failure-tag">CRITICAL · 物理内存保护</span>
         <h4>4. 内存 OOM 物理上限（巨型资产与虚拟管道）</h4>
         <p>在扫描构建产物、巨型测试数据集或 Linux 虚拟设备节点（如命名管道 FIFO）时，旧版 Read 工具无节制加载会导致 Node.js 堆内存瞬间击穿崩溃（Process Exit 137）。</p>
         <div class="mitigation"><b>硬性物理阈值</b>：v2.1.302 首次正式硬编码了 <b>128 MB 强制拒绝阈值</b>，彻底隔离了这类内存致命崩溃。</div>
@@ -435,6 +572,33 @@
       <p style="color:var(--tx2);font-size:13.5px;line-height:1.7">
         在长链路研发中，常规调用的成本极高，但 Anthropic 引入了基于 Prompt Cache 的长寿命缓存定价机制。对于百万上下文代码库，缓存命中读取费用低至 $0.20/Mtok，相当于原价的 1/20 到 1/100：
       </p>
+
+      <!-- INTERACTIVE SIMULATOR WIDGET -->
+      <div class="sim-widget">
+        <div class="sim-head">
+          <h4>🧮 动态研发成本与 Prompt Cache 经济学推演器</h4>
+          <p>选择工程代码上下文规模与缓存命中率，实时测算生产环境单次推理与 20 轮连续研发会话的成本与降本倍率：</p>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-ctrl">
+            <label>1. 项目工程代码上下文规模 (Tokens)：</label>
+            <div class="sim-chips" id="sim-chips">
+              <button class="sim-chip" data-tok="50000">50K (轻量应用)</button>
+              <button class="sim-chip active" data-tok="200000">200K (标准工程)</button>
+              <button class="sim-chip" data-tok="500000">500K (大型 Monorepo)</button>
+              <button class="sim-chip" data-tok="1000000">1M (百万极限窗口)</button>
+            </div>
+          </div>
+          <div class="sim-ctrl">
+            <label>2. Prompt Cache 缓存命中率：</label>
+            <div class="sim-slider-row">
+              <input type="range" id="sim-slider" min="0" max="95" step="5" value="80" class="sim-range" />
+              <span class="sim-val" id="sim-val">80%</span>
+            </div>
+          </div>
+        </div>
+        <div class="sim-results" id="sim-results"></div>
+      </div>
 
       <div class="econ-grid">
         <div class="econ-box">
@@ -468,6 +632,10 @@
 
   <!-- TAB 5: CAPABILITIES MAP -->
   <section id="v-caps" style="display:none">
+    <div class="caps-filter-bar">
+      <span class="filter-label">维度快速筛选：</span>
+      <div id="caps-pills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
     <div class="capgrid" id="capgrid"></div>
   </section>
 
@@ -503,9 +671,17 @@
   <section class="quiz" id="v-quiz" style="display:none">
     <h3>🧠 架构深度测验 · 测视你对 Agent OS 的理解层次</h3>
     <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
+    
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-bar" id="quiz-progress"></div>
+    </div>
+
     <div id="qlist"></div>
     <div class="sbar">
-      <div><span class="sc" id="sc">0</span><small>/ 8 已答</small></div>
+      <div class="sc-group">
+        <span class="sc" id="sc">0</span><small style="color:var(--tx3)">/ 8 已答</small>
+        <span class="sc-rate" id="sc-rate"></span>
+      </div>
       <button class="rst" id="rst">重新作答</button>
     </div>
   </section>
@@ -1153,15 +1329,20 @@ const QUIZ = [
       {t:"扫描项目 npm 依赖库中的安全漏洞",ok:false,e:"那是代码安全审计范畴，并非 prompt-audit 的用途。"}]}
 ];
 
+
+
 /* =======================================================================
-   RENDER LOGIC (Master-Detail, Era Filter & Non-jumping Interaction)
+   RENDER LOGIC (Master-Detail, Real-time Search, Simulator & Interaction)
    ======================================================================= */
 const $ = s => document.querySelector(s);
 let cur = VERSIONS.length - 1; // 默认最新版
 let filterEra = 'all';        // 当前筛选的阶段 ('all' 或 'e1'~'e6')
+let searchKeyword = '';       // 搜索关键词
+let activeCapFilter = 'all';  // 能力地图分类筛选
 
 function eraOf(id){ return ERAS.find(e=>e.id===id) || ERAS[0] }
 
+/* ---------- ERAS & FILTER PILLS ---------- */
 function renderEras(){
   $("#eras").innerHTML = ERAS.map(e=>{
     const count = VERSIONS.filter(v=>v.era===e.id).length;
@@ -1207,26 +1388,54 @@ function onFilterChange(){
   renderFilterPills();
   const filtered = getFilteredVersions();
   if (!filtered.some(item => item.i === cur)) {
-    if (filtered.length > 0) {
-      cur = filtered[0].i;
-    }
+    if (filtered.length > 0) cur = filtered[0].i;
   }
   renderTl();
   renderDetail(false);
 }
 
 function getFilteredVersions(){
+  const kw = searchKeyword.trim().toLowerCase();
   return VERSIONS.map((v, i) => ({ v, i }))
-    .filter(item => filterEra === 'all' || item.v.era === filterEra)
+    .filter(item => {
+      if (filterEra !== 'all' && item.v.era !== filterEra) return false;
+      if (!kw) return true;
+      const v = item.v;
+      const haystack = (v.ver + ' ' + v.title + ' ' + v.desc + ' ' + (v.model||'') + ' ' + v.tags.join(' ') + ' ' + 
+        v.features.map(f=>f.t + ' ' + f.b + ' ' + f.w).join(' ')).toLowerCase();
+      return haystack.includes(kw);
+    })
     .reverse(); // 从最新版本往下排
 }
 
+/* ---------- TIMELINE LIST ---------- */
 function renderTl(){
   const filtered = getFilteredVersions();
   const eraObj = filterEra === 'all' ? null : eraOf(filterEra);
-  $("#nav-count").textContent = filterEra === 'all' 
-    ? `显示全部 ${filtered.length} 个版本`
-    : `显示 ${filtered.length} 个版本（${eraObj.name}）`;
+  
+  if (searchKeyword.trim()) {
+    $("#nav-count").textContent = `找到 ${filtered.length} 个匹配版本`;
+  } else if (filterEra === 'all') {
+    $("#nav-count").textContent = `显示全部 ${filtered.length} 个版本`;
+  } else {
+    $("#nav-count").textContent = `显示 ${filtered.length} 个版本（${eraObj.name}）`;
+  }
+
+  if (filtered.length === 0) {
+    $("#tl").innerHTML = `
+      <div style="padding:32px 16px;text-align:center;color:var(--tx3);font-size:13px">
+        没有找到匹配 "<b>${searchKeyword}</b>" 的版本记录<br/>
+        <button id="rst-search" style="margin-top:10px;padding:4px 10px;font-size:12px;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;cursor:pointer">清空搜索条件</button>
+      </div>`;
+    const rst = $("#rst-search");
+    if (rst) rst.onclick = () => {
+      searchKeyword = '';
+      $("#ver-search").value = '';
+      $("#search-clear").style.display = 'none';
+      onFilterChange();
+    };
+    return;
+  }
 
   $("#tl").innerHTML = filtered.map(item => {
     const v = item.v;
@@ -1250,7 +1459,10 @@ function renderTl(){
     card.addEventListener('click', () => {
       cur = +card.dataset.i;
       updateTlActive(false);
-      renderDetail(false); // 原地更新，绝对不产生视口跳滚！
+      renderDetail(false);
+      if (window.innerWidth < 960) {
+        showMobileDetail();
+      }
     });
   });
 }
@@ -1265,21 +1477,26 @@ function updateTlActive(scrollIntoList){
   });
 }
 
+/* ---------- DETAIL VIEW ---------- */
 function renderDetail(doScroll){
   const v = VERSIONS[cur], e = eraOf(v.era);
+  const prevV = cur > 0 ? VERSIONS[cur - 1] : null;
+  const nextV = cur < VERSIONS.length - 1 ? VERSIONS[cur + 1] : null;
+
   $("#detail").innerHTML = `
     <div class="dhead">
       <div class="dhead-top">
         <div class="dver">${v.ver} · ${v.date}</div>
         <div class="dnav">
-          <button class="navb" id="p" ${cur===0?'disabled':''}>← 较早版本</button>
-          <button class="navb" id="n" ${cur===VERSIONS.length-1?'disabled':''}>更晚版本 →</button>
+          <button class="copy-btn" id="copy-summary-btn" title="复制本版本更新要点">📋 复制要点</button>
+          <button class="navb" id="p" ${!prevV ? 'disabled' : ''} title="快捷键: [ 或 ↑">← ${prevV ? prevV.ver : '最早版本'}</button>
+          <button class="navb" id="n" ${!nextV ? 'disabled' : ''} title="快捷键: ] 或 ↓">${nextV ? nextV.ver : '最新版本'} →</button>
         </div>
       </div>
       <h2 class="dtitle">${v.title}</h2>
       <div class="dmeta">
         <span><b>所属阶段</b> ${e.name}</span>
-        ${v.model?`<span><b>默认/核心模型</b> ${v.model}</span>`:''}
+        ${v.model ? `<span><b>默认/核心模型</b> ${v.model}</span>` : ''}
       </div>
       <p class="dsum">${v.desc}</p>
     </div>
@@ -1292,7 +1509,7 @@ function renderDetail(doScroll){
             <div>
               <div class="fitem-header">
                 <h5>${f.t}</h5>
-                ${f.doc?`<a class="doc-link" href="${f.doc}" target="_blank" rel="noopener">📖 官方手册 ↗</a>`:''}
+                ${f.doc ? `<a class="doc-link" href="${f.doc}" target="_blank" rel="noopener">📖 官方手册 ↗</a>` : ''}
               </div>
               <p>${f.b}</p>
               <div class="fwhy">${f.w}</div>
@@ -1301,37 +1518,235 @@ function renderDetail(doScroll){
       </div>
     </div>`;
 
-  $("#p").onclick = () => {
-    if(cur > 0){
-      cur--;
-      ensureVersionVisibleInNav();
-    }
-  };
-  $("#n").onclick = () => {
-    if(cur < VERSIONS.length - 1){
-      cur++;
-      ensureVersionVisibleInNav();
-    }
-  };
+  const btnP = $("#p"), btnN = $("#n");
+  if (btnP) btnP.onclick = () => { if(cur > 0){ cur--; ensureVersionVisibleInNav(); } };
+  if (btnN) btnN.onclick = () => { if(cur < VERSIONS.length - 1){ cur++; ensureVersionVisibleInNav(); } };
 
-  if(doScroll && window.innerWidth < 960) {
+  const copyBtn = $("#copy-summary-btn");
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      const summaryText = `Claude Code ${v.ver} (${v.date}) · ${v.title}\n\n${v.desc}\n\n【核心特性】\n` +
+        v.features.map(f => `• ${f.t}: ${f.b}`).join('\n');
+      navigator.clipboard.writeText(summaryText).then(() => {
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = '✓ 已复制!';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      });
+    };
+  }
+
+  if (doScroll && window.innerWidth < 960) {
     $("#detail").scrollIntoView({ behavior:"smooth", block:"start" });
   }
 }
 
 function ensureVersionVisibleInNav(){
-  if(filterEra !== 'all' && VERSIONS[cur].era !== filterEra){
+  if (filterEra !== 'all' && VERSIONS[cur].era !== filterEra){
     filterEra = 'all';
     renderEras();
     renderFilterPills();
-    renderTl();
   }
+  if (searchKeyword.trim()) {
+    searchKeyword = '';
+    $("#ver-search").value = '';
+    $("#search-clear").style.display = 'none';
+  }
+  renderTl();
   updateTlActive(true);
   renderDetail(false);
 }
 
+/* ---------- SEARCH & KEYBOARD LISTENERS ---------- */
+const searchInput = $("#ver-search");
+const searchClear = $("#search-clear");
+
+if (searchInput) {
+  searchInput.addEventListener('input', e => {
+    searchKeyword = e.target.value;
+    searchClear.style.display = searchKeyword ? 'block' : 'none';
+    const filtered = getFilteredVersions();
+    if (filtered.length > 0 && !filtered.some(item => item.i === cur)) {
+      cur = filtered[0].i;
+    }
+    renderTl();
+    renderDetail(false);
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchKeyword = '';
+    searchInput.value = '';
+    searchClear.style.display = 'none';
+    onFilterChange();
+    searchInput.focus();
+  });
+}
+
+document.querySelectorAll('.jump-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.target;
+    if (t === 'latest') cur = VERSIONS.length - 1;
+    else if (t === 'v2.0') cur = VERSIONS.findIndex(v => v.ver === 'v2.0.0');
+    else if (t === 'v1.0') cur = VERSIONS.findIndex(v => v.ver === 'v1.0.0');
+    else if (t === 'v0.2') cur = 0;
+    ensureVersionVisibleInNav();
+  });
+});
+
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+    if (e.key === 'Escape') {
+      e.target.blur();
+    }
+    return;
+  }
+  if (e.key === '/') {
+    e.preventDefault();
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.select();
+    }
+    return;
+  }
+  if (e.key === 'ArrowDown' || e.key === 'j' || e.key === ']') {
+    e.preventDefault();
+    if (cur < VERSIONS.length - 1) {
+      cur++;
+      ensureVersionVisibleInNav();
+    }
+  } else if (e.key === 'ArrowUp' || e.key === 'k' || e.key === '[') {
+    e.preventDefault();
+    if (cur > 0) {
+      cur--;
+      ensureVersionVisibleInNav();
+    }
+  }
+});
+
+/* ---------- MOBILE VIEW TOGGLE ---------- */
+const mobBtnList = $("#mob-btn-list");
+const mobBtnDetail = $("#mob-btn-detail");
+const paneList = $("#pane-list");
+const paneDetail = $("#pane-detail");
+
+function showMobileList(){
+  if (window.innerWidth >= 960) return;
+  paneList.style.display = 'block';
+  paneDetail.style.display = 'none';
+  mobBtnList.classList.add('active');
+  mobBtnDetail.classList.remove('active');
+}
+
+function showMobileDetail(){
+  if (window.innerWidth >= 960) return;
+  paneList.style.display = 'none';
+  paneDetail.style.display = 'block';
+  mobBtnDetail.classList.add('active');
+  mobBtnList.classList.remove('active');
+  paneDetail.scrollIntoView({ behavior:"smooth" });
+}
+
+if (mobBtnList && mobBtnDetail) {
+  mobBtnList.onclick = showMobileList;
+  mobBtnDetail.onclick = showMobileDetail;
+}
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 960) {
+    paneList.style.display = '';
+    paneDetail.style.display = '';
+  }
+});
+
+/* ---------- TAB 4: INTERACTIVE TOKEN CALCULATOR ---------- */
+let simTokens = 200000;
+let simHitRate = 0.80;
+
+function calculateSim(){
+  const T = simTokens;
+  const H = simHitRate;
+  const outTokens = 2000;
+  
+  // Models pricing: [name, inPrice, cacheRead, outPrice]
+  const models = [
+    { n: "Claude Sonnet 5.5", inP: 2.00, cP: 0.20, outP: 10.00 },
+    { n: "Claude Opus 5.5",   inP: 4.00, cP: 0.20, outP: 20.00 },
+    { n: "Claude Haiku 4.5",  inP: 0.80, cP: 0.08, outP: 4.00 }
+  ];
+
+  $("#sim-results").innerHTML = models.map(m => {
+    // Single turn cost with cache
+    const singleIn = (T * (1 - H) * m.inP + T * H * m.cP) / 1000000;
+    const singleOut = (outTokens * m.outP) / 1000000;
+    const singleTotal = singleIn + singleOut;
+
+    // 20 turns cost (1 cold start + 19 cached turns)
+    const coldIn = (T * m.inP) / 1000000;
+    const sessionIn = coldIn + 19 * singleIn;
+    const sessionOut = 20 * singleOut;
+    const sessionTotal = sessionIn + sessionOut;
+
+    // Without cache 20 turns
+    const noCacheTotal = 20 * (coldIn + singleOut);
+    const saved = noCacheTotal - sessionTotal;
+    const savedPct = Math.round((saved / noCacheTotal) * 100);
+
+    return `
+      <div class="sim-res-card">
+        <div class="sim-res-model">${m.n}</div>
+        <div class="sim-res-price">$${sessionTotal.toFixed(2)}</div>
+        <div class="sim-res-sub">20 轮连续会话成本 (单次 $${singleTotal.toFixed(3)})</div>
+        <div class="sim-res-save">Prompt Cache 节省 ${savedPct}% (省 $${saved.toFixed(2)})</div>
+      </div>`;
+  }).join('');
+}
+
+document.querySelectorAll('#sim-chips .sim-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#sim-chips .sim-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    simTokens = +chip.dataset.tok;
+    calculateSim();
+  });
+});
+
+const simSlider = $("#sim-slider");
+if (simSlider) {
+  simSlider.addEventListener('input', e => {
+    simHitRate = +e.target.value / 100;
+    $("#sim-val").textContent = e.target.value + '%';
+    calculateSim();
+  });
+}
+
+/* ---------- TAB 5: CAPABILITIES MATRIX WITH FILTER ---------- */
 function renderCaps(){
-  $("#capgrid").innerHTML = CAPS.map(c=>`
+  const pills = [
+    { id: "all", name: "全部能力 (8)" },
+    { id: "MEMORY", name: "上下文与记忆" },
+    { id: "ORCHESTRATION", name: "Agent 编排与多智能体" },
+    { id: "PERMISSIONS", name: "权限与企业管控" },
+    { id: "EXTENSIBILITY", name: "扩展生态与 MCP" },
+    { id: "SURFACES", name: "运行界面与多端" },
+    { id: "COST", name: "成本控制与限额" }
+  ];
+
+  $("#caps-pills").innerHTML = pills.map(p => `
+    <button class="caps-pill ${activeCapFilter===p.id?'active':''}" data-cap="${p.id}">${p.name}</button>
+  `).join('');
+
+  document.querySelectorAll('.caps-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCapFilter = btn.dataset.cap;
+      renderCaps();
+    });
+  });
+
+  const filtered = CAPS.filter(c => {
+    if (activeCapFilter === 'all') return true;
+    return c.sub.includes(activeCapFilter);
+  });
+
+  $("#capgrid").innerHTML = filtered.map(c=>`
     <div class="cap">
       <div class="caph">
         <div class="ci">${c.icon}</div>
@@ -1345,6 +1760,7 @@ function renderCaps(){
     </div>`).join('');
 }
 
+/* ---------- TAB 6: MODELS SPECTRUM ---------- */
 function renderModels(){
   $("#mtbody").innerHTML = MODELS.map(m=>`
     <tr>
@@ -1356,6 +1772,7 @@ function renderModels(){
     </tr>`).join("");
 }
 
+/* ---------- TAB 7: OFFICIAL DOCS WITH COPY ---------- */
 function renderDocs(){
   $("#docgrid").innerHTML = OFFICIAL_DOCS.map(d=>`
     <div class="doc-card">
@@ -1364,14 +1781,29 @@ function renderDocs(){
         <span class="tag">${d.cat}</span>
       </div>
       <p>${d.desc}</p>
-      <div class="cmd"><code>${d.cmd}</code></div>
+      <div class="cmd-box">
+        <code>${d.cmd}</code>
+        <button class="cmd-copy-btn" data-cmd="${d.cmd.replace(/"/g, '&quot;')}">复制</button>
+      </div>
       <div class="doc-card-foot">
         <span>版本：${d.ver}</span>
         <a class="doc-link" href="${d.url}" target="_blank" rel="noopener">查阅官方文档 ↗</a>
       </div>
     </div>`).join('');
+
+  document.querySelectorAll('.cmd-copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cmd = btn.dataset.cmd;
+      navigator.clipboard.writeText(cmd).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '已复制!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
 }
 
+/* ---------- TAB 8: QUIZ WITH PROGRESS BAR ---------- */
 function renderQuiz(){
   $("#qlist").innerHTML = QUIZ.map((q,i)=>`
     <div class="qc" data-q="${i}">
@@ -1385,28 +1817,43 @@ function renderQuiz(){
       </div>
       <div class="expl"><b>权威解析：</b>${q.o.find(x=>x.ok).e}</div>
     </div>`).join("");
+  
   $("#sc").textContent = "0";
-  let n = 0;
+  $("#sc-rate").textContent = "";
+  $("#quiz-progress").style.width = "0%";
+  
+  let answered = 0;
+  let correct = 0;
+
   document.querySelectorAll('#qlist .opt').forEach(el=>{
     el.addEventListener('click', ()=>{
       if(el.classList.contains('done')) return;
       const qi=+el.dataset.q, ji=+el.dataset.j;
       const card = document.querySelector(`.qc[data-q="${qi}"]`);
       card.querySelectorAll('.opt').forEach(x=>x.classList.add('done'));
-      if(QUIZ[qi].o[ji].ok) el.classList.add('right');
-      else {
+      
+      const isCorrect = QUIZ[qi].o[ji].ok;
+      if(isCorrect) {
+        el.classList.add('right');
+        correct++;
+      } else {
         el.classList.add('wrong');
         card.querySelector(`.opt[data-j="${QUIZ[qi].o.findIndex(x=>x.ok)}"]`).classList.add('right');
       }
       card.querySelector('.expl').classList.add('show');
-      n++; $("#sc").textContent = n;
+      
+      answered++;
+      $("#sc").textContent = answered;
+      const pct = Math.round((answered / QUIZ.length) * 100);
+      $("#quiz-progress").style.width = pct + "%";
+      $("#sc-rate").textContent = `（正确率 ${Math.round((correct / answered) * 100)}%）`;
     });
   });
 }
 
 $("#rst").onclick = () => { renderQuiz(); };
 
-/* ---------- tabs ---------- */
+/* ---------- TABS SWITCHING ---------- */
 document.querySelectorAll('.tab').forEach(t=>{
   t.addEventListener('click', ()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
@@ -1416,19 +1863,26 @@ document.querySelectorAll('.tab').forEach(t=>{
       const el = $("#v-"+k);
       if(el) el.style.display = (k===m) ? "" : "none";
     });
+    if(m==="econ") calculateSim();
     if(m==="caps") renderCaps();
     if(m==="models") renderModels();
     if(m==="docs") renderDocs();
     if(m==="quiz") renderQuiz();
-    window.scrollTo({top:document.querySelector(".tabs").offsetTop-20, behavior:"smooth"});
+    
+    // Smooth scroll back to sticky tabs bar
+    const tabsBar = document.querySelector(".tabs-sticky");
+    if (tabsBar) {
+      window.scrollTo({ top: tabsBar.offsetTop - 10, behavior: "smooth" });
+    }
   });
 });
 
-/* ---------- init: select latest version by default ---------- */
+/* ---------- INITIALIZATION ---------- */
 renderEras();
 renderFilterPills();
 renderTl();
 renderDetail(false);
+calculateSim();
 </script>
 </body>
 </html>
