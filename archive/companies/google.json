@@ -2,7 +2,7 @@
   "id": "google",
   "name": "Google / Google DeepMind",
   "logo": "assets/logos/google.svg",
-  "logoSource": "simple-icons (CC0) 官方字形",
+  "logoSource": "来源：aihot.news /model-providers/google.svg，品牌 logo 版权归各公司所有",
   "summary": "本档案里的 Google，从 2014 年收购 DeepMind、2015 年自研 TPU 与开源 TensorFlow，到 2017 年提出奠定全行业的 Transformer，再到 Gemini 系列多模态、百万上下文，以及 2026 年押注 Anthropic 算力、推出支持自主模型路由的 Gemini agent。",
   "focus": ["Transformer 与核心架构", "自研算力（TPU）", "AlphaFold 与科学智能", "Gemini 多模态与长上下文", "Agent 与模型路由"],
   "decisions": [

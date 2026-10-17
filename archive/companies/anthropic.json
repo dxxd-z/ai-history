@@ -2,7 +2,7 @@
   "id": "anthropic",
   "name": "Anthropic",
   "logo": "assets/logos/anthropic.svg",
-  "logoSource": "simple-icons (CC0) 官方字形",
+  "logoSource": "来源：aihot.news /model-providers/anthropic.svg，品牌 logo 版权归各公司所有",
   "summary": "本档案里的 Anthropic，从 2023 年 3 月的初代 Claude 和宪法式 AI，走到 Claude Code、Agent Skills，再在 2026 年同时面对单季盈利、秘密递交 S-1，以及已商用模型被出口管制下线。",
   "focus": ["宪法式 AI 与分级发布", "Claude Code 与 Agent 标准", "算力绑定", "上市与出口管制"],
   "decisions": [

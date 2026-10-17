@@ -15,6 +15,8 @@
 
 HTML 页面可以在浏览器中直接打开，无需安装应用依赖。站点根目录的 `index.html` 是档案目录。
 
+公司档案里的公司 logo 取自 [aihot.news](https://aihot.news) 的 model providers 图标（原始地址为 `https://aihot.news/model-providers/<名>.svg`），保存到 `assets/logos/<公司id>.svg`，品牌 logo 版权归各公司所有。
+
 ## 更新发展全景
 
 历史数据位于 `history/era-1.json` 至 `history/era-5.json`；2026 年事件来自 `events/ai-2026.html`。修改对应源文件或 `build-ai-history.js` 后，使用 Node.js 生成页面并刷新发布目录：
