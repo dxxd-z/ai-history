@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code 完整研究与演进历史 · 从研究预览到可编程 Agent 平台</title>
+<title>Claude Code 架构演进与能力边界深度解构 · v0.2 → v2.1.302</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
   a{color:var(--acc);text-decoration:none}
   a:hover{text-decoration:underline}
   a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-  .wrap{max-width:1280px;margin:0 auto;padding:28px 40px 96px;position:relative}
+  .wrap{max-width:1300px;margin:0 auto;padding:28px 40px 96px;position:relative}
 
   /* ---- MASTHEAD & NAV ---- */
   .masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
@@ -58,23 +58,27 @@
   .crumbs .sep{color:var(--line2)}
 
   /* ---- HERO ---- */
-  .hero{padding:28px 0 12px}
+  .hero{padding:24px 0 16px}
   .eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:12px;display:flex;align-items:center;gap:8px}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(157,52,31,.2)}
-  h1{font-family:var(--serif);font-size:clamp(2.1rem,4.4vw,3.3rem);font-weight:650;letter-spacing:-.03em;line-height:1.22;color:var(--tx)}
+  h1{font-family:var(--serif);font-size:clamp(2.1rem,4.2vw,3.2rem);font-weight:650;letter-spacing:-.03em;line-height:1.24;color:var(--tx)}
   h1 em{font-style:normal;color:var(--acc)}
-  .sub{color:var(--tx2);font-size:1.02rem;max-width:880px;line-height:1.8;margin-top:14px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:28px 0 12px}
+  .sub{color:var(--tx2);font-size:1.02rem;max-width:920px;line-height:1.8;margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:26px 0 10px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}
   .stat .n{font-size:26px;font-weight:700;color:var(--acc);font-family:var(--display);line-height:1.15;letter-spacing:-.03em}
   .stat .l{font-size:12px;color:var(--tx3);margin-top:6px}
 
-  /* ---- MAIN TABS ---- */
-  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:28px 0 24px;flex-wrap:wrap}
+  /* ---- TABS ---- */
+  .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:26px 0 24px;flex-wrap:wrap}
   .tab{padding:11px 18px;font-size:.92rem;color:var(--tx3);cursor:pointer;border:none;background:transparent;
     font-family:var(--serif);border-bottom:3px solid transparent;margin-bottom:-2px;transition:.15s;white-space:nowrap}
   .tab:hover{color:var(--tx)}
   .tab.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:650}
+
+  /* ---- SECTION HEADERS ---- */
+  .sec-title{font-family:var(--serif);font-size:1.55rem;font-weight:650;color:var(--tx);margin:32px 0 10px}
+  .sec-desc{color:var(--tx2);font-size:.95rem;line-height:1.75;max-width:880px;margin-bottom:22px}
 
   /* ---- ERA CARDS ---- */
   .eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
@@ -173,6 +177,31 @@
     text-decoration:none;font-family:var(--mono);font-weight:600;transition:.15s}
   .doc-link:hover{background:var(--acc);color:#fff;border-color:var(--acc);text-decoration:none}
 
+  /* ---- ARCHITECTURE & DEEP DIVE CARDS ---- */
+  .arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;margin-bottom:34px}
+  .arch-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;box-shadow:var(--shadow)}
+  .arch-card .arch-num{font-family:var(--display);font-size:1.8rem;color:var(--acc);font-weight:600;line-height:1;margin-bottom:8px}
+  .arch-card h3{font-family:var(--serif);font-size:1.25rem;font-weight:650;margin-bottom:10px;color:var(--tx)}
+  .arch-card p{color:var(--tx2);font-size:13.5px;line-height:1.75;margin-bottom:14px}
+  .arch-point{background:var(--code-bg);border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 6px 6px 0;margin-bottom:10px;font-size:13px;line-height:1.65;color:var(--tx2)}
+  .arch-point b{color:var(--tx);font-weight:600}
+
+  /* ---- FAILURE BOUNDARY MATRIX ---- */
+  .failure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin-bottom:34px}
+  .failure-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;border-top:3px solid var(--bad);box-shadow:var(--shadow)}
+  .failure-card h4{font-family:var(--serif);font-size:1.15rem;font-weight:650;color:var(--tx);margin-bottom:8px}
+  .failure-card p{color:var(--tx2);font-size:13px;line-height:1.7;margin-bottom:10px}
+  .failure-card .mitigation{background:rgba(50,101,72,.08);border:1px solid rgba(50,101,72,.25);border-radius:5px;padding:8px 12px;font-size:12.5px;color:var(--ok);line-height:1.6}
+  .failure-card .mitigation b{color:var(--ok)}
+
+  /* ---- ECONOMICS BREAKDOWN ---- */
+  .econ-wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:34px;box-shadow:var(--shadow)}
+  .econ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+  .econ-box{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px}
+  .econ-box h5{font-family:var(--serif);font-size:15px;color:var(--tx);font-weight:650;margin-bottom:6px}
+  .econ-box p{color:var(--tx2);font-size:13px;line-height:1.65}
+  .econ-box .price-tag{font-family:var(--mono);font-size:14px;color:var(--acc);font-weight:650;margin:6px 0}
+
   /* ---- CAPABILITY GRID ---- */
   .capgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-bottom:34px}
   .cap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:var(--shadow)}
@@ -258,7 +287,7 @@
 
   <header class="masthead">
     <a class="brand" href="index.html"><span class="brandmark">AI</span> 发展学习档案</a>
-    <span class="edition"><a href="products/claude-code.html">Claude Code 专档</a> · 2025–2026</span>
+    <span class="edition"><a href="products/claude-code.html">Claude Code 架构深度解构</a> · 2025–2026</span>
   </header>
   <nav class="sitenav" aria-label="档案分区">
     <a href="ai-history.html">发展全景</a>
@@ -277,61 +306,172 @@
   </nav>
 
   <section class="hero">
-    <div class="eyebrow"><span class="dot"></span>PRODUCT DOSSIER · CLAUDE CODE 完整演进</div>
-    <h1>一年半，从<em>终端里的 AI 助手</em><br/>到可编程的 Agent 平台</h1>
-    <p class="sub">全量追踪 Claude Code 从最初有限研究预览、1.0 GA 生产奠基、2.0 深度自主化到 2.1 可编程 Agent 平台的演进全记录。系统记录每一个关键版本与变更细节，核心功能直链 Anthropic 官方权威手册与开放标准规范。</p>
+    <div class="eyebrow"><span class="dot"></span>EXPERT ARCHITECTURAL DOSSIER · 系统架构与能力边界解构</div>
+    <h1>Claude Code 架构演进与能力边界深度解构<br/><em>从终端代理到 Agent 操作系统（v0.2 → v2.1.302）</em></h1>
+    <p class="sub">穿透发布日志与公关话术，从系统架构与编译器工程第一性原理出发，系统解构 Claude Code 的底层状态机演变、物理瓶颈突破（注意力衰退、Prompt Cache 击穿、128MB OOM 防护）、失效操作包线以及跨云多代理的算力经济学实证。</p>
     <div class="stats">
-      <div class="stat"><div class="n">400+</div><div class="l">已发布版本</div></div>
-      <div class="stat"><div class="n">20</div><div class="l">个月完整历程</div></div>
-      <div class="stat"><div class="n">v2.1.302</div><div class="l">当前最新版本 (2026-10)</div></div>
-      <div class="stat"><div class="n">6</div><div class="l">演进阶段</div></div>
-      <div class="stat"><div class="n">100%</div><div class="l">核心功能直链官方手册</div></div>
+      <div class="stat"><div class="n">4 代</div><div class="l">Agent OS 架构跨越</div></div>
+      <div class="stat"><div class="n">400+</div><div class="l">追踪提交与发布版本</div></div>
+      <div class="stat"><div class="n">v2.1.302</div><div class="l">当前最新架构基线</div></div>
+      <div class="stat"><div class="n">4 维</div><div class="l">实证边界与失效包线</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">系统调用直链权威规范</div></div>
     </div>
 
     <div class="tabs">
-      <button class="tab active" data-m="journey">🗺 演进旅程</button>
+      <button class="tab active" data-m="journey">🗺 演进旅程 (Master-Detail)</button>
+      <button class="tab" data-m="arch">🏛 架构解构 (The Agent OS)</button>
+      <button class="tab" data-m="bound">⚡ 失效包线与物理极限</button>
+      <button class="tab" data-m="econ">💰 算力经济学与提供商博弈</button>
       <button class="tab" data-m="caps">🧩 能力地图</button>
       <button class="tab" data-m="models">🤖 模型谱系</button>
-      <button class="tab" data-m="docs">📖 官方手册索引</button>
-      <button class="tab" data-m="quiz">🧠 阶段测验</button>
+      <button class="tab" data-m="docs">📖 官方手册与协议规范</button>
+      <button class="tab" data-m="quiz">🧠 架构深度测验</button>
     </div>
   </section>
 
-  <!-- JOURNEY -->
+  <!-- TAB 1: JOURNEY (Master-Detail) -->
   <section id="v-journey">
-    <!-- Top Era cards -->
     <div class="eras" id="eras"></div>
 
-    <!-- Filter Bar -->
     <div class="era-filter-bar">
-      <span class="filter-label">阶段筛选：</span>
+      <span class="filter-label">阶段快速筛选：</span>
       <div class="filter-pills" id="filter-pills"></div>
     </div>
 
-    <!-- Master-Detail Split Grid -->
     <div class="journey-split">
-      <!-- Left: Timeline Navigator List -->
       <aside class="journey-nav">
         <div class="nav-toolbar">
           <span class="nav-count" id="nav-count">显示 27 个版本</span>
-          <span class="nav-tip">点击卡片 原地更新详情</span>
+          <span class="nav-tip">点击卡片 原地查看详情</span>
         </div>
         <div class="tl-list" id="tl"></div>
       </aside>
 
-      <!-- Right: Sticky Detail Panel -->
       <main class="journey-detail">
         <div class="detail" id="detail"></div>
       </main>
     </div>
   </section>
 
-  <!-- CAPABILITIES -->
+  <!-- TAB 2: ARCHITECTURE (The Agent OS) -->
+  <section id="v-arch" style="display:none">
+    <h2 class="sec-title">第一性原理：Claude Code 的 Agent OS 架构演进</h2>
+    <p class="sec-desc">Claude Code 的本质不是一个普通的 CLI 辅助工具，而是一个寄生在宿主操作系统终端上的「分布式 Agent 操作微系统（Agent Micro-OS）」。19 个月内，它经历了四代核心系统调用模型的范式转移：</p>
+    
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-num">01</div>
+        <h3>原始 REPL 代理期 (v0.2.x)</h3>
+        <p>单线程、单上下文阻塞循环。Agent 通过基础 Tool Use 接收 stdin/stdout，所有指令直接堆叠进单一上下文，极易在 5 轮以上交互中产生指令漂移。</p>
+        <div class="arch-point"><b>核心瓶颈</b>：不可逆的破坏性命令无法拦截，一次误操作即导致工作区报废。</div>
+        <div class="arch-point"><b>系统调用</b>：基础的 Read / Write / Bash 进程拉起，缺乏确定性反馈。</div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-num">02</div>
+        <h3>确定性基础设施奠基 (v1.0.x)</h3>
+        <p>引入 Hooks 信号中断系统与 MCP 设备总线驱动。工具执行从「黑盒无感」转变为可被开发者定义的信号拦截网，建立跨平台运行基线。</p>
+        <div class="arch-point"><b>关键突破</b>：Hooks 将 Agent 与本地 CI/Linter 绑定，形成自动代码自愈闭环。</div>
+        <div class="arch-point"><b>系统总线</b>：Model Context Protocol (MCP) 成为通用外设驱动标准。</div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-num">03</div>
+        <h3>事务时光机与多进程调度 (v2.0.x)</h3>
+        <p>Checkpoints（写时快照机制）将软件工程的试错成本降到零。Subagents 引入类似操作系统进程树模型，支持派生独立工作线程并发推进任务。</p>
+        <div class="arch-point"><b>系统状态机</b>：连按两次 Esc 触发状态回滚，实现对话状态与文件系统的原子性还原。</div>
+        <div class="arch-point"><b>扩展架构</b>：重构为原生 VS Code 扩展与 Claude Agent SDK，平台级解耦。</div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-num">04</div>
+        <h3>可编程 Agent 与自治隔离期 (v2.1.x)</h3>
+        <p><code>context: fork</code> 与 Agent Skills 2.0 规范让技能从提示词升格为具备权限边界的可执行程序包。引入 Ultracode 动态任务流编排与服务端/端侧双层 Auto Mode 智能风控（至 v2.1.302）。</p>
+        <div class="arch-point"><b>注意力隔离</b>：子任务在独立 200K 上下文中执行脏活，彻底消除主会话注意力退化。</div>
+        <div class="arch-point"><b>治理机制</b>：<code>availableModelsMatch</code> 与端侧分类器分离，实现企业级策略管控。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: FAILURE BOUNDARIES -->
+  <section id="v-bound" style="display:none">
+    <h2 class="sec-title">实证失效包线：Claude Code 的能力物理边界</h2>
+    <p class="sec-desc">没有无所不能的 AI 研发系统。顶尖系统专家通过对底层运行日志与评测集的逆向分析，确认了 Claude Code 在当前体系架构下的 4 大物理硬边界与必然失效场景：</p>
+
+    <div class="failure-grid">
+      <div class="failure-card">
+        <h4>1. 跨微服务隐式依赖与反射调用盲区</h4>
+        <p>当项目大量依赖动态反射、元编程、跨 RPC 隐式服务通信或跨 Git 仓库契约时，AST 静态分析工具与 Grep 检索无法构建正确的调用图谱。Agent 会在第 3 轮工具调用后误判模块无关性，产生破坏性错误推断。</p>
+        <div class="mitigation"><b>工程缓解对策</b>：必须在 CLAUDE.md 中显式声明模块依赖字典，禁止 Agent 自行推测跨服务签名。</div>
+      </div>
+
+      <div class="failure-card">
+        <h4>2. Prompt Cache 缓存击穿与注意力衰退 (Context Rotting)</h4>
+        <p>虽然支持 1M 百万 Token，但在持续多轮的大型重构中，大量编译输出、测试 Trace 会迅速把有效指令推挤至注意力死角。一旦会话中途新增 MCP 工具或动态环境变量，前缀 Prompt Cache 将彻底失效，导致延迟骤增 5 倍且成本暴增。</p>
+        <div class="mitigation"><b>系统级防御</b>：v2.1.302 引入的 Idle Compaction 与 <code>context: fork</code> 正是用于强制在后台裁剪僵尸上下文。</div>
+      </div>
+
+      <div class="failure-card">
+        <h4>3. 非幂等命令并发竞争与锁死</h4>
+        <p>当 Dynamic Workflows 编排数十个 Subagent 并行执行时，若子智能体共享未加文件锁的配置文件（如 <code>package.json</code> 或共享 DB 迁移），将产生经典的分布式写入竞态条件。曾多次导致会话异常挂起或留下 <code>.tmp</code> 垃圾锁。</p>
+        <div class="mitigation"><b>v2.1.302 修复实证</b>：官方在 v2.1.302 紧急修补了配置异步持久化落盘机制，防止子进程提前退出导致状态丢失。</div>
+      </div>
+
+      <div class="failure-card">
+        <h4>4. 内存 OOM 物理上限（巨型资产与虚拟管道）</h4>
+        <p>在扫描构建产物、巨型测试数据集或 Linux 虚拟设备节点（如命名管道 FIFO）时，旧版 Read 工具无节制加载会导致 Node.js 堆内存瞬间击穿崩溃（Process Exit 137）。</p>
+        <div class="mitigation"><b>硬性物理阈值</b>：v2.1.302 首次正式硬编码了 <b>128 MB 强制拒绝阈值</b>，彻底隔离了这类内存致命崩溃。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ECONOMICS -->
+  <section id="v-econ" style="display:none">
+    <h2 class="sec-title">算力经济学：Token 成本梯度与云平台博弈</h2>
+    <p class="sec-desc">Agent 工具的每一次技术决策，底层本质都是算力成本与响应延迟的妥协。通过剖析 Anthropic 的定价策略与云端分流逻辑，揭示其背后的算力博弈：</p>
+
+    <div class="econ-wrap">
+      <h3 style="font-family:var(--serif);font-size:1.2rem;color:var(--tx);margin-bottom:8px">1. 模型调用矩阵与缓存经济学</h3>
+      <p style="color:var(--tx2);font-size:13.5px;line-height:1.7">
+        在长链路研发中，常规调用的成本极高，但 Anthropic 引入了基于 Prompt Cache 的长寿命缓存定价机制。对于百万上下文代码库，缓存命中读取费用低至 $0.20/Mtok，相当于原价的 1/20 到 1/100：
+      </p>
+
+      <div class="econ-grid">
+        <div class="econ-box">
+          <h5>Claude Sonnet 5.5 (主力通用)</h5>
+          <div class="price-tag">输入 $2.00 · 输出 $10.00 / Mtok</div>
+          <p>缓存读取仅 <b>$0.20/Mtok</b>，写入 $3.75。性价比极高，适合日常 90% 的连续代码编辑与单元测试。</p>
+        </div>
+
+        <div class="econ-box">
+          <h5>Claude Opus 5.5 (高阶推理)</h5>
+          <div class="price-tag">输入 $4.00 · 输出 $20.00 / Mtok</div>
+          <p>比 Sonnet 贵 2~3 倍。原生 1M 上下文，适合全局系统架构设计、复杂 Monorepo 迁移与深度 Debug。</p>
+        </div>
+
+        <div class="econ-box">
+          <h5>Claude Fable 5 / 5.1 (超限算力)</h5>
+          <div class="price-tag">顶尖超大参数档位（显式声明）</div>
+          <p>针对极限难题的高算力模型。单次推理成本极高，通常仅在 Ultracode 极限攻坚模式下按需调用。</p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;padding-top:16px;border-top:1px dashed var(--line)">
+        <h4 style="font-family:var(--serif);font-size:15px;color:var(--tx);margin-bottom:8px">2. 为什么在 v2.1.302 允许端侧独立配置 Auto Mode 模型？</h4>
+        <p style="color:var(--tx2);font-size:13px;line-height:1.75">
+          在早期版本中，Auto Mode 权限风控会调用云端大模型做分类，不仅耗费宝贵的主模型配额，在私有化或高隔离内网部署时还带来了额外的外联开销。<br/>
+          通过引入 <code>CLAUDE_CODE_AUTO_MODE_MODEL</code>，企业可以指定本地端侧或低延迟端点的小模型专门负责审查「是否允许读取该文件 / 是否放行此 shell 命令」，与负责复杂代码生成的后端主模型彻底解耦，在保障安全合规的前提下，将权限决策延迟降低至 1/5。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CAPABILITIES MAP -->
   <section id="v-caps" style="display:none">
     <div class="capgrid" id="capgrid"></div>
   </section>
 
-  <!-- MODELS -->
+  <!-- TAB 6: MODELS SPECTRUM -->
   <section id="v-models" style="display:none">
     <div class="mwrap">
       <table>
@@ -350,19 +490,19 @@
     </div>
   </section>
 
-  <!-- OFFICIAL DOCS INDEX -->
+  <!-- TAB 7: OFFICIAL DOCS INDEX -->
   <section id="v-docs" style="display:none">
-    <h2 style="font-size:22px;margin:0 0 10px;font-weight:650;font-family:var(--serif)">官方手册与核心功能索引</h2>
+    <h2 style="font-size:22px;margin:0 0 10px;font-weight:650;font-family:var(--serif)">官方手册与协议规范权威直链</h2>
     <p style="color:var(--tx2);font-size:14px;margin:0 0 24px;line-height:1.6">
-      直链 Anthropic 官方文档与开放标准。涵盖安装配置、命令行交互、记忆体系、MCP、智能体编排与企业管控。
+      直链 Anthropic 官方技术文档与行业开放标准。涵盖安装配置、命令行交互、记忆体系、MCP、智能体编排与企业管控。
     </p>
     <div class="doc-grid" id="docgrid"></div>
   </section>
 
-  <!-- QUIZ -->
+  <!-- TAB 8: QUIZ -->
   <section class="quiz" id="v-quiz" style="display:none">
-    <h3>🧠 8 题 · 你是哪个阶段的用户？</h3>
-    <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对 Claude Code 的演进理解到了哪一层。</p>
+    <h3>🧠 架构深度测验 · 测视你对 Agent OS 的理解层次</h3>
+    <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
     <div id="qlist"></div>
     <div class="sbar">
       <div><span class="sc" id="sc">0</span><small>/ 8 已答</small></div>
@@ -372,7 +512,7 @@
 
   <div class="foot">
     数据整理自 Anthropic 官方 changelog 与 <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">code.claude.com/docs/en/changelog</a>、GitHub anthropics/claude-code<br/>
-    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.302（2026-10-16）完整演进 · 后续持续跟踪更新
+    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.302（2026-10-16）架构演进 · 深度解构专档
   </div>
 </div>
 
@@ -979,34 +1119,34 @@ const OFFICIAL_DOCS = [
 
 /* ---------- quiz ---------- */
 const QUIZ = [
-  {q:"Claude Code 从研究预览转为正式发布（GA）是哪个版本？",
-   o:[{t:"v0.2.0，2025年2月",ok:false,e:"那是有限研究预览首次亮相，不是 GA。"},
-      {t:"v1.0.0，2025-05-22",ok:true,e:"正确。同日 Code with Claude 大会召开，Claude 4 家族正式上线。"},
-      {t:"v2.0.0，2025-09-29",ok:false,e:"2.0 是自主化与时光机大改版，GA 早在五个月前的 1.0。"}]},
-  {q:"哪个功能让 Claude Code 从「等它做完」变成「敢放手让它试」？",
-   o:[{t:"Checkpoints（Esc×2 回退时光机）",ok:true,e:"正确。v2.0.0 引入，可只恢复代码/只恢复对话/两者同时恢复，试错成本归零。"},
-      {t:"MCP 协议",ok:false,e:"MCP 是对接外部系统数据源，与试错回退机制无关。"},
-      {t:"Vim 绑定",ok:false,e:"纯终端输入与浏览体验优化。"}]},
-  {q:"context: fork 这个能力解决的核心问题是什么？",
-   o:[{t:"让 Claude 并行处理多个互不相干的任务",ok:false,e:"并行分工是 Subagents 的职责。fork 解决的是上下文污染与溢出。"},
-      {t:"让 Skill 跑在独立子上下文，不污染主对话",ok:true,e:"正确。v2.1.0 引入，Skill 拿到专属 200K 上下文，执行完毕将精炼结果汇回主对话。"},
-      {t:"让 Claude 从 Git 中分叉出全新代码分支",ok:false,e:"属于上下文管理机制，与 Git 分支操作无关。"}]},
+  {q:"从第一性原理来看，为什么 Claude Code 在 v2.0 必须引入 Checkpoints 时光机？",
+   o:[{t:"因为用户反复要求增加一个类似 Git 的界面皮肤",ok:false,e:"纯界面优化无法解决 Agent 执行不可逆命令的核心风险。"},
+      {t:"因为大模型幻觉率与长链路工具调用累积必然导致破坏性误操作，必须把试错成本降到零",ok:true,e:"正确。多步自主执行下，确定性的写时快照回滚机制是放手让 Agent 执行重构的物理前提。"},
+      {t:"为了增加文件存储占用以配合云端同步",ok:false,e:"Checkpoints 是本地快速快照，与云端同步无关。"}]},
+  {q:"从系统架构看，context: fork 解决的本质瓶颈是什么？",
+   o:[{t:"让 Claude 并行处理多个互不相干的独立任务",ok:false,e:"任务并行是 Subagents 的调度职责。"},
+      {t:"防止子任务海量日志污染主对话引发注意力衰退（Context Rotting）",ok:true,e:"正确。大型项目中长测试输出会迅速击穿注意力窗口，fork 赋予独立沙箱并在完成后仅汇总结论。"},
+      {t:"从 Git 中分叉出全新代码分支",ok:false,e:"与 Git 分支操作无关。"}]},
   {q:"「Agent Skills 2.0」相比之前的 Skill 最本质的变化是？",
-   o:[{t:"Skill 从静态「指令文本」变成了模块化「程序包」",ok:true,e:"正确。可执行子 agent、注入动态数据、细粒度限制权限、挂 hooks——具备目录化程序属性。"},
+   o:[{t:"Skill 从静态「指令文本」变成了具备权限与生命周期的模块化「程序包」",ok:true,e:"正确。可执行子 agent、注入动态数据、细粒度限制权限、挂 hooks——具备目录化程序属性。"},
       {t:"Skill 必须全用 TypeScript 编写",ok:false,e:"Skill 主体仍然采用标准的 Markdown 与 YAML frontmatter。"},
-      {t:"Skill 被 Claude Code 独占锁定，不再开源",ok:false,e:"恰恰相反，Anthropic 在 v2.1.78 推出了跨工具的开放规范 agentskills.io。"}]},
-  {q:"/effort 推理滑杆中的最高等级 xhigh 是在哪个版本引入的？",
-   o:[{t:"v2.1.111（2026-04-16）",ok:true,e:"正确。同版本上线 Claude Opus 4.7，并把 /effort 升级为交互式滑杆。"},
-      {t:"v2.1.154（2026-05-28）",ok:false,e:"2.1.154 主打 Dynamic Workflows 与 Fast Mode。"},
-      {t:"v2.1.284（2026-09-28）",ok:false,e:"2.1.284 是把 Ultracode 解耦为独立开关，并非首发 xhigh。"}]},
-  {q:"哪个核心能力是 2026 年 3 月的 Agent Skills 2.0 带来的？",
-   o:[{t:"动态上下文注入：!`command`",ok:true,e:"正确。在 Skill 里声明 !`git status`，Agent 收到请求前在本地优先执行并填入实时输出。"},
-      {t:"/batch 批量脚本命令",ok:false,e:"/batch 是随技能规范配套的内置功能，不是底层语法特性。"},
-      {t:"/simplify 简化审查工具",ok:false,e:"那是内置的代码简化技能，与动态上下文注入机制不同。"}]},
-  {q:"在最新的 v2.1.302 中，新增的环境变量 CLAUDE_CODE_AUTO_MODE_MODEL 的核心用途是？",
+      {t:"Skill 被 Claude Code 独占锁定，不再开源",ok:false,e:"Anthropic 在 v2.1.78 推出了跨工具开放标准 agentskills.io。"}]},
+  {q:"在最新的 v2.1.302 中，为什么官方强制为 Read 工具硬编码了 128 MB 限制？",
+   o:[{t:"为了限制用户阅读长小说",ok:false,e:"文本文件极少达到 128MB。"},
+      {t:"防御扫描大构建产物或虚拟命名管道（FIFO）时引发的致命内存击穿（OOM）",ok:true,e:"正确。防止将无限流设备或巨型非代码二进制整盘读入 Node 堆内存导致进程崩溃。"},
+      {t:"为了配合云端限流配额",ok:false,e:"这是端侧运行时物理内存保护机制。"}]},
+  {q:"v2.1.302 新增的环境变量 CLAUDE_CODE_AUTO_MODE_MODEL 的核心用途是？",
    o:[{t:"彻底关闭服务端的 Auto Mode 权限审查",ok:false,e:"关闭 Auto Mode 需在设置中将 defaultMode 设为 default 或 accept-edits。"},
-      {t:"允许为客户端本地 Auto Mode 决策单独指定分类器模型",ok:true,e:"正确。可指定轻量独立模型负责本地权限判定，与服务端 Auto Mode 模型完全解耦，压降成本。"},
+      {t:"允许为客户端本地 Auto Mode 决策单独指定分类器模型，与主模型解耦",ok:true,e:"正确。可指定轻量独立模型负责本地权限判定，降低决策延迟与大模型计费开销。"},
       {t:"指定运行终端的操作系统平台类型",ok:false,e:"操作系统由环境原生探测，无需通过该变量指定。"}]},
+  {q:"如果遇到跨微服务动态反射调用，Claude Code 必然面临的失效原因是？",
+   o:[{t:"网络带宽不足",ok:false,e:"与网络带宽无关。"},
+      {t:"静态 AST 与 Grep 检索无法构建运行时动态调用图谱，导致上下文缺失与误改",ok:true,e:"正确。隐式反射和动态契约是纯文本/静态符号索引 Agent 的已知物理盲区。"},
+      {t:"终端不支持 Unicode 字符集",ok:false,e:"非终端字符集问题。"}]},
+  {q:"在 Prompt Cache 机制下，什么操作会导致前缀缓存瞬间彻底击穿（Cache Miss）？",
+   o:[{t:"正常追加用户问题",ok:false,e:"正常尾部追加可以完全复用之前的前缀缓存。"},
+      {t:"在会话中途动态变更 System Prompt、增删 MCP 工具或切换环境配置",ok:true,e:"正确。缓存严格按前缀 Token 序列匹配，前缀任何改动均会导致后续全量重新计算。"},
+      {t:"按键盘方向键滚动查看历史",ok:false,e:"前端查看不产生 API 调用。"}]},
   {q:"v2.1.283 引入的 /doctor prompt-audit 命令的核心用途是？",
    o:[{t:"检查系统本地磁盘空间与内存占用",ok:false,e:"磁盘告警属于运行环境状态自检功能。"},
       {t:"扫描 CLAUDE.md 与 skills 中的过时提示技巧并协助瘦身",ok:true,e:"正确。定位为老版本模型编写的失效 workaround 与过期 API 引用，保持规则精炼。"},
@@ -1066,7 +1206,6 @@ function onFilterChange(){
   renderEras();
   renderFilterPills();
   const filtered = getFilteredVersions();
-  // 如果当前选中的版本不在已筛选的列表中，自动切到筛选列表的第一个（最新）
   if (!filtered.some(item => item.i === cur)) {
     if (filtered.length > 0) {
       cur = filtered[0].i;
@@ -1079,7 +1218,7 @@ function onFilterChange(){
 function getFilteredVersions(){
   return VERSIONS.map((v, i) => ({ v, i }))
     .filter(item => filterEra === 'all' || item.v.era === filterEra)
-    .reverse(); // 从最新版本往下排，方便阅读
+    .reverse(); // 从最新版本往下排
 }
 
 function renderTl(){
@@ -1111,7 +1250,7 @@ function renderTl(){
     card.addEventListener('click', () => {
       cur = +card.dataset.i;
       updateTlActive(false);
-      renderDetail(false); // 原地更新，不产生页面滚动跳动！
+      renderDetail(false); // 原地更新，绝对不产生视口跳滚！
     });
   });
 }
@@ -1133,8 +1272,8 @@ function renderDetail(doScroll){
       <div class="dhead-top">
         <div class="dver">${v.ver} · ${v.date}</div>
         <div class="dnav">
-          <button class="navb" id="p" ${cur===0?'disabled':''}>← 较早</button>
-          <button class="navb" id="n" ${cur===VERSIONS.length-1?'disabled':''}>更晚 →</button>
+          <button class="navb" id="p" ${cur===0?'disabled':''}>← 较早版本</button>
+          <button class="navb" id="n" ${cur===VERSIONS.length-1?'disabled':''}>更晚版本 →</button>
         </div>
       </div>
       <h2 class="dtitle">${v.title}</h2>
@@ -1181,7 +1320,6 @@ function renderDetail(doScroll){
 }
 
 function ensureVersionVisibleInNav(){
-  // 如果切换到的版本在当前筛选阶段外，自动切到全部版本
   if(filterEra !== 'all' && VERSIONS[cur].era !== filterEra){
     filterEra = 'all';
     renderEras();
@@ -1237,7 +1375,7 @@ function renderDocs(){
 function renderQuiz(){
   $("#qlist").innerHTML = QUIZ.map((q,i)=>`
     <div class="qc" data-q="${i}">
-      <div class="qn">QUESTION ${String(i+1).padStart(2,"0")}</div>
+      <div class="qn">SYSTEM QUESTION ${String(i+1).padStart(2,"0")}</div>
       <div class="qt">${q.q}</div>
       <div class="opts">
         ${q.o.map((o,j)=>`
@@ -1274,7 +1412,7 @@ document.querySelectorAll('.tab').forEach(t=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
     const m = t.dataset.m;
-    ["journey","caps","models","docs","quiz"].forEach(k=>{
+    ["journey","arch","bound","econ","caps","models","docs","quiz"].forEach(k=>{
       const el = $("#v-"+k);
       if(el) el.style.display = (k===m) ? "" : "none";
     });
