@@ -2,7 +2,7 @@
   "name": "ai-history",
   "private": true,
   "scripts": {
-    "build": "node build-ai-history.js && node scripts/publish-site.js"
+    "build": "node build-ai-history.js && node scripts/build-archive.js && node scripts/publish-site.js"
   },
   "engines": {
     "node": ">=20"

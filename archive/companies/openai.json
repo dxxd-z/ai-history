@@ -1,0 +1,84 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "summary": "本档案里的 OpenAI，是从 GPT-1 的生成式预训练走到 ChatGPT、工具调用和推理时计算，再在 2026 年进入上市通道和自研推理芯片的那条线。这里不是工商登记，条目都回到历史分期或 2026 年月志。",
+  "focus": ["生成式预训练", "ChatGPT 与产品化", "推理时计算", "上市与自研推理芯片"],
+  "decisions": [
+    {
+      "date": "2019-02 至 2019-11",
+      "title": "GPT-2 分阶段发布",
+      "what": "2 月以滥用风险为由不发布完整模型，之后分阶段放出，11 月 5 日公开 15 亿参数权重。",
+      "why": "档案把它记成头部实验室第一次把「发到哪一档」变成公共议题。",
+      "source": "history/era-4.json"
+    },
+    {
+      "date": "2022-01",
+      "title": "用 RLHF 做 InstructGPT",
+      "what": "监督微调加人类反馈强化学习，较小模型在人类偏好上超过 1750 亿参数的 GPT-3。",
+      "why": "档案把对齐从口号记成可训练的目标，也把它写成 ChatGPT 的前提。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2022-11-30",
+      "title": "以免费研究预览发布 ChatGPT",
+      "what": "基于 GPT-3.5。档案记录 5 天用户破 100 万，约两个月月活破 1 亿（UBS 报告，2023-02）。",
+      "why": "模型从研究者的 API 变成大众产品。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-09-12",
+      "title": "发布 o1，把推理时计算当成新轴",
+      "what": "回答前用隐藏的思考换准确率。档案引用的官方数据包括 AIME 2024 单次采样 74%。",
+      "why": "性能不再只从预训练规模来。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-04-27",
+      "title": "与微软结束云独家",
+      "what": "同一天，档案还记下中国叫停 Meta 收购 Manus。",
+      "why": "算力绑定从独家合同转向可以改签。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-06-08",
+      "title": "秘密递交 S-1",
+      "what": "档案记最近一次私募估值约 8520 亿美元，高盛与摩根士丹利承销。财务细节当时未公开。6 月 1 日 Anthropic 已先递交。",
+      "why": "两大模型公司在八天内同时进入上市通道。上市是否完成，要等后续记录，不能从递交直接写成已上市。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-06-24",
+      "title": "与博通发布推理芯片 Jalapeño",
+      "what": "专为 LLM 推理设计的 ASIC。档案称 9 个月从设计到流片，台积电 3nm。计划 2026 年底起规模部署。",
+      "why": "推理算力开始垂直整合，训练仍记为 Nvidia 承担。",
+      "source": "events/2026-06.md"
+    }
+  ],
+  "people": [
+    {
+      "name": "Jared Kaplan",
+      "role": "Scaling Laws 论文作者之一",
+      "note": "档案把他和 Sam McCandlish、Tom Henighan 等人记在 OpenAI 的语言模型缩放实验上。没有收录职务履历。",
+      "source": "history/era-4.json"
+    },
+    {
+      "name": "Noam Shazeer",
+      "role": "2026-06 档案记其离开 Google、前往 OpenAI",
+      "note": "这句话出现在转述 Bloomberg 报道的句子里，写的是「此前离开」。职务和入职日期没有在本档案里单独核实。",
+      "pending": true,
+      "source": "events/2026-06.md"
+    },
+    {
+      "name": "Sam Altman",
+      "role": "2026-04 诉讼记录中的被告",
+      "note": "4 月 28 日档案写 OpenAI 对 Altman、Brockman、OpenAI 与微软的诉讼开庭，剩余指控为违反慈善信托与不当得利。职务、持股和案情进展不以本条补写。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "name": "Greg Brockman",
+      "role": "同一诉讼记录中的被告",
+      "note": "与 Altman 出现在同一句。本档案没有另写其履历。",
+      "source": "events/2026-04.md"
+    }
+  ]
+}

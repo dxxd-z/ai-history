@@ -1,0 +1,91 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "summary": "本档案里的 Anthropic，从 2023 年 3 月的初代 Claude 和宪法式 AI，走到 Claude Code、Agent Skills，再在 2026 年同时面对单季盈利、秘密递交 S-1，以及已商用模型被出口管制下线。",
+  "focus": ["宪法式 AI 与分级发布", "Claude Code 与 Agent 标准", "算力绑定", "上市与出口管制"],
+  "decisions": [
+    {
+      "date": "2023-03-14",
+      "title": "发布初代 Claude",
+      "what": "档案记官方博客日期为 2023-03-14，部分记录为 03-15。卖点是 Constitutional AI，仅向受邀用户开放。",
+      "why": "与同月的 GPT-4 一起被写成此后双头格局的起点。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-10-22",
+      "title": "公开 computer use，并开源 MCP",
+      "what": "computer use 在升级版 Claude 3.5 Sonnet 中以 beta 出现。11 月 25 日开源 Model Context Protocol。",
+      "why": "工具连接从每家定制接口，变成档案后来所称的行业标准。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-02-24",
+      "title": "发布 Claude 3.7 Sonnet，并给出 Claude Code 研究预览",
+      "what": "同一型号里用 Extended Thinking 权衡速度和思考深度。Claude Code 是终端里的软件工程代理。",
+      "why": "推理从另一个模型变成同一个模型的开关，Agent 进入开发者的代码库。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-05-22",
+      "title": "Claude 4 与 Claude Code 正式可用",
+      "what": "Sonnet 4 与 Opus 4 同日发布。Claude Code 转为 GA，并有 VS Code 与 JetBrains 插件。Opus 4 被归入 ASL-3。",
+      "why": "终端 Agent 从预览变成可交付产品。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-10",
+      "title": "把 Agent Skills 做成开放标准",
+      "what": "先在 Claude Code 中推出，再以 agentskills.io 发布。MCP 生态在 2025-12-09 被捐赠给 Linux 基金会下的 Agentic AI Foundation。",
+      "why": "技能包被记成可以脱离模型迁移的能力单位。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-04",
+      "title": "接受亚马逊与谷歌的算力绑定",
+      "what": "档案综述：四天内两家各押数百亿，换走合计 10GW 预留算力。",
+      "why": "资本和云合同的边界被记成基本消失，也是后来「固定负债」的来源之一。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-06-01",
+      "title": "秘密递交 S-1",
+      "what": "档案记估值 9650 亿美元，5 月年化收入 470 亿美元，5 月 Series H 融资 650 亿美元。财务细节未随草案公开。",
+      "why": "比 OpenAI 早一周进入上市通道。是否完成上市，本档案截至 9 月没有写成已发生。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-06-12",
+      "title": "全球下线 Fable 5 与 Mythos 5",
+      "what": "6 月 9 日发布，6 月 12 日收到商务部指令，要求停止任何外国公民访问这两款模型。公司称无法按国籍分流，于是对全部用户关停。其他 Claude 模型不受影响。",
+      "why": "已商用模型第一次成为出口管制的直接对象。",
+      "source": "events/2026-06.md"
+    }
+  ],
+  "people": [
+    {
+      "name": "达里奥·阿莫代伊",
+      "role": "档案称 Anthropic CEO",
+      "note": "2026-09-12 公开呼吁有意识地放慢前沿 AI 开发，并提出在实验室内部安插独立安全评估者。5 月记录里，他谈过 PwC 部署 Claude 后保险核保从 10 周缩短到 10 天。更早的任职经历本档案没有写。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "name": "Chris Liddle",
+      "role": "2026-02-21 进入董事会",
+      "note": "档案称其为前通用汽车高管，并记下市场把这次任命解读为上市准备。这是解读，不是公司自己的表述。",
+      "source": "events/2026-02.md"
+    },
+    {
+      "name": "John Jumper",
+      "role": "2026-06 档案记其离开 Google、前往 Anthropic",
+      "note": "这句话出现在转述 Bloomberg 报道的句子里，写的是「此前离开」。入职日期没有在本档案里单独核实。",
+      "pending": true,
+      "source": "events/2026-06.md"
+    },
+    {
+      "name": "Thariq Shihipar",
+      "role": "档案记为 Claude Code 工程师",
+      "note": "2026-06-05 前后的错误率事件中，他公开回应称是基础设施故障，并称尚未看到客户数据泄露的证据。公司随后的调查结论也是未发现数据泄露。",
+      "source": "events/2026-06.md"
+    }
+  ]
+}

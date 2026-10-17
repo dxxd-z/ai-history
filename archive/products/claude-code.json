@@ -1,0 +1,49 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "maker": "Anthropic",
+  "summary": "Claude Code 是本档案里记录最细的产品。阶段划分和逐版本说明已经在两份专档里，这一页只保留能够把产品放回公司史的节点，并链到专档。",
+  "detail": [
+    {"href": "claude-code-history.html", "label": "阶段史", "note": "从研究预览到 v2.1.286"},
+    {"href": "claude-code-versions.html", "label": "版本档", "note": "官方 changelog 整理，截至 2026-09-30 的最近版本为 v2.1.286"}
+  ],
+  "versions": [
+    {
+      "date": "2025-02-24",
+      "name": "有限研究预览",
+      "note": "与 Claude 3.7 Sonnet 同日发布。终端里代理执行软件工程任务。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-05-22",
+      "name": "正式可用，v1.0",
+      "note": "专档把 2025-05 到 2025-09 称为 1.0 GA。同日有 VS Code 与 JetBrains 插件。",
+      "source": "claude-code-history.html"
+    },
+    {
+      "date": "2025-09 — 2025-12",
+      "name": "2.0",
+      "note": "专档称为自主化与多端，v2.0.x。",
+      "source": "claude-code-history.html"
+    },
+    {
+      "date": "2026-01 — 2026-03",
+      "name": "2.1 早期",
+      "note": "专档范围 v2.1.0 到 v2.1.98，称为可编程 Agent。",
+      "source": "claude-code-history.html"
+    },
+    {
+      "date": "2026-04 — 2026-07",
+      "name": "2.1 中期",
+      "note": "专档范围 v2.1.100 到 v2.1.270，称为能力分级。",
+      "source": "claude-code-history.html"
+    },
+    {
+      "date": "2026-09-30",
+      "name": "v2.1.286",
+      "note": "版本档记录的最近版本。专档把 2026-09 起称为模型换代与管控，范围 v2.1.271 到 v2.1.286。",
+      "source": "claude-code-versions.html"
+    }
+  ],
+  "watch": "2026-06-05 前后，Claude Code 与 Claude.ai、API 一起出现在错误率升高的事件里。工程师回应称是基础设施故障。调查结论为未发现数据泄露，正式事后复盘没有发布。"
+}
