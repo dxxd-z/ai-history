@@ -4,39 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anthropic · 公司档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-.wrap{max-width:880px;margin:0 auto;padding:0 28px 80px}
-.masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0 12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font-weight:650}
-.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
-.sitenav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 8px;font-size:.84rem}
-.sitenav a{color:var(--tx2)}
-.sitenav a[aria-current="page"]{color:var(--acc);font-weight:650;text-decoration:none}
-.hero{padding:36px 0 12px}
-.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:12px}
-h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.3;margin-bottom:12px}
-h2{font-size:1.15rem;font-weight:650;margin:32px 0 12px}
-.sub,.note{color:var(--tx2);font-size:.95rem}
-.note{font-size:.84rem;margin-top:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
-.card h3{font-size:1rem;line-height:1.5}
-.meta{font:.75rem var(--mono);color:var(--tx3);margin-bottom:6px}
-.pending{display:inline-block;margin-left:8px;font-size:.68rem;letter-spacing:.04em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 6px;vertical-align:2px}
-.src{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--tx3)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;color:var(--tx2)}
-.entry{display:block;color:inherit;border-top:1px solid var(--line);padding:20px 0}
+.wrap{max-width:980px;margin:0 auto;padding:28px 32px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.5rem,12vw,7.5rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin-bottom:-6px}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:0 0 22px 18px;position:relative}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;white-space:nowrap}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
 .entry:hover h2{color:var(--acc)}
-.entry h2{margin:0 0 4px;font-size:1.15rem}
-.entry p{color:var(--tx2);font-size:.88rem}
-footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
-@media(max-width:640px){.wrap{padding:0 20px 56px}.sitenav{gap:12px}}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 18px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -46,63 +74,114 @@ footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
 </header>
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html" aria-current="page">公司档案</a><a href="../products/index.html">产品档案</a></nav>
 <section class="hero">
-  <p class="eyebrow">COMPANY</p>
-  <h1>Anthropic</h1>
-  <p class="sub">本档案里的 Anthropic，从 2023 年 3 月的初代 Claude 和宪法式 AI，走到 Claude Code、Agent Skills，再在 2026 年同时面对单季盈利、秘密递交 S-1，以及已商用模型被出口管制下线。</p>
+  <div>
+    <p class="eyebrow">COMPANY</p>
+    <h1>Anthropic</h1>
+    <p class="sub">本档案里的 Anthropic，从 2023 年 3 月的初代 Claude 和宪法式 AI，走到 Claude Code、Agent Skills，再在 2026 年同时面对单季盈利、秘密递交 S-1，以及已商用模型被出口管制下线。</p>
+  </div>
+  
 </section>
 <div class="chips"><span>宪法式 AI 与分级发布</span><span>Claude Code 与 Agent 标准</span><span>算力绑定</span><span>上市与出口管制</span></div>
-<h2>关键决策</h2><article class="card">
+<h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl"><li>
   <p class="meta">2023-03-14</p>
-  <h3>发布初代 Claude</h3>
-  <p>与同月的 GPT-4 一起被写成此后双头格局的起点。</p>
-  <p class="note">档案记官方博客日期为 2023-03-14，部分记录为 03-15。卖点是 Constitutional AI，仅向受邀用户开放。</p>
-  <span class="src">history/era-5.json</span>
-</article><article class="card">
+  <div>
+    <h3>发布初代 Claude</h3>
+    <p>与同月的 GPT-4 一起被写成此后双头格局的起点。</p>
+    <p class="note">档案记官方博客日期为 2023-03-14，部分记录为 03-15。卖点是 Constitutional AI，仅向受邀用户开放。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
   <p class="meta">2024-10-22</p>
-  <h3>公开 computer use，并开源 MCP</h3>
-  <p>工具连接从每家定制接口，变成档案后来所称的行业标准。</p>
-  <p class="note">computer use 在升级版 Claude 3.5 Sonnet 中以 beta 出现。11 月 25 日开源 Model Context Protocol。</p>
-  <span class="src">history/era-5.json</span>
-</article><article class="card">
+  <div>
+    <h3>公开 computer use，并开源 MCP</h3>
+    <p>工具连接从每家定制接口，变成档案后来所称的行业标准。</p>
+    <p class="note">computer use 在升级版 Claude 3.5 Sonnet 中以 beta 出现。11 月 25 日开源 Model Context Protocol。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
   <p class="meta">2025-02-24</p>
-  <h3>发布 Claude 3.7 Sonnet，并给出 Claude Code 研究预览</h3>
-  <p>推理从另一个模型变成同一个模型的开关，Agent 进入开发者的代码库。</p>
-  <p class="note">同一型号里用 Extended Thinking 权衡速度和思考深度。Claude Code 是终端里的软件工程代理。</p>
-  <span class="src">history/era-5.json</span>
-</article><article class="card">
+  <div>
+    <h3>发布 Claude 3.7 Sonnet，并给出 Claude Code 研究预览</h3>
+    <p>推理从另一个模型变成同一个模型的开关，Agent 进入开发者的代码库。</p>
+    <p class="note">同一型号里用 Extended Thinking 权衡速度和思考深度。Claude Code 是终端里的软件工程代理。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
   <p class="meta">2025-05-22</p>
-  <h3>Claude 4 与 Claude Code 正式可用</h3>
-  <p>终端 Agent 从预览变成可交付产品。</p>
-  <p class="note">Sonnet 4 与 Opus 4 同日发布。Claude Code 转为 GA，并有 VS Code 与 JetBrains 插件。Opus 4 被归入 ASL-3。</p>
-  <span class="src">history/era-5.json</span>
-</article><article class="card">
+  <div>
+    <h3>Claude 4 与 Claude Code 正式可用</h3>
+    <p>终端 Agent 从预览变成可交付产品。</p>
+    <p class="note">Sonnet 4 与 Opus 4 同日发布。Claude Code 转为 GA，并有 VS Code 与 JetBrains 插件。Opus 4 被归入 ASL-3。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
   <p class="meta">2025-10</p>
-  <h3>把 Agent Skills 做成开放标准</h3>
-  <p>技能包被记成可以脱离模型迁移的能力单位。</p>
-  <p class="note">先在 Claude Code 中推出，再以 agentskills.io 发布。MCP 生态在 2025-12-09 被捐赠给 Linux 基金会下的 Agentic AI Foundation。</p>
-  <span class="src">history/era-5.json</span>
-</article><article class="card">
+  <div>
+    <h3>把 Agent Skills 做成开放标准</h3>
+    <p>技能包被记成可以脱离模型迁移的能力单位。</p>
+    <p class="note">先在 Claude Code 中推出，再以 agentskills.io 发布。MCP 生态在 2025-12-09 被捐赠给 Linux 基金会下的 Agentic AI Foundation。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
   <p class="meta">2026-04</p>
-  <h3>接受亚马逊与谷歌的算力绑定</h3>
-  <p>资本和云合同的边界被记成基本消失，也是后来「固定负债」的来源之一。</p>
-  <p class="note">档案综述：四天内两家各押数百亿，换走合计 10GW 预留算力。</p>
-  <span class="src">events/README.md</span>
-</article><article class="card">
+  <div>
+    <h3>接受亚马逊与谷歌的算力绑定</h3>
+    <p>资本和云合同的边界被记成基本消失，也是后来「固定负债」的来源之一。</p>
+    <p class="note">档案综述：四天内两家各押数百亿，换走合计 10GW 预留算力。</p>
+    <span class="src">events/README.md</span>
+  </div>
+</li><li>
   <p class="meta">2026-06-01</p>
-  <h3>秘密递交 S-1</h3>
-  <p>比 OpenAI 早一周进入上市通道。是否完成上市，本档案截至 9 月没有写成已发生。</p>
-  <p class="note">档案记估值 9650 亿美元，5 月年化收入 470 亿美元，5 月 Series H 融资 650 亿美元。财务细节未随草案公开。</p>
-  <span class="src">events/2026-06.md</span>
-</article><article class="card">
+  <div>
+    <h3>秘密递交 S-1</h3>
+    <p>比 OpenAI 早一周进入上市通道。是否完成上市，本档案截至 9 月没有写成已发生。</p>
+    <p class="note">档案记估值 9650 亿美元，5 月年化收入 470 亿美元，5 月 Series H 融资 650 亿美元。财务细节未随草案公开。</p>
+    <span class="src">events/2026-06.md</span>
+  </div>
+</li><li>
   <p class="meta">2026-06-12</p>
-  <h3>全球下线 Fable 5 与 Mythos 5</h3>
-  <p>已商用模型第一次成为出口管制的直接对象。</p>
-  <p class="note">6 月 9 日发布，6 月 12 日收到商务部指令，要求停止任何外国公民访问这两款模型。公司称无法按国籍分流，于是对全部用户关停。其他 Claude 模型不受影响。</p>
-  <span class="src">events/2026-06.md</span>
-</article>
-<h2>档案里已经写明的人</h2>
+  <div>
+    <h3>全球下线 Fable 5 与 Mythos 5</h3>
+    <p>已商用模型第一次成为出口管制的直接对象。</p>
+    <p class="note">6 月 9 日发布，6 月 12 日收到商务部指令，要求停止任何外国公民访问这两款模型。公司称无法按国籍分流，于是对全部用户关停。其他 Claude 模型不受影响。</p>
+    <span class="src">events/2026-06.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-09-01</p>
+  <div>
+    <h3>发布 Claude Fable 5.1 与受限版 Mythos 5.1</h3>
+    <p>长上下文能不能规模化，开始取决于缓存价格。</p>
+    <p class="note">月志记 100 万 token 上下文，输入输出价与 Fable 5 持平，缓存读取从 $1.00 降到 $0.25 每百万 token。</p>
+    <span class="src">events/2026-09.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-09-22</p>
+  <div>
+    <h3>发布 Claude Opus 5.5</h3>
+    <p>和 OpenAI 同一天下调价格。新闻室列表还将 Sonnet 5.5 标在 9 月 28 日，9 月月志没有给它单独一条。</p>
+    <p class="note">月志记 $4 / $20 每百万 token，缓存读取再降，1M 上下文。Terminal-Bench 4.0 记为 66.4%，高于同表中的 GPT-6 Astra 57.9%。</p>
+    <span class="src">events/2026-09.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-10-07</p>
+  <div>
+    <h3>发布 Claude Haiku 5.5</h3>
+    <p>5.5 系列补上小模型一档，Agent 里的短调用有了单独的价格。</p>
+    <p class="note">官方页称面向高量、成本敏感任务，并适合作为 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取降到 $0.10 每百万 token。Max 与 Team 订阅将获得每月 API 额度。</p>
+    <a class="src" href="https://www.anthropic.com/claude-haiku-5-5">https://www.anthropic.com/claude-haiku-5-5</a>
+  </div>
+</li><li>
+  <p class="meta">2026-10-08</p>
+  <div>
+    <h3>启动 Cyber Mission</h3>
+    <p>防御被写成产品与合作计划，而不只是模型卡上的一节。</p>
+    <p class="note">官方新闻的起步范围是关键基础设施防御，以及开源项目可选择加入的漏洞扫描。创始合作方名单写在同一页。</p>
+    <a class="src" href="https://www.anthropic.com/news/anthropic-cyber-mission">https://www.anthropic.com/news/anthropic-cyber-mission</a>
+  </div>
+</li></ol>
+<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
 <p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
-<article class="card"><p class="meta">档案称 Anthropic CEO</p><h3>达里奥·阿莫代伊</h3><p>2026-09-12 公开呼吁有意识地放慢前沿 AI 开发，并提出在实验室内部安插独立安全评估者。5 月记录里，他谈过 PwC 部署 Claude 后保险核保从 10 周缩短到 10 天。更早的任职经历本档案没有写。</p><span class="src">events/2026-09.md</span></article><article class="card"><p class="meta">2026-02-21 进入董事会</p><h3>Chris Liddle</h3><p>档案称其为前通用汽车高管，并记下市场把这次任命解读为上市准备。这是解读，不是公司自己的表述。</p><span class="src">events/2026-02.md</span></article><article class="card"><p class="meta">2026-06 档案记其离开 Google、前往 Anthropic<span class="pending">待核</span></p><h3>John Jumper</h3><p>这句话出现在转述 Bloomberg 报道的句子里，写的是「此前离开」。入职日期没有在本档案里单独核实。</p><span class="src">events/2026-06.md</span></article><article class="card"><p class="meta">档案记为 Claude Code 工程师</p><h3>Thariq Shihipar</h3><p>2026-06-05 前后的错误率事件中，他公开回应称是基础设施故障，并称尚未看到客户数据泄露的证据。公司随后的调查结论也是未发现数据泄露。</p><span class="src">events/2026-06.md</span></article>
+<ol class="tl"><li><p class="meta">档案称 Anthropic CEO</p><div><h3>达里奥·阿莫代伊</h3><p>2026-09-12 公开呼吁有意识地放慢前沿 AI 开发，并提出在实验室内部安插独立安全评估者。5 月记录里，他谈过 PwC 部署 Claude 后保险核保从 10 周缩短到 10 天。更早的任职经历本档案没有写。</p><span class="src">events/2026-09.md</span></div></li><li><p class="meta">2026-02-21 进入董事会</p><div><h3>Chris Liddle</h3><p>档案称其为前通用汽车高管，并记下市场把这次任命解读为上市准备。这是解读，不是公司自己的表述。</p><span class="src">events/2026-02.md</span></div></li><li><p class="meta">2026-06 档案记其离开 Google、前往 Anthropic<span class="pending">待核</span></p><div><h3>John Jumper</h3><p>这句话出现在转述 Bloomberg 报道的句子里，写的是「此前离开」。入职日期没有在本档案里单独核实。</p><span class="src">events/2026-06.md</span></div></li><li><p class="meta">档案记为 Claude Code 工程师</p><div><h3>Thariq Shihipar</h3><p>2026-06-05 前后的错误率事件中，他公开回应称是基础设施故障，并称尚未看到客户数据泄露的证据。公司随后的调查结论也是未发现数据泄露。</p><span class="src">events/2026-06.md</span></div></li></ol>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
 </body>

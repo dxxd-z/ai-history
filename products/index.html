@@ -4,39 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>产品档案 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-.wrap{max-width:880px;margin:0 auto;padding:0 28px 80px}
-.masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0 12px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--tx);font-weight:650}
-.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
-.sitenav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 8px;font-size:.84rem}
-.sitenav a{color:var(--tx2)}
-.sitenav a[aria-current="page"]{color:var(--acc);font-weight:650;text-decoration:none}
-.hero{padding:36px 0 12px}
-.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:12px}
-h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.3;margin-bottom:12px}
-h2{font-size:1.15rem;font-weight:650;margin:32px 0 12px}
-.sub,.note{color:var(--tx2);font-size:.95rem}
-.note{font-size:.84rem;margin-top:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
-.card h3{font-size:1rem;line-height:1.5}
-.meta{font:.75rem var(--mono);color:var(--tx3);margin-bottom:6px}
-.pending{display:inline-block;margin-left:8px;font-size:.68rem;letter-spacing:.04em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 6px;vertical-align:2px}
-.src{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--tx3)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.78rem;color:var(--tx2)}
-.entry{display:block;color:inherit;border-top:1px solid var(--line);padding:20px 0}
+.wrap{max-width:980px;margin:0 auto;padding:28px 32px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.5rem,12vw,7.5rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin-bottom:-6px}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:0 0 22px 18px;position:relative}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;white-space:nowrap}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
 .entry:hover h2{color:var(--acc)}
-.entry h2{margin:0 0 4px;font-size:1.15rem}
-.entry p{color:var(--tx2);font-size:.88rem}
-footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
-@media(max-width:640px){.wrap{padding:0 20px 56px}.sitenav{gap:12px}}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 18px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -46,11 +74,14 @@ footer{margin-top:36px;color:var(--tx3);font-size:.75rem}
 </header>
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a></nav>
 <section class="hero">
-  <p class="eyebrow">PRODUCTS</p>
-  <h1>产品按自己的版本往下长</h1>
-  <p class="sub">模型发布会写进发展全景。产品自己的版本、改名和没核实的名称，写在这里。新增产品时，在 archive/products/ 放一个 JSON，再运行 npm run build。</p>
+  <div>
+    <p class="eyebrow">PRODUCTS</p>
+    <h1>产品按自己的版本往下长</h1>
+    <p class="sub">模型发布会写进发展全景。产品自己的版本、改名和没核实的名称，写在这里。新增产品时，在 archive/products/ 放一个 JSON，再运行 npm run build。</p>
+  </div>
+  
 </section>
-<a class="entry" href="chatgpt.html"><h2>ChatGPT</h2><p>OpenAI。ChatGPT 在本档案里是 2022 年 11 月面向大众的产品，不是某一代模型的名字。下面的版本线只收录档案已经写明、并和这个产品绑在一起的发布。</p></a><a class="entry" href="gemini.html"><h2>Gemini</h2><p>Google。Gemini 在本档案里从 2023 年 12 月的多模态系列，走到 2024 年的百万上下文，再在 2026 年成为份额上升、并且把 computer use 收进快模型的产品线。</p></a><a class="entry" href="claude-code.html"><h2>Claude Code</h2><p>Anthropic。Claude Code 是本档案里记录最细的产品。阶段划分和逐版本说明已经在两份专档里，这一页只保留能够把产品放回公司史的节点，并链到专档。</p></a><a class="entry" href="grok.html"><h2>Grok / Grok Bot</h2><p>xAI，2026-05 起记入 SpaceXAI。档案已经写明的产品是 Grok 模型系列和 Grok Build。Grok Bot 这个名字只出现在一条收购后续报道里，还没有被记成已发布版本。</p></a><a class="entry" href="manus.html"><h2>Manus</h2><p>档案记为总部在新加坡的通用自主 Agent 公司。Manus 的产品版本序列还不在本档案里。现在能核对的是 2026 年的收购与叫停，以及创始人在交易当时的一句话。版本号要等有来源的发布记录再补，不在这里编。</p></a>
+<a class="entry" href="chatgpt.html"><span class="idx">01</span><span><h2>ChatGPT</h2><p>OpenAI。ChatGPT 在本档案里是 2022 年 11 月面向大众的产品，不是某一代模型的名字。下面的版本线只收录档案已经写明、并和这个产品绑在一起的发布。</p></span></a><a class="entry" href="gemini.html"><span class="idx">02</span><span><h2>Gemini</h2><p>Google。Gemini 在本档案里从 2023 年 12 月的多模态系列，走到 2024 年的百万上下文，再在 2026 年成为份额上升、并且把 computer use 收进快模型的产品线。</p></span></a><a class="entry" href="claude-code.html"><span class="idx">03</span><span><h2>Claude Code</h2><p>Anthropic。Claude Code 是本档案里记录最细的产品。阶段划分和逐版本说明已经在两份专档里，这一页只保留能够把产品放回公司史的节点，并链到专档。</p></span></a><a class="entry" href="grok.html"><span class="idx">04</span><span><h2>Grok / Grok Bot</h2><p>xAI，2026-05 起记入 SpaceXAI。档案已经写明的产品是 Grok 模型系列和 Grok Build。Grok Bot 这个名字只出现在一条收购后续报道里，还没有被记成已发布版本。</p></span></a><a class="entry" href="manus.html"><span class="idx">05</span><span><h2>Manus</h2><p>档案记为总部在新加坡的通用自主 Agent 公司。Manus 的产品版本序列还不在本档案里。现在能核对的是 2026 年的收购与叫停，以及创始人在交易当时的一句话。版本号要等有来源的发布记录再补，不在这里编。</p></span></a>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
 </body>

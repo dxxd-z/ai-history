@@ -33,7 +33,19 @@
       "name": "Gemini 3.7 Flash",
       "note": "档案把它写成约三周一代、同一基座、价格腰斩，并与 8 月 17 日的涨价反转对照。",
       "source": "events/README.md"
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Gemini 3.8 Flash",
+      "note": "月志记为全面可用，并同步推出网络安全专用版。规格没有在这条里展开。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Gemini agent",
+      "note": "Google Cloud 博客中的工作代理，不是又一款模型名。一个提示框承接提问、文书、图像和代码，并在 Gmail、Drive、Docs、Slides、Sheets、Chat、Calendar 里沿用同一套记忆与控制。文中写底层可以在 Gemini 系列和 Claude 之间选择。",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
     }
   ],
-  "watch": "截至 2026 年 5 月底，档案记 Gemini 月活约 6.62 亿，全球 AI 助手 MAU 份额 27.7%。"
+  "watch": "5 月底的档案口径仍是月活约 6.62 亿、全球 AI 助手 MAU 份额 27.7%。10 月 8 日之后要看的是：Gemini 这个名字指模型，还是指会自己选模型的代理。"
 }
