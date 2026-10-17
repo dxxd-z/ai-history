@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>类脑神经拟态与新型非冯计算 (Neuromorphic &amp; Beyond-von-Neumann) · 前沿研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FRONTIER RESEARCH</p>
+    <h1>类脑神经拟态与新型非冯计算 (Neuromorphic &amp; Beyond-von-Neumann)</h1>
+    <p class="sub">在传统基于晶体管缩放与冯·诺依曼架构的 GPU 遭遇'内存墙（Memory Wall）'与'电力功耗墙（Power Wall）'的物理硬极限时，新型非冯计算架构探索跳出传统 CPU/GPU 范式。涵盖模仿生物大脑事件驱动特性的脉冲神经网络（SNN）、模拟存内计算（Analog Compute-in-Memory）以及光子与晶圆级互连，旨在将单位智能计算的能耗降低数个数量级。</p>
+  </div>
+  
+</section>
+<p class="note">核心范式：脉冲事件驱动、模拟存内计算（In-Memory Computing）与晶圆级集成</p>
+<div class="chips"><span>脉冲神经网络 (Spiking Neural Networks)</span><span>存内计算 (In-Memory Computing / CIM)</span><span>晶圆级计算系统 (Wafer-Scale Engine)</span><span>模拟与光子智能计算</span></div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3"><article class="card"><p class="qmark">01</p><h3>终结冯·诺依曼访存瓶颈</h3><p>在传统芯片中，90% 以上的能耗和延迟消耗在数据于内存（HBM/DRAM）与计算核心（ALU/Tensor Core）之间的搬移上。存算一体技术在存储单元内部原位完成矩阵乘累加，消除数据总线拥堵。</p></article><article class="card"><p class="qmark">02</p><h3>事件驱动与极限静态低功耗</h3><p>人脑以极低能耗（约 20 瓦）运转数千亿神经元，核心在于其只在突触收到脉冲信号时才触发动作电位。类脑芯片仅在有信息流输入时被动触发计算，静态功耗近乎为零。</p></article><article class="card"><p class="qmark">03</p><h3>整片晶圆级计算与超高片内带宽</h3><p>跳过传统芯片切割与封装导致的巨大互连损耗，利用整片未经切割的硅晶圆构建具有数万亿晶体管的超级单片，使超长上下文模型的所有权重与缓存全留在片内超高速 SRAM 中。</p></article></div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl"><li>
+  <p class="meta">2021-09-30</p>
+  <div>
+    <h3>Intel 发布 Loihi 2 神经拟态研究芯片</h3>
+    <p>推动类脑芯片从学术硬件实验向支持通用异步事件驱动的工程化方向演进。</p>
+    <p class="note">采用 Intel 4 制程，支持可编程广义脉冲神经元模型，处理速度较初代提升达 10 倍，单芯片集成高达 100 万个微神经元。</p>
+    <a class="src" href="https://www.intel.com/content/www/us/en/research/neuromorphic-computing.html">https://www.intel.com/content/www/us/en/research/neuromorphic-computing.html</a>
+  </div>
+</li><li>
+  <p class="meta">2024-03-13</p>
+  <div>
+    <h3>Cerebras 发布 CS-3 晶圆级超级计算系统</h3>
+    <p>确立了非切片整片晶圆级集成在超高吞吐推理场景下的性能绝对优势。</p>
+    <p class="note">搭载 4 万亿晶体管的 Wafer-Scale Engine 3，片上集成 90 万个 AI 核心与 44GB 超大 SRAM，片上显存带宽高达每秒 21 PB。</p>
+    <a class="src" href="https://cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine">https://cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine</a>
+  </div>
+</li><li>
+  <p class="meta">2026-01-14</p>
+  <div>
+    <h3>OpenAI 与 Cerebras 签订 100 亿美元 750MW 算力大单</h3>
+    <p>新型非传统架构芯片第一次在商业大厂的百亿美元级核心供应链中攻下大规模份额。</p>
+    <p class="note">OpenAI 首次把大规模生产级模型推理预算从 NVIDIA 架构中切出，向 Cerebras 采购 750MW 晶圆级算力集群，以应对超高频交互式推理。</p>
+    <span class="src">events/README.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-10-14</p>
+  <div>
+    <h3>Gartner 预警 3.5 万亿算力投资面临电力与减值风险</h3>
+    <p>电力功耗墙成为制约前沿 AI 扩张的刚性物理约束，超低功耗非冯计算成为必争路线。</p>
+    <p class="note">行业分析报告警告全球 AI 基础设施因电力网饱和与传统 GPU 功耗过高面临巨额减值风险，驱动业界加速评估类脑低功耗方案。</p>
+    <a class="src" href="https://www.gartner.com/newsroom">https://www.gartner.com/newsroom</a>
+  </div>
+</li></ol>
+<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl"><li class="person">
+  <div>
+    <h3>Cerebras Systems</h3>
+    <p class="role">晶圆级超算开创者</p>
+    <p>打造全球最大单片芯片（WSE 系列），主攻超大语言模型超低延迟流式推理与算力集群集成。</p>
+    <a class="src" href="https://cerebras.ai">https://cerebras.ai</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Intel Neuromorphic Research Community (INRC)</h3>
+    <p class="role">类脑拟态架构研究生态</p>
+    <p>围绕 Loihi 体系联合全球高校，深耕事件驱动仿生视觉、极低功耗传感器与仿生嗅觉/运动控制。</p>
+    <a class="src" href="https://www.intel.com">https://www.intel.com</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Rain AI</h3>
+    <p class="role">类脑存算一体芯片创企</p>
+    <p>致力于模仿大脑皮层柱状结构的模拟存内计算芯片研发，曾获 OpenAI 早期战略投资意向关注。</p>
+    <a class="src" href="https://rain.ai">https://rain.ai</a>
+  </div>
+</li></ol>
+<h2><span class="sec">WATCH</span>继续看</h2><p>重点关注类脑架构在超大规模 Transformer 权重训练上的收敛算法成熟度，以及光子计算在大规模数据中心互连上的产业落地成本。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

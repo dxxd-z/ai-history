@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界模型与空间智能 (World Models &amp; Spatial Intelligence) · 前沿研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FRONTIER RESEARCH</p>
+    <h1>世界模型与空间智能 (World Models &amp; Spatial Intelligence)</h1>
+    <p class="sub">世界模型路线主张：仅靠大语言模型（LLM）基于离散文字的自回归预测下一个词（Next-Token Prediction），无法让机器真正获得关于物理世界的常识与因果规律。该方向致力于构建能够在连续抽象潜在空间预测世界状态变化、具备 3D 空间几何一致性、并能进行物理动作因果规划的全新智能架构。</p>
+  </div>
+  
+</section>
+<p class="note">核心范式：联合嵌入时空预测（JEPA）与连续 3D 物理因果表征</p>
+<div class="chips"><span>JEPA 联合嵌入预测架构</span><span>3D 空间智能与场景交互</span><span>物理常识与因果仿真</span><span>非语言直接世界经验</span></div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3"><article class="card"><p class="qmark">01</p><h3>超越 Next-Token 预测瓶颈</h3><p>人类主要通过感知物理世界而非阅读文字来获取智能。语言是高度抽象的二手符号系统，缺乏惯性、遮挡、重力、摩擦力等连续几何规律。世界模型试图让 AI 直接从时空信号中汲取物理常识。</p></article><article class="card"><p class="qmark">02</p><h3>JEPA 架构：在潜在空间做预测</h3><p>不同于生成式像素扩散模型对每一处噪点进行无谓重建，联合嵌入预测架构（JEPA）丢弃无关高频细节，只在语义和物理抽象表征空间预测下一时刻的世界状态，实现更高层级的规划与推理。</p></article><article class="card"><p class="qmark">03</p><h3>空间智能（Spatial Intelligence）</h3><p>将单纯的 2D 视频生成提升为具有完整 3D 空间几何约束与相机自由视角的生成环境，使虚拟系统能够充当机器人和自主 Agent 的可交互'数字孪生试炼场'。</p></article></div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl"><li>
+  <p class="meta">2022-06</p>
+  <div>
+    <h3>Yann LeCun 发布自主机器智能路径</h3>
+    <p>公开向自回归 LLM 范式发起挑战，确立了非生成式、潜在空间预测的世界模型理论基石。</p>
+    <p class="note">发表立场论文《A Path Towards Autonomous Machine Intelligence》，正式确立包含世界模型、感知、记忆、内在成本与规划模块的认知架构蓝图，主推 JEPA 路线。</p>
+    <a class="src" href="https://openreview.net/forum?id=BZ5a1r-kVsf">https://openreview.net/forum?id=BZ5a1r-kVsf</a>
+  </div>
+</li><li>
+  <p class="meta">2024-02-15</p>
+  <div>
+    <h3>OpenAI 发布 Sora 与世界模拟器争议</h3>
+    <p>将世界模型概念推向全球公共视野，同时暴露了单纯像素扩散模型难以习得真实物理动力学的短板。</p>
+    <p class="note">Sora 展现出超长高画质视频生成能力，官方称其为'世界模拟器（World Simulators）'；但因其无法内生维持物理刚体碰撞和因果一致性，引发学界关于像素生成与因果模型的论战。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2024-09-13</p>
+  <div>
+    <h3>李飞飞创立 World Labs 押注空间智能</h3>
+    <p>空间智能被明确确立为连接计算机视觉与物理世界模型的关键跃迁阶梯。</p>
+    <p class="note">World Labs 宣布筹集 2.3 亿美元，聚焦于从 2D 像素迈向生成和理解具有 3D 几何与物理因果的真实空间环境。</p>
+    <a class="src" href="https://www.worldlabs.ai">https://www.worldlabs.ai</a>
+  </div>
+</li><li>
+  <p class="meta">2026-01-08</p>
+  <div>
+    <h3>CES 2026 物理 AI 爆发与 LeCun 创立 AMI Labs</h3>
+    <p>前沿顶尖学者与资本成体系走出纯文本 LLM 范式，独立建立世界模型产业策源地。</p>
+    <p class="note">CES 2026 以'物理 AI'为核心主题；Yann LeCun 离职 Meta 后在巴黎创立 AMI Labs 专攻世界模型；波士顿动力联手 DeepMind 为电动 Atlas 注入物理规划大脑。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-03-18</p>
+  <div>
+    <h3>NVIDIA 发布 Cosmos 物理世界模型系列</h3>
+    <p>底层算力巨头将物理世界模型标准化为工业级机器人训练与合成数据基础设施。</p>
+    <p class="note">发布专为自动驾驶和具身机器人打造的 Cosmos 物理世界基础模型，具备物理动力学加速与确定性仿真能力。</p>
+    <span class="src">events/2026-03.md</span>
+  </div>
+</li></ol>
+<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl"><li class="person">
+  <div>
+    <h3>AMI Labs</h3>
+    <p class="role">世界模型前沿实验室（巴黎）</p>
+    <p>Yann LeCun 离职 Meta 后于 2026 年创立，聚焦于联合嵌入预测架构（JEPA）与不依赖自回归文本的物理通用智能。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>World Labs</h3>
+    <p class="role">空间智能开创机构</p>
+    <p>由斯坦福大学李飞飞教授等人创立，专注于通过大型空间几何模型生成和理解具有完整 3D 物理一致性的动态场景。</p>
+    <a class="src" href="https://www.worldlabs.ai">https://www.worldlabs.ai</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>NVIDIA AI Research</h3>
+    <p class="role">物理仿真与工业世界模型</p>
+    <p>依托 Omniverse 与 Cosmos 平台，将物理着色器、牛顿力学动力学引擎与生成式深度学习深度绑定。</p>
+    <span class="src">events/2026-03.md</span>
+  </div>
+</li></ol>
+<h2><span class="sec">WATCH</span>继续看</h2><p>重点关注非自回归世界模型在多步骤物理规划任务上的实际成功率，以及其对复杂机器人操作策略样本复杂度的压缩程度。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

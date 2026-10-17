@@ -1,0 +1,80 @@
+{
+  "id": "world-models",
+  "name": "世界模型与空间智能 (World Models & Spatial Intelligence)",
+  "kicker": "FRONTIER RESEARCH",
+  "paradigm": "联合嵌入时空预测（JEPA）与连续 3D 物理因果表征",
+  "summary": "世界模型路线主张：仅靠大语言模型（LLM）基于离散文字的自回归预测下一个词（Next-Token Prediction），无法让机器真正获得关于物理世界的常识与因果规律。该方向致力于构建能够在连续抽象潜在空间预测世界状态变化、具备 3D 空间几何一致性、并能进行物理动作因果规划的全新智能架构。",
+  "focus": ["JEPA 联合嵌入预测架构", "3D 空间智能与场景交互", "物理常识与因果仿真", "非语言直接世界经验"],
+  "directions": [
+    {
+      "title": "超越 Next-Token 预测瓶颈",
+      "body": "人类主要通过感知物理世界而非阅读文字来获取智能。语言是高度抽象的二手符号系统，缺乏惯性、遮挡、重力、摩擦力等连续几何规律。世界模型试图让 AI 直接从时空信号中汲取物理常识。"
+    },
+    {
+      "title": "JEPA 架构：在潜在空间做预测",
+      "body": "不同于生成式像素扩散模型对每一处噪点进行无谓重建，联合嵌入预测架构（JEPA）丢弃无关高频细节，只在语义和物理抽象表征空间预测下一时刻的世界状态，实现更高层级的规划与推理。"
+    },
+    {
+      "title": "空间智能（Spatial Intelligence）",
+      "body": "将单纯的 2D 视频生成提升为具有完整 3D 空间几何约束与相机自由视角的生成环境，使虚拟系统能够充当机器人和自主 Agent 的可交互'数字孪生试炼场'。"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2022-06",
+      "title": "Yann LeCun 发布自主机器智能路径",
+      "what": "发表立场论文《A Path Towards Autonomous Machine Intelligence》，正式确立包含世界模型、感知、记忆、内在成本与规划模块的认知架构蓝图，主推 JEPA 路线。",
+      "why": "公开向自回归 LLM 范式发起挑战，确立了非生成式、潜在空间预测的世界模型理论基石。",
+      "source": "https://openreview.net/forum?id=BZ5a1r-kVsf"
+    },
+    {
+      "date": "2024-02-15",
+      "title": "OpenAI 发布 Sora 与世界模拟器争议",
+      "what": "Sora 展现出超长高画质视频生成能力，官方称其为'世界模拟器（World Simulators）'；但因其无法内生维持物理刚体碰撞和因果一致性，引发学界关于像素生成与因果模型的论战。",
+      "why": "将世界模型概念推向全球公共视野，同时暴露了单纯像素扩散模型难以习得真实物理动力学的短板。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-09-13",
+      "title": "李飞飞创立 World Labs 押注空间智能",
+      "what": "World Labs 宣布筹集 2.3 亿美元，聚焦于从 2D 像素迈向生成和理解具有 3D 几何与物理因果的真实空间环境。",
+      "why": "空间智能被明确确立为连接计算机视觉与物理世界模型的关键跃迁阶梯。",
+      "source": "https://www.worldlabs.ai"
+    },
+    {
+      "date": "2026-01-08",
+      "title": "CES 2026 物理 AI 爆发与 LeCun 创立 AMI Labs",
+      "what": "CES 2026 以'物理 AI'为核心主题；Yann LeCun 离职 Meta 后在巴黎创立 AMI Labs 专攻世界模型；波士顿动力联手 DeepMind 为电动 Atlas 注入物理规划大脑。",
+      "why": "前沿顶尖学者与资本成体系走出纯文本 LLM 范式，独立建立世界模型产业策源地。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "date": "2026-03-18",
+      "title": "NVIDIA 发布 Cosmos 物理世界模型系列",
+      "what": "发布专为自动驾驶和具身机器人打造的 Cosmos 物理世界基础模型，具备物理动力学加速与确定性仿真能力。",
+      "why": "底层算力巨头将物理世界模型标准化为工业级机器人训练与合成数据基础设施。",
+      "source": "events/2026-03.md"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "AMI Labs",
+      "role": "世界模型前沿实验室（巴黎）",
+      "note": "Yann LeCun 离职 Meta 后于 2026 年创立，聚焦于联合嵌入预测架构（JEPA）与不依赖自回归文本的物理通用智能。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "name": "World Labs",
+      "role": "空间智能开创机构",
+      "note": "由斯坦福大学李飞飞教授等人创立，专注于通过大型空间几何模型生成和理解具有完整 3D 物理一致性的动态场景。",
+      "source": "https://www.worldlabs.ai"
+    },
+    {
+      "name": "NVIDIA AI Research",
+      "role": "物理仿真与工业世界模型",
+      "note": "依托 Omniverse 与 Cosmos 平台，将物理着色器、牛顿力学动力学引擎与生成式深度学习深度绑定。",
+      "source": "events/2026-03.md"
+    }
+  ],
+  "watch": "重点关注非自回归世界模型在多步骤物理规划任务上的实际成功率，以及其对复杂机器人操作策略样本复杂度的压缩程度。"
+}

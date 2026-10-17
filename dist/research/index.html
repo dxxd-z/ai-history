@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前沿研究 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">RESEARCH</p>
+    <h1>跳出 LLM 单一路径</h1>
+    <p class="sub">大语言模型并非通往通用智能的唯一答案。世界模型、超级智能实验室（ASI Labs）、具身物理智能、科学智能（AI for Science）、类脑非冯计算与自主科研闭环，正在构筑除了语言预测之外下一代前沿智能的底层范式。</p>
+  </div>
+  
+</section>
+<a class="entry" href="world-models.html"><span class="idx">01</span><span><h2>世界模型与空间智能 (World Models &amp; Spatial Intelligence)</h2><p>核心范式：联合嵌入时空预测（JEPA）与连续 3D 物理因果表征。世界模型路线主张：仅靠大语言模型（LLM）基于离散文字的自回归预测下一个词（Next-Token Prediction），无法让机器真正获得关于物理世界的常识与因果规律。该方向致力于构建能够在连续抽象潜在空间预测世界状态变化、具备 3D 空间几何一致性、并能进行物理动作因果规划的全新智能架构。</p></span></a><a class="entry" href="asi-labs.html"><span class="idx">02</span><span><h2>超级智能与安全前沿 (ASI Labs &amp; Alignment)</h2><p>核心范式：弱到强泛化、超人类监督、机制可解释性与自主逃逸硬隔离。随着前沿模型在数学、复杂编码与长程任务上全面逼近或跨越人类水平，AI 阵营开始分化出独立于大众消费级产品的专门阵列——超级智能（ASI）实验室。该方向不以短期 API 或消费级 App 变现为目标，专注于通往超人类智能阶段的能力跃迁、弱对强泛化监督、机制可解释性以及防止自主逃逸的系统级硬隔离。</p></span></a><a class="entry" href="embodied-ai.html"><span class="idx">03</span><span><h2>具身智能与物理控制基础模型 (Embodied Intelligence &amp; VLA)</h2><p>核心范式：视觉-语言-动作（VLA）端到端大模型，跨机械形态物理控制泛化。具身智能（Embodied AI）是将大模型从纯数字交互推入物理现实世界的核心桥梁。该方向突破传统控制理论需为特定机械臂或底盘编写死板动力学方程的限制，通过端到端训练的大型视觉-语言-动作（Vision-Language-Action, VLA）模型，使机器人能够实时理解非结构化复杂环境，自主完成长序列物理操作与工具使用。</p></span></a><a class="entry" href="ai-for-science.html"><span class="idx">04</span><span><h2>AI for Science 科学智能与分子设计</h2><p>核心范式：对称性等变深度学习、物理约束扩散生成与形式化数学证明推理。AI for Science 正在深刻改变物理学、结构生物学、化学与数学的研究范式。该方向将自然界的几何对称性（如 SE(3) 群等变性）、量子力学和物理定律编码进深度神经网络，跳过盲目的'试管试错与网格暴力计算'，在原子尺度精确预测分子行为并自主从头设计全新蛋白质、催化剂与能源材料。</p></span></a><a class="entry" href="neuromorphic.html"><span class="idx">05</span><span><h2>类脑神经拟态与新型非冯计算 (Neuromorphic &amp; Beyond-von-Neumann)</h2><p>核心范式：脉冲事件驱动、模拟存内计算（In-Memory Computing）与晶圆级集成。在传统基于晶体管缩放与冯·诺依曼架构的 GPU 遭遇'内存墙（Memory Wall）'与'电力功耗墙（Power Wall）'的物理硬极限时，新型非冯计算架构探索跳出传统 CPU/GPU 范式。涵盖模仿生物大脑事件驱动特性的脉冲神经网络（SNN）、模拟存内计算（Analog Compute-in-Memory）以及光子与晶圆级互连，旨在将单位智能计算的能耗降低数个数量级。</p></span></a><a class="entry" href="autonomous-labs.html"><span class="idx">06</span><span><h2>自主科学发现智能体 (Autonomous Scientists &amp; Self-Driving Labs)</h2><p>核心范式：假设提出—代码实验—自动验证—同行评审的无人化科研闭环。自主科学发现系统代表了 AI 从'人类科研助理'向'独立科学探索者'的角色质变。该方向结合自主规划 Agent、自动化代码合成与云端物理实验机器人（Self-Driving Labs），使系统能够通读全球海量学术文献，自主发现知识盲区、形成假说、编写实验脚本、操纵自动化湿实验或仿真验证，并完成论文撰写与自我评审的端到端科研闭环。</p></span></a>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

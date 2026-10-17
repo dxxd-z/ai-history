@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI for Science 科学智能与分子设计 · 前沿研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FRONTIER RESEARCH</p>
+    <h1>AI for Science 科学智能与分子设计</h1>
+    <p class="sub">AI for Science 正在深刻改变物理学、结构生物学、化学与数学的研究范式。该方向将自然界的几何对称性（如 SE(3) 群等变性）、量子力学和物理定律编码进深度神经网络，跳过盲目的'试管试错与网格暴力计算'，在原子尺度精确预测分子行为并自主从头设计全新蛋白质、催化剂与能源材料。</p>
+  </div>
+  
+</section>
+<p class="note">核心范式：对称性等变深度学习、物理约束扩散生成与形式化数学证明推理</p>
+<div class="chips"><span>等变几何图神经网络</span><span>蛋白质与核酸全复合体结构预测</span><span>从头分子生成与定向进化</span><span>形式化数学与定理自动证明</span></div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3"><article class="card"><p class="qmark">01</p><h3>从天然预测到从头设计 (De Novo Design)</h3><p>早期模型只能根据已知天然氨基酸序列预测其三维折叠结构。前沿方向已转向按特定结合靶点直接反向生成自然界从未存在过的功能蛋白质、高亲和力抗体与人工酶。</p></article><article class="card"><p class="qmark">02</p><h3>跨尺度物理与量子化学加速</h3><p>利用深度势能（Deep Potential）和分子动力学神经网络，在保持量子力学（如密度泛函理论 DFT）精度的前提下，将计算速度提升百万倍，使数亿原子规模的长时仿真成为现实。</p></article><article class="card"><p class="qmark">03</p><h3>形式化数学与逻辑自动证明</h3><p>通过大语言模型与形式化数学交互证明器（如 Lean、Isabelle）深度融合，探索前沿数学猜想推导，解决形式化证明的自动补全难题。</p></article></div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl"><li>
+  <p class="meta">2020-11-30</p>
+  <div>
+    <h3>AlphaFold 2 攻克蛋白质折叠难题</h3>
+    <p>首个证明深度学习能够彻底攻克世界级基础科学难题的标杆案例，奠定 AI for Science 历史地位。</p>
+    <p class="note">CASP14 盲测达到实验解析级别精度，为生物医药研究打开新时代。其主导科学家 Demis Hassabis 与 John Jumper 凭借此项突破荣膺 2024 年诺贝尔化学奖。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2023-03-29</p>
+  <div>
+    <h3>David Baker 团队推出 RFdiffusion 蛋白质设计</h3>
+    <p>分子生物学从'解析自然'迈入'设计自然'，生成式 AI 成为精准生物工程的主流工具。</p>
+    <p class="note">华盛顿大学团队将生成式扩散模型用于蛋白质主链与结合位点的从头生成，David Baker 凭借蛋白质计算设计分享 2024 年诺贝尔化学奖。</p>
+    <a class="src" href="https://www.nature.com/articles/s41586-023-06415-8">https://www.nature.com/articles/s41586-023-06415-8</a>
+  </div>
+</li><li>
+  <p class="meta">2024-05-08</p>
+  <div>
+    <h3>Google DeepMind 发布 AlphaFold 3</h3>
+    <p>将生物计算的预测范围扩展至全部生命核心分子类型与药物靶点结合过程。</p>
+    <p class="note">突破单一蛋白质边界，实现对蛋白质、DNA、RNA、配体小分子及化学修饰的统一原子级三维相互作用结构联合预测。</p>
+    <a class="src" href="https://deepmind.google/discover/blog/alphafold-3-predicts-structure-and-interactions-of-all-lifes-molecules">https://deepmind.google/discover/blog/alphafold-3-predicts-structure-and-interactions-of-all-lifes-molecules</a>
+  </div>
+</li><li>
+  <p class="meta">2024-07-25</p>
+  <div>
+    <h3>AlphaProof 与 AlphaGeometry 2 斩获 IMO 银牌</h3>
+    <p>证明形式化神经符号与强化学习能够攻克高度抽象且容错率为零的形式化数学推导。</p>
+    <p class="note">DeepMind 的混合形式化证明系统在 2024 年国际数学奥林匹克竞赛中解决 4/6 道高难数学题目，达到人类银牌基准线。</p>
+    <a class="src" href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level">https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level</a>
+  </div>
+</li><li>
+  <p class="meta">2026-10-14</p>
+  <div>
+    <h3>OpenAI 捐助西蒙斯基金会推进 AI 数学验证</h3>
+    <p>前沿模型生成的科学发现正在逼近人类专业数学家人工审查的知识极限。</p>
+    <p class="note">OpenAI 宣布提供 500 万美元支持西蒙斯基金会设立评估倡议，资助顶尖数学家评估、审查并形式化验证前沿 AI 自动生成的复杂数学证明。</p>
+    <a class="src" href="https://openai.com/news">https://openai.com/news</a>
+  </div>
+</li></ol>
+<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl"><li class="person">
+  <div>
+    <h3>Google DeepMind &amp; Isomorphic Labs</h3>
+    <p class="role">科学计算与数字生物制药</p>
+    <p>打造 AlphaFold 家族、AlphaProteo、AlphaProof，推进 AI 驱动的全新小分子与大分子药物商业化研发。</p>
+    <a class="src" href="https://isomorphiclabs.com">https://isomorphiclabs.com</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Baker Lab / 华盛顿大学蛋白质设计研究所</h3>
+    <p class="role">从头蛋白质设计中心</p>
+    <p>诺贝尔奖得主 David Baker 领导，开发 RFdiffusion、ProteinMPNN 等顶尖开源蛋白质设计工具链。</p>
+    <a class="src" href="https://www.bakerlab.org">https://www.bakerlab.org</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>微软研究院 AI4Science</h3>
+    <p class="role">量子与多尺度科学智能</p>
+    <p>深耕量子化学仿真、第一性原理计算加速与材料表面催化反应大模型。</p>
+    <a class="src" href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai4science">https://www.microsoft.com/en-us/research/lab/microsoft-research-ai4science</a>
+  </div>
+</li></ol>
+<h2><span class="sec">WATCH</span>继续看</h2><p>重点关注 AI 从头设计的复杂酶与功能蛋白质在湿实验中的合成转化率，以及形式化证明系统能否独立攻克未解的世界级数学猜想。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

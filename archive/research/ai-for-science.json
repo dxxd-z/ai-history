@@ -1,0 +1,80 @@
+{
+  "id": "ai-for-science",
+  "name": "AI for Science 科学智能与分子设计",
+  "kicker": "FRONTIER RESEARCH",
+  "paradigm": "对称性等变深度学习、物理约束扩散生成与形式化数学证明推理",
+  "summary": "AI for Science 正在深刻改变物理学、结构生物学、化学与数学的研究范式。该方向将自然界的几何对称性（如 SE(3) 群等变性）、量子力学和物理定律编码进深度神经网络，跳过盲目的'试管试错与网格暴力计算'，在原子尺度精确预测分子行为并自主从头设计全新蛋白质、催化剂与能源材料。",
+  "focus": ["等变几何图神经网络", "蛋白质与核酸全复合体结构预测", "从头分子生成与定向进化", "形式化数学与定理自动证明"],
+  "directions": [
+    {
+      "title": "从天然预测到从头设计 (De Novo Design)",
+      "body": "早期模型只能根据已知天然氨基酸序列预测其三维折叠结构。前沿方向已转向按特定结合靶点直接反向生成自然界从未存在过的功能蛋白质、高亲和力抗体与人工酶。"
+    },
+    {
+      "title": "跨尺度物理与量子化学加速",
+      "body": "利用深度势能（Deep Potential）和分子动力学神经网络，在保持量子力学（如密度泛函理论 DFT）精度的前提下，将计算速度提升百万倍，使数亿原子规模的长时仿真成为现实。"
+    },
+    {
+      "title": "形式化数学与逻辑自动证明",
+      "body": "通过大语言模型与形式化数学交互证明器（如 Lean、Isabelle）深度融合，探索前沿数学猜想推导，解决形式化证明的自动补全难题。"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2020-11-30",
+      "title": "AlphaFold 2 攻克蛋白质折叠难题",
+      "what": "CASP14 盲测达到实验解析级别精度，为生物医药研究打开新时代。其主导科学家 Demis Hassabis 与 John Jumper 凭借此项突破荣膺 2024 年诺贝尔化学奖。",
+      "why": "首个证明深度学习能够彻底攻克世界级基础科学难题的标杆案例，奠定 AI for Science 历史地位。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-03-29",
+      "title": "David Baker 团队推出 RFdiffusion 蛋白质设计",
+      "what": "华盛顿大学团队将生成式扩散模型用于蛋白质主链与结合位点的从头生成，David Baker 凭借蛋白质计算设计分享 2024 年诺贝尔化学奖。",
+      "why": "分子生物学从'解析自然'迈入'设计自然'，生成式 AI 成为精准生物工程的主流工具。",
+      "source": "https://www.nature.com/articles/s41586-023-06415-8"
+    },
+    {
+      "date": "2024-05-08",
+      "title": "Google DeepMind 发布 AlphaFold 3",
+      "what": "突破单一蛋白质边界，实现对蛋白质、DNA、RNA、配体小分子及化学修饰的统一原子级三维相互作用结构联合预测。",
+      "why": "将生物计算的预测范围扩展至全部生命核心分子类型与药物靶点结合过程。",
+      "source": "https://deepmind.google/discover/blog/alphafold-3-predicts-structure-and-interactions-of-all-lifes-molecules"
+    },
+    {
+      "date": "2024-07-25",
+      "title": "AlphaProof 与 AlphaGeometry 2 斩获 IMO 银牌",
+      "what": "DeepMind 的混合形式化证明系统在 2024 年国际数学奥林匹克竞赛中解决 4/6 道高难数学题目，达到人类银牌基准线。",
+      "why": "证明形式化神经符号与强化学习能够攻克高度抽象且容错率为零的形式化数学推导。",
+      "source": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "OpenAI 捐助西蒙斯基金会推进 AI 数学验证",
+      "what": "OpenAI 宣布提供 500 万美元支持西蒙斯基金会设立评估倡议，资助顶尖数学家评估、审查并形式化验证前沿 AI 自动生成的复杂数学证明。",
+      "why": "前沿模型生成的科学发现正在逼近人类专业数学家人工审查的知识极限。",
+      "source": "https://openai.com/news"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Google DeepMind & Isomorphic Labs",
+      "role": "科学计算与数字生物制药",
+      "note": "打造 AlphaFold 家族、AlphaProteo、AlphaProof，推进 AI 驱动的全新小分子与大分子药物商业化研发。",
+      "source": "https://isomorphiclabs.com"
+    },
+    {
+      "name": "Baker Lab / 华盛顿大学蛋白质设计研究所",
+      "role": "从头蛋白质设计中心",
+      "note": "诺贝尔奖得主 David Baker 领导，开发 RFdiffusion、ProteinMPNN 等顶尖开源蛋白质设计工具链。",
+      "source": "https://www.bakerlab.org"
+    },
+    {
+      "name": "微软研究院 AI4Science",
+      "role": "量子与多尺度科学智能",
+      "note": "深耕量子化学仿真、第一性原理计算加速与材料表面催化反应大模型。",
+      "source": "https://www.microsoft.com/en-us/research/lab/microsoft-research-ai4science"
+    }
+  ],
+  "watch": "重点关注 AI 从头设计的复杂酶与功能蛋白质在湿实验中的合成转化率，以及形式化证明系统能否独立攻克未解的世界级数学猜想。"
+}

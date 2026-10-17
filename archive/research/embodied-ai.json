@@ -1,0 +1,86 @@
+{
+  "id": "embodied-ai",
+  "name": "具身智能与物理控制基础模型 (Embodied Intelligence & VLA)",
+  "kicker": "FRONTIER RESEARCH",
+  "paradigm": "视觉-语言-动作（VLA）端到端大模型，跨机械形态物理控制泛化",
+  "summary": "具身智能（Embodied AI）是将大模型从纯数字交互推入物理现实世界的核心桥梁。该方向突破传统控制理论需为特定机械臂或底盘编写死板动力学方程的限制，通过端到端训练的大型视觉-语言-动作（Vision-Language-Action, VLA）模型，使机器人能够实时理解非结构化复杂环境，自主完成长序列物理操作与工具使用。",
+  "focus": ["视觉-语言-动作（VLA）基础模型", "通用跨本体控制（Cross-Embodiment）", "端到端闭环物理交互", "真实数据与仿真迁移 (Sim-to-Real)"],
+  "directions": [
+    {
+      "title": "跨本体控制泛化 (Cross-Embodiment)",
+      "body": "单一基础模型如何跨越不同机械臂、双足人形、轮式底盘及四足狗的物理维度差异，学习通用的空间几何操作表征，做到'一套大脑驱动多种机器躯体'。"
+    },
+    {
+      "title": "高频低延迟动作生成",
+      "body": "高层语义规划（几秒一次的低频决策）与底层关节力矩与轨迹控制（50Hz–200Hz 高频毫秒级闭环）的高效融合，避免机器人在物理交互中产生危险卡顿。"
+    },
+    {
+      "title": "物理数据墙与 Sim-to-Real 飞跃",
+      "body": "真实物理世界的采集数据昂贵且极其稀缺。结合高保真物理仿真引擎（Isaac Sim、MuJoCo）与真实人类遥操作示范数据的混合训练，成为破局关键。"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2023-07-28",
+      "title": "Google DeepMind 发布 RT-2 机器人 Transformer",
+      "what": "首次证明将互联网级多模态图文数据与机器人动作轨迹联合预训练，可让机械臂自然涌现跨类别语义理解与零样本物理常识推理能力。",
+      "why": "确立了视觉-语言-动作（VLA）端到端大模型作为具身智能基座的核心地位。",
+      "source": "https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action"
+    },
+    {
+      "date": "2024-03-13",
+      "title": "Figure 与 OpenAI 合作展示端到端人形机器人",
+      "what": "展示 Figure 01 人形机器人接入多模态模型后，能够一边用自然语音与人类对话，一边自主完成递苹果、收拾垃圾等连续物理抓取与放置动作。",
+      "why": "首次将大模型的快速多模态交互与全尺寸人形机器人的物理执行打通成流畅演示。",
+      "source": "https://www.figure.ai"
+    },
+    {
+      "date": "2024-10-31",
+      "title": "Physical Intelligence 发布通用控制模型 π0",
+      "what": "由具身智能权威 Sergey Levine 等人创立的 Physical Intelligence 推出 π0 基础模型，跨越折叠衣物、冲泡咖啡、清理桌面等多场景展示通用灵巧操作。",
+      "why": "证明具身模型可以脱离单任务编程，朝着通用基础软件方向演进。",
+      "source": "https://www.physicalintelligence.company"
+    },
+    {
+      "date": "2026-01-07",
+      "title": "波士顿动力联手 DeepMind 赋能全电动 Atlas",
+      "what": "全电动新一代 Atlas 人形机器人接入 Google DeepMind 具身智能大模型，实现全地形自平衡行走与非结构化重负荷工业物料转运。",
+      "why": "世界顶尖硬件机构与世界顶尖 AI 实验室强强联合，具身智能进入高鲁棒性工业验证阶段。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "date": "2026-10-13",
+      "title": "DeepSeek 领投 4 亿美元布局具身智能 Winverse AI",
+      "what": "深度求索（DeepSeek）斥资 4 亿美元领投前腾讯具身大模型科学家胡瀚创立的 Winverse AI，宣告全球顶级 LLM 研发机构将算法与算力资本全面注入物理智能与实体制造。",
+      "why": "顶级大模型研发力量从屏幕内的纯数字符号世界大规模迁移拓展至物理世界控制范畴。",
+      "source": "https://www.deepseek.com/news"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Physical Intelligence (π)",
+      "role": "通用具身控制模型先锋",
+      "note": "由 Sergey Levine、Karol Hausman 等前 Google/UC Berkeley 学者创立，致力于打造控制任何机器人的单一基础模型。",
+      "source": "https://www.physicalintelligence.company"
+    },
+    {
+      "name": "Google DeepMind (Robotics)",
+      "role": "VLA 范式开拓者",
+      "note": "连续推出 RT-1、RT-2、AutoRT 及 Gemini Robotics 体系，主导多模态大模型在物理环境中的规模化泛化。",
+      "source": "https://deepmind.google"
+    },
+    {
+      "name": "Figure AI",
+      "role": "商用通用人形机器人",
+      "note": "深度整合端到端具身模型与工业级人形机器人本体，已在宝马等汽车工厂开展真实总装产线试运行。",
+      "source": "https://www.figure.ai"
+    },
+    {
+      "name": "Winverse AI",
+      "role": "具身与物理控制初创",
+      "note": "前腾讯多模态科学家胡瀚创立，2026 年 10 月获 DeepSeek 4 亿美元领投，聚焦于产业级通用具身智能底座。",
+      "source": "https://www.deepseek.com/news"
+    }
+  ],
+  "watch": "重点关注 VLA 模型在非受限物理场景下的长序列成功率（99.9% 工业及格线），以及端到端模型与传统经典安全碰撞保护逻辑的混合架构设计。"
+}

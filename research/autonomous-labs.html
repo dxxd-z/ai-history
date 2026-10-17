@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自主科学发现智能体 (Autonomous Scientists &amp; Self-Driving Labs) · 前沿研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FRONTIER RESEARCH</p>
+    <h1>自主科学发现智能体 (Autonomous Scientists &amp; Self-Driving Labs)</h1>
+    <p class="sub">自主科学发现系统代表了 AI 从'人类科研助理'向'独立科学探索者'的角色质变。该方向结合自主规划 Agent、自动化代码合成与云端物理实验机器人（Self-Driving Labs），使系统能够通读全球海量学术文献，自主发现知识盲区、形成假说、编写实验脚本、操纵自动化湿实验或仿真验证，并完成论文撰写与自我评审的端到端科研闭环。</p>
+  </div>
+  
+</section>
+<p class="note">核心范式：假设提出—代码实验—自动验证—同行评审的无人化科研闭环</p>
+<div class="chips"><span>全流程自主科研闭环 (End-to-End Scientific Loop)</span><span>文献知识合成与假说生成</span><span>自主湿实验调度 (Self-Driving Labs)</span><span>AI 自动同行评审与反思修正</span></div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3"><article class="card"><p class="qmark">01</p><h3>跨越既有知识复读瓶颈</h3><p>传统大模型倾向于复读人类已知文献中的统计规律。自主科研智能体引入演化算法、蒙特卡洛树搜索（MCTS）与反直觉假说生成机制，探索人类思维未曾触及的高维假设空间。</p></article><article class="card"><p class="qmark">02</p><h3>打通干实验（代码）与湿实验（物理试剂）</h3><p>智能体不仅能在计算机中运行代码模拟，更能通过标准化 API 接口直接操纵云端自动化实验室里的移液机械臂、色谱仪与微流控芯片，实现物理实验全自动试错验证。</p></article><article class="card"><p class="qmark">03</p><h3>自动学术评审与幻觉过滤</h3><p>针对自主科研系统批量产出虚假或平庸论文的潜在风险，建立基于形式化逻辑检验、多智能体对战辩论及实验严格复现性判别的 AI 评审过滤器。</p></article></div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl"><li>
+  <p class="meta">2023-11-20</p>
+  <div>
+    <h3>CMU 发布 Coscientist 自主化学实验系统</h3>
+    <p>首次证明 AI 能够打通从自然语言学术文献检索到物理真实化学合成的全流程。</p>
+    <p class="note">卡内基梅隆大学团队展示由 GPT-4 驱动的智能体系统，能自主阅读文献并编写代码精确操纵液体处理机器人，成功完成钯催化偶联等复杂化学合成。</p>
+    <a class="src" href="https://www.nature.com/articles/s41586-023-06792-0">https://www.nature.com/articles/s41586-023-06792-0</a>
+  </div>
+</li><li>
+  <p class="meta">2024-08-13</p>
+  <div>
+    <h3>Sakana AI 发布 The AI Scientist 全自主科研系统</h3>
+    <p>正式确立了'AI 自主提出假说并撰写论文'的自动化科学研究范式。</p>
+    <p class="note">展示全球首个由 AI 独立完成全流程科学研究的系统：从阅读前沿论文、提出创新假说、编写执行代码、绘制实验图表，到撰写完整 LaTeX 论文并运行自动评审系统。</p>
+    <a class="src" href="https://sakana.ai/ai-scientist">https://sakana.ai/ai-scientist</a>
+  </div>
+</li><li>
+  <p class="meta">2025-06-15</p>
+  <div>
+    <h3>FutureHouse 与云端实验室联动实现 24 小时无人科研</h3>
+    <p>证明云端无人值守实验室与高认知 Agent 结合能够百倍缩短生命科学前沿探索周期。</p>
+    <p class="note">展示由专业生物学智能体集群与自动化无人湿实验室（Emerald Cloud Lab）联动，实现 24 小时连续不间断的高通量细胞培养与生化筛选试错。</p>
+    <a class="src" href="https://futurehouse.org">https://futurehouse.org</a>
+  </div>
+</li><li>
+  <p class="meta">2026-04-12</p>
+  <div>
+    <h3>Google DeepMind 灰度测试 Co-Scientist 系统</h3>
+    <p>科技巨头全面推进专业科学研究智能体在基础研发机构的标准化部署。</p>
+    <p class="note">向材料科学与生物医药前沿团队开放内部 Co-Scientist 系统测试，展示其在跨学科交叉假设生成中的高价值新假说产出能力。</p>
+    <span class="src">events/2026-04.md</span>
+  </div>
+</li></ol>
+<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl"><li class="person">
+  <div>
+    <h3>Sakana AI</h3>
+    <p class="role">自主科研算法开创团队</p>
+    <p>由前 Google 科学家 David Ha 等创立于东京，开发 The AI Scientist 平台，主攻自主演化与自动化科研流程。</p>
+    <a class="src" href="https://sakana.ai">https://sakana.ai</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>FutureHouse</h3>
+    <p class="role">非营利生物智能体实验室</p>
+    <p>致力于研发能够理解生物学前沿知识、设计实验并自动推导生物机制的自主 AI 科学家系统。</p>
+    <a class="src" href="https://futurehouse.org">https://futurehouse.org</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Emerald Cloud Lab (ECL)</h3>
+    <p class="role">高通量云端无人化湿实验室</p>
+    <p>提供标准化 API 驱动的全套生命科学自动化实验硬件，充当自主 AI 智能体在物理世界中的'实验双手'。</p>
+    <a class="src" href="https://emeraldcloudlab.com">https://emeraldcloudlab.com</a>
+  </div>
+</li></ol>
+<h2><span class="sec">WATCH</span>继续看</h2><p>重点关注自主科学发现系统能否产出具有真正颠覆性、并获得世界顶级同行严格评审认可的原创理论发现，以及全球学术界对纯 AI 生成论文的伦理准入界限。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

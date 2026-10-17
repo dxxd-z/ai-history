@@ -15,6 +15,7 @@ const NAV = [
   { href: 'year/index.html', label: '年内发展' },
   { href: 'companies/index.html', label: '公司档案' },
   { href: 'products/index.html', label: '产品档案' },
+  { href: 'research/index.html', label: '前沿研究' },
 ];
 
 function readJsonDir(rel) {
@@ -236,6 +237,27 @@ ${product.watch ? `<h2><span class="sec">WATCH</span>继续看</h2><p>${esc(prod
   });
 }
 
+function researchPage(topic) {
+  const chips = (topic.focus || []).map(item => `<span>${esc(item)}</span>`).join('');
+  const directions = (topic.directions || []).map((item, index) => `<article class="card"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(item.title)}</h3><p>${esc(item.body)}</p></article>`).join('');
+  const milestones = (topic.milestones || []).map(eventCard).join('');
+  const institutions = (topic.institutions || []).map(personCard).join('');
+  return shell({
+    title: `${topic.name} · 前沿研究`,
+    base: '../',
+    current: 'research/index.html',
+    kicker: topic.kicker || 'FRONTIER RESEARCH',
+    heading: esc(topic.name),
+    lede: esc(topic.summary),
+    body: `<p class="note">核心范式：${esc(topic.paradigm)}</p>
+<div class="chips">${chips}</div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3">${directions}</div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl">${milestones}</ol>
+${institutions ? `<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl">${institutions}</ol>` : ''}
+${topic.watch ? `<h2><span class="sec">WATCH</span>继续看</h2><p>${esc(topic.watch)}</p>` : ''}`,
+  });
+}
+
 function byPreferred(items, order) {
   return items.slice().sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -247,6 +269,7 @@ function byPreferred(items, order) {
 const years = readJsonDir('years');
 const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu']);
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
+const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 if (!years.length) throw new Error('archive/years 为空');
 
 const current = years.find(year => year.status === 'open') || years[years.length - 1];
@@ -275,4 +298,15 @@ writePage('products/index.html', shell({
 }));
 products.forEach(product => writePage(`products/${product.id}.html`, productPage(product)));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个`);
+writePage('research/index.html', shell({
+  title: '前沿研究 · AI 发展学习档案',
+  base: '../',
+  current: 'research/index.html',
+  kicker: 'RESEARCH',
+  heading: '跳出 LLM 单一路径',
+  lede: '大语言模型并非通往通用智能的唯一答案。世界模型、超级智能实验室（ASI Labs）、具身物理智能、科学智能（AI for Science）、类脑非冯计算与自主科研闭环，正在构筑除了语言预测之外下一代前沿智能的底层范式。',
+  body: research.map((topic, index) => `<a class="entry" href="${esc(topic.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span><span><h2>${esc(topic.name)}</h2><p>核心范式：${esc(topic.paradigm)}。${esc(topic.summary)}</p></span></a>`).join(''),
+}));
+research.forEach(topic => writePage(`research/${topic.id}.html`, researchPage(topic)));
+
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个`);

@@ -8,6 +8,7 @@
 - `year/index.html`：年内发展，指向尚未收束的年份。每一年另有 `year/<年份>.html`，收束后仍保留。数据在 `archive/years/`。
 - `companies/`：公司档案。数据在 `archive/companies/`。
 - `products/`：产品档案。数据在 `archive/products/`。
+- `research/`：前沿研究。数据在 `archive/research/`。
 - `history.html`：1943–2025 历史分期。
 - `claude-code-history.html`、`claude-code-versions.html`：Claude Code 专档。
 - `events/ai-2026.html`、`events/ai-q3-2026.html`：2026 年事件全档。
@@ -24,7 +25,7 @@ node --check scripts/publish-site.js
 npm run build
 ```
 
-`npm run build` 会重新生成发展全景、年内发展、公司档案和产品档案，再把可浏览文件复制到 `dist/`。生成页面和 `dist/` 都纳入版本管理。事件资料保留原有来源与待核标记，引用前应核验。
+`npm run build` 会重新生成发展全景、年内发展、公司档案、产品档案和前沿研究，再把可浏览文件复制到 `dist/`。生成页面和 `dist/` 都纳入版本管理。事件资料保留原有来源与待核标记，引用前应核验。
 
 年内判断写在 `archive/years/2026.json`，季度写到 Q4。1–9 月仍以月志为准。Q4 在出现完整月志之前，只把已经打开的官方发布写进该季和重点事件。这一年结束时，把 `status` 改成 `closed`，运行 `node scripts/close-year.js 2026`，再运行 `npm run build`。发展全景会收入「已收束的年度」，并链回 `year/2026.html`。进行中的年份不能收束。新的一年在 `archive/years/` 增加 JSON 后，年内发展首页改指新年，旧年页面保留。新公司和产品同样加 JSON 后重新构建。
 

@@ -1,0 +1,73 @@
+{
+  "id": "autonomous-labs",
+  "name": "自主科学发现智能体 (Autonomous Scientists & Self-Driving Labs)",
+  "kicker": "FRONTIER RESEARCH",
+  "paradigm": "假设提出—代码实验—自动验证—同行评审的无人化科研闭环",
+  "summary": "自主科学发现系统代表了 AI 从'人类科研助理'向'独立科学探索者'的角色质变。该方向结合自主规划 Agent、自动化代码合成与云端物理实验机器人（Self-Driving Labs），使系统能够通读全球海量学术文献，自主发现知识盲区、形成假说、编写实验脚本、操纵自动化湿实验或仿真验证，并完成论文撰写与自我评审的端到端科研闭环。",
+  "focus": ["全流程自主科研闭环 (End-to-End Scientific Loop)", "文献知识合成与假说生成", "自主湿实验调度 (Self-Driving Labs)", "AI 自动同行评审与反思修正"],
+  "directions": [
+    {
+      "title": "跨越既有知识复读瓶颈",
+      "body": "传统大模型倾向于复读人类已知文献中的统计规律。自主科研智能体引入演化算法、蒙特卡洛树搜索（MCTS）与反直觉假说生成机制，探索人类思维未曾触及的高维假设空间。"
+    },
+    {
+      "title": "打通干实验（代码）与湿实验（物理试剂）",
+      "body": "智能体不仅能在计算机中运行代码模拟，更能通过标准化 API 接口直接操纵云端自动化实验室里的移液机械臂、色谱仪与微流控芯片，实现物理实验全自动试错验证。"
+    },
+    {
+      "title": "自动学术评审与幻觉过滤",
+      "body": "针对自主科研系统批量产出虚假或平庸论文的潜在风险，建立基于形式化逻辑检验、多智能体对战辩论及实验严格复现性判别的 AI 评审过滤器。"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2023-11-20",
+      "title": "CMU 发布 Coscientist 自主化学实验系统",
+      "what": "卡内基梅隆大学团队展示由 GPT-4 驱动的智能体系统，能自主阅读文献并编写代码精确操纵液体处理机器人，成功完成钯催化偶联等复杂化学合成。",
+      "why": "首次证明 AI 能够打通从自然语言学术文献检索到物理真实化学合成的全流程。",
+      "source": "https://www.nature.com/articles/s41586-023-06792-0"
+    },
+    {
+      "date": "2024-08-13",
+      "title": "Sakana AI 发布 The AI Scientist 全自主科研系统",
+      "what": "展示全球首个由 AI 独立完成全流程科学研究的系统：从阅读前沿论文、提出创新假说、编写执行代码、绘制实验图表，到撰写完整 LaTeX 论文并运行自动评审系统。",
+      "why": "正式确立了'AI 自主提出假说并撰写论文'的自动化科学研究范式。",
+      "source": "https://sakana.ai/ai-scientist"
+    },
+    {
+      "date": "2025-06-15",
+      "title": "FutureHouse 与云端实验室联动实现 24 小时无人科研",
+      "what": "展示由专业生物学智能体集群与自动化无人湿实验室（Emerald Cloud Lab）联动，实现 24 小时连续不间断的高通量细胞培养与生化筛选试错。",
+      "why": "证明云端无人值守实验室与高认知 Agent 结合能够百倍缩短生命科学前沿探索周期。",
+      "source": "https://futurehouse.org"
+    },
+    {
+      "date": "2026-04-12",
+      "title": "Google DeepMind 灰度测试 Co-Scientist 系统",
+      "what": "向材料科学与生物医药前沿团队开放内部 Co-Scientist 系统测试，展示其在跨学科交叉假设生成中的高价值新假说产出能力。",
+      "why": "科技巨头全面推进专业科学研究智能体在基础研发机构的标准化部署。",
+      "source": "events/2026-04.md"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Sakana AI",
+      "role": "自主科研算法开创团队",
+      "note": "由前 Google 科学家 David Ha 等创立于东京，开发 The AI Scientist 平台，主攻自主演化与自动化科研流程。",
+      "source": "https://sakana.ai"
+    },
+    {
+      "name": "FutureHouse",
+      "role": "非营利生物智能体实验室",
+      "note": "致力于研发能够理解生物学前沿知识、设计实验并自动推导生物机制的自主 AI 科学家系统。",
+      "source": "https://futurehouse.org"
+    },
+    {
+      "name": "Emerald Cloud Lab (ECL)",
+      "role": "高通量云端无人化湿实验室",
+      "note": "提供标准化 API 驱动的全套生命科学自动化实验硬件，充当自主 AI 智能体在物理世界中的'实验双手'。",
+      "source": "https://emeraldcloudlab.com"
+    }
+  ],
+  "watch": "重点关注自主科学发现系统能否产出具有真正颠覆性、并获得世界顶级同行严格评审认可的原创理论发现，以及全球学术界对纯 AI 生成论文的伦理准入界限。"
+}

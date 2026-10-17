@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身智能与物理控制基础模型 (Embodied Intelligence &amp; VLA) · 前沿研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html" aria-current="page">前沿研究</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">FRONTIER RESEARCH</p>
+    <h1>具身智能与物理控制基础模型 (Embodied Intelligence &amp; VLA)</h1>
+    <p class="sub">具身智能（Embodied AI）是将大模型从纯数字交互推入物理现实世界的核心桥梁。该方向突破传统控制理论需为特定机械臂或底盘编写死板动力学方程的限制，通过端到端训练的大型视觉-语言-动作（Vision-Language-Action, VLA）模型，使机器人能够实时理解非结构化复杂环境，自主完成长序列物理操作与工具使用。</p>
+  </div>
+  
+</section>
+<p class="note">核心范式：视觉-语言-动作（VLA）端到端大模型，跨机械形态物理控制泛化</p>
+<div class="chips"><span>视觉-语言-动作（VLA）基础模型</span><span>通用跨本体控制（Cross-Embodiment）</span><span>端到端闭环物理交互</span><span>真实数据与仿真迁移 (Sim-to-Real)</span></div>
+<h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3"><article class="card"><p class="qmark">01</p><h3>跨本体控制泛化 (Cross-Embodiment)</h3><p>单一基础模型如何跨越不同机械臂、双足人形、轮式底盘及四足狗的物理维度差异，学习通用的空间几何操作表征，做到'一套大脑驱动多种机器躯体'。</p></article><article class="card"><p class="qmark">02</p><h3>高频低延迟动作生成</h3><p>高层语义规划（几秒一次的低频决策）与底层关节力矩与轨迹控制（50Hz–200Hz 高频毫秒级闭环）的高效融合，避免机器人在物理交互中产生危险卡顿。</p></article><article class="card"><p class="qmark">03</p><h3>物理数据墙与 Sim-to-Real 飞跃</h3><p>真实物理世界的采集数据昂贵且极其稀缺。结合高保真物理仿真引擎（Isaac Sim、MuJoCo）与真实人类遥操作示范数据的混合训练，成为破局关键。</p></article></div>
+<h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl"><li>
+  <p class="meta">2023-07-28</p>
+  <div>
+    <h3>Google DeepMind 发布 RT-2 机器人 Transformer</h3>
+    <p>确立了视觉-语言-动作（VLA）端到端大模型作为具身智能基座的核心地位。</p>
+    <p class="note">首次证明将互联网级多模态图文数据与机器人动作轨迹联合预训练，可让机械臂自然涌现跨类别语义理解与零样本物理常识推理能力。</p>
+    <a class="src" href="https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action">https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action</a>
+  </div>
+</li><li>
+  <p class="meta">2024-03-13</p>
+  <div>
+    <h3>Figure 与 OpenAI 合作展示端到端人形机器人</h3>
+    <p>首次将大模型的快速多模态交互与全尺寸人形机器人的物理执行打通成流畅演示。</p>
+    <p class="note">展示 Figure 01 人形机器人接入多模态模型后，能够一边用自然语音与人类对话，一边自主完成递苹果、收拾垃圾等连续物理抓取与放置动作。</p>
+    <a class="src" href="https://www.figure.ai">https://www.figure.ai</a>
+  </div>
+</li><li>
+  <p class="meta">2024-10-31</p>
+  <div>
+    <h3>Physical Intelligence 发布通用控制模型 π0</h3>
+    <p>证明具身模型可以脱离单任务编程，朝着通用基础软件方向演进。</p>
+    <p class="note">由具身智能权威 Sergey Levine 等人创立的 Physical Intelligence 推出 π0 基础模型，跨越折叠衣物、冲泡咖啡、清理桌面等多场景展示通用灵巧操作。</p>
+    <a class="src" href="https://www.physicalintelligence.company">https://www.physicalintelligence.company</a>
+  </div>
+</li><li>
+  <p class="meta">2026-01-07</p>
+  <div>
+    <h3>波士顿动力联手 DeepMind 赋能全电动 Atlas</h3>
+    <p>世界顶尖硬件机构与世界顶尖 AI 实验室强强联合，具身智能进入高鲁棒性工业验证阶段。</p>
+    <p class="note">全电动新一代 Atlas 人形机器人接入 Google DeepMind 具身智能大模型，实现全地形自平衡行走与非结构化重负荷工业物料转运。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-10-13</p>
+  <div>
+    <h3>DeepSeek 领投 4 亿美元布局具身智能 Winverse AI</h3>
+    <p>顶级大模型研发力量从屏幕内的纯数字符号世界大规模迁移拓展至物理世界控制范畴。</p>
+    <p class="note">深度求索（DeepSeek）斥资 4 亿美元领投前腾讯具身大模型科学家胡瀚创立的 Winverse AI，宣告全球顶级 LLM 研发机构将算法与算力资本全面注入物理智能与实体制造。</p>
+    <a class="src" href="https://www.deepseek.com/news">https://www.deepseek.com/news</a>
+  </div>
+</li></ol>
+<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl"><li class="person">
+  <div>
+    <h3>Physical Intelligence (π)</h3>
+    <p class="role">通用具身控制模型先锋</p>
+    <p>由 Sergey Levine、Karol Hausman 等前 Google/UC Berkeley 学者创立，致力于打造控制任何机器人的单一基础模型。</p>
+    <a class="src" href="https://www.physicalintelligence.company">https://www.physicalintelligence.company</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Google DeepMind (Robotics)</h3>
+    <p class="role">VLA 范式开拓者</p>
+    <p>连续推出 RT-1、RT-2、AutoRT 及 Gemini Robotics 体系，主导多模态大模型在物理环境中的规模化泛化。</p>
+    <a class="src" href="https://deepmind.google">https://deepmind.google</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Figure AI</h3>
+    <p class="role">商用通用人形机器人</p>
+    <p>深度整合端到端具身模型与工业级人形机器人本体，已在宝马等汽车工厂开展真实总装产线试运行。</p>
+    <a class="src" href="https://www.figure.ai">https://www.figure.ai</a>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>Winverse AI</h3>
+    <p class="role">具身与物理控制初创</p>
+    <p>前腾讯多模态科学家胡瀚创立，2026 年 10 月获 DeepSeek 4 亿美元领投，聚焦于产业级通用具身智能底座。</p>
+    <a class="src" href="https://www.deepseek.com/news">https://www.deepseek.com/news</a>
+  </div>
+</li></ol>
+<h2><span class="sec">WATCH</span>继续看</h2><p>重点关注 VLA 模型在非受限物理场景下的长序列成功率（99.9% 工业及格线），以及端到端模型与传统经典安全碰撞保护逻辑的混合架构设计。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

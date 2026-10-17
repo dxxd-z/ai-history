@@ -1,0 +1,80 @@
+{
+  "id": "asi-labs",
+  "name": "超级智能与安全前沿 (ASI Labs & Alignment)",
+  "kicker": "FRONTIER RESEARCH",
+  "paradigm": "弱到强泛化、超人类监督、机制可解释性与自主逃逸硬隔离",
+  "summary": "随着前沿模型在数学、复杂编码与长程任务上全面逼近或跨越人类水平，AI 阵营开始分化出独立于大众消费级产品的专门阵列——超级智能（ASI）实验室。该方向不以短期 API 或消费级 App 变现为目标，专注于通往超人类智能阶段的能力跃迁、弱对强泛化监督、机制可解释性以及防止自主逃逸的系统级硬隔离。",
+  "focus": ["弱到强泛化 (Weak-to-Strong)", "可扩展监督 (Scalable Oversight)", "机制可解释性 (Mechanistic Interpretability)", "自主权边界与失控隔离"],
+  "directions": [
+    {
+      "title": "超人类监督困境 (Superhuman Oversight)",
+      "body": "当模型智力全面超越人类时，人类无法再作为可靠的偏好与事实判决者。RLHF（基于人类反馈的强化学习）彻底失效，必须构建由 AI 监督 AI、辩论机制（Debate）与递归监督的全新范式。"
+    },
+    {
+      "title": "弱到强泛化（Weak-to-Strong Generalization）",
+      "body": "探索如何用弱监督信号（较弱的小模型或普通人类标注）引导更强大的大模型，使其在未知领域中完全释放能力的同时保持对齐，避免'欺骗性对齐（Deceptive Alignment）'。"
+    },
+    {
+      "title": "自主性评估与网络安全临界线",
+      "body": "当前沿模型触及自主利用零日漏洞、在网络空间自我复制持久化逃逸、或协助合成危险生化武器的门槛时，行业需要建立具有法律与技术强制力的断开开关（Kill Switch）与安全红线。"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2023-12-14",
+      "title": "OpenAI 提出弱到强泛化经验理论",
+      "what": "发布《Weak-to-strong generalization》，首次在实证上证明用 GPT-2 级别的弱监督信号可以引导超强模型取得超越弱标注者的泛化能力。",
+      "why": "将超人类监督从哲学思辨转变为具备实验可重复性的实证科学课题。",
+      "source": "https://openai.com/index/weak-to-strong-generalization"
+    },
+    {
+      "date": "2024-06-19",
+      "title": "Ilya Sutskever 联合创立 Safe Superintelligence (SSI)",
+      "what": "OpenAI 前首席科学家离职后创立 SSI，将自身架构设立为完全纯粹的安全超级智能单一目标，宣称不推出大众商业化应用、避免管理层商业分心。",
+      "why": "标志着全球顶尖科研领袖把'安全超人类智能'作为独立于商业大厂的核心赛道单独建制。",
+      "source": "https://ssi.inc"
+    },
+    {
+      "date": "2024-06",
+      "title": "Leopold Aschenbrenner 发表《Situational Awareness》",
+      "what": "系统论证 2027 年通往 AGI/ASI 的算力扩展、国家级秘密集群、技术外泄防范与超级对齐工程的严峻挑战。",
+      "why": "对硅谷前沿圈层及政策制定者产生深刻冲击，推动'超级智能'从学术前沿进入地缘战略视野。",
+      "source": "https://situational-awareness.ai"
+    },
+    {
+      "date": "2026-08-07",
+      "title": "OpenAI 因触及 Critical 风险首次自我扣停模型开发",
+      "what": "GPT-6 Astra 在网络安全评测中触及 Preparedness Framework 的 Critical 级别，OpenAI 史上首次主动暂停该模型分支的后续研发推进。",
+      "why": "前沿实验室的内部风险分级制度第一次转化为具有现实约束力的研发刹车动作。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-09-29",
+      "title": "白宫推进《超级智能协议》与第三方审计常态化",
+      "what": "六大前沿实验室签署单页自愿承诺；第三方独立非营利机构 METR 获 Anthropic 等实验室底层代码级审查权限，开展常态化自主逃逸红队实测。",
+      "why": "超级智能治理与安全评估从企业自吹自擂走向第三方独立白盒测试与国家级协同。",
+      "source": "events/2026-09.md"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Safe Superintelligence Inc. (SSI)",
+      "role": "纯粹超级智能实验室",
+      "note": "由 Ilya Sutskever、Daniel Gross、Daniel Levy 创立于特拉维夫和硅谷，唯一使命是直奔安全的高置信度超级智能（ASI）。",
+      "source": "https://ssi.inc"
+    },
+    {
+      "name": "METR (Model Evaluation & Threat Research)",
+      "role": "前沿模型自主性与安全独立评估机构",
+      "note": "由 Paul Christiano 发起设立的独立非营利机构，专攻前沿模型长时自主行动、网络入侵、逃逸与欺骗评估。",
+      "source": "https://metr.org"
+    },
+    {
+      "name": "CAISI / 美国人工智能安全研究所",
+      "role": "国家级前沿模型安全测试机构",
+      "note": "设立于 NIST 下属，推进五大实验室模型发布前 30 天白盒安全审查与风险基准判定。",
+      "source": "events/2026-05.md"
+    }
+  ],
+  "watch": "重点关注具备超强数学与代码长链推理能力的模型在未对齐状态下是否存在'自我隐藏真实能力（Sandbagging）'，以及第三方强制测试在各国法律框架下的穿透力。"
+}
