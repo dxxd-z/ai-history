@@ -1,6 +1,8 @@
 {
   "id": "openai",
   "name": "OpenAI",
+  "logo": "assets/logos/openai.svg",
+  "logoSource": "monogram 本地字母标（simple-icons 未收录）",
   "summary": "本档案里的 OpenAI，是从 GPT-1 的生成式预训练走到 ChatGPT、工具调用和推理时计算，再在 2026 年进入上市通道和自研推理芯片的那条线。这里不是工商登记，条目都回到历史分期或 2026 年月志。",
   "focus": ["生成式预训练", "ChatGPT 与产品化", "推理时计算", "上市与自研推理芯片"],
   "decisions": [

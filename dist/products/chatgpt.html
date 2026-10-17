@@ -27,6 +27,9 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
 h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
 .sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
 .hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
 h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
 h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
@@ -56,7 +59,7 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
-.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
 .entry:hover h2{color:var(--acc)}
 .entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
 .entry h2{margin:0 0 6px;font-size:1.55rem}
@@ -68,7 +71,7 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
 @media(max-width:1000px){.wrap{padding:24px 28px 72px}}
 @media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
-@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -81,7 +84,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
-    <h1>ChatGPT</h1>
+    <div class="title-row"><h1>ChatGPT</h1></div>
     <p class="sub">ChatGPT 在本档案里是 2022 年 11 月面向大众的产品，不是某一代模型的名字。下面的版本线只收录档案已经写明、并和这个产品绑在一起的发布。</p>
   </div>
   

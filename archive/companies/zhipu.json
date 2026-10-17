@@ -1,6 +1,8 @@
 {
   "id": "zhipu",
   "name": "智谱 AI (Zhipu AI)",
+  "logo": "assets/logos/zhipu.svg",
+  "logoSource": "monogram 本地字母标（simple-icons 未收录）",
   "summary": "本档案里的智谱华章，源自清华大学 KEG 实验室技术积累。从 GLM 系列模型演进到 2026 年初在港交所主板挂牌（中国生成式 AI 第一股），再到 4 月完成 10 万张华为昇腾 910B 全栈国产算力训练，以及 GLM-5.3 验证「基座不动、后训练翻倍」的智能体飞跃路径。",
   "focus": ["GLM 架构与清华技术系", "生成式 AI 港股 IPO", "10 万张昇腾 910B 全国产训练", "后训练评测飞跃与成本硬约束"],
   "decisions": [

@@ -1,6 +1,8 @@
 {
   "id": "xai",
   "name": "xAI / SpaceXAI",
+  "logo": "assets/logos/xai.svg",
+  "logoSource": "monogram 本地字母标（simple-icons 未收录）",
   "summary": "本档案里的 xAI（后为 SpaceXAI），从马斯克创立并打造 10 万卡 Colossus 算力集群，到 2026 年 5 月解散并入 SpaceX、以 600 亿美元创纪录估值收购编程工具 Cursor 完成开发者分发闭环，将基础模型、真实世界数据与太空级算力资本绑定在一起的那条线。",
   "focus": ["Colossus 巨型训练集群", "Grok 实时推理与长程 Agent", "并入 SpaceX 与太空算力", "600 亿美元收购 Cursor 掌控编程入口"],
   "decisions": [

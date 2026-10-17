@@ -54,6 +54,13 @@ for (const name of fs.readdirSync(eventsDir)) {
   copyFile(path.join('events', name));
 }
 
+const logosDir = path.join(ROOT, 'assets', 'logos');
+if (!fs.existsSync(logosDir)) throw new Error('缺少 assets/logos，请先运行 node scripts/build-archive.js');
+for (const name of fs.readdirSync(logosDir)) {
+  if (!name.endsWith('.svg')) continue;
+  copyFile(path.join('assets', 'logos', name));
+}
+
 fs.writeFileSync(path.join(DIST, '_headers'), HEADERS);
 
 const required = [
@@ -92,6 +99,13 @@ const required = [
   'research/autonomous-labs.html',
   'events/ai-2026.html',
   'events/2026-01.md',
+  'assets/logos/anthropic.svg',
+  'assets/logos/deepseek.svg',
+  'assets/logos/google.svg',
+  'assets/logos/meta.svg',
+  'assets/logos/openai.svg',
+  'assets/logos/xai.svg',
+  'assets/logos/zhipu.svg',
   '_headers',
 ];
 for (const rel of required) {

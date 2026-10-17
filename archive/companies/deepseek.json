@@ -1,6 +1,8 @@
 {
   "id": "deepseek",
   "name": "深度求索 (DeepSeek)",
+  "logo": "assets/logos/deepseek.svg",
+  "logoSource": "simple-icons (CC0) 官方字形",
   "summary": "本档案里的 DeepSeek，从 2024 年底 557 万美元训练成本的 DeepSeek-V3，到 2025 年初纯强化学习开源推理模型 DeepSeek-R1 引发全球算力重估，再到 2026 年基于华为昇腾与寒武纪打造 V4、V4-Pro 与 V4.1-Flash，引爆中美价格战并重塑整个行业成本底座的那条线。",
   "focus": ["MoE 架构与极限工程效率", "纯强化学习与开源长推理", "国产芯片（华为昇腾/寒武纪）软硬协同", "极低价格与峰谷成本曲线"],
   "decisions": [

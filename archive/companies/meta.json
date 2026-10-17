@@ -1,6 +1,8 @@
 {
   "id": "meta",
   "name": "Meta (Meta AI)",
+  "logo": "assets/logos/meta.svg",
+  "logoSource": "simple-icons (CC0) 官方字形",
   "summary": "本档案里的 Meta，是以开放权重（Open Weights）主导开源模型格局的巨头。从 LLaMA 与 Llama 2 的商用许可开放冲击闭源定价，到 Llama 3/4 持续追赶前沿，再到 2026 年尝试收购 Manus 探索可分发 Agent（后被叫停）、联合 25 家机构联署公开信捍卫开放权重。",
   "focus": ["开放权重（Open Weights）战略", "Llama 模型家族", "可分发 Agent 探索与跨境监管", "开放权重治理与政治博弈"],
   "decisions": [
