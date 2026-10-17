@@ -59,6 +59,34 @@
       "what": "6 月 9 日发布，6 月 12 日收到商务部指令，要求停止任何外国公民访问这两款模型。公司称无法按国籍分流，于是对全部用户关停。其他 Claude 模型不受影响。",
       "why": "已商用模型第一次成为出口管制的直接对象。",
       "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-09-01",
+      "title": "发布 Claude Fable 5.1 与受限版 Mythos 5.1",
+      "what": "月志记 100 万 token 上下文，输入输出价与 Fable 5 持平，缓存读取从 $1.00 降到 $0.25 每百万 token。",
+      "why": "长上下文能不能规模化，开始取决于缓存价格。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-09-22",
+      "title": "发布 Claude Opus 5.5",
+      "what": "月志记 $4 / $20 每百万 token，缓存读取再降，1M 上下文。Terminal-Bench 4.0 记为 66.4%，高于同表中的 GPT-6 Astra 57.9%。",
+      "why": "和 OpenAI 同一天下调价格。新闻室列表还将 Sonnet 5.5 标在 9 月 28 日，9 月月志没有给它单独一条。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-10-07",
+      "title": "发布 Claude Haiku 5.5",
+      "what": "官方页称面向高量、成本敏感任务，并适合作为 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取降到 $0.10 每百万 token。Max 与 Team 订阅将获得每月 API 额度。",
+      "why": "5.5 系列补上小模型一档，Agent 里的短调用有了单独的价格。",
+      "source": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "启动 Cyber Mission",
+      "what": "官方新闻的起步范围是关键基础设施防御，以及开源项目可选择加入的漏洞扫描。创始合作方名单写在同一页。",
+      "why": "防御被写成产品与合作计划，而不只是模型卡上的一节。",
+      "source": "https://www.anthropic.com/news/anthropic-cyber-mission"
     }
   ],
   "people": [

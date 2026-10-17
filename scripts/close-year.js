@@ -18,12 +18,13 @@ function promote(year) {
   if (!year.thesis || !Array.isArray(year.directions) || !Array.isArray(year.keyEvents)) {
     throw new Error('缺少年份判断、方向或重点事件');
   }
+  const late = year.sinceLog && Array.isArray(year.sinceLog.items) ? year.sinceLog.items : [];
   return {
     year: year.year,
     title: year.title,
     thesis: year.thesis,
     directions: year.directions,
-    keyEvents: year.keyEvents,
+    keyEvents: year.keyEvents.concat(late),
     source: `archive/years/${year.year}.json`,
   };
 }

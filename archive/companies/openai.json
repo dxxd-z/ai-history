@@ -52,6 +52,20 @@
       "what": "专为 LLM 推理设计的 ASIC。档案称 9 个月从设计到流片，台积电 3nm。计划 2026 年底起规模部署。",
       "why": "推理算力开始垂直整合，训练仍记为 Nvidia 承担。",
       "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-09-03",
+      "title": "发布 GPT-6 Astra，并写下 AGI 时代",
+      "what": "月志记 105 万 token 上下文，API $10 / $50 每百万 token，先给 Daybreak Access，次日进入付费 ChatGPT。它被记成第一个达到网络安全 Critical 的模型。",
+      "why": "官方用 AGI 描述这次发布。月志同时记下 Gary Marcus 的反驳：既无证据也无定义。档案不把这句口号当成已经证实的结论。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "date": "2026-09-22",
+      "title": "把 GPT-6 Sol 与 Luna 定为长期价格",
+      "what": "Sol $2 / $10，Luna $0.10 / $0.50，每百万 token。月志称这不是限时促销。",
+      "why": "和当天的 Claude Opus 5.5 一起，被写成价格而不是跑分的发布。",
+      "source": "events/2026-09.md"
     }
   ],
   "people": [

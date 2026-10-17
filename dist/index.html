@@ -3,39 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
 <title>AI 发展学习档案</title>
 <style>
-:root{--bg:#f7f6f2;--bg2:#f0eee7;--card:#fffefa;--line:#dedbd2;--tx:#242c29;--tx2:#515e57;--tx3:#69716a;--acc:#a9472c;--deep:#253f35;--mono:'SF Mono',Menlo,Consolas,monospace}
+:root{--bg:#efe6d4;--ink:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:420;line-height:1.75;background-image:radial-gradient(ellipse at 100% 0%,rgba(157,52,31,.16),transparent 36%)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
-.wrap{max-width:880px;margin:0 auto;padding:0 28px 72px}
-.masthead{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line);gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:650;letter-spacing:.02em}
-.brandmark{background:var(--deep);color:var(--card);padding:3px 10px;border-radius:6px;font:600 1rem/1.6 var(--mono)}
-.edition{font-size:.75rem;color:var(--tx3);letter-spacing:.04em}
-.hero{padding:48px 0 28px}
-.eyebrow{font-size:.72rem;letter-spacing:.13em;color:var(--acc);font-weight:650;margin-bottom:14px}
-h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:650;letter-spacing:-.04em;line-height:1.3;margin-bottom:14px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 32px 80px}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{font-family:var(--serif);font-weight:650;font-size:1.05rem}
+.brand em{font-family:var(--display);font-style:normal;font-weight:640;font-size:1.4rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc);margin-right:8px}
+.edition{font-family:var(--display);color:var(--tx3);font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:36px;align-items:end;padding:48px 0 12px}
+.eyebrow{font-family:var(--display);letter-spacing:.16em;color:var(--acc);font-size:.78rem;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:650;letter-spacing:-.03em;line-height:1.16}
 h1 em{font-style:normal;color:var(--acc)}
-.sub{color:var(--tx2);font-size:.95rem;max-width:38rem}
-.toc{border-top:1px solid var(--line);margin-top:12px}
-.entry{display:grid;grid-template-columns:3.2rem 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--tx2);margin-top:16px;max-width:38rem}
+.plate{border-top:1px solid var(--ink);padding-top:16px}
+.plate b{display:block;font-family:var(--display);font-size:2.4rem;font-weight:560;letter-spacing:-.04em;line-height:1}
+.plate p{color:var(--tx2);font-size:.9rem;margin-top:10px}
+.toc{margin-top:28px}
+.entry{display:grid;grid-template-columns:4.2rem 1fr auto;gap:12px 18px;align-items:baseline;padding:26px 0;border-top:1px solid var(--ink)}
 .entry:hover h2{color:var(--acc)}
-.num{font:.75rem var(--mono);color:var(--acc)}
-.entry h2{font-size:1.12rem;font-weight:650;letter-spacing:-.02em;line-height:1.4}
-.entry p{color:var(--tx2);font-size:.84rem;margin-top:4px}
-.range{font:.72rem var(--mono);color:var(--tx3);white-space:nowrap}
-footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
-.more{margin-top:22px;color:var(--tx2);font-size:.86rem}
-.more summary{cursor:pointer;color:var(--tx3)}
+.num{font-family:var(--display);font-size:1.8rem;color:var(--acc);line-height:1}
+.entry h2{font-family:var(--serif);font-size:1.7rem;font-weight:650;letter-spacing:-.02em;line-height:1.3}
+.entry p{color:var(--tx2);font-size:.92rem;margin-top:6px}
+.range{font-family:var(--display);color:var(--tx3);font-size:1rem}
+footer{margin-top:28px;padding-top:14px;border-top:3px solid var(--ink);color:var(--tx3);font-size:.78rem}
+.more{margin-top:18px;color:var(--tx2);font-size:.9rem}
+.more summary{cursor:pointer;color:var(--tx3);font-family:var(--serif)}
 .more a{color:var(--acc)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}}
 @media(max-width:640px){
-  .wrap{padding:0 20px 48px}
-  .entry{grid-template-columns:2.4rem 1fr;gap:8px 12px}
+  .wrap{padding:20px 18px 56px}
+  .entry{grid-template-columns:2.6rem 1fr;gap:8px 12px}
   .range{grid-column:2}
+  .entry h2{font-size:1.35rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -43,13 +51,19 @@ footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
 <body>
 <div class="wrap">
 <header class="masthead">
-  <div class="brand"><span class="brandmark">AI</span><span>发展学习档案</span></div>
+  <div class="brand"><em>AI</em>发展学习档案</div>
   <span class="edition">1943—2026</span>
 </header>
 <section class="hero">
-  <p class="eyebrow">CONTENTS</p>
-  <h1>先选一条线，<br><em>再顺着它更新。</em></h1>
-  <p class="sub">发展全景保留行业的长时段。年内发展跟踪还没结束的这一年。公司和产品分开建档，避免把一次发布会同时写成三条互相复制的历史。</p>
+  <div>
+    <p class="eyebrow">GAZETTE · CONTENTS</p>
+    <h1>先选一条线，<br><em>再顺着它更新。</em></h1>
+    <p class="sub">发展全景保留行业的长时段。年内发展跟踪还没写完的这一年。公司和产品分开建档，同一次发布只在各自的线上往下续。</p>
+  </div>
+  <aside class="plate">
+    <b>10 / 17</b>
+    <p>年内页更新至 2026-10-17。1–9 月仍是 183 条月志。10 月只补了三则已经打开的官方发布：Haiku 5.5、Cyber Mission、Gemini agent。</p>
+  </aside>
 </section>
 <nav class="toc" aria-label="档案目录">
   <a class="entry" href="ai-history.html">
@@ -59,25 +73,25 @@ footer{margin-top:28px;color:var(--tx3);font-size:.75rem}
   </a>
   <a class="entry" href="year/index.html">
     <span class="num">02</span>
-    <span><h2>年内发展</h2><p>2026 年还在发生的方向和重点事件。跨年之后，把判断收进发展全景。</p></span>
+    <span><h2>年内发展</h2><p>2026 的方向、季度和重点事件，加上 10 月以来的官方发布。跨年之后，把判断收进发展全景。</p></span>
     <span class="range">2026</span>
   </a>
   <a class="entry" href="companies/index.html">
     <span class="num">03</span>
     <span><h2>公司档案</h2><p>OpenAI 与 Anthropic 的决策，以及档案里已经写明的人。</p></span>
-    <span class="range">Companies</span>
+    <span class="range">两家</span>
   </a>
   <a class="entry" href="products/index.html">
     <span class="num">04</span>
-    <span><h2>产品档案</h2><p>ChatGPT、Gemini、Claude Code、Grok / Grok Bot、Manus 的版本和节点。</p></span>
-    <span class="range">Products</span>
+    <span><h2>产品档案</h2><p>ChatGPT、Gemini、Claude Code、Grok / Grok Bot、Manus 的版本和节点。GPT-6 与 Claude 5.5 已写入。</p></span>
+    <span class="range">五条</span>
   </a>
 </nav>
 <details class="more">
   <summary>原有专档</summary>
   <p><a href="history.html">历史分期</a> · <a href="events/ai-2026.html">2026 事件全档</a> · <a href="events/ai-q3-2026.html">2026 第三季度</a> · <a href="claude-code-history.html">Claude Code 阶段史</a> · <a href="claude-code-versions.html">Claude Code 版本档</a></p>
 </details>
-<footer>学习档案。事件页中的来源与待核标记仍保留在原文里。</footer>
+<footer>学习档案。事件页中的来源与待核标记仍保留在原文里。10 月还没有月志。</footer>
 </div>
 </body>
 </html>
