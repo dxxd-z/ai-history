@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta (Meta AI) · 公司档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html" aria-current="page">公司档案</a><a href="../products/index.html">产品档案</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">COMPANY</p>
+    <h1>Meta (Meta AI)</h1>
+    <p class="sub">本档案里的 Meta，是以开放权重（Open Weights）主导开源模型格局的巨头。从 LLaMA 与 Llama 2 的商用许可开放冲击闭源定价，到 Llama 3/4 持续追赶前沿，再到 2026 年尝试收购 Manus 探索可分发 Agent（后被叫停）、联合 25 家机构联署公开信捍卫开放权重。</p>
+  </div>
+  
+</section>
+<div class="chips"><span>开放权重（Open Weights）战略</span><span>Llama 模型家族</span><span>可分发 Agent 探索与跨境监管</span><span>开放权重治理与政治博弈</span></div>
+<h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl"><li>
+  <p class="meta">2022-09</p>
+  <div>
+    <h3>发布 Make-A-Video 文本生视频</h3>
+    <p>为视频原生生成奠定了扩散与时序注意力的技术路线。</p>
+    <p class="note">给定文本提示或单张图像即可生成短视频，探索时空注意力机制。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2023-07-18</p>
+  <div>
+    <h3>发布 Llama 2 开放商用权重</h3>
+    <p>首次有前沿级权重模型在全球广泛流通，直接压低了闭源 API 的定价空间，重塑开源格局。</p>
+    <p class="note">发布 7B、13B 和 70B 模型，附带可商用条件许可，公开基准逼近 GPT-3.5 级别。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2024-04-18 至 2024-07-23</p>
+  <div>
+    <h3>发布 Llama 3 与 405B 旗舰版本</h3>
+    <p>开源模型规模第一次突破 4000 亿大关，证明开放权重可以支撑前沿通用推理任务。</p>
+    <p class="note">基于 15T token 训练，7 月推出 405B 开放权重模型，官方宣称在多项基准上逼近前沿闭源水平。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2025-04-05</p>
+  <div>
+    <h3>发布 Llama 4 Scout 与 Maverick</h3>
+    <p>确立 MoE 与超长上下文为开源前沿标准配置，降低推理激活成本。</p>
+    <p class="note">全系转向 MoE 架构并原生多模态，Scout 宣称支持 1000 万 token 上下文。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2026-01-02</p>
+  <div>
+    <h3>同意收购通用自主 Agent 公司 Manus</h3>
+    <p>大厂首次将可直接分发的 Agent 独立产品纳入核心业务版图。</p>
+    <p class="note">《华尔街日报》报道估值逾 20 亿美元，Meta 计划继续运营 Manus 并将其技术并入 Meta AI。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-04-27</p>
+  <div>
+    <h3>中国外商投资安全审查工作机制办公室禁止收购 Manus</h3>
+    <p>跨境 AI 并购面临严厉的国家安全审查与地缘政治红线约束。</p>
+    <p class="note">中国监管部门依法依规作出禁止投资决定，收购交易被迫中止。</p>
+    <span class="src">events/2026-04.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-07-24</p>
+  <div>
+    <h3>联合 25 家科技企业发表公开信捍卫开放权重</h3>
+    <p>开放权重从单纯技术选型上升为地缘政治与产业博弈的核心议题。</p>
+    <p class="note">与英伟达、微软等联署《Open Weights and American AI Leadership》，呼吁政策制定者避免过早限制或禁止 open-weight 模型。</p>
+    <span class="src">events/2026-07.md</span>
+  </div>
+</li></ol>
+<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
+<p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
+<ol class="tl"><li class="person">
+  <div>
+    <h3>马克·扎克伯格</h3>
+    <p class="role">Meta 创始人兼 CEO</p>
+    <p>坚持前沿模型开放权重战略，推动 Llama 生态建设及巨额算力投入，主导收购 Manus（后受阻）。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li class="person">
+  <div>
+    <h3>杨立昆 (Yann LeCun)</h3>
+    <p class="role">图灵奖得主，前 Meta 首席 AI 科学家</p>
+    <p>深度学习早期先驱（CNN 与 LeNet）。档案记其在 2026 年 1 月离职 Meta 后在巴黎创立 AMI Labs 押注世界模型路线。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li></ol>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

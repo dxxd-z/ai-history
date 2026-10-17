@@ -1,0 +1,71 @@
+{
+  "id": "meta",
+  "name": "Meta (Meta AI)",
+  "summary": "本档案里的 Meta，是以开放权重（Open Weights）主导开源模型格局的巨头。从 LLaMA 与 Llama 2 的商用许可开放冲击闭源定价，到 Llama 3/4 持续追赶前沿，再到 2026 年尝试收购 Manus 探索可分发 Agent（后被叫停）、联合 25 家机构联署公开信捍卫开放权重。",
+  "focus": ["开放权重（Open Weights）战略", "Llama 模型家族", "可分发 Agent 探索与跨境监管", "开放权重治理与政治博弈"],
+  "decisions": [
+    {
+      "date": "2022-09",
+      "title": "发布 Make-A-Video 文本生视频",
+      "what": "给定文本提示或单张图像即可生成短视频，探索时空注意力机制。",
+      "why": "为视频原生生成奠定了扩散与时序注意力的技术路线。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-07-18",
+      "title": "发布 Llama 2 开放商用权重",
+      "what": "发布 7B、13B 和 70B 模型，附带可商用条件许可，公开基准逼近 GPT-3.5 级别。",
+      "why": "首次有前沿级权重模型在全球广泛流通，直接压低了闭源 API 的定价空间，重塑开源格局。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-04-18 至 2024-07-23",
+      "title": "发布 Llama 3 与 405B 旗舰版本",
+      "what": "基于 15T token 训练，7 月推出 405B 开放权重模型，官方宣称在多项基准上逼近前沿闭源水平。",
+      "why": "开源模型规模第一次突破 4000 亿大关，证明开放权重可以支撑前沿通用推理任务。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-04-05",
+      "title": "发布 Llama 4 Scout 与 Maverick",
+      "what": "全系转向 MoE 架构并原生多模态，Scout 宣称支持 1000 万 token 上下文。",
+      "why": "确立 MoE 与超长上下文为开源前沿标准配置，降低推理激活成本。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-01-02",
+      "title": "同意收购通用自主 Agent 公司 Manus",
+      "what": "《华尔街日报》报道估值逾 20 亿美元，Meta 计划继续运营 Manus 并将其技术并入 Meta AI。",
+      "why": "大厂首次将可直接分发的 Agent 独立产品纳入核心业务版图。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "date": "2026-04-27",
+      "title": "中国外商投资安全审查工作机制办公室禁止收购 Manus",
+      "what": "中国监管部门依法依规作出禁止投资决定，收购交易被迫中止。",
+      "why": "跨境 AI 并购面临严厉的国家安全审查与地缘政治红线约束。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-07-24",
+      "title": "联合 25 家科技企业发表公开信捍卫开放权重",
+      "what": "与英伟达、微软等联署《Open Weights and American AI Leadership》，呼吁政策制定者避免过早限制或禁止 open-weight 模型。",
+      "why": "开放权重从单纯技术选型上升为地缘政治与产业博弈的核心议题。",
+      "source": "events/2026-07.md"
+    }
+  ],
+  "people": [
+    {
+      "name": "马克·扎克伯格",
+      "role": "Meta 创始人兼 CEO",
+      "note": "坚持前沿模型开放权重战略，推动 Llama 生态建设及巨额算力投入，主导收购 Manus（后受阻）。",
+      "source": "history/era-5.json"
+    },
+    {
+      "name": "杨立昆 (Yann LeCun)",
+      "role": "图灵奖得主，前 Meta 首席 AI 科学家",
+      "note": "深度学习早期先驱（CNN 与 LeNet）。档案记其在 2026 年 1 月离职 Meta 后在巴黎创立 AMI Labs 押注世界模型路线。",
+      "source": "events/2026-01.md"
+    }
+  ]
+}

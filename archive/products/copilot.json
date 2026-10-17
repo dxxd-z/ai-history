@@ -1,0 +1,51 @@
+{
+  "id": "copilot",
+  "name": "Copilot (GitHub / Microsoft)",
+  "maker": "GitHub / 微软 (Microsoft)",
+  "summary": "Copilot 是 AI 编程助手与企业生产力智能体的先驱。从 2021 年 Codex 驱动的 GitHub Copilot 技术预览，到 2022 年开启订阅制 AI 落地范式，再到 2023 年扩至 Windows 和 Office 365 套件，以及 2026 年实现云端自主编程 Agent 并打破单一模型绑定、引入 Claude Opus 5 与多模型路由策略。",
+  "versions": [
+    {
+      "date": "2021-08-10",
+      "name": "GitHub Copilot 技术预览",
+      "note": "依托 OpenAI 发布的 Codex 代码大模型，在 VS Code 中提供实时代码补全，成为 AI 编程工具落地的第一站。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2022-06-21",
+      "name": "GitHub Copilot 正式 GA",
+      "note": "以每月 10 美元/每年 100 美元订阅费转为正式可用，验证了开发者对生成式 AI 付费工具的商业付费意愿。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-03-16",
+      "name": "Microsoft 365 Copilot 与 Windows 集成",
+      "note": "将大模型能力全面嵌入 Word、Excel、PowerPoint、Teams 与 Windows 操作系统，升级为企业全局生产力助手。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-05",
+      "name": "Windows 原生 MCP 协议与 Copilot Runtime",
+      "note": "Build 大会宣布 Windows 原生集成 Model Context Protocol，构建系统级 Agent 工具调用运行时。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-07-23",
+      "name": "GitHub Copilot 云端 Agent for Linear GA",
+      "note": "发布自主云端编程 Agent，可在 Linear 等项目管理工具中直接认领并解决 Issue，实现无人值守开发。",
+      "source": "events/2026-07.md"
+    },
+    {
+      "date": "2026-07-24",
+      "name": "Copilot 接入 Claude Opus 5",
+      "note": "Copilot Pro+ / Max / Business / Enterprise 全线接入 Claude Opus 5，彻底打破仅用 OpenAI 模型的单一绑定，支持多模型策略切换。",
+      "source": "events/2026-07.md"
+    },
+    {
+      "date": "2026-07-30",
+      "name": "Codex Remote 正式商用",
+      "note": "转为 GA 状态，提供基于云端受限沙箱环境的自主执行运行时。",
+      "source": "events/2026-07.md"
+    }
+  ],
+  "watch": "微软在 2026 年 4 月与 OpenAI 结束云独家协议后，Copilot 演变为集纳 OpenAI、Anthropic、Meta 等多元模型并深植企业 IT 权限与合规体系的综合 Agent 枢纽。后续重点关注企业级 Agent 权限隔离与计费模式的演进。"
+}

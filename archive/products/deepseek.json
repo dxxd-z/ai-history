@@ -1,0 +1,57 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek (网页 / App / API)",
+  "maker": "深度求索 (DeepSeek)",
+  "summary": "DeepSeek 在本档案里是打破行业算力叙事与成本神话的产品平台。涵盖网页端、手机 App 与开发者 API，以高性价比自研 MoE、纯强化学习长推理及开源权重为核心特征，直接驱动了 2025–2026 年全球 AI 价格战与国产芯片生态适配。",
+  "versions": [
+    {
+      "date": "2024-12-26",
+      "name": "DeepSeek-V3",
+      "note": "671B 参数 MoE 模型上线，训练成本仅约 557.6 万美元，在代码与数学等基准上比肩顶级前沿闭源模型。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-01-20",
+      "name": "DeepSeek-R1 与 R1-Zero",
+      "note": "纯强化学习训练涌现反思与复杂长链推理，权重与思维链完全开放，App 迅速登顶中美多国应用商店榜首。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-01-27",
+      "name": "DeepSeek-OCR 2",
+      "note": "全新视觉编码逻辑，针对复杂版式文档、公式、表格提供高精度文字与版面解析。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "date": "2026-02-11",
+      "name": "1M token 上下文与 Engram / mHC",
+      "note": "网页与 App 灰度放开 100 万 token 上下文，公布条件记忆模块与流形约束超连接架构。",
+      "source": "events/2026-02.md"
+    },
+    {
+      "date": "2026-03-03",
+      "name": "DeepSeek V4",
+      "note": "1 万亿参数 MoE、原生多模态，针对华为昇腾与寒武纪芯片深度软硬协同优化。",
+      "source": "events/2026-03.md"
+    },
+    {
+      "date": "2026-04-24",
+      "name": "DeepSeek V4-Pro",
+      "note": "1.6T MoE / 49B 激活，百万上下文开源权重，单 token 算力降至 V3.2 的 27%。5 月宣布永久降价 75%。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-08-17",
+      "name": "峰谷弹性定价机制",
+      "note": "启用峰谷定价，高峰期缓存输入上涨至 0.30 元/百万 token，应对 token 消耗量爆发并结束单纯补贴模式。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-09-10",
+      "name": "DeepSeek V4.1-Flash",
+      "note": "552B MoE / 8B 激活，缓存输入压至每百万 token $0.003，Terminal-Bench 2.1 报 90.6 分，倒逼全球降价。",
+      "source": "events/README.md"
+    }
+  ],
+  "watch": "DeepSeek 在 2026 年验证了在受限算力环境下依托算法革新实现极限降本的可行性。后续观察点在于其超长上下文工程方案（Engram）在生产环境中的表现，以及国产算力集群规模化承载全球并发的能力。"
+}

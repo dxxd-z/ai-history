@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek (网页 / App / API) · 产品档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">PRODUCT</p>
+    <h1>DeepSeek (网页 / App / API)</h1>
+    <p class="sub">DeepSeek 在本档案里是打破行业算力叙事与成本神话的产品平台。涵盖网页端、手机 App 与开发者 API，以高性价比自研 MoE、纯强化学习长推理及开源权重为核心特征，直接驱动了 2025–2026 年全球 AI 价格战与国产芯片生态适配。</p>
+  </div>
+  
+</section>
+<p class="note">深度求索 (DeepSeek)</p>
+
+<h2><span class="sec">VERSIONS</span>版本与节点</h2><ol class="tl"><li>
+  <p class="meta">2024-12-26</p>
+  <div>
+    <h3>DeepSeek-V3</h3>
+    <p>671B 参数 MoE 模型上线，训练成本仅约 557.6 万美元，在代码与数学等基准上比肩顶级前沿闭源模型。</p>
+    
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2025-01-20</p>
+  <div>
+    <h3>DeepSeek-R1 与 R1-Zero</h3>
+    <p>纯强化学习训练涌现反思与复杂长链推理，权重与思维链完全开放，App 迅速登顶中美多国应用商店榜首。</p>
+    
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2026-01-27</p>
+  <div>
+    <h3>DeepSeek-OCR 2</h3>
+    <p>全新视觉编码逻辑，针对复杂版式文档、公式、表格提供高精度文字与版面解析。</p>
+    
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-02-11</p>
+  <div>
+    <h3>1M token 上下文与 Engram / mHC</h3>
+    <p>网页与 App 灰度放开 100 万 token 上下文，公布条件记忆模块与流形约束超连接架构。</p>
+    
+    <span class="src">events/2026-02.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-03-03</p>
+  <div>
+    <h3>DeepSeek V4</h3>
+    <p>1 万亿参数 MoE、原生多模态，针对华为昇腾与寒武纪芯片深度软硬协同优化。</p>
+    
+    <span class="src">events/2026-03.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-04-24</p>
+  <div>
+    <h3>DeepSeek V4-Pro</h3>
+    <p>1.6T MoE / 49B 激活，百万上下文开源权重，单 token 算力降至 V3.2 的 27%。5 月宣布永久降价 75%。</p>
+    
+    <span class="src">events/2026-04.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-08-17</p>
+  <div>
+    <h3>峰谷弹性定价机制</h3>
+    <p>启用峰谷定价，高峰期缓存输入上涨至 0.30 元/百万 token，应对 token 消耗量爆发并结束单纯补贴模式。</p>
+    
+    <span class="src">events/README.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-09-10</p>
+  <div>
+    <h3>DeepSeek V4.1-Flash</h3>
+    <p>552B MoE / 8B 激活，缓存输入压至每百万 token $0.003，Terminal-Bench 2.1 报 90.6 分，倒逼全球降价。</p>
+    
+    <span class="src">events/README.md</span>
+  </div>
+</li></ol>
+
+<h2><span class="sec">WATCH</span>继续看</h2><p>DeepSeek 在 2026 年验证了在受限算力环境下依托算法革新实现极限降本的可行性。后续观察点在于其超长上下文工程方案（Engram）在生产环境中的表现，以及国产算力集群规模化承载全球并发的能力。</p>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

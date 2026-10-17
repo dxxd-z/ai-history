@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深度求索 (DeepSeek) · 公司档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html" aria-current="page">公司档案</a><a href="../products/index.html">产品档案</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">COMPANY</p>
+    <h1>深度求索 (DeepSeek)</h1>
+    <p class="sub">本档案里的 DeepSeek，从 2024 年底 557 万美元训练成本的 DeepSeek-V3，到 2025 年初纯强化学习开源推理模型 DeepSeek-R1 引发全球算力重估，再到 2026 年基于华为昇腾与寒武纪打造 V4、V4-Pro 与 V4.1-Flash，引爆中美价格战并重塑整个行业成本底座的那条线。</p>
+  </div>
+  
+</section>
+<div class="chips"><span>MoE 架构与极限工程效率</span><span>纯强化学习与开源长推理</span><span>国产芯片（华为昇腾/寒武纪）软硬协同</span><span>极低价格与峰谷成本曲线</span></div>
+<h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl"><li>
+  <p class="meta">2024-12-26</p>
+  <div>
+    <h3>发布 6710 亿参数 MoE 模型 DeepSeek-V3</h3>
+    <p>与同月 OpenAI o3 形成两极对照：确立了以算法架构与系统工程榨取极致效率的路线。</p>
+    <p class="note">总参数 6710 亿、激活 370 亿，官方披露训练成本仅约 557.6 万美元，在多项公开基准上比肩前沿闭源模型。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2025-01-20</p>
+  <div>
+    <h3>以 MIT 许可开源 DeepSeek-R1 与 R1-Zero</h3>
+    <p>打破了前沿推理模型被闭源垄断的局面，直接触发全球资本市场震荡与算力叙事重估。</p>
+    <p class="note">纯强化学习涌现自我反思与长链推理，权重与思维链完全公开，并蒸馏 Qwen 与 Llama 小模型。</p>
+    <span class="src">history/era-5.json</span>
+  </div>
+</li><li>
+  <p class="meta">2026-01-27</p>
+  <div>
+    <h3>开源 DeepSeek-OCR 2 视觉编码模型</h3>
+    <p>在通用文本趋同背景下，把非纯文本的文档视觉解析做透，巩固垂直领域生态位。</p>
+    <p class="note">以贴合人类阅读逻辑的视觉编码技术，深耕复杂版式文档、公式与表格解析。</p>
+    <span class="src">events/2026-01.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-02-11</p>
+  <div>
+    <h3>上下文扩至 1M token 并公开 Engram 与 mHC 架构</h3>
+    <p>从架构层面降低超长上下文推理与训练的算力成本开销。</p>
+    <p class="note">网页与 App 灰度支持百万 token；公开流形约束超连接（mHC）与条件记忆（Engram），用 DRAM 存静态知识以释放昂贵 HBM。</p>
+    <span class="src">events/2026-02.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-03-03</p>
+  <div>
+    <h3>发布 DeepSeek V4，专为华为昇腾与寒武纪优化</h3>
+    <p>国产模型第一次把「跑在国产受限芯片之外的算力底座上」作为发布的默认前提。</p>
+    <p class="note">1 万亿参数 MoE、原生多模态，官方明确为华为昇腾与寒武纪优化，海外芯片被排除在预发布优化流程外。</p>
+    <span class="src">events/2026-03.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-04-24</p>
+  <div>
+    <h3>发布 DeepSeek V4-Pro（1.6T MoE / 49B 激活）</h3>
+    <p>确立了国产独立成本底座，使后续持续大幅降价成为可能。</p>
+    <p class="note">百万上下文、开放权重与国产算力首发适配三者同时成立，单 token 算力降至 V3.2 的 27%。</p>
+    <span class="src">events/2026-04.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-05-22</p>
+  <div>
+    <h3>V4-Pro 宣布永久降价 75%</h3>
+    <p>倒逼行业重新评估 token 定价逻辑，为 8 月成本拐点埋下伏笔。</p>
+    <p class="note">缓存输入降至 0.025 元/百万 token，以极低定价抢占市场份额与高频调用。</p>
+    <span class="src">events/README.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-08-17</p>
+  <div>
+    <h3>启用峰谷弹性定价，缓存输入高峰价上调</h3>
+    <p>token 用量两年翻千倍导致补贴难以为继，标志着中美大模型走向完全不同的价格分水岭。</p>
+    <p class="note">V4-Pro 缓存输入高峰价从 0.025 元调整至 0.30 元（+1100%）。</p>
+    <span class="src">events/README.md</span>
+  </div>
+</li><li>
+  <p class="meta">2026-09-10</p>
+  <div>
+    <h3>发布 DeepSeek V4.1-Flash</h3>
+    <p>以极限成本与高评测分的组合重新杀回战场，迫使中美厂商在 9 月下旬相继长期降价。</p>
+    <p class="note">552B MoE / 8B 激活，缓存输入压至 $0.003 每百万 token，Terminal-Bench 2.1 取得 90.6 分。</p>
+    <span class="src">events/README.md</span>
+  </div>
+</li></ol>
+<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
+<p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
+<ol class="tl"><li class="person">
+  <div>
+    <h3>梁文锋</h3>
+    <p class="role">深度求索（DeepSeek）创始人</p>
+    <p>档案记其领导 DeepSeek 团队践行开源开放权重路线，主导自研 MoE 架构、纯强化学习及基于国产算力的极端降本工程。</p>
+    <span class="src">events/2026-02.md</span>
+  </div>
+</li></ol>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+</body>
+</html>

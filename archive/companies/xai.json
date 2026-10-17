@@ -1,0 +1,72 @@
+{
+  "id": "xai",
+  "name": "xAI / SpaceXAI",
+  "summary": "本档案里的 xAI（后为 SpaceXAI），从马斯克创立并打造 10 万卡 Colossus 算力集群，到 2026 年 5 月解散并入 SpaceX、以 600 亿美元创纪录估值收购编程工具 Cursor 完成开发者分发闭环，将基础模型、真实世界数据与太空级算力资本绑定在一起的那条线。",
+  "focus": ["Colossus 巨型训练集群", "Grok 实时推理与长程 Agent", "并入 SpaceX 与太空算力", "600 亿美元收购 Cursor 掌控编程入口"],
+  "decisions": [
+    {
+      "date": "2023-11",
+      "title": "发布初代 Grok 实时大模型",
+      "what": "接入 X（原 Twitter）实时数据流，主打实时性与独特对话风格。",
+      "why": "依托社交媒体数据源与独立工程团队，开启对标 OpenAI 的基础模型研发。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-02-17",
+      "title": "推出 Grok 4.20",
+      "what": "采用 4 Agent 并行推理架构，上下文达 1M token，深度融合 X 平台实时数据。",
+      "why": "前沿模型探索多 Agent 协同与并行推理在单个产品内的工程落地。",
+      "source": "events/2026-02.md"
+    },
+    {
+      "date": "2026-04-27",
+      "title": "与 Cursor 达成战略合作并获得 600 亿美元收购期权",
+      "what": "计划利用 Colossus 算力扩展 Cursor 的 Composer 模型，锁定收购权利。",
+      "why": "模型厂商开始将资金与算力投向开发者工作流入口与应用分发层。",
+      "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-05-07",
+      "title": "xAI 解散并入 SpaceX，更名为 SpaceXAI",
+      "what": "xAI 资产与 Grok 品牌全部划转至 SpaceX，11 位联合创始人离职写在同条月志中。",
+      "why": "基础模型开发与太空探索、卫星通信算力资产深度融合，为后续巨额 IPO 铺路。",
+      "source": "events/2026-05.md"
+    },
+    {
+      "date": "2026-05-20",
+      "title": "SpaceX 递交 S-1，披露 Colossus 算力合约",
+      "what": "招股材料披露旗下 Colossus 算力集群合约月付高达 12.5 亿美元。",
+      "why": "巨额算力投入首次进入公开资本市场审计，揭示前沿模型运行的硬性成本。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-06-16 至 2026-08-14",
+      "title": "以 600 亿美元全股票收购 Cursor 母公司 Anysphere",
+      "what": "创下风投初创公司史上最大并购纪录，交易于 8 月 14 日提前交割完成。",
+      "why": "买下数百万专业开发者的日常分发入口，形成「算力—模型—代码分发」垂直闭环。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "发布 1.5 万亿参数 Grok 4.5 与 Grok Build",
+      "what": "部分训练使用了 Cursor 的使用数据，定价 $2 / $6 每百万 token，同日推出编码工具 Grok Build。",
+      "why": "直接将开发者代码数据转化为模型训练优势，加速编程工具链演进。",
+      "source": "events/2026-07.md"
+    },
+    {
+      "date": "2026-08-12",
+      "title": "推出 Grok 4.6 专注长时运行 Agent",
+      "what": "在同基座上进行后训练升级，新增 xhigh 推理档，优化长时间自主执行能力。",
+      "why": "模型竞争重心从预训练规模转向后训练与长程 Agent 执行。",
+      "source": "events/2026-08.md"
+    }
+  ],
+  "people": [
+    {
+      "name": "埃隆·马斯克 (Elon Musk)",
+      "role": "xAI / SpaceXAI 创始人",
+      "note": "推动 xAI 并入 SpaceX，主导孟菲斯 Colossus 算力集群与 Terafab 太瓦级晶圆厂建设，促成 600 亿美元收购 Cursor。",
+      "source": "events/2026-03.md"
+    }
+  ]
+}

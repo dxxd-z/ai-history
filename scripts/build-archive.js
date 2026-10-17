@@ -245,8 +245,8 @@ function byPreferred(items, order) {
 }
 
 const years = readJsonDir('years');
-const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic']);
-const products = byPreferred(readJsonDir('products'), ['chatgpt', 'gemini', 'claude-code', 'grok', 'manus']);
+const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu']);
+const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
 if (!years.length) throw new Error('archive/years 为空');
 
 const current = years.find(year => year.status === 'open') || years[years.length - 1];

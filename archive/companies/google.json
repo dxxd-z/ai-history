@@ -1,0 +1,113 @@
+{
+  "id": "google",
+  "name": "Google / Google DeepMind",
+  "summary": "本档案里的 Google，从 2014 年收购 DeepMind、2015 年自研 TPU 与开源 TensorFlow，到 2017 年提出奠定全行业的 Transformer，再到 Gemini 系列多模态、百万上下文，以及 2026 年押注 Anthropic 算力、推出支持自主模型路由的 Gemini agent。",
+  "focus": ["Transformer 与核心架构", "自研算力（TPU）", "AlphaFold 与科学智能", "Gemini 多模态与长上下文", "Agent 与模型路由"],
+  "decisions": [
+    {
+      "date": "2014-01-26",
+      "title": "收购 DeepMind",
+      "what": "宣布收购位于伦敦的 DeepMind，保留其研究自主权与伦理委员会。随后 DeepMind 产出 DQN、AlphaGo 与 AlphaFold。",
+      "why": "强化学习与通用智能探索进入大厂资本体系，成为 Google 前沿研究的核心支柱。",
+      "source": "history/era-4.json"
+    },
+    {
+      "date": "2015",
+      "title": "自研 TPU 专用加速芯片并在内线上线",
+      "what": "公布内部首款专用 AI 加速芯片 TPU v1，随后演进至 v2/v3 训练芯片与 TPU Pod 集群。",
+      "why": "面对通用 GPU 物理瓶颈，开启大厂自研芯片专用算力竞赛，奠定后续大规模集群底座。",
+      "source": "history/era-4.json"
+    },
+    {
+      "date": "2017-06-12",
+      "title": "提出 Transformer 架构（Attention Is All You Need）",
+      "what": "Google Brain 团队提出基于自注意力机制的序列建模架构，完全抛弃循环与卷积。",
+      "why": "消除了序列串行计算瓶颈，成为此后大语言模型时代的通用基石架构。",
+      "source": "history/era-4.json"
+    },
+    {
+      "date": "2020-11-30",
+      "title": "AlphaFold 2 在 CASP14 攻克蛋白质三维结构预测",
+      "what": "GDT_TS 中位数达 92.4 分，达到与实验解析相当精度，被《科学》评为 2020 年度突破之首。",
+      "why": "证明深度学习能解决基础科学领域的世纪难题，树立 AI for Science 标杆。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2023-12-06",
+      "title": "发布 Gemini 原生多模态系列",
+      "what": "发布 Ultra / Pro / Nano 三档，原生统一处理文本、图像、音频与视频，全面进入 Vertex AI 与 Bard。",
+      "why": "大厂正式入场多模态决战，确立原生全模态架构演进方向。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2024-02-15",
+      "title": "发布 Gemini 1.5 Pro，开启百万 token 上下文",
+      "what": "采用 MoE 架构，首次支持高达 100 万 token 上下文窗口。",
+      "why": "百万上下文从小众技巧演进为前沿模型入场券，MoE 确立为高吞吐架构标配。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2025-04-09",
+      "title": "Gemini 模型与 SDK 全面接入 MCP 开放标准",
+      "what": "宣布原生支持 Model Context Protocol，与 OpenAI、Anthropic 共同确立跨厂商 Agent 工具协议。",
+      "why": "头部阵营协议标准化，工具生态从各家私有方案走向公共标准。",
+      "source": "history/era-5.json"
+    },
+    {
+      "date": "2026-04-20 至 2026-04-24",
+      "title": "四天内与亚马逊合计向 Anthropic 押注数百亿锁定算力",
+      "what": "Google 与 AWS 各提供 5GW 预留算力支持 Anthropic，深度绑定大模型客户。",
+      "why": "算力基础设施与基础模型公司深度绑定，形成固定负债与算力同盟。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-06-24",
+      "title": "Gemini 3.5 Flash 内置 computer use",
+      "what": "将 computer use 桌面控制能力从独立实验模型收拢为快模型内置工具，与代码执行、搜索并列。",
+      "why": "计算机操作能力从独立演示变成通用工具调用的标配子集。",
+      "source": "events/2026-06.md"
+    },
+    {
+      "date": "2026-08-13",
+      "title": "Gemini 3.7 Flash 引入价直接腰斩",
+      "what": "约三周一代、同基座后训练，价格降至 $0.75 / $3.75 每百万 token，DeepSWE 从 49% 提升至 65.3%。",
+      "why": "中美价格走向分水岭：美国厂商凭借自有芯片与算法提效持续降价。",
+      "source": "events/README.md"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "发布 Gemini agent 单一工作代理",
+      "what": "Google Cloud 在 Gemini at Work 2026 推出工作代理，打通 Workspace 办公套件，并支持在 Gemini 与 Claude 之间自主选择底层模型。",
+      "why": "产品重心从单一模型切换为能跨模型调度的集成 Agent 平台。",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    }
+  ],
+  "people": [
+    {
+      "name": "德米斯·哈萨比斯",
+      "role": "Google DeepMind CEO",
+      "note": "推动 DeepMind 从 Atari、AlphaGo 走到 AlphaFold，因蛋白质结构预测贡献获 2024 年诺贝尔化学奖。统领 Google 前沿 AI 与 Gemini 研发。",
+      "source": "history/era-4.json"
+    },
+    {
+      "name": "桑达尔·皮查伊",
+      "role": "Alphabet 与 Google CEO",
+      "note": "主导 Google 全面转向 AI-first 战略，整合 Google Brain 与 DeepMind，推动 TPU 集群与 Gemini 产品落地。",
+      "source": "history/era-5.json"
+    },
+    {
+      "name": "约翰·江珀",
+      "role": "AlphaFold 领衔科学家，2024 诺贝尔化学奖得主",
+      "note": "2026-06 档案转述 Bloomberg 报道记其离开 Google、前往 Anthropic。具体职务未在本档案展开。",
+      "pending": true,
+      "source": "events/2026-06.md"
+    },
+    {
+      "name": "诺姆·沙泽尔",
+      "role": "Transformer 论文核心作者之一，Character.ai 创始人",
+      "note": "2026-06 档案记其离开 Google、前往 OpenAI。具体履历与任职未单独核实。",
+      "pending": true,
+      "source": "events/2026-06.md"
+    }
+  ]
+}
