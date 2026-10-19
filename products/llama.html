@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
@@ -96,7 +98,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>LLaMA 初代</h3>
     <p>推出 7B、13B、33B、65B 四档模型，作为学术研究预览。权重流出后催生 Alpaca、Vicuna 等大量微调变体，开启开源大模型爆发。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -104,7 +105,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Llama 2</h3>
     <p>推出 7B、13B 与 70B 模型，附带可商用许可协议。70B 在多项基准上逼近闭源模型，直接拉低行业 API 定价空间。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -112,7 +112,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Llama 3 (8B / 70B)</h3>
     <p>在 15T token 海量数据上预训练，8B 模型即可达到甚至超过前代 70B 表现，极大提高了端侧与本地推理效率。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -120,7 +119,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Llama 3.1 405B</h3>
     <p>开源领域首个突破 4000 亿参数的前沿旗舰，支持 128K 上下文并具备多语言与工具调用能力，官方宣称基准逼近 GPT-4o。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -128,7 +126,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Llama 4 Scout 与 Maverick</h3>
     <p>全面转向 MoE 架构并原生支持多模态，Scout 宣称支持最高 1000 万 token 上下文，降低单次推理激活参数与成本。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li></ol>

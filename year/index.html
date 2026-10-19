@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html" aria-current="page">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html" aria-current="page">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">YEAR IN PROGRESS · 截至 2026-10-16</p>
@@ -90,6 +92,10 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <p class="hero-year" aria-hidden="true">2026</p>
 </section>
 <p class="note">1–9 月完整月志 183 条。Q4 截至 2026-10-16，收录经核对的官方发布与关键进展 · 来源 events/README.md · <a href="../events/ai-2026.html">完整事件档</a></p>
+<figure class="price-chart"><svg viewBox="0 0 640 164" role="img" aria-label="2026 年 9 月档案写明的标准输入价">
+  <title>2026 年 9 月档案写明的标准输入价</title>
+  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra · 2026-09-03</text><rect x="250" y="8" width="278.0" height="18" fill="#9d341f"></rect><text x="536.0" y="21" fill="#1c1914" font-size="12">$10</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Opus 5.5 · 2026-09-22</text><rect x="250" y="44" width="228.3" height="18" fill="#9d341f"></rect><text x="486.3" y="57" fill="#1c1914" font-size="12">$4</text><text x="0" y="94" fill="#1c1914" font-size="13">GPT-6 Sol · 2026-09-22</text><rect x="250" y="80" width="190.6" height="18" fill="#9d341f"></rect><text x="448.6" y="93" fill="#1c1914" font-size="12">$2</text><text x="0" y="130" fill="#1c1914" font-size="13">GPT-6 Luna · 2026-09-22</text><rect x="250" y="116" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="129" fill="#1c1914" font-size="12">$0.10</text>
+</svg><figcaption>2026 年 9 月档案写明的标准输入价。单位：美元 / 百万 token。纵轴是模型与日期，横轴是对数刻度下的柱长。来源 events/2026-09.md。DeepSeek V4.1-Flash 的离峰缓存输入价 0.003 美元是另一种计价，没有放进同一组柱。柱长取价格的对数，避免 10 美元把 0.10 美元压成看不见。</figcaption></figure>
 <h2><span class="sec">DIRECTIONS</span>这一年要盯住的方向</h2><div class="grid-2"><article class="card"><p class="qmark">01</p><h3>后训练和长程任务</h3><p>档案里的跨月趋势把能力跃迁的主战场从预训练转到后训练。GLM-5.3、Gemini 3.7 Flash 和 Grok 4.6 被记成同一件事的不同路径：基座可以不动，分数和价格靠后训练与 Agent 行为拉开。</p><span class="src">events/README.md</span></article><article class="card"><p class="qmark">02</p><h3>已商用模型的出口管制</h3><p>6 月 12 日，出口管制第一次直接作用在已经商用的模型上。Fable 5 / Mythos 5 上线三天后全球下线。这一年要继续看的是：这是个案，还是发布流程的新默认。</p><span class="src">events/2026-06.md</span></article><article class="card"><p class="qmark">03</p><h3>价格与开放权重</h3><p>8 月 17 日前后，中国厂商涨价、美国厂商降价被记成唯一分水岭。9 月 DeepSeek 又以极低价格回到战场。开放权重和价格战是这一年还没走完的方向。</p><span class="src">events/README.md</span></article><article class="card"><p class="qmark">04</p><h3>公开市场检验</h3><p>OpenAI 与 Anthropic 在 6 月相继秘密递交 S-1。档案把上市窗口记成市场预期中的 2026 年秋季，财务细节当时并未公开。跨年时要把「递交」和「是否上市」分开归档。</p><span class="src">events/2026-06.md</span></article></div>
 <h2><span class="sec">QUARTERS</span>四个季度</h2><div class="grid-2"><article class="card"><p class="qmark">Q1</p><h3>算力绑定与 Agent 立法</h3><p>软银 410 亿锁定 OpenAI 11%，Cerebras 750MW，Anthropic 一轮 300 亿。同期新加坡出现全球首个 Agentic AI 治理框架，科罗拉多算法歧视法生效。</p></article><article class="card"><p class="qmark">Q2</p><h3>平台之争与出口管制</h3><p>4 月亚马逊与谷歌四天内各押 Anthropic 数百亿，换走合计 10GW 算力。5 月 xAI 解散并入 SpaceX，Anthropic 单季转盈。6 月 12 日一道指令让刚拿下高分的模型上线三天即全球下线。</p></article><article class="card"><p class="qmark">Q3</p><h3>成本决战与治理三线</h3><p>7 月 open-weight 被管制催出反弹。8 月 17 日 DeepSeek 缓存输入涨价，同期 Gemini 3.7 Flash 腰斩。9 月 Anthropic 招股材料写明未来数年算力承诺 5180 亿美元，占运营费用 58%。</p></article><article class="card"><p class="qmark">Q4</p><h3>小模型降价、工作代理与算力承载边界</h3><p>季度进行到 10 月 16 日。Haiku 5.5 补齐小模型档位，Sonnet 5.5 缓存读取降至 $0.10。Google 发布 Gemini 4 Argon 并推出跨应用的 Gemini agent；OpenAI 全面推开 GPT-6、上线 Slides 与原生视觉广告；DeepSeek 遭遇算力承载极限宕机并退费，同时领投具身智能 Winverse AI。11 月和 12 月还没有记录。</p></article></div>
 <h2><span class="sec">KEY EVENTS</span>重点事件</h2><ol class="tl"><li>
@@ -97,7 +103,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Meta 同意收购 Manus</h3>
     <p>档案把这笔交易记成 Meta 把可分发的 Agent 产品纳入版图。4 月 27 日中国外资安审办叫停。</p>
-    
     <span class="src">events/2026-01.md</span>
   </div>
 </li><li>
@@ -105,7 +110,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>英伟达 H200 对华许可卡在「了解你的客户」</h3>
     <p>档案把这件事写成 6 月出口管制的前链：行政令开绿灯，国会装门闩。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -113,7 +117,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>黄仁勋称对 OpenAI 的 300 亿「可能是最后一笔」</h3>
     <p>股权换算力的绑定开始被记成系统性收缩。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -121,7 +124,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>微软与 OpenAI 结束云独家；Manus 收购被叫停</h3>
     <p>捆绑松动和跨境投资红线出现在同一天。</p>
-    
     <span class="src">events/2026-04.md</span>
   </div>
 </li><li>
@@ -129,7 +131,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>五大实验室全部纳入模型上线前安全审查</h3>
     <p>OpenAI、Anthropic、Google、微软、xAI 都进入 NIST 下属 CAISI 的上线前评估。</p>
-    
     <span class="src">events/2026-05.md</span>
   </div>
 </li><li>
@@ -137,7 +138,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>xAI 解散并入 SpaceX，更名 SpaceXAI</h3>
     <p>Grok 品牌与 X 平台 AI 业务转入 SpaceX。11 位联合创始人全部离职写在同一条记录里。</p>
-    
     <span class="src">events/2026-05.md</span>
   </div>
 </li><li>
@@ -145,7 +145,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>白宫吹风会与行政令草案</h3>
     <p>流传的「90 天」版本未能独立核实。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -153,7 +152,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Fable 5 与 Mythos 5 发布</h3>
     <p>同底座、不同护栏。三天后被出口管制指令全球下线。</p>
-    
     <span class="src">events/2026-06.md</span>
   </div>
 </li><li>
@@ -161,7 +159,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>已商用模型被要求停止向外国公民开放</h3>
     <p>Anthropic 称无法按国籍实时分流，于是对全部用户关停这两款模型。</p>
-    
     <span class="src">events/2026-06.md</span>
   </div>
 </li><li>
@@ -169,7 +166,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>OpenAI 与博通发布推理芯片 Jalapeño</h3>
     <p>档案把这记成 OpenAI 第一次把推理算力握在自己手里。训练仍由 Nvidia 承担。</p>
-    
     <span class="src">events/2026-06.md</span>
   </div>
 </li><li>
@@ -177,7 +173,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>中美价格方向反转</h3>
     <p>DeepSeek 缓存输入高峰价上涨，同期 Gemini 3.7 Flash 降价。档案称这是九个月里的价格分水岭。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -185,7 +180,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>OpenAI 发布 GPT-6 Astra</h3>
     <p>档案记它是第一个达到 OpenAI Preparedness Framework 网络安全 Critical 级别的模型。官方博客写了 Welcome to the AGI era，反对意见也留在同一条月志里。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -193,7 +187,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>同一天的价格发布：GPT-6 Sol / Luna 与 Claude Opus 5.5</h3>
     <p>月志把这一天写成评价轴切换：从谁更强，转到完成同一件工作花多少钱。Luna 输入价记为每百万 token $0.10。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -201,7 +194,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Anthropic 招股材料中的算力承诺</h3>
     <p>未来数年云与算力合同 5180 亿美元，占运营费用 58%。这是「固定负债」这个判断的数字来源。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -209,7 +201,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>白宫《超级智能协议》</h3>
     <p>六家实验室签署单页自愿承诺。月志把它和欧盟问询、加州第三方审计并成三条并行的规则。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -217,7 +208,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Haiku 5.5，以及 Sonnet 5.5 缓存读取降价</h3>
     <p>Q4 第一条已核对的官方发布。官方页称这是迄今最便宜、最快的小模型，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取从每百万 token $0.20 降到 $0.10。</p>
-    
     <a class="src" href="https://www.anthropic.com/claude-haiku-5-5">https://www.anthropic.com/claude-haiku-5-5</a>
   </div>
 </li><li>
@@ -225,7 +215,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Anthropic Cyber Mission</h3>
     <p>官方新闻把它写成面向防御方的长期计划，起步包括关键基础设施防御项目和开源项目可加入的 OSS Scanner。</p>
-    
     <a class="src" href="https://www.anthropic.com/news/anthropic-cyber-mission">https://www.anthropic.com/news/anthropic-cyber-mission</a>
   </div>
 </li><li>
@@ -233,7 +222,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Google Cloud 的 Gemini agent</h3>
     <p>Gemini at Work 2026 的主题演讲稿介绍单一工作代理：一个提示框处理提问、文书和代码，并在 Workspace 里沿用同一套记忆与控制。文中写它可以在 Gemini 与 Claude 之间选择底层模型。</p>
-    
     <a class="src" href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026</a>
   </div>
 </li><li>
@@ -241,7 +229,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>OpenAI 全球全量上线 GPT-6 并推出 ChatGPT 视觉广告</h3>
     <p>GPT-6 全量推向所有免费与付费用户，上线协作幻灯片 ChatGPT Slides 与对话原生视觉广告，年化收入预期调整至 500 亿美元。</p>
-    
     <a class="src" href="https://openai.com/index/chatgpt-october-2026-updates">https://openai.com/index/chatgpt-october-2026-updates</a>
   </div>
 </li><li>
@@ -249,7 +236,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Google 发布 Gemini 4 Argon 前沿模型</h3>
     <p>发布 100 万上下文的新一代旗舰模型，专攻复杂代码与多步骤 Agent，并宣布 11 月起 Pro 及 Argon 仅限高阶订阅。</p>
-    
     <a class="src" href="https://blog.google/technology/ai/gemini-4-argon">https://blog.google/technology/ai/gemini-4-argon</a>
   </div>
 </li><li>
@@ -257,7 +243,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Anthropic 披露 Q3 单季营收 168 亿美元并转盈</h3>
     <p>实现季度盈利并向国会游说前沿 AI 安全立法，内部自研 Scion 系统承载每日超 3 万次 Agent 代码合并。</p>
-    
     <a class="src" href="https://www.anthropic.com/news">https://www.anthropic.com/news</a>
   </div>
 </li><li>
@@ -265,7 +250,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek 领投具身智能 Winverse 并应对算力过载宕机</h3>
     <p>4 亿美元领投具身智能初创团队，同周因单周数百亿 token 访问峰值导致服务中断 5 小时，官方承诺全额退费补偿。</p>
-    
     <a class="src" href="https://www.deepseek.com/news/service-update-2026-10">https://www.deepseek.com/news/service-update-2026-10</a>
   </div>
 </li></ol>

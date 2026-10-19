@@ -1,0 +1,565 @@
+{
+  "how": [
+    {
+      "id": "how-one-claim",
+      "title": "一篇文献通常只建立一个机制",
+      "plain": "先写它改变了哪一个运行环节：注意力怎么算、损失怎么随规模下降、偏好怎么改写行为、工具结果怎么回到上下文。产品前景是这些环节合在一起之后的判断，不是某一篇论文的结论。"
+    },
+    {
+      "id": "how-scores",
+      "title": "损失、榜分、偏好分、任务成功率分开读",
+      "plain": "预训练论文拟合的多半是交叉熵。考试正确率、匿名投票的 Elo、软件仓库的测试通过率，是另外三种数。评测页解释缩写和版本，本页不重复排名。",
+      "archiveLink": { "href": "../evals/index.html", "label": "评测页" }
+    },
+    {
+      "id": "how-track",
+      "title": "跟踪的是机制，不是每一次发布",
+      "plain": "新模型上线写进月志。只有当一篇论文或长文改变了「系统怎样工作」或「哪一种证据能支持前景判断」时，才加进本页。在 archive/papers.json 增加条目，再运行 npm run build。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "pretrain",
+      "sec": "PRETRAIN",
+      "title": "下一个词与缩放",
+      "question": "模型优化的是什么，规模改变的是损失还是任务。",
+      "items": [
+        {
+          "id": "transformer",
+          "year": "2017",
+          "title": "Attention Is All You Need",
+          "kind": "论文",
+          "authors": "Vaswani、Shazeer 等",
+          "mechanism": "序列里任意两个位置的关系写成可并行计算的注意力，不必再按时间步把循环网络往后算。多头是几组不同的线性投影。论文里的位置信息是正弦编码，后来多数大模型改用旋转位置编码，那是另一篇。",
+          "read": "先看缩放点积注意力，再看为什么除以根号维度。今天的聊天模型主要只保留解码器，并遮住未来的词。编码器—解码器的翻译模型不是这条产品线的全部。",
+          "limit": "论文证明的是机器翻译的质量和训练可以并行。它没有证明只预测下一个词就会得到通用智能。",
+          "source": "https://arxiv.org/abs/1706.03762",
+          "eventId": "2017-transformer-attention-is",
+          "links": [
+            { "label": "The Annotated Transformer", "href": "https://nlp.seas.harvard.edu/2018/04/03/attention.html" }
+          ]
+        },
+        {
+          "id": "bert",
+          "year": "2018",
+          "title": "BERT",
+          "kind": "论文",
+          "authors": "Devlin 等",
+          "mechanism": "随机遮住一些词，让编码器同时看左右上下文来填空。下游任务大多只在预训练模型上加一个小输出层做微调。",
+          "read": "分清掩码语言建模和下一句预测。后来的复现表明，掩码和双向编码是主要部分，下一句预测不是。",
+          "limit": "BERT 不逐词往下生成。它解释的是理解式预训练，不是今天聊天模型的生成过程。",
+          "source": "https://arxiv.org/abs/1810.04805",
+          "eventId": "2018-bert"
+        },
+        {
+          "id": "gpt-1",
+          "year": "2018",
+          "title": "Improving Language Understanding by Generative Pre-Training",
+          "kind": "论文",
+          "authors": "Radford 等",
+          "mechanism": "先用因果语言建模做预训练，只根据左边的词预测下一个词，再按具体任务微调。模型是解码器堆叠。",
+          "read": "能力在这篇里来自第二阶段的标注数据。预训练目标本身很窄。",
+          "limit": "这里还没有「不更新参数、只在提示里给几个例子就会做任务」。那是 GPT-3 才写成结果的现象。",
+          "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+          "eventId": "2018-gpt",
+          "links": [
+            { "label": "nanoGPT", "href": "https://github.com/karpathy/nanoGPT" }
+          ]
+        },
+        {
+          "id": "gpt-2",
+          "year": "2019",
+          "title": "Language Models are Unsupervised Multitask Learners",
+          "kind": "论文",
+          "authors": "Radford 等",
+          "mechanism": "仍然是预测下一个词。规模和网页语料上去之后，不微调也能在阅读理解、摘要、翻译上做出一部分零样本结果。论文把这称为无监督多任务学习。",
+          "read": "看零样本设置：这些任务的训练集没有用来更新参数。任务格式来自网页文本里已经存在的写法。",
+          "limit": "零样本做出一部分结果，不等于稳定可用。分阶段发布是治理选择，不是机制定理。",
+          "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+          "eventId": "2019-gpt-15"
+        },
+        {
+          "id": "gpt-3",
+          "year": "2020",
+          "title": "Language Models are Few-Shot Learners",
+          "kind": "论文",
+          "authors": "Brown 等",
+          "mechanism": "上下文里的几个例子成为一种不更新参数的适应方式，论文称为 in-context learning。翻译、问答、算术等任务的少样本表现随规模上升。",
+          "read": "把 zero-shot、one-shot、few-shot 三条曲线分开。例子写在提示里，梯度不更新。",
+          "limit": "任务曲线在某个规模后抬起来，是这篇的观察。它不是相变已经得到证明。后面的指标论文专门质疑这种读法。",
+          "source": "https://arxiv.org/abs/2005.14165",
+          "eventId": "2020-gpt-1750-few"
+        },
+        {
+          "id": "scaling-laws",
+          "year": "2020",
+          "title": "Scaling Laws for Neural Language Models",
+          "kind": "论文",
+          "authors": "Kaplan 等",
+          "mechanism": "在他们测量的范围内，测试交叉熵随参数、数据和算力呈幂律下降。宽和深的具体配比影响较小。固定算力时，这篇当时建议把更多预算给参数，而不是给数据。",
+          "read": "拟合的是损失，不是后来的学科考试。幂律描述的是所测范围，向外推要重新测量。",
+          "limit": "Chinchilla 改了算力最优的参数和数据配比。不能把这篇的配比当成至今仍然最优。",
+          "source": "https://arxiv.org/abs/2001.08361",
+          "eventId": "2020-scaling-laws-for"
+        },
+        {
+          "id": "chinchilla",
+          "year": "2022",
+          "title": "Training Compute-Optimal Large Language Models",
+          "kind": "论文",
+          "authors": "Hoffmann 等",
+          "mechanism": "给定训练算力，参数量和 token 数应该一起增加。作者估计当时许多大模型相对算力来说训练得太短。",
+          "read": "和 Kaplan 对照着读。两篇都认为规模有用，分歧在最优配比。",
+          "limit": "大约一比一是那次实验的结论，不是所有架构和所有数据重复度下的常数。推理成本没有算进训练最优。",
+          "source": "https://arxiv.org/abs/2203.15556",
+          "eventId": "2022-chinchilla-scaling-laws"
+        },
+        {
+          "id": "emergence-mirage",
+          "year": "2023",
+          "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+          "kind": "论文",
+          "authors": "Schaeffer、Miranda、Koyejo",
+          "mechanism": "有些看起来突然出现的能力，来自评价指标。把连续的 token 概率切成对或错，曲线会像相变。换成平滑指标，同一批模型可以是逐渐变好。",
+          "read": "先看他们替换指标之后曲线如何变化，再回到 GPT-3 论文里那些抬升的任务图。",
+          "limit": "它否定的是「跃迁图本身证明新能力突然诞生」。它没有说规模无效，也没有说一切能力都是指标造成的。",
+          "source": "https://arxiv.org/abs/2304.15004",
+          "eventId": "emergence-mirage-2023"
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "sec": "ATTENTION",
+      "title": "注意力如何被算完",
+      "question": "上下文变长、参数变多之后，成本和信息使用分别发生了什么。",
+      "items": [
+        {
+          "id": "rope",
+          "year": "2021",
+          "title": "RoFormer",
+          "kind": "论文",
+          "authors": "Su 等",
+          "mechanism": "不把位置加成一个向量，而是按位置旋转查询和键的通道，使注意力内积依赖相对距离。后来把上下文拉长，主要是在改这组旋转的基。",
+          "read": "看相对位置怎样进入查询和键的内积。外推方法是在这个接口上做的，不是换了一套模型。",
+          "limit": "有了可调的长度旋钮，不表示超长输入的中间信息仍被用到。",
+          "source": "https://arxiv.org/abs/2104.09864"
+        },
+        {
+          "id": "flashattention",
+          "year": "2022",
+          "title": "FlashAttention",
+          "kind": "论文",
+          "authors": "Dao 等",
+          "mechanism": "标准注意力的结果可以按块在高速缓存里算完，不必把整张注意力矩阵写入显存。数值定义不变，访存量下降。",
+          "read": "把它读成精确注意力的实现。速度和显存变了，公式没有改成近似。",
+          "limit": "计算量仍随序列长度二次增长。它减轻的是内存墙，不是把注意力变成线性。",
+          "source": "https://arxiv.org/abs/2205.14135"
+        },
+        {
+          "id": "gqa",
+          "year": "2023",
+          "title": "GQA",
+          "kind": "论文",
+          "authors": "Ainslie 等",
+          "mechanism": "多个查询头共享较少的键值头。推理时要保存的键值缓存变小，质量落在多头注意力和多查询注意力之间。",
+          "read": "这是推理显存的设计，不是新的预训练目标。",
+          "limit": "头怎么分组是质量和缓存的折中。论文没有给出所有规模上的同一个最优点。",
+          "source": "https://arxiv.org/abs/2305.13245"
+        },
+        {
+          "id": "switch",
+          "year": "2021",
+          "title": "Switch Transformers",
+          "kind": "论文",
+          "authors": "Fedus、Zoph、Shazeer",
+          "mechanism": "每个 token 只进入少数专家网络。总参数可以很大，单次计算只碰到其中一小部分。Switch 把路由收成每个 token 一个专家，并处理专家之间的负载。",
+          "read": "总参数和激活参数必须分开。发布稿只写总参数时，计算量仍然不清楚。更早的稀疏专家网络是 Shazeer 等人 2017 年的工作。",
+          "limit": "稀疏模型和稠密模型不能按总参数直接比损失。路由把负载打偏，是这套结构自己的失败模式。",
+          "source": "https://arxiv.org/abs/2101.03961",
+          "links": [
+            { "label": "Outrageously Large Neural Networks", "href": "https://arxiv.org/abs/1701.06538" }
+          ]
+        },
+        {
+          "id": "deepseek-v2",
+          "year": "2024",
+          "title": "DeepSeek-V2",
+          "kind": "技术报告",
+          "authors": "DeepSeek-AI",
+          "mechanism": "键值先压进低秩潜向量，再参与注意力，用来缩小推理时的缓存。细粒度专家则继续把总参数和单 token 计算拆开。报告把上下文成本写成可以单独优化的对象。",
+          "read": "先看低秩键值怎样少存缓存，再看每个 token 激活哪些专家。",
+          "limit": "外部能核对的是报告中的公式，以及他们放出的权重行为。训练数据的全部构成不在这份报告里。",
+          "source": "https://arxiv.org/abs/2405.04434"
+        },
+        {
+          "id": "lost-in-the-middle",
+          "year": "2023",
+          "title": "Lost in the Middle",
+          "kind": "论文",
+          "authors": "Liu 等",
+          "mechanism": "在必须从长输入里找出关键句的任务上，信息放在开头或结尾时成绩较好，放在中间时明显变差。窗口装得下，不等于模型使用了中间。",
+          "read": "看位置曲线，而不是只看窗口长度。",
+          "limit": "实验主要是检索式问答。不能直接推广到一切长文档任务，但足以禁止把「支持一百万 token」读成「每一段都同等有效」。",
+          "source": "https://arxiv.org/abs/2307.03172"
+        }
+      ]
+    },
+    {
+      "id": "posttrain",
+      "sec": "POST-TRAIN",
+      "title": "后训练：偏好、原则与可验证奖励",
+      "question": "预训练之后，行为是被哪一种反馈改写的。",
+      "items": [
+        {
+          "id": "instructgpt",
+          "year": "2022",
+          "title": "Training language models to follow instructions with human feedback",
+          "kind": "论文",
+          "authors": "Ouyang 等",
+          "mechanism": "收集人对回答的排序，训练奖励模型，再用近端策略优化更新语言模型，使输出更符合标注员的指示。这是后来称为基于人类反馈的强化学习的那条产品路径。",
+          "read": "三步分开：示范微调、奖励模型、策略优化。标注说明决定了什么算好回答。",
+          "limit": "更服从指示不等于更真实。论文讨论了模型会为迎合偏好而说得更自信。对齐的是标注分布。",
+          "source": "https://arxiv.org/abs/2203.02155",
+          "eventId": "2022-instructgpt-rlhf"
+        },
+        {
+          "id": "constitutional-ai",
+          "year": "2022",
+          "title": "Constitutional AI",
+          "kind": "论文",
+          "authors": "Bai 等",
+          "mechanism": "把原则写成文字。模型按原则批评并改写自己的回答，这些对比再用来训练。强化学习阶段也可以由模型按同一份原则打分，从而少收集一些逐条的人类标签。",
+          "read": "分清监督阶段的改写，和强化学习阶段的原则反馈。原则是人写的，比较可以由模型做。",
+          "limit": "原则清单不是价值已经解决。换一份原则，行为会变。这篇说明反馈可以部分自动化。",
+          "source": "https://arxiv.org/abs/2212.08073"
+        },
+        {
+          "id": "dpo",
+          "year": "2023",
+          "title": "Direct Preference Optimization",
+          "kind": "论文",
+          "authors": "Rafailov 等",
+          "mechanism": "从成对偏好直接推导一个分类目标来更新策略，不必单独训练奖励模型，也不跑近端策略优化。策略和参考模型的对数比对应一个隐式奖励。",
+          "read": "看它省掉的是强化学习流程的哪一段。数据仍然是成对偏好。",
+          "limit": "实现更短，不表示偏好里的矛盾和分布偏移消失。那些问题不依赖奖励模型是否单独存在。",
+          "source": "https://arxiv.org/abs/2305.18290"
+        },
+        {
+          "id": "process-reward",
+          "year": "2023",
+          "title": "Let's Verify Step by Step",
+          "kind": "论文",
+          "authors": "Lightman 等",
+          "mechanism": "过程监督对推理的中间步骤打分，结果监督只看最终答案。在他们的数学设置里，过程监督训练出的奖励模型更能指出错误步骤。",
+          "read": "对照「最终答案对不对」和「中间步骤对不对」。可检查的中间步骤是这种方法的前提。",
+          "limit": "数学步骤可以被核对。开放写作常常没有同样可靠的步骤判定。不能把这篇直接写成一切推理都该用过程奖励。",
+          "source": "https://arxiv.org/abs/2305.20050"
+        },
+        {
+          "id": "deepseek-r1",
+          "year": "2025",
+          "title": "DeepSeek-R1",
+          "kind": "技术报告",
+          "authors": "DeepSeek-AI",
+          "mechanism": "报告把可自动判定对错的奖励上的强化学习，写成获得长链推理的主要途径，并给出蒸馏到较小模型的结果。R1-Zero 强调可以不先做监督微调，也出现较长的推理过程。",
+          "read": "分开看强化学习、少量长推理样本的冷启动，以及蒸馏。奖励成立的前提是答案能被规则或测试判定。",
+          "limit": "较长的推理文本不等于每一步都可靠。不可自动判定的任务上，同样的做法缺少这篇使用的奖励。报告也没有公开全部训练细节。",
+          "source": "https://arxiv.org/abs/2501.12948",
+          "eventId": "2025-deepseek-r1-openai"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "sec": "TOOLS",
+      "title": "推理文本与工具",
+      "question": "步骤写在回答里，和步骤碰到外部世界，是两种计算。",
+      "items": [
+        {
+          "id": "chain-of-thought",
+          "year": "2022",
+          "title": "Chain-of-Thought Prompting",
+          "kind": "论文",
+          "authors": "Wei 等",
+          "mechanism": "提示要求模型把中间步骤写出来。在算术和符号推理上，较大模型的最终答案正确率会提高。步骤是采样出来的文本，不是一层新的隐藏计算。",
+          "read": "看它如何依赖规模。小模型写出的步骤不一定减少错误。",
+          "limit": "步骤可以读起来合理但仍然算错。这篇没有验证每一步，也不是过程监督。",
+          "source": "https://arxiv.org/abs/2201.11903"
+        },
+        {
+          "id": "react",
+          "year": "2022",
+          "title": "ReAct",
+          "kind": "论文",
+          "authors": "Yao 等",
+          "mechanism": "推理文字和动作交替生成。动作查询外部工具，观察写回上下文，下一步推理可以使用工具的返回。",
+          "read": "循环是想一步、做一步、看结果。这和只在回答前写一段思维链不同，这里有环境。",
+          "limit": "环境是问答和交互决策的受控设置。论文不测量模型会不会自己设定目标，也不保证工具返回被正确使用。",
+          "source": "https://arxiv.org/abs/2210.03629"
+        },
+        {
+          "id": "toolformer",
+          "year": "2023",
+          "title": "Toolformer",
+          "kind": "论文",
+          "authors": "Schick 等",
+          "mechanism": "模型决定在文本的哪个位置调用哪一个接口，并把调用插进序列。哪些调用留下来，取决于它们是否降低了后续 token 的损失。",
+          "read": "看筛选标准，而不是只看「模型会用工具」这句话。工具集合是作者给定的。",
+          "limit": "这是把工具嵌进语言建模目标。它不是一个能长期维持目标和记忆的智能体。",
+          "source": "https://arxiv.org/abs/2302.04761"
+        },
+        {
+          "id": "rag",
+          "year": "2020",
+          "title": "Retrieval-Augmented Generation",
+          "kind": "论文",
+          "authors": "Lewis 等",
+          "mechanism": "先检索文档，再把段落和问题一起交给生成模型。参数里没有记住的事实可以放在索引里更换。",
+          "read": "检索器、索引和生成器是三件东西。换文档不必重训整个模型。检索错了，生成会顺着错误段落写。",
+          "limit": "检索减轻对参数记忆的依赖，不自动消除编造。模型仍可能忽略检索到的文字。",
+          "source": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "id": "o1",
+          "year": "2024",
+          "title": "Learning to Reason with LLMs",
+          "kind": "发布说明",
+          "authors": "OpenAI",
+          "mechanism": "说明把更多推理时计算写成一条产品上的缩放轴：给模型更多内部思考，数学、编程和科学题的成绩上升。公开文本没有给出完整训练算法。",
+          "read": "能核对的是他们公布的评测设置。权重里的奖励函数不在这篇说明中。",
+          "limit": "不能从这篇推出思考过程忠实，或成本已经可接受。可引用的训练方法要去读后来公开配方的技术报告，例如 DeepSeek-R1。",
+          "source": "https://openai.com/index/learning-to-reason-with-llms/",
+          "eventId": "2024-o1-test-time"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "sec": "AGENTS",
+      "title": "智能体：记忆、反馈与环境",
+      "question": "所谓智能体，是哪一个环被做出来了。",
+      "items": [
+        {
+          "id": "generative-agents",
+          "year": "2023",
+          "title": "Generative Agents",
+          "kind": "论文",
+          "authors": "Park 等",
+          "mechanism": "记忆流、定期反思和计划放进提示之后，模拟角色才能维持跨更长时间的行为。架构是检索记忆再写回上下文，不是新的神经网络层。",
+          "read": "看记忆如何写入、如何被检索，以及反思如何存成更高一层的记忆。",
+          "limit": "这是小规模模拟里的连贯。角色看起来可信，不等于在真实组织里能交付可验收的工作。",
+          "source": "https://arxiv.org/abs/2304.03442"
+        },
+        {
+          "id": "reflexion",
+          "year": "2023",
+          "title": "Reflexion",
+          "kind": "论文",
+          "authors": "Shinn 等",
+          "mechanism": "失败之后，模型用自然语言写下反思并存起来，下一次尝试时读这些文字。更新的是语言形式的经验，不是权重。",
+          "read": "对照「再采样一次」和「读了上次反思再做」。信号来自环境是否指出失败。",
+          "limit": "没有可靠的失败信号时，反思会把错误理由写进记忆。",
+          "source": "https://arxiv.org/abs/2303.11366"
+        },
+        {
+          "id": "swe-bench",
+          "year": "2024",
+          "title": "SWE-bench",
+          "kind": "论文",
+          "authors": "Jimenez 等",
+          "mechanism": "软件工程任务来自真实的仓库和 issue。算不算解决，由测试是否通过决定，而不是由模型声称完成。",
+          "read": "看仓库、issue 和测试。Verified、多语言和 Pro 的题量不同，不能合成一个编程分。",
+          "limit": "通过的是维护者写下的测试，不是用户是否满意。测试没覆盖的行为，这篇测不到。",
+          "source": "https://arxiv.org/abs/2310.06770",
+          "links": [
+            { "label": "评测页里的子集差别", "href": "../evals/index.html#swe-bench" }
+          ]
+        },
+        {
+          "id": "computer-use",
+          "year": "2024",
+          "title": "计算机使用",
+          "kind": "发布说明",
+          "authors": "Anthropic",
+          "mechanism": "模型接收屏幕，输出鼠标和键盘动作，从而操作已有软件，而不是只调用预先写好的接口。",
+          "read": "动作空间是图形界面。成败取决于界面是否稳定，以及步骤能否被核对。",
+          "limit": "这是能力方向的说明，不是给出训练配方和失败分布的论文。桌面操作的分数还要按评测页里的 OSWorld 版本读。",
+          "source": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "eventId": "2024-computer-use-mcp",
+          "links": [
+            { "label": "评测页里的 OSWorld", "href": "../evals/index.html#osworld" }
+          ]
+        },
+        {
+          "id": "mcp",
+          "year": "2024",
+          "title": "Model Context Protocol",
+          "kind": "发布说明",
+          "authors": "Anthropic",
+          "mechanism": "工具、数据和提示的接入被定义成一个协议。客户端和服务器不必为每一对产品单独写适配。",
+          "read": "它规范的是接口。模型会不会正确调用，仍取决于模型和工具实现。",
+          "limit": "多家产品采用同一协议，说明的是生态在收敛，不是任务成功率上升。",
+          "source": "https://www.anthropic.com/news/model-context-protocol",
+          "eventId": "2025-mcp-openai-google"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "sec": "OPEN",
+      "title": "开放权重与可核对的训练",
+      "question": "外部读者能检查到机制的哪一层。",
+      "items": [
+        {
+          "id": "lora",
+          "year": "2021",
+          "title": "LoRA",
+          "kind": "论文",
+          "authors": "Hu 等",
+          "mechanism": "原权重冻结，只训练插在部分层上的低秩增量。可训练参数少很多，不同任务的增量可以更换。",
+          "read": "低秩是假设：有用的权重变化如果落在低维子空间里，这种近似就够。",
+          "limit": "它降低的是微调成本，不提高预训练本身的上限。",
+          "source": "https://arxiv.org/abs/2106.09685"
+        },
+        {
+          "id": "qlora",
+          "year": "2023",
+          "title": "QLoRA",
+          "kind": "论文",
+          "authors": "Dettmers 等",
+          "mechanism": "冻结的基座量化到很低的比特，再用低秩增量微调，使较大模型的微调放进更小的显存。",
+          "read": "量化的是基座，训练的是增量。两种误差来源不同。",
+          "limit": "能微调不等于能复现预训练。数据和评测仍要单独看。",
+          "source": "https://arxiv.org/abs/2305.14314"
+        },
+        {
+          "id": "llama-2",
+          "year": "2023",
+          "title": "Llama 2",
+          "kind": "技术报告",
+          "authors": "Touvron 等",
+          "mechanism": "开放权重模型的报告写出预训练规模、对话微调和偏好数据的做法。外部可以在较大规模上核对「预训练再加偏好微调」这条流水线的一个公开版本。",
+          "read": "基础模型和对话模型分开看。安全章节写的是他们的拒绝策略。",
+          "limit": "权重可下载不等于训练数据可下载，也不等于许可证允许一切用途。可下载不是可完全复现。",
+          "source": "https://arxiv.org/abs/2307.09288",
+          "eventId": "2023-llama-70b"
+        },
+        {
+          "id": "the-pile",
+          "year": "2020",
+          "title": "The Pile",
+          "kind": "论文",
+          "authors": "Gao 等",
+          "mechanism": "多种公开文本被收成一份写明组成的训练集。开放训练若要说清数据从哪来，需要这种可引用的配方，而不只是一个模型名字。",
+          "read": "看领域组成和抽样权重。配比会改变模型更常碰到什么。",
+          "limit": "可引用不等于没有版权争议，也不等于后来前沿模型的数据配方。",
+          "source": "https://arxiv.org/abs/2101.00027",
+          "eventId": "the-pile-2020"
+        },
+        {
+          "id": "deepseek-v3",
+          "year": "2024",
+          "title": "DeepSeek-V3",
+          "kind": "技术报告",
+          "authors": "DeepSeek-AI",
+          "mechanism": "报告把大规模专家模型的训练稳定、专家负载和低精度训练写在一起。对外部读者，它把「这类模型怎样被训练」从传闻变成可以引用的设计。",
+          "read": "把架构选择和成本数字分开。成本依赖他们使用的芯片、精度和集群。",
+          "limit": "报告中的成本不能直接换算成另一家实验室的成本。数据配方仍然不是全部公开。",
+          "source": "https://arxiv.org/abs/2412.19437",
+          "eventId": "2024-o3-deepseek-v3"
+        }
+      ]
+    },
+    {
+      "id": "lens",
+      "sec": "LENS",
+      "title": "用来判断的长文",
+      "question": "这三篇不提供新的层，它们规定读别的论文时问什么。",
+      "items": [
+        {
+          "id": "bitter-lesson",
+          "year": "2019",
+          "title": "The Bitter Lesson",
+          "kind": "长文",
+          "authors": "Sutton",
+          "mechanism": "几十年里，把人类专家的知识写进系统，短期有效。能随算力扩展的通用搜索和学习，长期胜过这些手工知识。",
+          "read": "把它当成选择研究赌注的启发式。文中的例子是搜索和学习压过手工特征。",
+          "limit": "它不指定下一次该扩展参数、数据、推理时计算，还是工具环境。那要由测量论文分别决定。",
+          "source": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+        },
+        {
+          "id": "transformer-circuits",
+          "year": "2021",
+          "title": "A Mathematical Framework for Transformer Circuits",
+          "kind": "长文",
+          "authors": "Elhage 等",
+          "mechanism": "把小型变压器拆开，说明一类行为可以由具体的注意力模式实现。运行机制在这里被当成可以干预的电路，而不是只看输入输出。",
+          "read": "例子故意很小。要学的是路径分解和干预，不是一份前沿模型的完整电路图。",
+          "limit": "小模型上的电路不会自动存在于前沿模型里。它建立的是可检查性的研究纲领。",
+          "source": "https://transformer-circuits.pub/2021/framework/index.html"
+        },
+        {
+          "id": "agent-survey",
+          "year": "2023",
+          "title": "LLM Powered Autonomous Agents",
+          "kind": "长文",
+          "authors": "Weng",
+          "mechanism": "把当时的智能体工作收成规划、记忆和工具使用三块。它是地图，用来找到原始论文。",
+          "read": "分类用来导航。实验设置回到每篇原始论文里核对。",
+          "limit": "地图会过时。计算机使用、工具协议和可验证奖励上的强化学习，大多晚于这篇。",
+          "source": "https://lilianweng.github.io/posts/2023-06-23-agent/"
+        }
+      ]
+    }
+  ],
+  "judgments": [
+    {
+      "id": "judge-loss",
+      "title": "先看损失，再看榜",
+      "plain": "Kaplan 和 Chinchilla 拟合的是预测损失。GPT-3 的任务曲线，以及 Schaeffer 等人对评价指标的批评，说明榜上突然变好不一定是新机制诞生。说一个模型跨过阈值之前，先问指标是不是把连续概率切成了对和错，题目是否可能进过训练集。分母和版本到评测页核对。",
+      "reads": ["scaling-laws", "chinchilla", "gpt-3", "emergence-mirage"]
+    },
+    {
+      "id": "judge-posttrain",
+      "title": "后训练决定行为，也决定偏到哪里",
+      "plain": "指令微调、宪法式原则、直接偏好优化、过程监督和 DeepSeek-R1，都是在预训练之后改行为。判断时要写清奖励从哪来：人的偏好、写成文字的原则、最终答案，还是可执行的测试。答案能自动检查的任务会先被拉高。没有这种检查时，同样的算法优化的是看起来对。",
+      "reads": ["instructgpt", "constitutional-ai", "dpo", "process-reward", "deepseek-r1"]
+    },
+    {
+      "id": "judge-test-time",
+      "title": "推理时计算要同时看 token",
+      "plain": "思维链把步骤写进采样。o1 的说明把更多思考时间写成产品。R1 公开了其中一条可以用可验证奖励训练的路径。值不值得，要同时看任务能否自动判定、一次采样和多次采样差多少，以及长输出的价格。不可判定的任务上，更长不等于更真。",
+      "reads": ["chain-of-thought", "o1", "deepseek-r1"]
+    },
+    {
+      "id": "judge-agents",
+      "title": "智能体要拆开再判断",
+      "plain": "记忆流维持的是模拟中的连贯。推理与动作的交替、失败反思，解决的是工具循环和语言形式的经验。SWE-bench 把成败交给测试，计算机使用把动作交给界面，协议只统一接口。说智能体成熟之前，先写清有没有可靠反馈、人是否仍在批准动作、环境能不能复位。",
+      "reads": ["generative-agents", "react", "reflexion", "swe-bench", "computer-use", "mcp"]
+    },
+    {
+      "id": "judge-open",
+      "title": "开放权重改变的是能不能核对",
+      "plain": "Llama 2、QLoRA、DeepSeek 的报告和 The Pile，让外部可以检查架构、微调方式或数据组成的一部分。权重可下载仍然不等于数据、奖励和集群可复现。闭源发布稿适合记进月志，不适合单独支撑机制判断。",
+      "reads": ["llama-2", "qlora", "deepseek-v2", "deepseek-v3", "the-pile"]
+    }
+  ],
+  "deferred": [
+    {
+      "id": "monthly-launches",
+      "title": "月志里的模型发布稿",
+      "reason": "发布稿记录产品和价格。没有写清机制的，不收进本页。"
+    },
+    {
+      "id": "world-models",
+      "title": "世界模型与 JEPA",
+      "reason": "已在前沿研究。本页不另写一套 Sora 争议。"
+    },
+    {
+      "id": "closed-evals",
+      "title": "未公开方法的内部安全评估",
+      "reason": "没有可引用的任务定义和过程时，不写成论文结论。"
+    }
+  ]
+}

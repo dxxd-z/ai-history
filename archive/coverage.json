@@ -1,0 +1,15 @@
+{
+  "note": "这里登记故意先不做的内容。已收录的事件在 history/ 与 archive/。",
+  "deferred": [
+    {
+      "id": "iflytek",
+      "title": "科大讯飞",
+      "reason": "语音业务早于这一轮大模型。还没有选定一条只靠公开文本就能立住的代表事件。"
+    },
+    {
+      "id": "microsoft-amazon-mistral",
+      "title": "微软、亚马逊、Mistral 的公司全文",
+      "reason": "2026 月志提到它们。本轮只给论点直接依赖的 NVIDIA、昇腾、通义、Kimi 四个落点。"
+    }
+  ]
+}

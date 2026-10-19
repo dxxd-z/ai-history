@@ -1,0 +1,25 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "summary": "本档案里的 NVIDIA，是把 GPU 从图形芯片写成深度学习训练默认硬件的那条线。这里只收已经能对上全景或月志的决定，不写完整的芯片产品表。",
+  "focus": ["CUDA", "数据中心 GPU", "H100"],
+  "decisions": [
+    {
+      "date": "2006",
+      "title": "发布 CUDA，GPU 可以做通用计算",
+      "what": "全景记 NVIDIA 发布 CUDA，使 GPU 不再只画图形。",
+      "why": "深度网络后来的训练成本，先取决于这层编程接口是否存在。",
+      "source": "history/era-3.json",
+      "eventId": "2006-nvidia-cuda-gpu"
+    },
+    {
+      "date": "2022-03-22",
+      "title": "发布 Hopper H100",
+      "what": "GTC 发布 Hopper 架构和 H100，面向大模型训练与推理。出口许可和出货配额不写在这一天。",
+      "why": "2024 年以后月志里的训练集群和出口管制，说的是这一代卡。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+      "eventId": "h100-2022"
+    }
+  ],
+  "people": []
+}

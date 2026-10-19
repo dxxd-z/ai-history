@@ -8,8 +8,8 @@
   "bio": "他的个人站点写：DeepLearning.AI 创始人，AI Fund 管理合伙人，AI Aspire 管理合伙人，LandingAI 执行主席，Coursera 联合创始人兼主席，斯坦福大学客座教授。更早的职务写在同一页：Google Brain 创始负责人，百度副总裁兼首席科学家，曾领导约 1300 人的 AI 团队，并曾任斯坦福人工智能实验室主任。站点写已有超过 800 万人上过他的 AI 课。档案里能对上的早期技术条目，是 2010 年他与 Rajat Raina 用 GPU 做大规模无监督深度网络。2026 年 10 月 16 日，DeepLearning.AI 的 The Batch 仍在发他的公开信。",
   "achievements": [
     {
-      "text": "2010 年与 Rajat Raina 在 ICML 发表用 GPU 做大规模无监督深度学习的论文。档案记他们用 16 块 GPU 训练约 14 层、7 万神经元的网络，同一台机器上 GPU 约为 CPU 的 70 倍。",
-      "source": "history/era-3.json"
+      "text": "百度 2014 年 5 月 16 日的公告写：任命他为首席科学家，领导百度研究院；并写明深度学习研究院于 2013 年成立。",
+      "source": "https://ir.baidu.com/news-releases/news-release-details/baidu-opens-silicon-valley-lab-appoints-andrew-ng-head-baidu"
     },
     {
       "text": "个人站点写他是 Coursera 联合创始人兼主席，也是 LandingAI 执行主席。LandingAI 的领导页写该公司由他在 2017 年创立，他现在负责的技术方向包括把商业文档抽成结构化数据。",
@@ -44,5 +44,7 @@
       "source": "https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work"
     }
   ],
-  "links": []
+  "links": [
+    { "href": "ai-history.html#ev-baidu-idl-2013", "label": "百度深度学习研究院" }
+  ]
 }

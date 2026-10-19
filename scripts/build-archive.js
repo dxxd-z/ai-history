@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志、评测说明、论文精读。
  *
  * 新增一年、一家公司、一个产品或一位人物：加一个 JSON，再运行 npm run build。
  */
@@ -17,6 +17,8 @@ const NAV = [
   { href: 'products/index.html', label: '产品档案' },
   { href: 'research/index.html', label: '前沿研究' },
   { href: 'people/index.html', label: '人物志' },
+  { href: 'evals/index.html', label: '评测' },
+  { href: 'papers/index.html', label: '论文' },
 ];
 
 function readJsonDir(rel) {
@@ -115,6 +117,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -173,15 +177,35 @@ function personCard(person) {
 }
 
 function eventCard(item) {
+  const panorama = item.eventId ? `<a class="src" href="../ai-history.html#ev-${esc(item.eventId)}">发展全景中的同一条</a>` : '';
   return `<li>
   <p class="meta">${esc(item.date)}${pending(item)}</p>
   <div>
     <h3>${esc(item.title || item.name)}</h3>
     <p>${esc(item.why || item.note || item.what || '')}</p>
-    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>` : ''}
-    ${sourceLine(item.source)}
+    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>\n    ` : ''}${item.dispute ? `<p class="note">争议：${esc(item.dispute)}</p>\n    ` : ''}${sourceLine(item.source)}${panorama ? `\n    ${panorama}` : ''}
   </div>
 </li>`;
+}
+
+function priceChart() {
+  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'price-landmarks.json'), 'utf8'));
+  const logs = spec.points.map(point => Math.log10(point.usdPerMillion));
+  const min = Math.min(...logs);
+  const max = Math.max(...logs);
+  const span = max - min || 1;
+  const row = 36;
+  const height = 20 + spec.points.length * row;
+  const bars = spec.points.map((point, index) => {
+    const y = 8 + index * row;
+    const width = 28 + ((Math.log10(point.usdPerMillion) - min) / span) * 250;
+    const label = `${point.label} · ${point.date}`;
+    return `<text x="0" y="${y + 14}" fill="#1c1914" font-size="13">${esc(label)}</text><rect x="250" y="${y}" width="${width.toFixed(1)}" height="18" fill="#9d341f"></rect><text x="${(258 + width).toFixed(1)}" y="${y + 13}" fill="#1c1914" font-size="12">${esc(point.display)}</text>`;
+  }).join('');
+  return `<figure class="price-chart"><svg viewBox="0 0 640 ${height}" role="img" aria-label="${esc(spec.title)}">
+  <title>${esc(spec.title)}</title>
+  ${bars}
+</svg><figcaption>${esc(spec.title)}。单位：${esc(spec.unit)}。纵轴是模型与日期，横轴是对数刻度下的柱长。来源 ${esc(spec.source)}。${esc(spec.note)}</figcaption></figure>`;
 }
 
 function yearPage(year) {
@@ -204,6 +228,7 @@ function yearPage(year) {
     lede: esc(year.thesis),
     mark: String(year.year),
     body: `<p class="note">${esc(year.coverage)} · 来源 ${esc(year.source)} · <a href="../${esc(year.fullLog)}">完整事件档</a></p>
+${year.year === 2026 ? priceChart() : ''}
 <h2><span class="sec">DIRECTIONS</span>这一年要盯住的方向</h2><div class="grid-2">${directions}</div>
 <h2><span class="sec">QUARTERS</span>${quarterHeading}</h2><div class="${quarterClass}">${quarters}</div>
 <h2><span class="sec">KEY EVENTS</span>重点事件</h2><ol class="tl">${events}</ol>
@@ -226,9 +251,9 @@ function companyPage(company) {
     logo: logoChip(company, '../'),
     body: `<div class="chips">${chips}</div>
 <h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl">${decisions}</ol>
-<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
+${people ? `<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
 <p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
-<ol class="tl">${people}</ol>`,
+<ol class="tl">${people}</ol>` : ''}`,
   });
 }
 
@@ -408,9 +433,228 @@ function byPreferred(items, order) {
   });
 }
 
+const EVAL_STYLE = `.eval-find{display:flex;align-items:center;gap:12px;margin-top:28px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-eval-section][hidden],[data-eval-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
+
+const EVAL_SCRIPT = `<script>
+(function () {
+  var input = document.getElementById('eval-q');
+  var empty = document.getElementById('eval-empty');
+  if (!input) return;
+  if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    document.querySelectorAll('[data-eval-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!q;
+    var deferred = document.querySelector('[data-eval-deferred]');
+    if (deferred) deferred.hidden = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener('input', apply);
+})();
+</script>`;
+
+function evalArticle(item) {
+  const panorama = item.eventId ? `<a class="src" href="../ai-history.html#ev-${esc(item.eventId)}">发展全景中的同一条</a>` : '';
+  return `<article class="eval" id="${esc(item.id)}">
+  <p class="meta">${esc(item.abbr)}</p>
+  <h3>${esc(item.expansion)}</h3>
+  <p>${esc(item.plain)}</p>
+  <p class="note">怎么读：${esc(item.score)}</p>
+  <p class="note">边界：${esc(item.caveat)}</p>
+  ${sourceLine(item.source)}${panorama ? `\n  ${panorama}` : ''}
+</article>`;
+}
+
+function evalSection(group) {
+  const note = group.note ? `<p class="note">${esc(group.note)}</p>\n` : '';
+  return `<section data-eval-section id="${esc(group.id)}">
+<h2><span class="sec">${esc(group.sec)}</span>${esc(group.title)}</h2>
+${note}${group.items.map(evalArticle).join('\n')}
+</section>`;
+}
+
+function evalsPage(data) {
+  const tests = data.groups.reduce((sum, group) => sum + group.items.length, 0);
+  const jump = [`<a class="jump-sec" href="#reading">怎么读分数</a>`]
+    .concat(data.reading.map(item => `<a href="#${esc(item.id)}">${esc(item.abbr)}</a>`));
+  data.groups.forEach(group => {
+    jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
+    group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.abbr)}</a>`));
+  });
+  const deferred = (data.deferred || []).map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
+  return shell({
+    title: '评测 · AI 发展学习档案',
+    base: '../',
+    current: 'evals/index.html',
+    kicker: 'EVALUATIONS',
+    heading: '先把缩写展开',
+    lede: '月志和发布稿里的分数，先看缩写指哪张卷、数字是哪种计分。版本、工具、厂商自报和第三方复测，都不能当成同一个数。这一页不给模型排名。',
+    mark: String(tests).padStart(2, '0'),
+    extraStyle: EVAL_STYLE,
+    extraScript: EVAL_SCRIPT,
+    body: `<form class="eval-find" role="search">
+  <label for="eval-q">查缩写</label>
+  <input id="eval-q" type="search" placeholder="例如 HLE、Elo、SWE" autocomplete="off">
+</form>
+<nav class="eval-jump" aria-label="缩写">${jump.join('')}</nav>
+<p id="eval-empty" class="note" hidden>没有对上的缩写。可以换一个写法，或看页尾尚未单列的名称。</p>
+<section data-eval-section id="reading">
+<h2><span class="sec">HOW TO READ</span>怎么读分数</h2>
+<p class="note">下面几条不是考试名称。它们决定一个数字到底是正确率、抽样通过率、偏好分、综合指数，还是越低越好的错误率。</p>
+${data.reading.map(evalArticle).join('\n')}
+</section>
+${data.groups.map(evalSection).join('\n')}
+<section data-eval-deferred>
+<h2><span class="sec">DEFERRED</span>档案里出现、本页尚未单列</h2>
+<ul class="deferred">${deferred}</ul>
+</section>`,
+  });
+}
+
+const PAPER_STYLE = `.eval-find{display:flex;align-items:center;gap:12px;margin-top:28px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-eval-section][hidden],[data-eval-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
+
+const PAPER_SCRIPT = `<script>
+(function () {
+  var input = document.getElementById('paper-q');
+  var empty = document.getElementById('paper-empty');
+  if (!input) return;
+  if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    document.querySelectorAll('[data-eval-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!q;
+    var deferred = document.querySelector('[data-eval-deferred]');
+    if (deferred) deferred.hidden = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener('input', apply);
+})();
+</script>`;
+
+function paperLinks(item) {
+  const extra = (item.links || []).map(link => `<a class="src" href="${esc(link.href)}">${esc(link.label)}</a>`).join('\n  ');
+  const archive = item.archiveLink ? `<a class="src" href="${esc(item.archiveLink.href)}">${esc(item.archiveLink.label)}</a>` : '';
+  const panorama = item.eventId ? `<a class="src" href="../ai-history.html#ev-${esc(item.eventId)}">发展全景中的同一条</a>` : '';
+  return [sourceLine(item.source), extra, archive, panorama].filter(Boolean).join('\n  ');
+}
+
+function paperArticle(item) {
+  const meta = [item.year, item.kind].filter(Boolean).join(' · ');
+  const authors = item.authors ? `<p class="role">${esc(item.authors)}</p>\n  ` : '';
+  return `<article class="eval" id="${esc(item.id)}">
+  <p class="meta">${esc(meta)}</p>
+  <h3>${esc(item.title)}</h3>
+  ${authors}<p>${esc(item.mechanism || item.plain || '')}</p>
+  ${item.read ? `<p class="note">怎么读：${esc(item.read)}</p>\n  ` : ''}${item.limit ? `<p class="note">边界：${esc(item.limit)}</p>\n  ` : ''}${paperLinks(item)}
+</article>`;
+}
+
+function papersPage(data) {
+  const byId = new Map();
+  data.groups.forEach(group => group.items.forEach(item => byId.set(item.id, item)));
+  const count = byId.size;
+  const jump = ['<a class="jump-sec" href="#how">怎么使用</a>']
+    .concat(data.how.map(item => `<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  data.groups.forEach(group => {
+    jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
+    group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  });
+  jump.push('<a class="jump-sec" href="#prospects">前景判断</a>');
+  data.judgments.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  const judgments = data.judgments.map(item => {
+    const reads = item.reads.map(id => {
+      const paper = byId.get(id);
+      return `<a href="#${esc(id)}">${esc(paper ? paper.title : id)}</a>`;
+    }).join('、');
+    return `<article class="eval" id="${esc(item.id)}">
+  <h3>${esc(item.title)}</h3>
+  <p>${esc(item.plain)}</p>
+  <p class="note">先读：${reads}</p>
+</article>`;
+  }).join('\n');
+  const deferred = data.deferred.map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
+  const groups = data.groups.map(group => `<section data-eval-section id="${esc(group.id)}">
+<h2><span class="sec">${esc(group.sec)}</span>${esc(group.title)}</h2>
+<p class="note">${esc(group.question)}</p>
+${group.items.map(paperArticle).join('\n')}
+</section>`).join('\n');
+  return shell({
+    title: '论文 · AI 发展学习档案',
+    base: '../',
+    current: 'papers/index.html',
+    kicker: 'PAPERS',
+    heading: '先读机制，再谈前景',
+    lede: '这里收改变过大模型和智能体运行机制判断的论文与长文。每条写它建立了什么、读的时候看哪里、以及它不能推出什么。',
+    mark: String(count).padStart(2, '0'),
+    extraStyle: PAPER_STYLE,
+    extraScript: PAPER_SCRIPT,
+    body: `<form class="eval-find" role="search">
+  <label for="paper-q">查论文</label>
+  <input id="paper-q" type="search" placeholder="例如 Chinchilla、注意力、RLHF" autocomplete="off">
+</form>
+<nav class="eval-jump" aria-label="论文">${jump.join('')}</nav>
+<p id="paper-empty" class="note" hidden>没有对上的文献。可以换一个词，或看页尾未收进正文的范围。</p>
+<section data-eval-section id="how">
+<h2><span class="sec">HOW TO READ</span>怎么使用这一页</h2>
+${data.how.map(item => `<article class="eval" id="${esc(item.id)}">
+  <h3>${esc(item.title)}</h3>
+  <p>${esc(item.plain)}</p>
+  ${item.archiveLink ? `<a class="src" href="${esc(item.archiveLink.href)}">${esc(item.archiveLink.label)}</a>` : ''}
+</article>`).join('\n')}
+</section>
+${groups}
+<section data-eval-section id="prospects">
+<h2><span class="sec">JUDGMENT</span>用这些文献做判断</h2>
+<p class="note">下面五条是阅读顺序，不是预测。每条都指回上面的原文。</p>
+${judgments}
+</section>
+<section data-eval-deferred>
+<h2><span class="sec">DEFERRED</span>先不收进正文</h2>
+<ul class="deferred">${deferred}</ul>
+</section>`,
+  });
+}
+
 const years = readJsonDir('years');
-const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu']);
-const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
+const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu', 'nvidia', 'huawei']);
+const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 const people = byPreferred(readJsonDir('people'), [
   'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio',
@@ -436,8 +680,9 @@ writePage('companies/index.html', shell({
   current: 'companies/index.html',
   kicker: 'COMPANIES',
   heading: '先看公司怎么做决定',
-  lede: '每家公司一份档案：概况、关键决策，以及档案里已经点名的人。新增公司时，在 archive/companies/ 放一个 JSON，再运行 npm run build。',
-  body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join(''),
+  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。',
+  body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join('')
+    + `<h2><span class="sec">DEFERRED</span>先不做公司全文的</h2><ul class="deferred">${JSON.parse(fs.readFileSync(path.join(ROOT, 'archive', 'coverage.json'), 'utf8')).deferred.map(item => `<li><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('')}</ul>`,
 }));
 companies.forEach(company => writePage(`companies/${company.id}.html`, companyPage(company)));
 
@@ -483,4 +728,11 @@ writePage('people/index.html', shell({
 <div class="people-grid">${people.map(personGazetteCard).join('')}</div>`,
 }));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位`);
+const evals = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'evals.json'), 'utf8'));
+writePage('evals/index.html', evalsPage(evals));
+const evalCount = evals.groups.reduce((sum, group) => sum + group.items.length, 0);
+const papers = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'papers.json'), 'utf8'));
+writePage('papers/index.html', papersPage(papers));
+const paperCount = papers.groups.reduce((sum, group) => sum + group.items.length, 0);
+
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇`);

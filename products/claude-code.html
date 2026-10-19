@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
@@ -96,7 +98,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>有限研究预览</h3>
     <p>与 Claude 3.7 Sonnet 同日发布。终端里代理执行软件工程任务。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -104,7 +105,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>正式可用，v1.0</h3>
     <p>专档把 2025-05 到 2025-09 称为 1.0 GA。同日有 VS Code 与 JetBrains 插件。</p>
-    
     <span class="src">claude-code-history.html</span>
   </div>
 </li><li>
@@ -112,7 +112,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>2.0</h3>
     <p>专档称为自主化与多端，v2.0.x。</p>
-    
     <span class="src">claude-code-history.html</span>
   </div>
 </li><li>
@@ -120,7 +119,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>2.1 早期</h3>
     <p>专档范围 v2.1.0 到 v2.1.98，称为可编程 Agent。</p>
-    
     <span class="src">claude-code-history.html</span>
   </div>
 </li><li>
@@ -128,7 +126,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>2.1 中期</h3>
     <p>专档范围 v2.1.100 到 v2.1.270，称为能力分级。</p>
-    
     <span class="src">claude-code-history.html</span>
   </div>
 </li><li>
@@ -136,7 +133,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>2.1 换代与企业管控（至 v2.1.303）</h3>
     <p>Opus 5.5 / Sonnet 5.5 成为默认主力模型，全员 1M 上下文；增加企业模型管控与 VS Code 书签回复。v2.1.302 changelog 增加 CLAUDE_CODE_AUTO_MODE_MODEL、/config 的 Idle compaction 开关，并拒绝超过 128 MB 的图片来源。截至 2026-10-18 最新版本为 v2.1.303，官方 changelog 只写了可靠性修复、未逐条列出。手册已改链到 code.claude.com/docs。fork 默认范围与 AUTO_MODE_MODEL 是否已写入环境变量手册，专档标为待核。</p>
-    
     <span class="src">claude-code-history.html</span>
   </div>
 </li></ol>

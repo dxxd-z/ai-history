@@ -1,0 +1,23 @@
+{
+  "id": "kimi",
+  "name": "Kimi",
+  "maker": "月之暗面 Moonshot AI",
+  "summary": "Kimi 是月之暗面的对话产品。档案从 2023 年 10 月的长文本内测记起，再接到 2026 年的 Kimi K3。发布方所说的参数量和注意力机制，没有在这里另核。",
+  "versions": [
+    {
+      "date": "2023-10-09",
+      "name": "Kimi Chat 内测",
+      "what": "公开报道记内测开始，宣传口径约 20 万汉字上下文。",
+      "why": "长上下文从实验室指标变成面向中文用户的产品入口。",
+      "source": "https://www.qbitai.com/2023/10/88818.html",
+      "eventId": "kimi-2023"
+    },
+    {
+      "date": "2026-07-16",
+      "name": "Kimi K3",
+      "note": "月志记稀疏 MoE、约 104 万 token 上下文，以及 7 月 27 日完整权重上线 Hugging Face。参数、榜单分数和商业分成条款以月志为准。",
+      "source": "events/2026-07.md"
+    }
+  ],
+  "watch": "开放权重的商业条款是否继续把高收入分发方排除在普通许可之外。"
+}

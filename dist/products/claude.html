@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
@@ -96,7 +98,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>初代 Claude 研究预览</h3>
     <p>以 Constitutional AI（宪法式 AI）为核心卖点，采用基于规则的自我对齐路线，仅向受邀用户开放。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -104,7 +105,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude 2</h3>
     <p>上下文扩至 10 万 token 并支持上传 PDF 文档，11 月 Claude 2.1 进一步扩至 20 万 token 并引入 Beta 版工具调用。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -112,7 +112,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude 3 系列（Opus / Sonnet / Haiku）</h3>
     <p>全系 20 万 token 上下文并支持视觉输入，确立了三档产品结构并给行业提供了成本与能力权衡标准。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -120,7 +119,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude 3.5 Sonnet 与 Artifacts</h3>
     <p>基准测试超越前代 Opus，同步推出 Artifacts 动态交互画布；10 月 22 日在升级版中开放 computer use 测试与 MCP 协议。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -128,7 +126,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude 3.7 Sonnet</h3>
     <p>首个混合推理模型，在同一型号内用 Extended Thinking 开关权衡速度与思考深度。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -136,7 +133,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude 4 系列（Sonnet 4 与 Opus 4）</h3>
     <p>Opus 4 被归入 Anthropic 安全分级 ASL-3；8 月通过 API 提供默认 1M token 上下文；9 月推出 Claude Sonnet 4.5。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -144,7 +140,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Fable 5 与 Mythos 5</h3>
     <p>6 月 9 日发布，SWE-Bench Pro 达 80.3%，但 6 月 12 日因商务部指令停止外国公民访问而在全球全量关停。</p>
-    
     <span class="src">events/2026-06.md</span>
   </div>
 </li><li>
@@ -152,7 +147,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Fable 5.1 与受限版 Mythos 5.1</h3>
     <p>100 万 token 上下文，缓存读取价格降至每百万 token $0.25。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -160,7 +154,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Opus 5.5</h3>
     <p>$4 / $20 每百万 token，缓存读取进一步下调，Terminal-Bench 4.0 报 66.4%。与 OpenAI 同日进行长期定价下调。</p>
-    
     <span class="src">events/2026-09.md</span>
   </div>
 </li><li>
@@ -168,7 +161,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Claude Haiku 5.5</h3>
     <p>面向高通量、成本敏感任务，并作为 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取降至 $0.10 每百万 token。</p>
-    
     <a class="src" href="https://www.anthropic.com/claude-haiku-5-5">https://www.anthropic.com/claude-haiku-5-5</a>
   </div>
 </li></ol>

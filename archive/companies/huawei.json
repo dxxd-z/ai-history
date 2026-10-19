@@ -1,0 +1,24 @@
+{
+  "id": "huawei",
+  "name": "华为昇腾",
+  "summary": "本档案里的华为，只记昇腾这条训练芯片线。它要解释的是：2026 年有的模型把国产芯片写成训练前提，硬件发布本身在 2019 年。",
+  "focus": ["昇腾 910", "数据中心训练", "与 NVIDIA GPU 并列的另一条供给"],
+  "decisions": [
+    {
+      "date": "2019-08-23",
+      "title": "发布昇腾 910",
+      "what": "华为宣布昇腾 910 可商用，并推出 MindSpore。官方性能比较不写入本条结论。",
+      "why": "全景的算力线在 CUDA 和 TPU 之外，多了一条可以核对接的中国训练芯片。",
+      "source": "https://www.cnbc.com/2019/08/23/huawei-launches-ai-chip-ascend-910-pitting-it-against-nvidia-qualcomm.html",
+      "eventId": "ascend-910-2019"
+    },
+    {
+      "date": "2026-04-08",
+      "title": "智谱用昇腾 910B 训练 GLM-5.1",
+      "what": "月志记这次训练使用约 10 万张昇腾 910B，没有 NVIDIA GPU 参与。数字以月志为准。",
+      "why": "2019 年的芯片发布，到这一年被写成前沿模型的训练集群，而不只是路线图。",
+      "source": "events/README.md"
+    }
+  ],
+  "people": []
+}

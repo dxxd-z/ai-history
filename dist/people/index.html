@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -111,7 +113,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html" aria-current="page">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html" aria-current="page">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PEOPLE</p>
@@ -171,10 +173,10 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     </summary>
     <div class="person-body">
       <section><h3><span class="sec">BIO</span>简历生平</h3><p>他的个人站点写：DeepLearning.AI 创始人，AI Fund 管理合伙人，AI Aspire 管理合伙人，LandingAI 执行主席，Coursera 联合创始人兼主席，斯坦福大学客座教授。更早的职务写在同一页：Google Brain 创始负责人，百度副总裁兼首席科学家，曾领导约 1300 人的 AI 团队，并曾任斯坦福人工智能实验室主任。站点写已有超过 800 万人上过他的 AI 课。档案里能对上的早期技术条目，是 2010 年他与 Rajat Raina 用 GPU 做大规模无监督深度网络。2026 年 10 月 16 日，DeepLearning.AI 的 The Batch 仍在发他的公开信。</p></section>
-      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2010 年与 Rajat Raina 在 ICML 发表用 GPU 做大规模无监督深度学习的论文。档案记他们用 16 块 GPU 训练约 14 层、7 万神经元的网络，同一台机器上 GPU 约为 CPU 的 70 倍。<span class="src">history/era-3.json</span></li><li>个人站点写他是 Coursera 联合创始人兼主席，也是 LandingAI 执行主席。LandingAI 的领导页写该公司由他在 2017 年创立，他现在负责的技术方向包括把商业文档抽成结构化数据。<a class="src" href="https://landing.ai/leadership/andrew-ng">https://landing.ai/leadership/andrew-ng</a></li><li>2026 年 3 月他发布 Context Hub：一个开放的命令行工具，让编码代理取到仍有效的 API 文档，而不是沿用训练语料里的旧接口。<a class="src" href="https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work">https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work</a></li><li>2026 年 8 月 14 日起，他用连续公开信发布 AI Engineering Skills Map。10 月 16 日的信仍在讨论可验证任务和无法验证的判断之间的差距。<a class="src" href="https://www.deeplearning.ai/the-batch/tag/letters">https://www.deeplearning.ai/the-batch/tag/letters</a></li></ul></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>百度 2014 年 5 月 16 日的公告写：任命他为首席科学家，领导百度研究院；并写明深度学习研究院于 2013 年成立。<a class="src" href="https://ir.baidu.com/news-releases/news-release-details/baidu-opens-silicon-valley-lab-appoints-andrew-ng-head-baidu">https://ir.baidu.com/news-releases/news-release-details/baidu-opens-silicon-valley-lab-appoints-andrew-ng-head-baidu</a></li><li>个人站点写他是 Coursera 联合创始人兼主席，也是 LandingAI 执行主席。LandingAI 的领导页写该公司由他在 2017 年创立，他现在负责的技术方向包括把商业文档抽成结构化数据。<a class="src" href="https://landing.ai/leadership/andrew-ng">https://landing.ai/leadership/andrew-ng</a></li><li>2026 年 3 月他发布 Context Hub：一个开放的命令行工具，让编码代理取到仍有效的 API 文档，而不是沿用训练语料里的旧接口。<a class="src" href="https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work">https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work</a></li><li>2026 年 8 月 14 日起，他用连续公开信发布 AI Engineering Skills Map。10 月 16 日的信仍在讨论可验证任务和无法验证的判断之间的差距。<a class="src" href="https://www.deeplearning.ai/the-batch/tag/letters">https://www.deeplearning.ai/the-batch/tag/letters</a></li></ul></section>
       <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>2026 年 8 月他写：相对 2022 年，AI 已经改变了做软件的方式。他认为眼下最值得学的四项技能是构建并部署 AI 应用、软件工程基本功、使用编码代理，以及参与塑造产品而不是只实现别人写好的规格。<a class="src" href="https://charonhub.deeplearning.ai/the-ai-engineering-skills-map/">https://charonhub.deeplearning.ai/the-ai-engineering-skills-map/</a></li><li>2026 年 10 月 16 日他写：大语言模型在数学、代码这类可以核验的任务上的进展，不能直接外推到需要判断、难以核验的问题上。两边的差距比多数人以为的更大。<a class="src" href="https://www.deeplearning.ai/the-batch/tag/letters">https://www.deeplearning.ai/the-batch/tag/letters</a></li></ul></section>
       <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>个人站点写，他现在的时间主要放在 AI 培训和他的创业项目上，寻找负责任地加快 AI 采用的办法。2026 年的公开信把 DeepLearning.AI 的重点写成帮开发者获得上面的工程技能。<a class="src" href="https://www.andrewng.org/">https://www.andrewng.org/</a></li><li>编码代理是他 2026 年反复写的一条线：代理需要当前文档，也应该能把试出来的接口经验交还给下一次调用。Context Hub 是这件事的一个工具，不是一份实验室论文。<a class="src" href="https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work">https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work</a></li></ul></section>
-      
+      <p class="person-links"><a href="../ai-history.html#ev-baidu-idl-2013">百度深度学习研究院</a></p>
     </div>
   </details>
 </article><article class="person" id="yoshua-bengio" data-tags="意见领袖|原创思想者|前沿实践者">

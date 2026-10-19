@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:28px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-eval-section][hidden],[data-eval-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html" aria-current="page">论文</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">PAPERS</p>
+    <div class="title-row"><h1>先读机制，再谈前景</h1></div>
+    <p class="sub">这里收改变过大模型和智能体运行机制判断的论文与长文。每条写它建立了什么、读的时候看哪里、以及它不能推出什么。</p>
+  </div>
+  <p class="hero-year" aria-hidden="true">37</p>
+</section>
+<form class="eval-find" role="search">
+  <label for="paper-q">查论文</label>
+  <input id="paper-q" type="search" placeholder="例如 Chinchilla、注意力、RLHF" autocomplete="off">
+</form>
+<nav class="eval-jump" aria-label="论文"><a class="jump-sec" href="#how">怎么使用</a><a href="#how-one-claim">一篇文献通常只建立一个机制</a><a href="#how-scores">损失、榜分、偏好分、任务成功率分开读</a><a href="#how-track">跟踪的是机制，不是每一次发布</a><a class="jump-sec" href="#pretrain">下一个词与缩放</a><a href="#transformer">Attention Is All You Need</a><a href="#bert">BERT</a><a href="#gpt-1">Improving Language Understanding by Generative Pre-Training</a><a href="#gpt-2">Language Models are Unsupervised Multitask Learners</a><a href="#gpt-3">Language Models are Few-Shot Learners</a><a href="#scaling-laws">Scaling Laws for Neural Language Models</a><a href="#chinchilla">Training Compute-Optimal Large Language Models</a><a href="#emergence-mirage">Are Emergent Abilities of Large Language Models a Mirage?</a><a class="jump-sec" href="#attention">注意力如何被算完</a><a href="#rope">RoFormer</a><a href="#flashattention">FlashAttention</a><a href="#gqa">GQA</a><a href="#switch">Switch Transformers</a><a href="#deepseek-v2">DeepSeek-V2</a><a href="#lost-in-the-middle">Lost in the Middle</a><a class="jump-sec" href="#posttrain">后训练：偏好、原则与可验证奖励</a><a href="#instructgpt">Training language models to follow instructions with human feedback</a><a href="#constitutional-ai">Constitutional AI</a><a href="#dpo">Direct Preference Optimization</a><a href="#process-reward">Let's Verify Step by Step</a><a href="#deepseek-r1">DeepSeek-R1</a><a class="jump-sec" href="#tools">推理文本与工具</a><a href="#chain-of-thought">Chain-of-Thought Prompting</a><a href="#react">ReAct</a><a href="#toolformer">Toolformer</a><a href="#rag">Retrieval-Augmented Generation</a><a href="#o1">Learning to Reason with LLMs</a><a class="jump-sec" href="#agents">智能体：记忆、反馈与环境</a><a href="#generative-agents">Generative Agents</a><a href="#reflexion">Reflexion</a><a href="#swe-bench">SWE-bench</a><a href="#computer-use">计算机使用</a><a href="#mcp">Model Context Protocol</a><a class="jump-sec" href="#open">开放权重与可核对的训练</a><a href="#lora">LoRA</a><a href="#qlora">QLoRA</a><a href="#llama-2">Llama 2</a><a href="#the-pile">The Pile</a><a href="#deepseek-v3">DeepSeek-V3</a><a class="jump-sec" href="#lens">用来判断的长文</a><a href="#bitter-lesson">The Bitter Lesson</a><a href="#transformer-circuits">A Mathematical Framework for Transformer Circuits</a><a href="#agent-survey">LLM Powered Autonomous Agents</a><a class="jump-sec" href="#prospects">前景判断</a><a href="#judge-loss">先看损失，再看榜</a><a href="#judge-posttrain">后训练决定行为，也决定偏到哪里</a><a href="#judge-test-time">推理时计算要同时看 token</a><a href="#judge-agents">智能体要拆开再判断</a><a href="#judge-open">开放权重改变的是能不能核对</a></nav>
+<p id="paper-empty" class="note" hidden>没有对上的文献。可以换一个词，或看页尾未收进正文的范围。</p>
+<section data-eval-section id="how">
+<h2><span class="sec">HOW TO READ</span>怎么使用这一页</h2>
+<article class="eval" id="how-one-claim">
+  <h3>一篇文献通常只建立一个机制</h3>
+  <p>先写它改变了哪一个运行环节：注意力怎么算、损失怎么随规模下降、偏好怎么改写行为、工具结果怎么回到上下文。产品前景是这些环节合在一起之后的判断，不是某一篇论文的结论。</p>
+  
+</article>
+<article class="eval" id="how-scores">
+  <h3>损失、榜分、偏好分、任务成功率分开读</h3>
+  <p>预训练论文拟合的多半是交叉熵。考试正确率、匿名投票的 Elo、软件仓库的测试通过率，是另外三种数。评测页解释缩写和版本，本页不重复排名。</p>
+  <a class="src" href="../evals/index.html">评测页</a>
+</article>
+<article class="eval" id="how-track">
+  <h3>跟踪的是机制，不是每一次发布</h3>
+  <p>新模型上线写进月志。只有当一篇论文或长文改变了「系统怎样工作」或「哪一种证据能支持前景判断」时，才加进本页。在 archive/papers.json 增加条目，再运行 npm run build。</p>
+  
+</article>
+</section>
+<section data-eval-section id="pretrain">
+<h2><span class="sec">PRETRAIN</span>下一个词与缩放</h2>
+<p class="note">模型优化的是什么，规模改变的是损失还是任务。</p>
+<article class="eval" id="transformer">
+  <p class="meta">2017 · 论文</p>
+  <h3>Attention Is All You Need</h3>
+  <p class="role">Vaswani、Shazeer 等</p>
+  <p>序列里任意两个位置的关系写成可并行计算的注意力，不必再按时间步把循环网络往后算。多头是几组不同的线性投影。论文里的位置信息是正弦编码，后来多数大模型改用旋转位置编码，那是另一篇。</p>
+  <p class="note">怎么读：先看缩放点积注意力，再看为什么除以根号维度。今天的聊天模型主要只保留解码器，并遮住未来的词。编码器—解码器的翻译模型不是这条产品线的全部。</p>
+  <p class="note">边界：论文证明的是机器翻译的质量和训练可以并行。它没有证明只预测下一个词就会得到通用智能。</p>
+  <a class="src" href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a>
+  <a class="src" href="https://nlp.seas.harvard.edu/2018/04/03/attention.html">The Annotated Transformer</a>
+  <a class="src" href="../ai-history.html#ev-2017-transformer-attention-is">发展全景中的同一条</a>
+</article>
+<article class="eval" id="bert">
+  <p class="meta">2018 · 论文</p>
+  <h3>BERT</h3>
+  <p class="role">Devlin 等</p>
+  <p>随机遮住一些词，让编码器同时看左右上下文来填空。下游任务大多只在预训练模型上加一个小输出层做微调。</p>
+  <p class="note">怎么读：分清掩码语言建模和下一句预测。后来的复现表明，掩码和双向编码是主要部分，下一句预测不是。</p>
+  <p class="note">边界：BERT 不逐词往下生成。它解释的是理解式预训练，不是今天聊天模型的生成过程。</p>
+  <a class="src" href="https://arxiv.org/abs/1810.04805">https://arxiv.org/abs/1810.04805</a>
+  <a class="src" href="../ai-history.html#ev-2018-bert">发展全景中的同一条</a>
+</article>
+<article class="eval" id="gpt-1">
+  <p class="meta">2018 · 论文</p>
+  <h3>Improving Language Understanding by Generative Pre-Training</h3>
+  <p class="role">Radford 等</p>
+  <p>先用因果语言建模做预训练，只根据左边的词预测下一个词，再按具体任务微调。模型是解码器堆叠。</p>
+  <p class="note">怎么读：能力在这篇里来自第二阶段的标注数据。预训练目标本身很窄。</p>
+  <p class="note">边界：这里还没有「不更新参数、只在提示里给几个例子就会做任务」。那是 GPT-3 才写成结果的现象。</p>
+  <a class="src" href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf</a>
+  <a class="src" href="https://github.com/karpathy/nanoGPT">nanoGPT</a>
+  <a class="src" href="../ai-history.html#ev-2018-gpt">发展全景中的同一条</a>
+</article>
+<article class="eval" id="gpt-2">
+  <p class="meta">2019 · 论文</p>
+  <h3>Language Models are Unsupervised Multitask Learners</h3>
+  <p class="role">Radford 等</p>
+  <p>仍然是预测下一个词。规模和网页语料上去之后，不微调也能在阅读理解、摘要、翻译上做出一部分零样本结果。论文把这称为无监督多任务学习。</p>
+  <p class="note">怎么读：看零样本设置：这些任务的训练集没有用来更新参数。任务格式来自网页文本里已经存在的写法。</p>
+  <p class="note">边界：零样本做出一部分结果，不等于稳定可用。分阶段发布是治理选择，不是机制定理。</p>
+  <a class="src" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf</a>
+  <a class="src" href="../ai-history.html#ev-2019-gpt-15">发展全景中的同一条</a>
+</article>
+<article class="eval" id="gpt-3">
+  <p class="meta">2020 · 论文</p>
+  <h3>Language Models are Few-Shot Learners</h3>
+  <p class="role">Brown 等</p>
+  <p>上下文里的几个例子成为一种不更新参数的适应方式，论文称为 in-context learning。翻译、问答、算术等任务的少样本表现随规模上升。</p>
+  <p class="note">怎么读：把 zero-shot、one-shot、few-shot 三条曲线分开。例子写在提示里，梯度不更新。</p>
+  <p class="note">边界：任务曲线在某个规模后抬起来，是这篇的观察。它不是相变已经得到证明。后面的指标论文专门质疑这种读法。</p>
+  <a class="src" href="https://arxiv.org/abs/2005.14165">https://arxiv.org/abs/2005.14165</a>
+  <a class="src" href="../ai-history.html#ev-2020-gpt-1750-few">发展全景中的同一条</a>
+</article>
+<article class="eval" id="scaling-laws">
+  <p class="meta">2020 · 论文</p>
+  <h3>Scaling Laws for Neural Language Models</h3>
+  <p class="role">Kaplan 等</p>
+  <p>在他们测量的范围内，测试交叉熵随参数、数据和算力呈幂律下降。宽和深的具体配比影响较小。固定算力时，这篇当时建议把更多预算给参数，而不是给数据。</p>
+  <p class="note">怎么读：拟合的是损失，不是后来的学科考试。幂律描述的是所测范围，向外推要重新测量。</p>
+  <p class="note">边界：Chinchilla 改了算力最优的参数和数据配比。不能把这篇的配比当成至今仍然最优。</p>
+  <a class="src" href="https://arxiv.org/abs/2001.08361">https://arxiv.org/abs/2001.08361</a>
+  <a class="src" href="../ai-history.html#ev-2020-scaling-laws-for">发展全景中的同一条</a>
+</article>
+<article class="eval" id="chinchilla">
+  <p class="meta">2022 · 论文</p>
+  <h3>Training Compute-Optimal Large Language Models</h3>
+  <p class="role">Hoffmann 等</p>
+  <p>给定训练算力，参数量和 token 数应该一起增加。作者估计当时许多大模型相对算力来说训练得太短。</p>
+  <p class="note">怎么读：和 Kaplan 对照着读。两篇都认为规模有用，分歧在最优配比。</p>
+  <p class="note">边界：大约一比一是那次实验的结论，不是所有架构和所有数据重复度下的常数。推理成本没有算进训练最优。</p>
+  <a class="src" href="https://arxiv.org/abs/2203.15556">https://arxiv.org/abs/2203.15556</a>
+  <a class="src" href="../ai-history.html#ev-2022-chinchilla-scaling-laws">发展全景中的同一条</a>
+</article>
+<article class="eval" id="emergence-mirage">
+  <p class="meta">2023 · 论文</p>
+  <h3>Are Emergent Abilities of Large Language Models a Mirage?</h3>
+  <p class="role">Schaeffer、Miranda、Koyejo</p>
+  <p>有些看起来突然出现的能力，来自评价指标。把连续的 token 概率切成对或错，曲线会像相变。换成平滑指标，同一批模型可以是逐渐变好。</p>
+  <p class="note">怎么读：先看他们替换指标之后曲线如何变化，再回到 GPT-3 论文里那些抬升的任务图。</p>
+  <p class="note">边界：它否定的是「跃迁图本身证明新能力突然诞生」。它没有说规模无效，也没有说一切能力都是指标造成的。</p>
+  <a class="src" href="https://arxiv.org/abs/2304.15004">https://arxiv.org/abs/2304.15004</a>
+  <a class="src" href="../ai-history.html#ev-emergence-mirage-2023">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-section id="attention">
+<h2><span class="sec">ATTENTION</span>注意力如何被算完</h2>
+<p class="note">上下文变长、参数变多之后，成本和信息使用分别发生了什么。</p>
+<article class="eval" id="rope">
+  <p class="meta">2021 · 论文</p>
+  <h3>RoFormer</h3>
+  <p class="role">Su 等</p>
+  <p>不把位置加成一个向量，而是按位置旋转查询和键的通道，使注意力内积依赖相对距离。后来把上下文拉长，主要是在改这组旋转的基。</p>
+  <p class="note">怎么读：看相对位置怎样进入查询和键的内积。外推方法是在这个接口上做的，不是换了一套模型。</p>
+  <p class="note">边界：有了可调的长度旋钮，不表示超长输入的中间信息仍被用到。</p>
+  <a class="src" href="https://arxiv.org/abs/2104.09864">https://arxiv.org/abs/2104.09864</a>
+</article>
+<article class="eval" id="flashattention">
+  <p class="meta">2022 · 论文</p>
+  <h3>FlashAttention</h3>
+  <p class="role">Dao 等</p>
+  <p>标准注意力的结果可以按块在高速缓存里算完，不必把整张注意力矩阵写入显存。数值定义不变，访存量下降。</p>
+  <p class="note">怎么读：把它读成精确注意力的实现。速度和显存变了，公式没有改成近似。</p>
+  <p class="note">边界：计算量仍随序列长度二次增长。它减轻的是内存墙，不是把注意力变成线性。</p>
+  <a class="src" href="https://arxiv.org/abs/2205.14135">https://arxiv.org/abs/2205.14135</a>
+</article>
+<article class="eval" id="gqa">
+  <p class="meta">2023 · 论文</p>
+  <h3>GQA</h3>
+  <p class="role">Ainslie 等</p>
+  <p>多个查询头共享较少的键值头。推理时要保存的键值缓存变小，质量落在多头注意力和多查询注意力之间。</p>
+  <p class="note">怎么读：这是推理显存的设计，不是新的预训练目标。</p>
+  <p class="note">边界：头怎么分组是质量和缓存的折中。论文没有给出所有规模上的同一个最优点。</p>
+  <a class="src" href="https://arxiv.org/abs/2305.13245">https://arxiv.org/abs/2305.13245</a>
+</article>
+<article class="eval" id="switch">
+  <p class="meta">2021 · 论文</p>
+  <h3>Switch Transformers</h3>
+  <p class="role">Fedus、Zoph、Shazeer</p>
+  <p>每个 token 只进入少数专家网络。总参数可以很大，单次计算只碰到其中一小部分。Switch 把路由收成每个 token 一个专家，并处理专家之间的负载。</p>
+  <p class="note">怎么读：总参数和激活参数必须分开。发布稿只写总参数时，计算量仍然不清楚。更早的稀疏专家网络是 Shazeer 等人 2017 年的工作。</p>
+  <p class="note">边界：稀疏模型和稠密模型不能按总参数直接比损失。路由把负载打偏，是这套结构自己的失败模式。</p>
+  <a class="src" href="https://arxiv.org/abs/2101.03961">https://arxiv.org/abs/2101.03961</a>
+  <a class="src" href="https://arxiv.org/abs/1701.06538">Outrageously Large Neural Networks</a>
+</article>
+<article class="eval" id="deepseek-v2">
+  <p class="meta">2024 · 技术报告</p>
+  <h3>DeepSeek-V2</h3>
+  <p class="role">DeepSeek-AI</p>
+  <p>键值先压进低秩潜向量，再参与注意力，用来缩小推理时的缓存。细粒度专家则继续把总参数和单 token 计算拆开。报告把上下文成本写成可以单独优化的对象。</p>
+  <p class="note">怎么读：先看低秩键值怎样少存缓存，再看每个 token 激活哪些专家。</p>
+  <p class="note">边界：外部能核对的是报告中的公式，以及他们放出的权重行为。训练数据的全部构成不在这份报告里。</p>
+  <a class="src" href="https://arxiv.org/abs/2405.04434">https://arxiv.org/abs/2405.04434</a>
+</article>
+<article class="eval" id="lost-in-the-middle">
+  <p class="meta">2023 · 论文</p>
+  <h3>Lost in the Middle</h3>
+  <p class="role">Liu 等</p>
+  <p>在必须从长输入里找出关键句的任务上，信息放在开头或结尾时成绩较好，放在中间时明显变差。窗口装得下，不等于模型使用了中间。</p>
+  <p class="note">怎么读：看位置曲线，而不是只看窗口长度。</p>
+  <p class="note">边界：实验主要是检索式问答。不能直接推广到一切长文档任务，但足以禁止把「支持一百万 token」读成「每一段都同等有效」。</p>
+  <a class="src" href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a>
+</article>
+</section>
+<section data-eval-section id="posttrain">
+<h2><span class="sec">POST-TRAIN</span>后训练：偏好、原则与可验证奖励</h2>
+<p class="note">预训练之后，行为是被哪一种反馈改写的。</p>
+<article class="eval" id="instructgpt">
+  <p class="meta">2022 · 论文</p>
+  <h3>Training language models to follow instructions with human feedback</h3>
+  <p class="role">Ouyang 等</p>
+  <p>收集人对回答的排序，训练奖励模型，再用近端策略优化更新语言模型，使输出更符合标注员的指示。这是后来称为基于人类反馈的强化学习的那条产品路径。</p>
+  <p class="note">怎么读：三步分开：示范微调、奖励模型、策略优化。标注说明决定了什么算好回答。</p>
+  <p class="note">边界：更服从指示不等于更真实。论文讨论了模型会为迎合偏好而说得更自信。对齐的是标注分布。</p>
+  <a class="src" href="https://arxiv.org/abs/2203.02155">https://arxiv.org/abs/2203.02155</a>
+  <a class="src" href="../ai-history.html#ev-2022-instructgpt-rlhf">发展全景中的同一条</a>
+</article>
+<article class="eval" id="constitutional-ai">
+  <p class="meta">2022 · 论文</p>
+  <h3>Constitutional AI</h3>
+  <p class="role">Bai 等</p>
+  <p>把原则写成文字。模型按原则批评并改写自己的回答，这些对比再用来训练。强化学习阶段也可以由模型按同一份原则打分，从而少收集一些逐条的人类标签。</p>
+  <p class="note">怎么读：分清监督阶段的改写，和强化学习阶段的原则反馈。原则是人写的，比较可以由模型做。</p>
+  <p class="note">边界：原则清单不是价值已经解决。换一份原则，行为会变。这篇说明反馈可以部分自动化。</p>
+  <a class="src" href="https://arxiv.org/abs/2212.08073">https://arxiv.org/abs/2212.08073</a>
+</article>
+<article class="eval" id="dpo">
+  <p class="meta">2023 · 论文</p>
+  <h3>Direct Preference Optimization</h3>
+  <p class="role">Rafailov 等</p>
+  <p>从成对偏好直接推导一个分类目标来更新策略，不必单独训练奖励模型，也不跑近端策略优化。策略和参考模型的对数比对应一个隐式奖励。</p>
+  <p class="note">怎么读：看它省掉的是强化学习流程的哪一段。数据仍然是成对偏好。</p>
+  <p class="note">边界：实现更短，不表示偏好里的矛盾和分布偏移消失。那些问题不依赖奖励模型是否单独存在。</p>
+  <a class="src" href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a>
+</article>
+<article class="eval" id="process-reward">
+  <p class="meta">2023 · 论文</p>
+  <h3>Let's Verify Step by Step</h3>
+  <p class="role">Lightman 等</p>
+  <p>过程监督对推理的中间步骤打分，结果监督只看最终答案。在他们的数学设置里，过程监督训练出的奖励模型更能指出错误步骤。</p>
+  <p class="note">怎么读：对照「最终答案对不对」和「中间步骤对不对」。可检查的中间步骤是这种方法的前提。</p>
+  <p class="note">边界：数学步骤可以被核对。开放写作常常没有同样可靠的步骤判定。不能把这篇直接写成一切推理都该用过程奖励。</p>
+  <a class="src" href="https://arxiv.org/abs/2305.20050">https://arxiv.org/abs/2305.20050</a>
+</article>
+<article class="eval" id="deepseek-r1">
+  <p class="meta">2025 · 技术报告</p>
+  <h3>DeepSeek-R1</h3>
+  <p class="role">DeepSeek-AI</p>
+  <p>报告把可自动判定对错的奖励上的强化学习，写成获得长链推理的主要途径，并给出蒸馏到较小模型的结果。R1-Zero 强调可以不先做监督微调，也出现较长的推理过程。</p>
+  <p class="note">怎么读：分开看强化学习、少量长推理样本的冷启动，以及蒸馏。奖励成立的前提是答案能被规则或测试判定。</p>
+  <p class="note">边界：较长的推理文本不等于每一步都可靠。不可自动判定的任务上，同样的做法缺少这篇使用的奖励。报告也没有公开全部训练细节。</p>
+  <a class="src" href="https://arxiv.org/abs/2501.12948">https://arxiv.org/abs/2501.12948</a>
+  <a class="src" href="../ai-history.html#ev-2025-deepseek-r1-openai">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-section id="tools">
+<h2><span class="sec">TOOLS</span>推理文本与工具</h2>
+<p class="note">步骤写在回答里，和步骤碰到外部世界，是两种计算。</p>
+<article class="eval" id="chain-of-thought">
+  <p class="meta">2022 · 论文</p>
+  <h3>Chain-of-Thought Prompting</h3>
+  <p class="role">Wei 等</p>
+  <p>提示要求模型把中间步骤写出来。在算术和符号推理上，较大模型的最终答案正确率会提高。步骤是采样出来的文本，不是一层新的隐藏计算。</p>
+  <p class="note">怎么读：看它如何依赖规模。小模型写出的步骤不一定减少错误。</p>
+  <p class="note">边界：步骤可以读起来合理但仍然算错。这篇没有验证每一步，也不是过程监督。</p>
+  <a class="src" href="https://arxiv.org/abs/2201.11903">https://arxiv.org/abs/2201.11903</a>
+</article>
+<article class="eval" id="react">
+  <p class="meta">2022 · 论文</p>
+  <h3>ReAct</h3>
+  <p class="role">Yao 等</p>
+  <p>推理文字和动作交替生成。动作查询外部工具，观察写回上下文，下一步推理可以使用工具的返回。</p>
+  <p class="note">怎么读：循环是想一步、做一步、看结果。这和只在回答前写一段思维链不同，这里有环境。</p>
+  <p class="note">边界：环境是问答和交互决策的受控设置。论文不测量模型会不会自己设定目标，也不保证工具返回被正确使用。</p>
+  <a class="src" href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a>
+</article>
+<article class="eval" id="toolformer">
+  <p class="meta">2023 · 论文</p>
+  <h3>Toolformer</h3>
+  <p class="role">Schick 等</p>
+  <p>模型决定在文本的哪个位置调用哪一个接口，并把调用插进序列。哪些调用留下来，取决于它们是否降低了后续 token 的损失。</p>
+  <p class="note">怎么读：看筛选标准，而不是只看「模型会用工具」这句话。工具集合是作者给定的。</p>
+  <p class="note">边界：这是把工具嵌进语言建模目标。它不是一个能长期维持目标和记忆的智能体。</p>
+  <a class="src" href="https://arxiv.org/abs/2302.04761">https://arxiv.org/abs/2302.04761</a>
+</article>
+<article class="eval" id="rag">
+  <p class="meta">2020 · 论文</p>
+  <h3>Retrieval-Augmented Generation</h3>
+  <p class="role">Lewis 等</p>
+  <p>先检索文档，再把段落和问题一起交给生成模型。参数里没有记住的事实可以放在索引里更换。</p>
+  <p class="note">怎么读：检索器、索引和生成器是三件东西。换文档不必重训整个模型。检索错了，生成会顺着错误段落写。</p>
+  <p class="note">边界：检索减轻对参数记忆的依赖，不自动消除编造。模型仍可能忽略检索到的文字。</p>
+  <a class="src" href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a>
+</article>
+<article class="eval" id="o1">
+  <p class="meta">2024 · 发布说明</p>
+  <h3>Learning to Reason with LLMs</h3>
+  <p class="role">OpenAI</p>
+  <p>说明把更多推理时计算写成一条产品上的缩放轴：给模型更多内部思考，数学、编程和科学题的成绩上升。公开文本没有给出完整训练算法。</p>
+  <p class="note">怎么读：能核对的是他们公布的评测设置。权重里的奖励函数不在这篇说明中。</p>
+  <p class="note">边界：不能从这篇推出思考过程忠实，或成本已经可接受。可引用的训练方法要去读后来公开配方的技术报告，例如 DeepSeek-R1。</p>
+  <a class="src" href="https://openai.com/index/learning-to-reason-with-llms/">https://openai.com/index/learning-to-reason-with-llms/</a>
+  <a class="src" href="../ai-history.html#ev-2024-o1-test-time">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-section id="agents">
+<h2><span class="sec">AGENTS</span>智能体：记忆、反馈与环境</h2>
+<p class="note">所谓智能体，是哪一个环被做出来了。</p>
+<article class="eval" id="generative-agents">
+  <p class="meta">2023 · 论文</p>
+  <h3>Generative Agents</h3>
+  <p class="role">Park 等</p>
+  <p>记忆流、定期反思和计划放进提示之后，模拟角色才能维持跨更长时间的行为。架构是检索记忆再写回上下文，不是新的神经网络层。</p>
+  <p class="note">怎么读：看记忆如何写入、如何被检索，以及反思如何存成更高一层的记忆。</p>
+  <p class="note">边界：这是小规模模拟里的连贯。角色看起来可信，不等于在真实组织里能交付可验收的工作。</p>
+  <a class="src" href="https://arxiv.org/abs/2304.03442">https://arxiv.org/abs/2304.03442</a>
+</article>
+<article class="eval" id="reflexion">
+  <p class="meta">2023 · 论文</p>
+  <h3>Reflexion</h3>
+  <p class="role">Shinn 等</p>
+  <p>失败之后，模型用自然语言写下反思并存起来，下一次尝试时读这些文字。更新的是语言形式的经验，不是权重。</p>
+  <p class="note">怎么读：对照「再采样一次」和「读了上次反思再做」。信号来自环境是否指出失败。</p>
+  <p class="note">边界：没有可靠的失败信号时，反思会把错误理由写进记忆。</p>
+  <a class="src" href="https://arxiv.org/abs/2303.11366">https://arxiv.org/abs/2303.11366</a>
+</article>
+<article class="eval" id="swe-bench">
+  <p class="meta">2024 · 论文</p>
+  <h3>SWE-bench</h3>
+  <p class="role">Jimenez 等</p>
+  <p>软件工程任务来自真实的仓库和 issue。算不算解决，由测试是否通过决定，而不是由模型声称完成。</p>
+  <p class="note">怎么读：看仓库、issue 和测试。Verified、多语言和 Pro 的题量不同，不能合成一个编程分。</p>
+  <p class="note">边界：通过的是维护者写下的测试，不是用户是否满意。测试没覆盖的行为，这篇测不到。</p>
+  <a class="src" href="https://arxiv.org/abs/2310.06770">https://arxiv.org/abs/2310.06770</a>
+  <a class="src" href="../evals/index.html#swe-bench">评测页里的子集差别</a>
+</article>
+<article class="eval" id="computer-use">
+  <p class="meta">2024 · 发布说明</p>
+  <h3>计算机使用</h3>
+  <p class="role">Anthropic</p>
+  <p>模型接收屏幕，输出鼠标和键盘动作，从而操作已有软件，而不是只调用预先写好的接口。</p>
+  <p class="note">怎么读：动作空间是图形界面。成败取决于界面是否稳定，以及步骤能否被核对。</p>
+  <p class="note">边界：这是能力方向的说明，不是给出训练配方和失败分布的论文。桌面操作的分数还要按评测页里的 OSWorld 版本读。</p>
+  <a class="src" href="https://www.anthropic.com/news/3-5-models-and-computer-use">https://www.anthropic.com/news/3-5-models-and-computer-use</a>
+  <a class="src" href="../evals/index.html#osworld">评测页里的 OSWorld</a>
+  <a class="src" href="../ai-history.html#ev-2024-computer-use-mcp">发展全景中的同一条</a>
+</article>
+<article class="eval" id="mcp">
+  <p class="meta">2024 · 发布说明</p>
+  <h3>Model Context Protocol</h3>
+  <p class="role">Anthropic</p>
+  <p>工具、数据和提示的接入被定义成一个协议。客户端和服务器不必为每一对产品单独写适配。</p>
+  <p class="note">怎么读：它规范的是接口。模型会不会正确调用，仍取决于模型和工具实现。</p>
+  <p class="note">边界：多家产品采用同一协议，说明的是生态在收敛，不是任务成功率上升。</p>
+  <a class="src" href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a>
+  <a class="src" href="../ai-history.html#ev-2025-mcp-openai-google">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-section id="open">
+<h2><span class="sec">OPEN</span>开放权重与可核对的训练</h2>
+<p class="note">外部读者能检查到机制的哪一层。</p>
+<article class="eval" id="lora">
+  <p class="meta">2021 · 论文</p>
+  <h3>LoRA</h3>
+  <p class="role">Hu 等</p>
+  <p>原权重冻结，只训练插在部分层上的低秩增量。可训练参数少很多，不同任务的增量可以更换。</p>
+  <p class="note">怎么读：低秩是假设：有用的权重变化如果落在低维子空间里，这种近似就够。</p>
+  <p class="note">边界：它降低的是微调成本，不提高预训练本身的上限。</p>
+  <a class="src" href="https://arxiv.org/abs/2106.09685">https://arxiv.org/abs/2106.09685</a>
+</article>
+<article class="eval" id="qlora">
+  <p class="meta">2023 · 论文</p>
+  <h3>QLoRA</h3>
+  <p class="role">Dettmers 等</p>
+  <p>冻结的基座量化到很低的比特，再用低秩增量微调，使较大模型的微调放进更小的显存。</p>
+  <p class="note">怎么读：量化的是基座，训练的是增量。两种误差来源不同。</p>
+  <p class="note">边界：能微调不等于能复现预训练。数据和评测仍要单独看。</p>
+  <a class="src" href="https://arxiv.org/abs/2305.14314">https://arxiv.org/abs/2305.14314</a>
+</article>
+<article class="eval" id="llama-2">
+  <p class="meta">2023 · 技术报告</p>
+  <h3>Llama 2</h3>
+  <p class="role">Touvron 等</p>
+  <p>开放权重模型的报告写出预训练规模、对话微调和偏好数据的做法。外部可以在较大规模上核对「预训练再加偏好微调」这条流水线的一个公开版本。</p>
+  <p class="note">怎么读：基础模型和对话模型分开看。安全章节写的是他们的拒绝策略。</p>
+  <p class="note">边界：权重可下载不等于训练数据可下载，也不等于许可证允许一切用途。可下载不是可完全复现。</p>
+  <a class="src" href="https://arxiv.org/abs/2307.09288">https://arxiv.org/abs/2307.09288</a>
+  <a class="src" href="../ai-history.html#ev-2023-llama-70b">发展全景中的同一条</a>
+</article>
+<article class="eval" id="the-pile">
+  <p class="meta">2020 · 论文</p>
+  <h3>The Pile</h3>
+  <p class="role">Gao 等</p>
+  <p>多种公开文本被收成一份写明组成的训练集。开放训练若要说清数据从哪来，需要这种可引用的配方，而不只是一个模型名字。</p>
+  <p class="note">怎么读：看领域组成和抽样权重。配比会改变模型更常碰到什么。</p>
+  <p class="note">边界：可引用不等于没有版权争议，也不等于后来前沿模型的数据配方。</p>
+  <a class="src" href="https://arxiv.org/abs/2101.00027">https://arxiv.org/abs/2101.00027</a>
+  <a class="src" href="../ai-history.html#ev-the-pile-2020">发展全景中的同一条</a>
+</article>
+<article class="eval" id="deepseek-v3">
+  <p class="meta">2024 · 技术报告</p>
+  <h3>DeepSeek-V3</h3>
+  <p class="role">DeepSeek-AI</p>
+  <p>报告把大规模专家模型的训练稳定、专家负载和低精度训练写在一起。对外部读者，它把「这类模型怎样被训练」从传闻变成可以引用的设计。</p>
+  <p class="note">怎么读：把架构选择和成本数字分开。成本依赖他们使用的芯片、精度和集群。</p>
+  <p class="note">边界：报告中的成本不能直接换算成另一家实验室的成本。数据配方仍然不是全部公开。</p>
+  <a class="src" href="https://arxiv.org/abs/2412.19437">https://arxiv.org/abs/2412.19437</a>
+  <a class="src" href="../ai-history.html#ev-2024-o3-deepseek-v3">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-section id="lens">
+<h2><span class="sec">LENS</span>用来判断的长文</h2>
+<p class="note">这三篇不提供新的层，它们规定读别的论文时问什么。</p>
+<article class="eval" id="bitter-lesson">
+  <p class="meta">2019 · 长文</p>
+  <h3>The Bitter Lesson</h3>
+  <p class="role">Sutton</p>
+  <p>几十年里，把人类专家的知识写进系统，短期有效。能随算力扩展的通用搜索和学习，长期胜过这些手工知识。</p>
+  <p class="note">怎么读：把它当成选择研究赌注的启发式。文中的例子是搜索和学习压过手工特征。</p>
+  <p class="note">边界：它不指定下一次该扩展参数、数据、推理时计算，还是工具环境。那要由测量论文分别决定。</p>
+  <a class="src" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">http://www.incompleteideas.net/IncIdeas/BitterLesson.html</a>
+</article>
+<article class="eval" id="transformer-circuits">
+  <p class="meta">2021 · 长文</p>
+  <h3>A Mathematical Framework for Transformer Circuits</h3>
+  <p class="role">Elhage 等</p>
+  <p>把小型变压器拆开，说明一类行为可以由具体的注意力模式实现。运行机制在这里被当成可以干预的电路，而不是只看输入输出。</p>
+  <p class="note">怎么读：例子故意很小。要学的是路径分解和干预，不是一份前沿模型的完整电路图。</p>
+  <p class="note">边界：小模型上的电路不会自动存在于前沿模型里。它建立的是可检查性的研究纲领。</p>
+  <a class="src" href="https://transformer-circuits.pub/2021/framework/index.html">https://transformer-circuits.pub/2021/framework/index.html</a>
+</article>
+<article class="eval" id="agent-survey">
+  <p class="meta">2023 · 长文</p>
+  <h3>LLM Powered Autonomous Agents</h3>
+  <p class="role">Weng</p>
+  <p>把当时的智能体工作收成规划、记忆和工具使用三块。它是地图，用来找到原始论文。</p>
+  <p class="note">怎么读：分类用来导航。实验设置回到每篇原始论文里核对。</p>
+  <p class="note">边界：地图会过时。计算机使用、工具协议和可验证奖励上的强化学习，大多晚于这篇。</p>
+  <a class="src" href="https://lilianweng.github.io/posts/2023-06-23-agent/">https://lilianweng.github.io/posts/2023-06-23-agent/</a>
+</article>
+</section>
+<section data-eval-section id="prospects">
+<h2><span class="sec">JUDGMENT</span>用这些文献做判断</h2>
+<p class="note">下面五条是阅读顺序，不是预测。每条都指回上面的原文。</p>
+<article class="eval" id="judge-loss">
+  <h3>先看损失，再看榜</h3>
+  <p>Kaplan 和 Chinchilla 拟合的是预测损失。GPT-3 的任务曲线，以及 Schaeffer 等人对评价指标的批评，说明榜上突然变好不一定是新机制诞生。说一个模型跨过阈值之前，先问指标是不是把连续概率切成了对和错，题目是否可能进过训练集。分母和版本到评测页核对。</p>
+  <p class="note">先读：<a href="#scaling-laws">Scaling Laws for Neural Language Models</a>、<a href="#chinchilla">Training Compute-Optimal Large Language Models</a>、<a href="#gpt-3">Language Models are Few-Shot Learners</a>、<a href="#emergence-mirage">Are Emergent Abilities of Large Language Models a Mirage?</a></p>
+</article>
+<article class="eval" id="judge-posttrain">
+  <h3>后训练决定行为，也决定偏到哪里</h3>
+  <p>指令微调、宪法式原则、直接偏好优化、过程监督和 DeepSeek-R1，都是在预训练之后改行为。判断时要写清奖励从哪来：人的偏好、写成文字的原则、最终答案，还是可执行的测试。答案能自动检查的任务会先被拉高。没有这种检查时，同样的算法优化的是看起来对。</p>
+  <p class="note">先读：<a href="#instructgpt">Training language models to follow instructions with human feedback</a>、<a href="#constitutional-ai">Constitutional AI</a>、<a href="#dpo">Direct Preference Optimization</a>、<a href="#process-reward">Let's Verify Step by Step</a>、<a href="#deepseek-r1">DeepSeek-R1</a></p>
+</article>
+<article class="eval" id="judge-test-time">
+  <h3>推理时计算要同时看 token</h3>
+  <p>思维链把步骤写进采样。o1 的说明把更多思考时间写成产品。R1 公开了其中一条可以用可验证奖励训练的路径。值不值得，要同时看任务能否自动判定、一次采样和多次采样差多少，以及长输出的价格。不可判定的任务上，更长不等于更真。</p>
+  <p class="note">先读：<a href="#chain-of-thought">Chain-of-Thought Prompting</a>、<a href="#o1">Learning to Reason with LLMs</a>、<a href="#deepseek-r1">DeepSeek-R1</a></p>
+</article>
+<article class="eval" id="judge-agents">
+  <h3>智能体要拆开再判断</h3>
+  <p>记忆流维持的是模拟中的连贯。推理与动作的交替、失败反思，解决的是工具循环和语言形式的经验。SWE-bench 把成败交给测试，计算机使用把动作交给界面，协议只统一接口。说智能体成熟之前，先写清有没有可靠反馈、人是否仍在批准动作、环境能不能复位。</p>
+  <p class="note">先读：<a href="#generative-agents">Generative Agents</a>、<a href="#react">ReAct</a>、<a href="#reflexion">Reflexion</a>、<a href="#swe-bench">SWE-bench</a>、<a href="#computer-use">计算机使用</a>、<a href="#mcp">Model Context Protocol</a></p>
+</article>
+<article class="eval" id="judge-open">
+  <h3>开放权重改变的是能不能核对</h3>
+  <p>Llama 2、QLoRA、DeepSeek 的报告和 The Pile，让外部可以检查架构、微调方式或数据组成的一部分。权重可下载仍然不等于数据、奖励和集群可复现。闭源发布稿适合记进月志，不适合单独支撑机制判断。</p>
+  <p class="note">先读：<a href="#llama-2">Llama 2</a>、<a href="#qlora">QLoRA</a>、<a href="#deepseek-v2">DeepSeek-V2</a>、<a href="#deepseek-v3">DeepSeek-V3</a>、<a href="#the-pile">The Pile</a></p>
+</article>
+</section>
+<section data-eval-deferred>
+<h2><span class="sec">DEFERRED</span>先不收进正文</h2>
+<ul class="deferred"><li id="monthly-launches"><b>月志里的模型发布稿</b> 发布稿记录产品和价格。没有写清机制的，不收进本页。</li><li id="world-models"><b>世界模型与 JEPA</b> 已在前沿研究。本页不另写一套 Sora 争议。</li><li id="closed-evals"><b>未公开方法的内部安全评估</b> 没有可引用的任务定义和过程时，不写成论文结论。</li></ul>
+</section>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+<script>
+(function () {
+  var input = document.getElementById('paper-q');
+  var empty = document.getElementById('paper-empty');
+  if (!input) return;
+  if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    document.querySelectorAll('[data-eval-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!q;
+    var deferred = document.querySelector('[data-eval-deferred]');
+    if (deferred) deferred.hidden = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

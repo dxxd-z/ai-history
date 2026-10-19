@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
@@ -96,7 +98,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek-V3</h3>
     <p>671B 参数 MoE 模型上线，训练成本仅约 557.6 万美元，在代码与数学等基准上比肩顶级前沿闭源模型。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -104,7 +105,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek-R1 与 R1-Zero</h3>
     <p>纯强化学习训练涌现反思与复杂长链推理，权重与思维链完全开放，App 迅速登顶中美多国应用商店榜首。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -112,7 +112,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek-OCR 2</h3>
     <p>全新视觉编码逻辑，针对复杂版式文档、公式、表格提供高精度文字与版面解析。</p>
-    
     <span class="src">events/2026-01.md</span>
   </div>
 </li><li>
@@ -120,7 +119,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>1M token 上下文与 Engram / mHC</h3>
     <p>网页与 App 灰度放开 100 万 token 上下文，公布条件记忆模块与流形约束超连接架构。</p>
-    
     <span class="src">events/2026-02.md</span>
   </div>
 </li><li>
@@ -128,7 +126,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek V4</h3>
     <p>1 万亿参数 MoE、原生多模态，针对华为昇腾与寒武纪芯片深度软硬协同优化。</p>
-    
     <span class="src">events/2026-03.md</span>
   </div>
 </li><li>
@@ -136,7 +133,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek V4-Pro</h3>
     <p>1.6T MoE / 49B 激活，百万上下文开源权重，单 token 算力降至 V3.2 的 27%。5 月宣布永久降价 75%。</p>
-    
     <span class="src">events/2026-04.md</span>
   </div>
 </li><li>
@@ -144,7 +140,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>峰谷弹性定价机制</h3>
     <p>启用峰谷定价，高峰期缓存输入上涨至 0.30 元/百万 token，应对 token 消耗量爆发并结束单纯补贴模式。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -152,7 +147,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>DeepSeek V4.1-Flash</h3>
     <p>552B MoE / 8B 激活，缓存输入压至每百万 token $0.003，Terminal-Bench 2.1 报 90.6 分，倒逼全球降价。</p>
-    
     <span class="src">events/README.md</span>
   </div>
 </li><li>
@@ -160,7 +154,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>全局算力过载中断与 API 全额退费补偿</h3>
     <p>10 月首周 OpenRouter 数据显示以 DeepSeek 为首的国产模型单周 token 调用达 86.74 万亿；10 月 15 日因全球需求剧增与算力承载极限导致全端服务中断近 5 小时，官方致歉并全额退费补偿 10 月 8 日至 14 日 API 消耗额度。</p>
-    
     <a class="src" href="https://www.deepseek.com/news/service-update-2026-10">https://www.deepseek.com/news/service-update-2026-10</a>
   </div>
 </li></ol>

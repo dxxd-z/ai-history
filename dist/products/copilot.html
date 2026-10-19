@@ -57,6 +57,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -80,7 +82,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <header class="masthead">
   <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html" aria-current="page">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a></nav>
 <section class="hero">
   <div>
     <p class="eyebrow">PRODUCT</p>
@@ -96,7 +98,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>GitHub Copilot 技术预览</h3>
     <p>依托 OpenAI 发布的 Codex 代码大模型，在 VS Code 中提供实时代码补全，成为 AI 编程工具落地的第一站。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -104,7 +105,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>GitHub Copilot 正式 GA</h3>
     <p>以每月 10 美元/每年 100 美元订阅费转为正式可用，验证了开发者对生成式 AI 付费工具的商业付费意愿。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -112,7 +112,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Microsoft 365 Copilot 与 Windows 集成</h3>
     <p>将大模型能力全面嵌入 Word、Excel、PowerPoint、Teams 与 Windows 操作系统，升级为企业全局生产力助手。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -120,7 +119,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Windows 原生 MCP 协议与 Copilot Runtime</h3>
     <p>Build 大会宣布 Windows 原生集成 Model Context Protocol，构建系统级 Agent 工具调用运行时。</p>
-    
     <span class="src">history/era-5.json</span>
   </div>
 </li><li>
@@ -128,7 +126,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>GitHub Copilot 云端 Agent for Linear GA</h3>
     <p>发布自主云端编程 Agent，可在 Linear 等项目管理工具中直接认领并解决 Issue，实现无人值守开发。</p>
-    
     <span class="src">events/2026-07.md</span>
   </div>
 </li><li>
@@ -136,7 +133,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Copilot 接入 Claude Opus 5</h3>
     <p>Copilot Pro+ / Max / Business / Enterprise 全线接入 Claude Opus 5，彻底打破仅用 OpenAI 模型的单一绑定，支持多模型策略切换。</p>
-    
     <span class="src">events/2026-07.md</span>
   </div>
 </li><li>
@@ -144,7 +140,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <h3>Codex Remote 正式商用</h3>
     <p>转为 GA 状态，提供基于云端受限沙箱环境的自主执行运行时。</p>
-    
     <span class="src">events/2026-07.md</span>
   </div>
 </li></ol>

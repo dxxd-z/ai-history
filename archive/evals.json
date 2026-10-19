@@ -1,0 +1,455 @@
+{
+  "reading": [
+    {
+      "id": "accuracy",
+      "abbr": "%",
+      "expansion": "accuracy / resolution rate",
+      "plain": "知识题和多数智能体任务公布的是比例：做对或做完的题，除以这套题的题量。软件工程榜常写成 % Resolved，意思是测试通过的题目占比。",
+      "score": "越高越好。先确认分母是哪一套题、哪一种设置。",
+      "caveat": "80% 和 80 分不一定是一回事。偏好分、综合指数、词错误率都不是这个百分数。",
+      "source": "https://www.swebench.com/"
+    },
+    {
+      "id": "pass-at-k",
+      "abbr": "pass@k",
+      "expansion": "pass at k",
+      "plain": "同一题独立生成 k 次，只要有一次通过测试，这题就记为通过，再对题目取平均。k 写在 @ 后面。HumanEval 等编程题常用这种计分。",
+      "score": "越高越好。pass@1 是只生成一次。",
+      "caveat": "k 越大越容易碰上一次做对，所以 pass@1 和更大的 k 不能比。",
+      "source": "https://arxiv.org/abs/2107.03374"
+    },
+    {
+      "id": "elo",
+      "abbr": "Elo",
+      "expansion": "Elo rating",
+      "plain": "名字来自国际象棋的等级分。模型榜用它概括匿名对照投票：两个回答放在一起，人选一个，经常被选中的模型分更高。",
+      "score": "不是百分数，也没有满分 100。分差表示在这张榜里的相对强弱，绝对数字取决于起点和对手池。",
+      "caveat": "聊天偏好和前端代码偏好即使都叫 Elo 或点数，也不能放在一起比。",
+      "source": "https://arxiv.org/abs/2403.04132"
+    },
+    {
+      "id": "composite",
+      "abbr": "指数",
+      "expansion": "composite index",
+      "plain": "把好几张卷子按权重合成一个数。本档案月志里的 Artificial Analysis 智能指数就是这种数，不是一次考试。",
+      "score": "指数本身不是任何一张卷的正确率。换一套成分或权重，数字的含义就变了。",
+      "caveat": "读到「智能指数」时，先看是哪一版。成分表会更换。",
+      "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+    },
+    {
+      "id": "wer",
+      "abbr": "WER",
+      "expansion": "Word Error Rate",
+      "plain": "词错误率。语音转写把识别结果和参考文本对齐，插入、删除、替换都算错，再除以参考文本的词数。",
+      "score": "越低越好。",
+      "caveat": "和正确率方向相反。错误数可以多过参考词数，所以它也可以高于 100%。",
+      "source": "https://arxiv.org/abs/2205.12446"
+    },
+    {
+      "id": "settings",
+      "abbr": "版本",
+      "expansion": "version and setting",
+      "plain": "名称相同，后面的版本号、子集、是否允许工具、采样次数，都是考试设置的一部分。Terminal-Bench 从 2.0 换到 3.0，就是因为旧题变容易，换了一套更难的题。",
+      "score": "只有设置对齐，两个百分数才能相减。",
+      "caveat": "厂商发布稿是自报分数。脚手架和第三方复测不同，数字经常对不上。本档案保留月志里的原话，不把自报改写成独立复测。",
+      "source": "https://www.tbench.ai/news/terminal-bench-3-0"
+    }
+  ],
+  "groups": [
+    {
+      "id": "knowledge",
+      "sec": "KNOWLEDGE",
+      "title": "知识与推理",
+      "items": [
+        {
+          "id": "mmlu",
+          "abbr": "MMLU",
+          "expansion": "Measuring Massive Multitask Language Understanding",
+          "plain": "用几十个学科的选择题，看模型能不能答对人文、社科、理工和职业考试里的知识题。发展全景里的 2020 年条目指的就是这一套。",
+          "score": "正确率，越高越好。",
+          "caveat": "题库公开多年，高分不一定等于没见过题。后来更难的版本不要和这套旧分相减。",
+          "source": "https://arxiv.org/abs/2009.03300",
+          "eventId": "mmlu-2020"
+        },
+        {
+          "id": "gpqa",
+          "abbr": "GPQA",
+          "expansion": "Graduate-Level Google-Proof Q&A",
+          "plain": "生物、物理、化学的研究生水平选择题。Google-proof 的意思是：不在该领域、但可以上网搜索的人，仍然很难答对。用来减少「会搜网页就得分」。",
+          "score": "正确率。Diamond 是质检最严的子集，和全集不是同一个分母。",
+          "caveat": "只写 GPQA、不写 Diamond 或其他子集时，分母可能不同。",
+          "source": "https://arxiv.org/abs/2311.12022"
+        },
+        {
+          "id": "hle",
+          "abbr": "HLE",
+          "expansion": "Humanity's Last Exam",
+          "plain": "专家编写的高难题，覆盖数学、科学和人文等学科，用来接替已经被刷高的旧知识考试。",
+          "score": "正确率。带工具和不带工具是两种考法：带工具时可以使用检索或代码执行。",
+          "caveat": "本档案月志里的「HLE（带工具）」不能和未注明工具的分数比。题库也会修订。",
+          "source": "https://arxiv.org/abs/2501.14249"
+        },
+        {
+          "id": "arc-agi",
+          "abbr": "ARC-AGI",
+          "expansion": "Abstraction and Reasoning Corpus for AGI",
+          "plain": "François Chollet 发起的抽象推理测验。每题给几张带颜色的格子图，要求找出变换规则并填出答案。考的是没见过的规律，不是背知识。AGI 在这里是测验名字的一部分，不是证明模型已经达到通用人工智能。",
+          "score": "解出的题目比例，越高越好。",
+          "caveat": "ARC-AGI、ARC-AGI-2、ARC-AGI-3 是不同的卷子。本档案把 77.1% 记在 ARC-AGI-2 上，把 30.2% 记在 ARC-AGI-3 上，两个百分数不能相减。",
+          "source": "https://arcprize.org/arc-agi"
+        },
+        {
+          "id": "ifeval",
+          "abbr": "IFEval",
+          "expansion": "Instruction-Following Evaluation",
+          "plain": "检查模型是否遵守可以自动验证的格式要求，例如「只输出 JSON」或「回答恰好三段」。",
+          "score": "有两种口径。prompt-level 是整条指令全部遵守才算过；instruction-level 按里面的单条要求分别计。",
+          "caveat": "两种口径的百分数不能并成一个。它不衡量答案对不对，只衡量约束有没有照做。",
+          "source": "https://arxiv.org/abs/2311.07911"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "sec": "MATH",
+      "title": "数学",
+      "items": [
+        {
+          "id": "aime",
+          "abbr": "AIME",
+          "expansion": "American Invitational Mathematics Examination",
+          "plain": "美国数学邀请赛。本来是给人考的竞赛，后来被拿来当模型的数学题库。每年有新卷。",
+          "score": "做对题数占该卷题量的比例，不是 Elo，也不是等级分。",
+          "caveat": "AIME 2024 和 AIME 2026 不是同一张卷。有的发布稿会多次采样再取平均，那个数和只答一次也不一样。",
+          "source": "https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination"
+        },
+        {
+          "id": "frontiermath",
+          "abbr": "FrontierMath",
+          "expansion": "FrontierMath",
+          "plain": "Epoch AI 组织数学家出的研究级数学题。名称不是首字母缩写：Frontier 表示前沿难度，Math 表示数学。",
+          "score": "做对的比例。Tier 4 是最难的一档，和总分或更低档不是同一个分母。",
+          "caveat": "不同档位不能横比。本档案里的 FrontierMath Tier 4 只和同一档比较。",
+          "source": "https://arxiv.org/abs/2411.04872"
+        },
+        {
+          "id": "gsm8k",
+          "abbr": "GSM8K",
+          "expansion": "Grade School Math 8K",
+          "plain": "小学程度的应用题。8K 指题量大约八千，不是上下文长度。",
+          "score": "最终答案正确的比例。",
+          "caveat": "前沿模型在这套题上已经很高，分差经常不再说明能力差距。",
+          "source": "https://arxiv.org/abs/2110.14168"
+        },
+        {
+          "id": "math-dataset",
+          "abbr": "MATH",
+          "expansion": "MATH",
+          "plain": "Hendrycks 等人做的竞赛数学题库。这里的 MATH 是数据集的名字，不是泛指数学能力，也不是后来抽出来的子集。",
+          "score": "最终答案正确的比例。",
+          "caveat": "只写 MATH 时，要确认是全集还是某个子集。子集的分母更小。",
+          "source": "https://arxiv.org/abs/2103.03874"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "sec": "CODE",
+      "title": "代码与软件工程",
+      "items": [
+        {
+          "id": "humaneval",
+          "abbr": "HumanEval",
+          "expansion": "HumanEval",
+          "plain": "Codex 论文里手写的 Python 函数题。名字表示题目由人编写，不是一组首字母。",
+          "score": "常用 pass@k。pass@1 是只生成一次并通过单元测试的比例。",
+          "caveat": "题量小，也容易被训练数据见过。不同的 k 不能比。",
+          "source": "https://arxiv.org/abs/2107.03374"
+        },
+        {
+          "id": "mbpp",
+          "abbr": "MBPP",
+          "expansion": "Mostly Basic Python Problems",
+          "plain": "短小的 Python 基础编程题，比 HumanEval 更偏入门。",
+          "score": "通过测试的比例，也常配合 pass@k。",
+          "caveat": "和 HumanEval 不是同一套题，两个通过率不能合成一个编程分。",
+          "source": "https://arxiv.org/abs/2108.07732"
+        },
+        {
+          "id": "swe-bench",
+          "abbr": "SWE-bench",
+          "expansion": "Software Engineering Benchmark",
+          "plain": "SWE 是 Software Engineering。题目来自真实 GitHub issue：给一个代码仓库和问题描述，模型要改出能通过测试的补丁。",
+          "score": "解决率，也就是测试通过的题目比例。",
+          "caveat": "全集、Lite、Verified、Multilingual、Pro 的题量和语言都不同。只写 SWE-bench、不写子集时，分母不清楚。",
+          "source": "https://arxiv.org/abs/2310.06770"
+        },
+        {
+          "id": "swe-bench-verified",
+          "abbr": "SWE-bench Verified",
+          "expansion": "SWE-bench Verified",
+          "plain": "从 SWE-bench 里人工筛过、确认题目可解的子集。Verified 是「已核过」的意思，不是新的首字母缩写。",
+          "score": "同样是解决率。现行榜是 500 题。",
+          "caveat": "它通常高于全集，不能据此说模型变强了。也不能和 Pro 的分数相减。",
+          "source": "https://openai.com/index/introducing-swe-bench-verified/"
+        },
+        {
+          "id": "swe-bench-multilingual",
+          "abbr": "SWE-bench Multilingual",
+          "expansion": "SWE-bench Multilingual",
+          "plain": "同一类「改仓库、过测试」的题，但从 Python 扩到多种编程语言。Multilingual 表示多语言，不是另一套缩写。",
+          "score": "解决率。官方页面写的是 300 题、9 种语言。",
+          "caveat": "和 Verified 的 Python 题不是同一张卷。",
+          "source": "https://www.swebench.com/multilingual"
+        },
+        {
+          "id": "swe-bench-pro",
+          "abbr": "SWE-bench Pro",
+          "expansion": "SWE-bench Pro",
+          "plain": "Scale AI 做的更长程软件工程题。Pro 不是首字母缩写，用来和原来的 SWE-bench 分开。改动往往跨多个文件。",
+          "score": "解决率。论文按 pass@1 报告。",
+          "caveat": "论文给出的规模是 1865 题、41 个仓库，并分成公开、留出和商业代码。和 Verified 差一截，通常是题更难，不是同一次考试的两个分数。",
+          "source": "https://arxiv.org/abs/2509.16941"
+        },
+        {
+          "id": "livecodebench",
+          "abbr": "LiveCodeBench",
+          "expansion": "LiveCodeBench",
+          "plain": "持续从编程竞赛网站收集新题，并记下题目出现的日期，用来减轻「训练时已经见过这道题」。名称不是首字母缩写。",
+          "score": "常用 pass@1，也就是一次生成通过测试的比例。",
+          "caveat": "带版本号或日期窗口的，是不同的题目集合。本档案里的 LiveCodeBench v6 不能和更早的窗口比。",
+          "source": "https://arxiv.org/abs/2403.07974"
+        },
+        {
+          "id": "scicode",
+          "abbr": "SciCode",
+          "expansion": "SciCode",
+          "plain": "科学家编写的科研编程题，覆盖数学、物理、化学、生物等。模型要按子问题写出能通过测试的代码。论文没有把它定义成一组首字母：Sci 指科学，Code 指写代码。",
+          "score": "子问题通过率和整题通过率是两种口径。",
+          "caveat": "发布稿如果没写是哪一种口径，就不能和另一个 SciCode 分数比。",
+          "source": "https://arxiv.org/abs/2407.13168"
+        },
+        {
+          "id": "paperbench",
+          "abbr": "PaperBench",
+          "expansion": "PaperBench",
+          "plain": "OpenAI 的智能体评测：只给论文，不给作者原来的代码，要求智能体自己把实验复现出来。Paper 指论文，不是首字母缩写。",
+          "score": "按评分细则拆开的子项完成度，取平均。不是「整篇论文复现成功或失败」的单一比例。",
+          "caveat": "脚手架、允许的时间和评分方式都会改变分数。",
+          "source": "https://openai.com/index/paperbench/"
+        },
+        {
+          "id": "deepswe",
+          "abbr": "DeepSWE",
+          "expansion": "DeepSWE",
+          "plain": "deepswe.datacurve.ai 上的长程软件工程评测。SWE 沿用 Software Engineering。站点说明它测的是原创的长程软件工程任务，用来减轻直接改编公开提交带来的污染。",
+          "score": "任务通过率。",
+          "caveat": "DeepSWE 和 DeepSWE v1.1 不是同一套题。本档案 7 月、8 月的分数要连同版本一起读。",
+          "source": "https://deepswe.datacurve.ai/"
+        },
+        {
+          "id": "frontierswe",
+          "abbr": "FrontierSWE",
+          "expansion": "FrontierSWE",
+          "plain": "面向更长时间、更大规模的软件工程任务。SWE 仍是 Software Engineering。Frontier 表示难度靠近当时的前沿，不是另一个词的缩写。",
+          "score": "公开榜用多次试验的平均通过率，不是单次正确率的别名。",
+          "caveat": "题量、时限和试验次数以具体版本为准。和 SWE-bench Verified 的解决率不是同一把尺子。",
+          "source": "https://www.frontierswe.com/"
+        },
+        {
+          "id": "octocodingbench",
+          "abbr": "OctoCodingBench",
+          "expansion": "OctoCodingBench",
+          "plain": "MiniMax 放出的编程智能体评测，看做事过程里有没有遵守约束，而不只是代码最后能不能跑。Octo 是他们的命名，本页没有核到对应的首字母全称。",
+          "score": "两条比例要分开。CSR 是 Check-level Success Rate，单条约束的遵守比例。ISR 是 Instance-level Success Rate，一个任务里所有约束同时遵守的比例。ISR 通常低很多。",
+          "caveat": "只报一个 OctoCodingBench 分数时，先确认是 CSR 还是 ISR。",
+          "source": "https://www.minimax.io/news/production-grade-benchmark-for-coding-agents"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "sec": "AGENTS",
+      "title": "智能体与电脑操作",
+      "items": [
+        {
+          "id": "osworld",
+          "abbr": "OSWorld",
+          "expansion": "OSWorld",
+          "plain": "在真实桌面环境里完成开放任务，例如操作软件、浏览器和文件。论文里的 OS 指操作系统这一层的电脑使用，World 指可交互环境，不是另一套隐藏缩写。",
+          "score": "任务成功率。",
+          "caveat": "OSWorld、OSWorld-Verified、OSWorld 2.0 是不同题集。本档案把人类基线 72.4% 记在 OSWorld-Verified 上，不要挪到其他版本。",
+          "source": "https://arxiv.org/abs/2404.07972"
+        },
+        {
+          "id": "terminal-bench",
+          "abbr": "Terminal-Bench",
+          "expansion": "Terminal-Bench",
+          "plain": "在真实终端里完成可以自动验收的任务，例如配置环境、修改系统、运行实验。名称不是缩写。Terminal 指命令行，Bench 指评测。",
+          "score": "解决率：最终环境通过测试的任务比例。测试看结果，不规定必须敲哪些命令。",
+          "caveat": "2.0、2.1、3.0、4.0 是不同题集。3.0 更难，分数下降不等于模型退步。本档案里这几个版本都出现过。",
+          "source": "https://arxiv.org/abs/2601.11868"
+        },
+        {
+          "id": "gaia",
+          "abbr": "GAIA",
+          "expansion": "General AI Assistants",
+          "plain": "给通用助手的问题，经常要浏览网页、读文件、分多步推理，最后给出一个可以核对的短答案。",
+          "score": "最终答案对上的比例。题目分三档难度。",
+          "caveat": "不同档位、以及允不允许使用工具，都是不同的考法。",
+          "source": "https://arxiv.org/abs/2311.12983"
+        },
+        {
+          "id": "webarena",
+          "abbr": "WebArena",
+          "expansion": "WebArena",
+          "plain": "在自建的网站环境里完成网页任务，例如购物、论坛和内容管理。这里的 Arena 是场地，不是聊天对战榜。",
+          "score": "任务成功率。",
+          "caveat": "和 Chatbot Arena、Frontend Code Arena 不是同一种分。后两者来自人类偏好投票。",
+          "source": "https://arxiv.org/abs/2307.13854"
+        },
+        {
+          "id": "bfcl",
+          "abbr": "BFCL",
+          "expansion": "Berkeley Function-Calling Leaderboard",
+          "plain": "伯克利的函数调用榜。看模型能不能按说明选出函数、填对参数，并在多轮里把工具用对。",
+          "score": "各类调用的正确率。有的榜会再合成一个总分。",
+          "caveat": "版本号不同，题类就不同。本档案 2026-09 月志写的是 BFCL v4。",
+          "source": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html"
+        },
+        {
+          "id": "tau-bench",
+          "abbr": "τ-bench",
+          "expansion": "Tool-Agent-User Benchmark",
+          "plain": "也写成 TAU-bench。论文用 τ 代表工具、智能体、用户三方。看智能体能不能在和用户来回对话时调用工具，并遵守领域规则。",
+          "score": "任务成功率。同一任务会换不同的用户说法，所以单次通过和多种说法都通过不是一个数。",
+          "caveat": "零售、航空等领域是分开的分。论文之后的版本也不能和原文的分数直接比。",
+          "source": "https://arxiv.org/abs/2406.12045"
+        },
+        {
+          "id": "agents-last-exam",
+          "abbr": "ALE",
+          "expansion": "Agents' Last Exam",
+          "plain": "用真实职业流程考智能体。任务跨多个行业，往往又要操作图形界面，又要使用命令行，最后按交付物或里程碑打分。ALE 是这个全称的缩写。",
+          "score": "任务完全通过的比例。",
+          "caveat": "论文把它做成会继续加题的榜。不同日期、不同脚手架的分数不能直接相减。",
+          "source": "https://arxiv.org/abs/2606.05405"
+        },
+        {
+          "id": "cybergym",
+          "abbr": "CyberGym",
+          "expansion": "CyberGym",
+          "plain": "伯克利的网络安全能力评测。Cyber 指网络安全，Gym 沿用「可交互环境」的叫法。主要看智能体能否根据漏洞说明和代码库，写出能复现该漏洞的验证。",
+          "score": "复现成功的比例，越高表示这项能力越强。",
+          "caveat": "这是能力测量，不是操作步骤。只给说明，或还给更多信息，是不同设置。",
+          "source": "https://arxiv.org/abs/2506.02548"
+        },
+        {
+          "id": "automationbench",
+          "abbr": "AutomationBench",
+          "expansion": "AutomationBench",
+          "plain": "名称不是首字母缩写。本页核对到的定义来自 Artificial Analysis 的成分说明：让智能体调用 REST API，完成软件服务里的流程。",
+          "score": "按任务是否客观完成来计。该说明里，触发安全护栏的任务不计分。",
+          "caveat": "本页没有另核独立论文。不要把它当成 Terminal-Bench。",
+          "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        }
+      ]
+    },
+    {
+      "id": "preference",
+      "sec": "PREFERENCE",
+      "title": "综合榜与人类偏好",
+      "items": [
+        {
+          "id": "chatbot-arena",
+          "abbr": "Arena",
+          "expansion": "Chatbot Arena",
+          "plain": "LMSYS 发起的匿名对照投票：同一句话发给两个模型，人选择更喜欢哪一个，再换成 Elo。现在的站点也使用 Arena 这个名字。发展全景里有 2023 年的条目。",
+          "score": "等级分，不是正确率。分高表示在该榜的对战里更常被选中。",
+          "caveat": "聊天榜和代码榜不是同一批投票。本档案里 Gemma 4 的 Arena Elo 1452、Gemini Flash-Lite 的 Elo 1432 是偏好分，不能和百分数相加。",
+          "source": "https://arxiv.org/abs/2403.04132",
+          "eventId": "chatbot-arena-2023"
+        },
+        {
+          "id": "frontend-code-arena",
+          "abbr": "Frontend Code Arena",
+          "expansion": "Frontend Code Arena",
+          "plain": "Arena 上的前端盲测。用户把同一个要求发给两个模型，再选择更喜欢的页面。月志里的 Code Arena、Frontend Code Arena 指这一类榜。",
+          "score": "偏好分，不是做对题的百分数。名次和分数是两件事：第一名是相对排名，1679 这类数字是该榜上的偏好分。",
+          "caveat": "和聊天 Arena 的 Elo 不能跨榜比较。另有一篇同名论文 CodeArena（arXiv:2503.01295），讲的是另一套代码生成评测平台，不是这张盲测榜。",
+          "source": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "id": "aa-intelligence",
+          "abbr": "AA 智能指数",
+          "expansion": "Artificial Analysis Intelligence Index",
+          "plain": "月志里的 AA 通常指 Artificial Analysis，不是一次考试。智能指数把多张卷子加权，用来粗看综合能力。",
+          "score": "指数，不是某一张卷的正确率。",
+          "caveat": "方法论页在 2026 年 10 月写的是 v4.3.2，由 10 项评测加权。更早的月志分数不一定用这一套成分。",
+          "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        },
+        {
+          "id": "aa-omniscience",
+          "abbr": "AA-Omniscience",
+          "expansion": "Artificial Analysis Omniscience Index",
+          "plain": "同一家机构的知识和幻觉测验，看模型在不该瞎猜的时候会不会承认不知道。Omniscience 是指数名称，不是「模型已经全知」的结论。",
+          "score": "答对加分、答错扣分、拒答记零。说明里的范围是 -100 到 100。准确率和幻觉率是另外两项。",
+          "caveat": "它只是智能指数里的一个成分，两个数不能互相代替。",
+          "source": "https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark"
+        }
+      ]
+    },
+    {
+      "id": "speech",
+      "sec": "SPEECH",
+      "title": "语音与早期语言评测",
+      "items": [
+        {
+          "id": "fleurs",
+          "abbr": "FLEURS",
+          "expansion": "Few-shot Learning Evaluation of Universal Representations of Speech",
+          "plain": "多语言语音评测。本档案用它读语音转写：看识别结果和参考文本差多少。",
+          "score": "这里看的是词错误率 WER，越低越好。",
+          "caveat": "3.8% 的词错误率不是「只对了 3.8%」。语言覆盖不同，平均词错误率也不能直接代表每一种语言。",
+          "source": "https://arxiv.org/abs/2205.12446"
+        },
+        {
+          "id": "bleu",
+          "abbr": "BLEU",
+          "expansion": "Bilingual Evaluation Understudy",
+          "plain": "机器翻译的旧指标。把模型译文和人工参考译文做词组重叠。Understudy 原指替身：用自动重叠代替一部分人工评判。",
+          "score": "越高越好，通常落在 0 到 100 附近。它不是准确率。两句话意思相同但用词不同时，分数会偏低。",
+          "caveat": "参考译文不同，分数就会变。对话质量很少再用它来概括。",
+          "source": "https://aclanthology.org/P02-1040/"
+        },
+        {
+          "id": "glue",
+          "abbr": "GLUE",
+          "expansion": "General Language Understanding Evaluation",
+          "plain": "2018 年前后的英语理解合集，把若干分类和推理任务合成一个平均分。发展全景里有对应条目。",
+          "score": "各子任务分数的平均，越高越好。",
+          "caveat": "子任务的指标并不完全一样，平均分会掩盖单科。它衡量的是当时的句子理解，不是今天的智能体任务。",
+          "source": "https://arxiv.org/abs/1804.07461",
+          "eventId": "glue-2018"
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "id": "frontier-bench",
+      "title": "Frontier-Bench v0.1",
+      "reason": "2026-07 月志写了分数。公开检索没有核到可引用的题集说明，本页不补全称。"
+    },
+    {
+      "id": "deepsearchqa",
+      "title": "DeepSearchQA",
+      "reason": "2026-09 月志转引了分数。本页没有核到独立的题集说明，先不写成已确认的考试定义。"
+    },
+    {
+      "id": "zai-code-bench",
+      "title": "Z.ai Code Bench",
+      "reason": "2026-08 月志里的厂商自建榜。名称不是通用缩写，题集边界未在本页核对。"
+    }
+  ]
+}

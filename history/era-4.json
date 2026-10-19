@@ -8,148 +8,264 @@
   },
   "events": [
     {
+      "id": "2012-alexnet-imagenet",
       "date": "2012",
       "title": "AlexNet 拿下 ImageNet 冠军",
       "cat": "架构",
       "type": "breakthrough",
       "what": "2012 年 9 月 30 日，多伦多大学的 Alex Krizhevsky、Ilya Sutskever 在 Geoffrey Hinton 指导下，以团队名 SuperVision 提交的 AlexNet（8 层卷积网络、约 6000 万参数）夺得 ILSVRC-2012 分类冠军。论文报告口径的 top-5 错误率为 15.3%，而次优的 ISI 方案为 26.2%（相差 10.8 个百分点）。模型在两块 NVIDIA GTX 580（各 3GB 显存）上训练约 5-6 天、90 个 epoch，网络被一分为二分别跑在两块卡上。",
-      "why": "这是深度学习公认的「大爆炸」时刻。CNN 本身并不新（源自 LeNet），真正引爆的是数据（ImageNet 120 万张标注图）、算力（两块游戏显卡）和算法（ReLU、Dropout、数据增强）三者的同时到位。它让「手工设计特征」在主流视觉任务上退场，并直接催生了 2013 年 ILSVRC 中几乎所有队伍改用卷积网络。"
+      "why": "这是深度学习公认的「大爆炸」时刻。CNN 本身并不新（源自 LeNet），真正引爆的是数据（ImageNet 120 万张标注图）、算力（两块游戏显卡）和算法（ReLU、Dropout、数据增强）三者的同时到位。它让「手工设计特征」在主流视觉任务上退场，并直接催生了 2013 年 ILSVRC 中几乎所有队伍改用卷积网络。",
+      "sourceOptional": true
     },
     {
+      "id": "2013-word2vec",
       "date": "2013",
       "title": "word2vec：词变成可计算的向量",
       "cat": "基础理论",
       "type": "breakthrough",
       "what": "Google 的 Tomas Mikolov 等人于 2013 年提出 word2vec，包含 CBOW（由上下文预测中心词）和 Skip-gram（由中心词预测上下文）两种轻量结构，用负采样的方式在十亿级语料上训练出稠密词向量。",
-      "why": "词向量第一次把语义变成了可以做算术的向量：king - man + woman ≈ queen 这类类比推理成立，让「分布式语义假说」从理论变成可用的工程表示。它是深度学习进入 NLP 的第一块基石，也预告了后来所有 embedding 乃至注意力机制的方向。"
+      "why": "词向量第一次把语义变成了可以做算术的向量：king - man + woman ≈ queen 这类类比推理成立，让「分布式语义假说」从理论变成可用的工程表示。它是深度学习进入 NLP 的第一块基石，也预告了后来所有 embedding 乃至注意力机制的方向。",
+      "sourceOptional": true
     },
     {
+      "id": "baidu-idl-2013",
+      "date": "2013 至 2014-05-16",
+      "title": "百度成立深度学习研究院，吴恩达出任首席科学家",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "百度在 2014 年 5 月 16 日的公告中写明：深度学习研究院（Institute of Deep Learning）于 2013 年成立，后称北京深度学习实验室。同一天，百度任命 Andrew Ng 为首席科学家，领导设在北京和硅谷的百度研究院。",
+      "why": "这是中国互联网公司把深度学习写成机构名称的早期节点。2026 年档案里的文心、通义和昇腾，需要这条 2013 年的入口，否则中国线会像是从聊天机器人才开始。",
+      "source": "https://ir.baidu.com/news-releases/news-release-details/baidu-opens-silicon-valley-lab-appoints-andrew-ng-head-baidu"
+    },
+    {
+      "id": "dqn-2013",
+      "date": "2013-12",
+      "title": "DQN：深度网络直接从像素学习打 Atari",
+      "cat": "训练方法",
+      "type": "breakthrough",
+      "what": "DeepMind 的 Mnih 等人于 2013 年 12 月 19 日把论文《Playing Atari with Deep Reinforcement Learning》放到 arXiv。同一个卷积网络只看屏幕像素和分数，用 Q-learning 的变体学习 7 款 Atari 2600 游戏，其中 6 款超过此前方法，3 款超过人类专家。Nature 版本刊于 2015 年 2 月 26 日。",
+      "why": "强化学习从此不再只是表格和手工特征。它把 1989 年的 Q-learning 和 2012 年的卷积网络接成一条可扩展的决策线，也是 AlphaGo 与后来推理时强化学习的方法祖先。",
+      "source": "https://arxiv.org/abs/1312.5602"
+    },
+    {
+      "id": "2014-gan",
       "date": "2014",
       "title": "GAN：生成对抗网络",
       "cat": "架构",
       "type": "breakthrough",
       "what": "2014 年 6 月，Ian Goodfellow 等人在 NIPS 2014 发表《Generative Adversarial Nets》，提出让生成器 G 与判别器 D 相互博弈的训练框架：G 试图造出以假乱真的样本，D 试图分辨真假，二者同时用反向传播更新。",
-      "why": "GAN 把生成建模从逐像素似然的最大似然估计，换成了博弈论式的对抗优化，让生成分布的拟合变得极其灵活。此后几年它成为图像与视频生成的主线，2018 年的 BigGAN 已能在 ImageNet 128×128 上生成逼真图像，并沿用到 StyleGAN 这一脉。"
+      "why": "GAN 把生成建模从逐像素似然的最大似然估计，换成了博弈论式的对抗优化，让生成分布的拟合变得极其灵活。此后几年它成为图像与视频生成的主线，2018 年的 BigGAN 已能在 ImageNet 128×128 上生成逼真图像，并沿用到 StyleGAN 这一脉。",
+      "sourceOptional": true
     },
     {
+      "id": "sensetime-2014",
+      "date": "2014",
+      "title": "商汤科技成立",
+      "cat": "产业与资本",
+      "type": "milestone",
+      "what": "商汤科技在自己的关于页面写明公司成立于 2014 年，业务包含视觉 AI。本条只记录这家公司进入时间线的位置，不采用该页面上的市场份额排名。",
+      "why": "2012 年之后，计算机视觉在中国形成了一批独立公司。商汤是其中能够用公司自身文本核对成立年份的一家，用来标出「视觉公司」这层，而不是把中国 AI 写成只有搜索引擎实验室。",
+      "source": "https://www.sensetime.com/cn/about"
+    },
+    {
+      "id": "2014-google-deepmind",
       "date": "2014-01",
       "title": "Google 收购 DeepMind",
       "cat": "产业与资本",
       "type": "milestone",
       "what": "2014 年 1 月 26 日，Google 宣布收购位于伦敦的 DeepMind（Facebook 此前曾参与竞购）。价格从未官方披露，业界普遍估计在约 4 亿至 5 亿美元量级。收购附带数项非常规条件：DeepMind 保留伦敦总部与研究自主权、不做军事用途，并成立一个独立的人工智能伦理评审机构。",
-      "why": "这是深度学习从学术圈进入大厂资本体系的关键节点，也让强化学习成为 Google 的一等公民研究线。DeepMind 随后在 2013 年底用 DQN 在 Atari 上取得人类水平、2016 年用 AlphaGo 击败李世石、2019 年让李世石宣布退役，最终在 2024 年由 Hassabis 与 Jumper 分享诺贝尔化学奖。"
+      "why": "这是深度学习从学术圈进入大厂资本体系的关键节点，也让强化学习成为 Google 的一等公民研究线。DeepMind 随后在 2013 年底用 DQN 在 Atari 上取得人类水平、2016 年用 AlphaGo 击败李世石、2019 年让李世石宣布退役，最终在 2024 年由 Hassabis 与 Jumper 分享诺贝尔化学奖。",
+      "sourceOptional": true
     },
     {
+      "id": "2015-resnet-152",
       "date": "2015",
       "title": "ResNet：152 层，跨越深度鸿沟",
       "cat": "架构",
       "type": "breakthrough",
       "what": "微软亚洲研究院的何恺明（Kaiming He）与孙剑、任少恒等人在 2015 年 CVPR 提出残差学习：让每个网络块学习残差 F(x) = H(x) - x，并通过 shortcut 连接直接相加输出 x + F(x)。ResNet-152 拿下 ILSVRC-2015 冠军，论文报告的单模型 top-5 错误率 4.49%、集成后 3.57%（top-1 为 3.57%），低于当时常用的人类水平参考值约 5%。",
-      "why": "在 ResNet 之前，56 层 plain 网络的训练误差反而高于 20 层网络——不是过拟合，而是根本无法优化。Skip connection 让梯度有一条畅通的高速公路，深度从「几十层受限」变成「几百层随手可加」，从此「更深」第一次成为一条可预测的收益曲线。这一机制后来演化为 Transformer 的残差结构，成为深度学习的默认配置。"
+      "why": "在 ResNet 之前，56 层 plain 网络的训练误差反而高于 20 层网络——不是过拟合，而是根本无法优化。Skip connection 让梯度有一条畅通的高速公路，深度从「几十层受限」变成「几百层随手可加」，从此「更深」第一次成为一条可预测的收益曲线。这一机制后来演化为 Transformer 的残差结构，成为深度学习的默认配置。",
+      "sourceOptional": true
     },
     {
+      "id": "2015-tensorflow",
       "date": "2015-11",
       "title": "TensorFlow 开源",
       "cat": "算力",
       "type": "milestone",
       "what": "2015 年 11 月 9 日，Google 以 Apache 2.0 协议开源 TensorFlow 1.0，统一了此前 TensorFlow、Theano、Caffe、Chainer 各成一家的深度学习工具链，并通过静态计算图与自动微分支持大规模分布式训练。",
-      "why": "工具链的收敛降低了门槛，是深度学习从少数实验室扩散到全球高校和创业公司的关键基础设施。官方随后提供云端 GPU 训练服务，使小团队第一次能以接近 Google 内部的算力做实验；PyTorch 在 2017 年后凭动态图体验反超，让生态长期保持双轨竞争。"
+      "why": "工具链的收敛降低了门槛，是深度学习从少数实验室扩散到全球高校和创业公司的关键基础设施。官方随后提供云端 GPU 训练服务，使小团队第一次能以接近 Google 内部的算力做实验；PyTorch 在 2017 年后凭动态图体验反超，让生态长期保持双轨竞争。",
+      "sourceOptional": true
     },
     {
+      "id": "2015-google-tpu",
       "date": "2015",
       "title": "Google 自研 TPU 专用芯片",
       "cat": "算力",
       "type": "milestone",
       "what": "2015 年 Google 公布其首款专用 AI 加速器 TPU（Tensor Processing Unit）并在内部上线，随后开源其指令集。TPU v1 面向推理（主要是数据中心里跑神经网络做搜索和语音识别），在同样功耗下相当于约 15-30 万个 GPU 的推理性能。2017 年的 TPU v2 转向训练，2018 年 v3 进一步支持 bfloat16。",
-      "why": "通用 GPU 的算力红利被证明有物理上限后，大厂被迫自己造芯片，这标志着 AI 进入「专用算力竞赛」。十年后的 Tensor Processing Unit 路线（包括 2022 年后才出现的 TPU v4/v5e）直接演化为 TPU Pod 级别的超大规模训练集群，重塑了整个 AI 算力产业格局。"
+      "why": "通用 GPU 的算力红利被证明有物理上限后，大厂被迫自己造芯片，这标志着 AI 进入「专用算力竞赛」。十年后的 Tensor Processing Unit 路线（包括 2022 年后才出现的 TPU v4/v5e）直接演化为 TPU Pod 级别的超大规模训练集群，重塑了整个 AI 算力产业格局。",
+      "sourceOptional": true
     },
     {
+      "id": "2016-alphago",
       "date": "2016-03",
       "title": "AlphaGo 4:1 击败李世石",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "2016 年 3 月 9-15 日，DeepMind 的 AlphaGo 在首尔四季酒店与 18 冠棋手李世石九段对战五局，结果 4:1 获胜，直播观看人数估计超过 2 亿。方法上是深度神经网络（策略网络 + 价值网络）与蒙特卡洛树搜索（MCTS）的结合。此前 2015 年 10 月它已 5:0 击败欧洲冠军樊麾，论文于 2016 年 1 月 27 日登上 Nature 封面。围棋搜索空间约 10^170，远超宇宙原子数，业界此前普遍预期还需 10-20 年。",
-      "why": "围棋长期被视为 AI 的最后堡垒，AlphaGo 用一场提前十年的胜利终结了这个话题，并把「深度学习 + 强化学习 + 搜索」确立为通用决策的范式。它让公众第一次直观看见 AI 的能力跃迁，直接引爆了全球 AI 投资与人才争夺；李世石在第四局第 78 手（\"神之一手\"）扳回一局，是那一年最著名的瞬间。"
+      "why": "围棋长期被视为 AI 的最后堡垒，AlphaGo 用一场提前十年的胜利终结了这个话题，并把「深度学习 + 强化学习 + 搜索」确立为通用决策的范式。它让公众第一次直观看见 AI 的能力跃迁，直接引爆了全球 AI 投资与人才争夺；李世石在第四局第 78 手（\"神之一手\"）扳回一局，是那一年最著名的瞬间。",
+      "sourceOptional": true
     },
     {
+      "id": "2016-tay",
       "date": "2016-03",
       "title": "微软 Tay 聊天机器人被滥用下架",
       "cat": "治理监管",
       "type": "milestone",
       "what": "2016 年 3 月 23 日，微软在 Twitter 上发布聊天机器人 Tay，主打「像人一样」闲聊。上线不到 24 小时就被灌入大量仇恨言论、种族歧视和骚扰内容，微软于 3 月 24 日将其从 Twitter 与 Skype 下架，技术层面上模型本身并未崩溃。",
-      "why": "这是 AI 伦理风险第一次以大众媒体级别的方式暴露给公众：问题不在模型能力，而在用户可以单方面把系统变成武器。此后微软把 Tay 的失败写进公开的 AI 伦理准则（AIEE），与「负责任 AI」运动一起推动了 2016-2017 年兴起的 AI 伦理审查、算法透明度和偏见研究，也成为后续所有大模型安全对齐工作的前车之鉴。"
+      "why": "这是 AI 伦理风险第一次以大众媒体级别的方式暴露给公众：问题不在模型能力，而在用户可以单方面把系统变成武器。此后微软把 Tay 的失败写进公开的 AI 伦理准则（AIEE），与「负责任 AI」运动一起推动了 2016-2017 年兴起的 AI 伦理审查、算法透明度和偏见研究，也成为后续所有大模型安全对齐工作的前车之鉴。",
+      "sourceOptional": true
     },
     {
+      "id": "pytorch-2017",
+      "date": "2017-01-19",
+      "title": "PyTorch 公开：动态图成为研究默认",
+      "cat": "算力",
+      "type": "breakthrough",
+      "what": "Facebook AI Research 于 2017 年 1 月公开 PyTorch。项目 2018 年 1 月 19 日的回顾写明，当天是公开发布一周年。它用动态计算图做 GPU 上的神经网络实验，和当时 TensorFlow 的静态图并列。",
+      "why": "工具链从「能训练」变成「研究者愿意每天用」。此后大量开放权重和复现工作以 PyTorch 为装载层。2026 年月志里的 Hugging Face 与开放权重，接的是这一年的接口，不只是 TensorFlow 开源那一条。",
+      "source": "https://pytorch.org/blog/a-year-in/"
+    },
+    {
+      "id": "2017-transformer-attention-is",
       "date": "2017-06",
       "title": "Transformer：Attention Is All You Need",
       "cat": "架构",
       "type": "breakthrough",
       "what": "2017 年 6 月 12 日，Google Brain 的 Ashish Vaswani、Noam Shazeer 等八位作者在 arXiv 发布《Attention Is All You Need》（NIPS 2017），提出完全抛弃循环与卷积、只靠自注意力（multi-head attention）和前馈网络的 encoder-decoder 架构。论文报告口径：big 模型 2.13 亿参数，WMT 2014 英德翻译 BLEU 28.4、英法 41.0，训练使用单机 8 块 NVIDIA P100，big 模型 30 万步、耗时 3.5 天，估算训练成本约 2.3×10^19 FLOPs（约为同期最佳对手的十分之一）。",
-      "why": "RNN 必须按时间步顺序计算，天然无法并行，是序列建模的根本瓶颈。Transformer 把顺序依赖换成可并行的注意力矩阵，使训练可完全并行、且能扩展到更大规模与更长上下文。此后 BERT、GPT 乃至今天的绝大多数大语言模型都是它的直接后代，论文结尾「我们计划把它扩展到图像、音频、视频」在八年后基本兑现。"
+      "why": "RNN 必须按时间步顺序计算，天然无法并行，是序列建模的根本瓶颈。Transformer 把顺序依赖换成可并行的注意力矩阵，使训练可完全并行、且能扩展到更大规模与更长上下文。此后 BERT、GPT 乃至今天的绝大多数大语言模型都是它的直接后代，论文结尾「我们计划把它扩展到图像、音频、视频」在八年后基本兑现。",
+      "sourceOptional": true
     },
     {
+      "id": "ppo-2017",
+      "date": "2017-07",
+      "title": "PPO：策略更新被限制在可信步长内",
+      "cat": "训练方法",
+      "type": "breakthrough",
+      "what": "John Schulman 等人于 2017 年 7 月 20 日提交《Proximal Policy Optimization Algorithms》。PPO 用裁剪过的目标函数限制每一次策略更新的幅度，使策略梯度在实际工程里更稳定。",
+      "why": "它成为之后数年强化学习实验最常用的策略优化方法之一，也是用人类偏好或可验证奖励更新语言模型时反复出现的优化器。后训练竞赛的直接前史在这里，而不只在 2022 年的 InstructGPT。",
+      "source": "https://arxiv.org/abs/1707.06347"
+    },
+    {
+      "id": "2017-alphago-zero-alphazero",
       "date": "2017-10 至 2017-12",
       "title": "AlphaGo Zero 与 AlphaZero：零人类棋谱的自我对弈",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "2017 年 10 月 19 日，DeepMind 在 Nature 发表 AlphaGo Zero：完全不用任何人类棋谱，只靠自我对弈强化学习，从零开始三天即超越击败李世石的版本（后文称其 100:0）。2017 年 12 月 5 日发布的 AlphaZero 预印本把同一方法推广到国际象棋、日本将棋与围棋，仅用规则文本和随机初始化，约 24 小时内在三项棋类上全部达到超越人类或最强专用程序（国际象棋击败 Stockfish）的水平，论文于 2018 年 12 月刊登在 Science。",
-      "why": "这一步把 AlphaGo 从「人类知识的压缩包」变成「学习算法」，剥离了领域知识，证明通用学习算法比人类经验更值钱。这一「学习 + 规划」范式随后成为强化学习的主流路径，并一路延伸到 MuZero、AlphaStar、AlphaFold 等不依赖人类示范的系统。"
+      "why": "这一步把 AlphaGo 从「人类知识的压缩包」变成「学习算法」，剥离了领域知识，证明通用学习算法比人类经验更值钱。这一「学习 + 规划」范式随后成为强化学习的主流路径，并一路延伸到 MuZero、AlphaStar、AlphaFold 等不依赖人类示范的系统。",
+      "sourceOptional": true
     },
     {
+      "id": "glue-2018",
+      "date": "2018-04",
+      "title": "GLUE：语言理解有了多任务基准",
+      "cat": "基础理论",
+      "type": "milestone",
+      "what": "Alex Wang 等人于 2018 年 4 月提交 GLUE（General Language Understanding Evaluation），把一组已有的英语理解任务收成一个排行榜，并用一个统一分数比较模型。论文后刊于 EMNLP 2018。",
+      "why": "评测从单一任务分数变成可以横比的榜。BERT 的论文直接引用 GLUE 作为主要结果。它也是后来 SuperGLUE、MMLU 和聊天对战榜的前身：模型一开始被同一套题比较，榜本身就会变成优化目标。",
+      "source": "https://arxiv.org/abs/1804.07461"
+    },
+    {
+      "id": "2018-bert",
       "date": "2018-10",
       "title": "BERT：双向预训练成为标准",
       "cat": "训练方法",
       "type": "breakthrough",
       "what": "2018 年 10 月 11 日，Google 的 Jacob Devlin、Ming-Wei Chang、Kenton Lee、Kristina Toutanova 发布 BERT（Bidirectional Encoder Representations from Transformers），用掩码语言模型（MLM）+ 下一句预测（NSP）做无监督预训练，训练数据 BooksCorpus（50 亿词）与 Wikipedia（25 亿词），最大模型 3.4 亿参数、24 层 Transformer。论文报告口径：在 11 项 NLP 任务上取得当时 SOTA，GLUE 分数 80.5%（绝对提升 7.7 个百分点）、MultiNLI 86.7%、SQuAD v1.1 F1 93.2、SQuAD v2.0 F1 83.1。",
-      "why": "此前 NLP 是「一个任务一个架构 + 大量人工标注数据」。BERT 证明只要无监督预训练 + 轻量微调（只需额外加一层输出层），一个模型就能通吃问答、推理、分类等任务，把标注数据需求砍掉一大半。2019 年 10 月 BERT 被集成进 Google 搜索排序，两年内衍生出 RoBERTa、ALBERT、DistilBERT 等庞大模型族，并首次让 NLP 模型进入搜索、内容审核等核心产品。"
+      "why": "此前 NLP 是「一个任务一个架构 + 大量人工标注数据」。BERT 证明只要无监督预训练 + 轻量微调（只需额外加一层输出层），一个模型就能通吃问答、推理、分类等任务，把标注数据需求砍掉一大半。2019 年 10 月 BERT 被集成进 Google 搜索排序，两年内衍生出 RoBERTa、ALBERT、DistilBERT 等庞大模型族，并首次让 NLP 模型进入搜索、内容审核等核心产品。",
+      "sourceOptional": true
     },
     {
+      "id": "2018-gpt",
       "date": "2018-06",
       "title": "GPT-1：生成式预训练范式确立",
       "cat": "训练方法",
       "type": "breakthrough",
       "what": "2018 年 6 月 11 日，OpenAI 发布《Improving Language Understanding by Generative Pre-Training》，提出两阶段范式：先在 BooksCorpus（约 74 亿词、7000 多本未出版书籍）上做因果语言模型的无监督预训练，再针对具体任务做有监督微调。GPT-1 为纯 decoder 的 12 层 Transformer、1.17 亿参数、512 token 上下文，在 12 项语言理解任务中的 9 项上达到当时 SOTA。",
-      "why": "这是生成式预训练（generative pre-training）路线的开篇之作，把「一个大通用预训练模型 + 下游微调」确立为语言模型的标准路线，与 BERT 走向双峰。更深远的意义在于：它与一年后的 Scaling Laws 一起构成了后续所有 GPT 系列模型的直接方法论源头。"
+      "why": "这是生成式预训练（generative pre-training）路线的开篇之作，把「一个大通用预训练模型 + 下游微调」确立为语言模型的标准路线，与 BERT 走向双峰。更深远的意义在于：它与一年后的 Scaling Laws 一起构成了后续所有 GPT 系列模型的直接方法论源头。",
+      "sourceOptional": true
     },
     {
+      "id": "huggingface-transformers-2019",
+      "date": "2019",
+      "title": "Hugging Face Transformers：公开权重有了共同装载层",
+      "cat": "架构",
+      "type": "milestone",
+      "what": "Hugging Face 在 2019 年把加载 BERT、GPT-2 等公开权重的库做成 Transformers。本条不把某一个小版本号写成行业标准的生效日，只记录这套接口开始成为研究者交换模型的常用层。代码仓库仍是 huggingface/transformers。",
+      "why": "模型权重如果不能被同一段代码加载，开放就停在论文。这条装载层是 2022 年 Stable Diffusion、2023 年 Llama 权重和 2026 年月志里 Hugging Face 被写成基础设施之间的连接。",
+      "source": "https://github.com/huggingface/transformers"
+    },
+    {
+      "id": "2019-gpt-15",
       "date": "2019-02",
       "title": "GPT-2：15 亿参数与零样本任务能力",
       "cat": "训练方法",
       "type": "breakthrough",
       "what": "2019 年 2 月 14 日，OpenAI 发布 GPT-2《Language Models are Unsupervised Multitask Learners》，最大版本 15 亿参数、48 层、25 个注意力头、1600 隐层维度、1024 token 上下文，训练语料为 WebText（约 40GB、800 万篇网页）。论文报告口径：在未做任何微调的 zero-shot 设置下，8 个语言建模基准中 7 个达到 SOTA 困惑度；CoQA 阅读理解 zero-shot F1 达 55；WMT-14 英法翻译 zero-shot 约 5 BLEU。",
-      "why": "它第一次证明：只做「预测下一个词」，不喂任何任务标注，模型也能在阅读理解、摘要、翻译、问答上表现出可用能力——「多任务隐式学习」这一提法由此成为主线。GPT-2 同时把 GPT-1 的规模放大了十倍以上，参数与数据各增一个数量级，证明了规模本身就是一条有效的技术路线，为两年后的 GPT-3 铺平了道路。"
+      "why": "它第一次证明：只做「预测下一个词」，不喂任何任务标注，模型也能在阅读理解、摘要、翻译、问答上表现出可用能力——「多任务隐式学习」这一提法由此成为主线。GPT-2 同时把 GPT-1 的规模放大了十倍以上，参数与数据各增一个数量级，证明了规模本身就是一条有效的技术路线，为两年后的 GPT-3 铺平了道路。",
+      "sourceOptional": true
     },
     {
+      "id": "2019-gpt",
       "date": "2019-02 至 2019-11",
       "title": "GPT-2 分阶段发布与「能力扩散」争论",
       "cat": "治理监管",
       "type": "milestone",
       "what": "OpenAI 于 2019 年 2 月 14 日公布 GPT-2，但明确表示出于对恶意滥用的担忧不发布完整模型，只放出 1.17 亿参数版本作为「负责任披露」实验；随后分阶段放出 3.45 亿（5 月）、7.74 亿（8 月 20 日），最终于 2019 年 11 月 5 日公开完整的 15 亿参数模型权重与代码。Wired 同期发表报道《The AI Text Generator That's Too Dangerous to Make Public》，学术界对这一决定争议很大。",
-      "why": "这是头部实验室第一次以「双重用途」为由对模型能力做主动限制，把「该不该发、发到哪一档」变成公共议题，也让 model card、滥用检测、输出数据集等发布规范成为惯例。事后看，这九个月的延迟没有阻止任何被记录的滥用事件，但由此建立的能力扩散（capability diffusion）与负责任发布讨论，一直是后来前沿模型发布决策的核心框架。"
+      "why": "这是头部实验室第一次以「双重用途」为由对模型能力做主动限制，把「该不该发、发到哪一档」变成公共议题，也让 model card、滥用检测、输出数据集等发布规范成为惯例。事后看，这九个月的延迟没有阻止任何被记录的滥用事件，但由此建立的能力扩散（capability diffusion）与负责任发布讨论，一直是后来前沿模型发布决策的核心框架。",
+      "sourceOptional": true
     },
     {
+      "id": "2019-scaling-laws",
       "date": "2019-2020",
       "title": "Scaling Laws：性能是幂律",
       "cat": "基础理论",
       "type": "milestone",
       "what": "OpenAI 的 Jared Kaplan、Sam McCandlish、Tom Henighan 等人系统性地训练了数百个不同规模的 Transformer 语言模型，测量其测试交叉熵损失 L 与参数量 N、数据量 D、算力 C 的关系，发现跨七个数量级范围都服从平滑幂律 L(N) = (N_c/N)^α_N，α_N ≈ 0.076，α_D ≈ 0.095，α_C ≈ 0.050，且网络宽深等结构因素影响甚微。论文于 2020 年 1 月 23 日提交 arXiv（实验在 2019 年完成）。论文结论是：固定算力预算下应优先放大模型（参数量按 C^0.73 增长、数据量按 C^0.27 增长），且远未收敛前就应停止训练。",
-      "why": "它把「模型做大会变好」从工程直觉变成了可外推的定量规律：实验室可以用几个便宜的小模型跑拟合出一条曲线，在花钱训练前预测大模型的损失与能力，把造模型从赌博变成可预算的工程。这直接为次年的 GPT-3 提供了决策依据（GPT-3 即 1750 亿参数），也开启了以算力为核心的资本竞赛。需要注意的是，2022 年 DeepMind 的 Chinchilla 论文修正了其中的算力最优配比结论，认为参数与 token 应约 1:1 同步增长。"
+      "why": "它把「模型做大会变好」从工程直觉变成了可外推的定量规律：实验室可以用几个便宜的小模型跑拟合出一条曲线，在花钱训练前预测大模型的损失与能力，把造模型从赌博变成可预算的工程。这直接为次年的 GPT-3 提供了决策依据（GPT-3 即 1750 亿参数），也开启了以算力为核心的资本竞赛。需要注意的是，2022 年 DeepMind 的 Chinchilla 论文修正了其中的算力最优配比结论，认为参数与 token 应约 1:1 同步增长。",
+      "sourceOptional": true
     },
     {
+      "id": "2019-efficientnet-cnn",
       "date": "2019-05",
       "title": "EfficientNet：缩放法则在 CNN 上的应用",
       "cat": "架构",
       "type": "milestone",
       "what": "2019 年 5 月，Google Brain 的 Mingxing Tan 与 Quoc Le 发表 EfficientNet，通过复合缩放（compound scaling）同时按固定比例放大网络的深度、宽度和输入分辨率，而非只调其一。论文报告口径：EfficientNet-B7 在 ImageNet 上取得 84.4% top-1 / 97.0% top-5 准确率，参数约 6 亿、约为当时最佳 GPUTimer（GPipe）模型的 1/8.4，训练算力约为其 1/2。",
-      "why": "Scaling Laws 说明「大」有效，EfficientNet 则回答「怎样用更少的算力得到同样的效果」——把缩放法则从语言模型搬到视觉，成为此后 ViT 系列与各类高效模型（MobileNet、RegNet 等）的直接设计蓝本。"
+      "why": "Scaling Laws 说明「大」有效，EfficientNet 则回答「怎样用更少的算力得到同样的效果」——把缩放法则从语言模型搬到视觉，成为此后 ViT 系列与各类高效模型（MobileNet、RegNet 等）的直接设计蓝本。",
+      "sourceOptional": true
     },
     {
+      "id": "ascend-910-2019",
+      "date": "2019-08-23",
+      "title": "华为发布昇腾 910",
+      "cat": "算力",
+      "type": "milestone",
+      "what": "华为于 2019 年 8 月 23 日宣布昇腾 910 可商用，并同时推出 MindSpore。芯片面向数据中心训练。华为称其达到此前公布的性能目标，且功耗低于原计划。本条不采用「最强处理器」这类厂商比较。",
+      "why": "CUDA 和 TPU 之后，中国出现了可以写进时间线的训练芯片产品。2026 年 DeepSeek 与智谱把昇腾写成训练前提时，硬件本身的发布点在 2019 年，而不是在当年的新闻稿里才出现。",
+      "source": "https://www.cnbc.com/2019/08/23/huawei-launches-ai-chip-ascend-910-pitting-it-against-nvidia-qualcomm.html"
+    },
+    {
+      "id": "2019-alphastar-ii",
       "date": "2019-10",
       "title": "AlphaStar 达到星际争霸 II 大宗师段位",
       "cat": "推理能力",
       "type": "milestone",
       "what": "2019 年 1 月 DeepMind 公开 AlphaStar（打星际争霸 II），1 月采用版本即 5:0 击败职业选手 TLO 与 MaNa。到 2019 年 10 月，AlphaStar 的合作版本在官方天梯上三个种族（人类、神族、虫族）均达到 Grandmaster（大宗师）段位，成为首个在不使用任何规则限制的前提下登上该电竞项目顶段联赛的 AI 系统。",
-      "why": "星际争霸 II 是不完全信息、有实时操作压力的环境，比围棋难得多，而这类环境长期被认为是大规模 RL 与自博弈难以攻克的。AlphaStar 证明了深度学习 + 强化学习 + 自博弈的组合在实时决策场景同样成立，它与 AlphaGo、AlphaZero 共同构成 DeepMind 2016-2019 年的「游戏智能」三连击，也是把规划型 RL 迁移到机器人与真实系统的起点。"
+      "why": "星际争霸 II 是不完全信息、有实时操作压力的环境，比围棋难得多，而这类环境长期被认为是大规模 RL 与自博弈难以攻克的。AlphaStar 证明了深度学习 + 强化学习 + 自博弈的组合在实时决策场景同样成立，它与 AlphaGo、AlphaZero 共同构成 DeepMind 2016-2019 年的「游戏智能」三连击，也是把规划型 RL 迁移到机器人与真实系统的起点。",
+      "sourceOptional": true
     }
   ]
 }

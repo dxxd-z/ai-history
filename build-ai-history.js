@@ -3,7 +3,7 @@
  * build-ai-history.js — 生成融合页 ai-history.html
  *
  * 数据源（唯一真源，更新时只改这两处）：
- *   1. history/era-1..5.json    1943-2025，99 条
+ *   1. history/era-1..5.json    1943-2025，条数以文件为准
  *   2. events/ai-2026.html      2026 年 1-9 月，183 条（从其 EVENTS 数组提取）
  *
  * 用法： node build-ai-history.js
@@ -39,7 +39,7 @@ for (let n = 1; n <= 5; n++) {
     REC.push({
       yr, dl: ev.date, ti: ev.title, ca: ev.cat, oc: ev.cat,
       kg: ev.type === 'breakthrough' ? 'b' : 'm', er: e.name, eid: e.id,
-      wh: ev.what, wy: ev.why, i,
+      wh: ev.what, wy: ev.why, i, sid: ev.id, dp: ev.dispute || '', src: ev.source || '',
     });
   });
 }
@@ -243,7 +243,7 @@ h2,h3{font-family:var(--serif)}
 .fbar{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{background:transparent;border:1px solid var(--line);color:var(--tx2);padding:5px 12px;border-radius:6px;font-size:.76rem}.chip:hover{background:var(--bg2)}.chip.on{background:var(--deep);border-color:var(--deep);color:var(--card)}.lab{font-size:.76rem;color:var(--tx3);margin-right:8px;min-width:30px}.resultbar{display:flex;justify-content:space-between;gap:12px;color:var(--tx3);font-size:.75rem;margin-bottom:16px}.resultbar strong{color:var(--tx);font-weight:550}
 .era{margin-bottom:12px}.erh{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:20px;text-align:left;display:flex;gap:16px;align-items:center}.erh:hover{background:var(--bg2)}.erh .ec{width:4px;align-self:stretch;border-radius:2px;flex-shrink:0}.erh .en{font-weight:650;font-size:1rem;display:block}.erh .er{font-size:.73rem;color:var(--tx3);font-family:var(--mono)}.erh .ec2{font-size:.78rem;color:var(--tx2);flex:1;line-height:1.8}.erh .ecn{font:.7rem var(--mono);color:var(--tx3);white-space:nowrap}.chevron{color:var(--tx3);font-size:1.1rem;transition:transform .15s}.era.open>.erh>.chevron{transform:rotate(90deg)}
 .erb{display:none;padding:16px 0 4px 24px;border-left:1px solid var(--line);margin:0 0 0 22px}.era.open .erb{display:block}.era.open .erh{border-color:#9aaba0}
-.ev{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}.ev.bt{background:#faf7ef}.ev-h{width:100%;background:none;border:none;text-align:left;padding:16px;display:flex;gap:16px;align-items:flex-start}.ev-h:hover{background:var(--bg2)}.ev-d{font:.73rem/1.7 var(--mono);color:var(--tx3);flex-shrink:0;min-width:78px;padding-top:2px}.ev-t{font-size:.89rem;font-weight:550;flex:1;line-height:1.7}.ev.bt .ev-t::before{content:'✦ ';color:var(--acc)}.tag{font-size:.65rem;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--tx2);flex-shrink:0;margin-top:3px;white-space:nowrap}.ev-b{display:none;padding:0 20px 20px 110px;font-size:.87rem;color:var(--tx2);line-height:1.9}.ev.open .ev-b{display:block}.ev.open .ev-h .chevron{transform:rotate(90deg)}.ev-b p{margin-bottom:12px}.why{background:var(--bg2);border-left:2px solid var(--acc);padding:12px 16px;border-radius:0 6px 6px 0;font-size:.84rem}.why b{color:var(--acc)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}.ev.bt{background:#faf7ef}.ev-h{width:100%;background:none;border:none;text-align:left;padding:16px;display:flex;gap:16px;align-items:flex-start}.ev-h:hover{background:var(--bg2)}.ev-d{font:.73rem/1.7 var(--mono);color:var(--tx3);flex-shrink:0;min-width:78px;padding-top:2px}.ev-t{font-size:.89rem;font-weight:550;flex:1;line-height:1.7}.ev.bt .ev-t::before{content:'✦ ';color:var(--acc)}.tag{font-size:.65rem;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--tx2);flex-shrink:0;margin-top:3px;white-space:nowrap}.ev-b{display:none;padding:0 20px 20px 110px;font-size:.87rem;color:var(--tx2);line-height:1.9}.ev.open .ev-b{display:block}.ev.open .ev-h .chevron{transform:rotate(90deg)}.ev-b p{margin-bottom:12px}.ev-src{margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}.why{background:var(--bg2);border-left:2px solid var(--acc);padding:12px 16px;border-radius:0 6px 6px 0;font-size:.84rem}.why b{color:var(--acc)}
 .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:48px 24px;text-align:center;color:var(--tx2)}.empty b{display:block;color:var(--tx);margin-bottom:8px}.empty p{font-size:.83rem;margin-bottom:20px}
 .dimgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dim{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.dim h3{font-size:.98rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dim h3 span{font-size:.7rem;color:var(--tx3);font-weight:400;font-family:var(--mono)}.dim .bar{height:4px;background:var(--card2);border-radius:2px;margin-bottom:16px;overflow:hidden}.dim .bar i{display:block;height:100%}.dim ul{list-style:none}.dim li{border-bottom:1px solid var(--line)}.dim li:last-child{border:none}.dim-event{background:none;border:none;text-align:left;width:100%;padding:10px 0;font-size:.8rem;color:var(--tx2);line-height:1.8}.dim-event:hover{color:var(--acc)}.dim-event .d{display:block;font:.67rem var(--mono);color:var(--tx3);margin-bottom:3px}
 .sbar{background:var(--deep);color:var(--card);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:20px}.sbar b{font:500 1.8rem var(--mono)}.score-label{font-size:.76rem;color:#b7c9be}.score-actions{display:flex;gap:16px;align-items:center}.score-actions span{font-size:.8rem;color:#b7c9be}.sbar .btn{background:var(--card);color:var(--deep)}.pbar{height:4px;background:#60766b;border-radius:3px;overflow:hidden;margin-top:12px;width:180px}.pbar i{display:block;height:100%;background:#e9b29b;transition:width .2s}
@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 8px;color
   <div class="brand"><span class="brandmark">AI</span><span>发展全景 <span style="font-weight:400;color:var(--tx3)">/ ATLAS</span></span></div>
   <span class="edition"><a href="index.html">档案首页</a> · 1943—2026</span>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="ai-history.html" aria-current="page">发展全景</a><a href="year/index.html">年内发展</a><a href="companies/index.html">公司档案</a><a href="products/index.html">产品档案</a><a href="research/index.html">前沿研究</a><a href="people/index.html">人物志</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="ai-history.html" aria-current="page">发展全景</a><a href="year/index.html">年内发展</a><a href="companies/index.html">公司档案</a><a href="products/index.html">产品档案</a><a href="research/index.html">前沿研究</a><a href="people/index.html">人物志</a><a href="evals/index.html">评测</a><a href="papers/index.html">论文</a></nav>
 <section class="hero" aria-label="AI 历史导读">
   <div>
     <p class="eyebrow">THE EVOLUTION OF ARTIFICIAL INTELLIGENCE</p>
@@ -454,15 +454,15 @@ function syncFilters(){
     const active=(b.dataset.k||null)===fK;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
   });
 }
-function openTimeline(era=null,kind=null){
-  fE=era;fK=kind;query='';$('search').value='';syncFilters();renderTL();switchView('tl');
+function openTimeline(era=null,kind=null,scroll=true){
+  fE=era;fK=kind;query='';$('search').value='';syncFilters();renderTL();switchView('tl',scroll);
 }
 function openEvent(rid){
   const r=DATA.REC[rid];if(!r)return;
-  openTimeline(r.eid);
+  openTimeline(r.eid,null,false);
   const ev=$('event-'+rid);if(!ev)return;
   ev.classList.add('open');ev.querySelector('.ev-h').setAttribute('aria-expanded','true');
-  ev.scrollIntoView({behavior:motion(),block:'center'});ev.querySelector('.ev-h').focus({preventScroll:true});
+  ev.scrollIntoView({behavior:'auto',block:'center'});ev.querySelector('.ev-h').focus({preventScroll:true});
 }
 function renderOverview(){
   const captions=['问题被提出，三条研究路线奠基。','商业起伏中，神经网络与统计学习复兴。','数据、GPU 与训练方法逐步就位。','深度学习重塑视觉、语言与决策。','规模、对齐、推理与工具调用汇合。'];
@@ -500,7 +500,7 @@ function renderTL(){
   let h='',count=0;
   DATA.ERAS.forEach(e=>{
     if(fE&&fE!==e.id)return;
-    const evs=DATA.REC.map((r,rid)=>({r,rid})).filter(({r})=>r.eid===e.id&&(!fK||r.kg===fK)&&(!query||[r.ti,r.wh,r.wy,r.ca,r.dl,r.er].join(' ').toLowerCase().includes(query)));
+    const evs=DATA.REC.map((r,rid)=>({r,rid})).filter(({r})=>r.eid===e.id&&(!fK||r.kg===fK)&&(!query||[r.ti,r.wh,r.wy,r.ca,r.dl,r.er,r.dp||''].join(' ').toLowerCase().includes(query)));
     if(!evs.length)return;
     count+=evs.length;
     const nb=evs.filter(({r})=>r.kg==='b').length,opened=fE===e.id||!!query;
@@ -510,9 +510,13 @@ function renderTL(){
       +'<span class="ec2">'+esc(e.headline||'季度行业事件档案')+'</span>'
       +'<span class="ecn">'+evs.length+' 条'+(nb?' · ✦ '+nb:'')+'</span><span class="chevron" aria-hidden="true">›</span></button><div class="erb" id="era-body-'+e.id+'">';
     h+=evs.map(({r,rid})=>'<article class="ev'+(r.kg==='b'?' bt':'')+'" id="event-'+rid+'" style="border-left-color:'+eraColor(r.eid)+'">'
+      +(r.sid?'<span id="ev-'+esc(r.sid)+'"></span>':'')
       +'<button class="ev-h" aria-expanded="false" aria-controls="event-body-'+rid+'"><span class="ev-d">'+esc(r.dl)+'</span><span class="ev-t">'+esc(r.ti)+'</span>'
       +'<span class="tag">'+esc(r.oc)+'</span><span class="chevron" aria-hidden="true">›</span></button>'
-      +'<div class="ev-b" id="event-body-'+rid+'"><p>'+annotatePlain(r.wh)+'</p><div class="why"><b>为什么重要 · </b>'+annotatePlain(r.wy)+'</div></div></article>').join('');
+      +'<div class="ev-b" id="event-body-'+rid+'"><p>'+annotatePlain(r.wh)+'</p><div class="why"><b>为什么重要 · </b>'+annotatePlain(r.wy)+'</div>'
+      +(r.dp?'<div class="why"><b>争议 · </b>'+annotatePlain(r.dp)+'</div>':'')
+      +(r.src?'<p class="ev-src">'+esc(r.src)+'</p>':'')
+      +'</div></article>').join('');
     h+='</div></div>';
   });
   $('tl').innerHTML=h||'<div class="empty"><b>没有找到匹配的事件</b><p>试试其他关键词，或清除阶段与类型筛选。</p><button class="btn secondary" id="empty-reset">重置筛选</button></div>';
@@ -589,6 +593,14 @@ $('all-breakthroughs').onclick=()=>openTimeline(null,'b');
 $('recent-events').onclick=()=>openTimeline(null,'e');
 
 renderOverview();renderNarr();renderFilters();renderTL();renderDims();renderQ();
+function openStableHash(){
+  const id=location.hash.replace(/^#/,'');
+  if(!id.startsWith('ev-'))return;
+  const rid=DATA.REC.findIndex(r=>r.sid===id.slice(3));
+  if(rid>=0)openEvent(rid);
+}
+openStableHash();
+window.addEventListener('hashchange',openStableHash);
 </script>
 </body>
 </html>`;

@@ -38,7 +38,7 @@ fs.mkdirSync(DIST, { recursive: true });
 
 for (const rel of ROOT_FILES) copyFile(rel);
 
-for (const dir of ['year', 'companies', 'products', 'research', 'people']) {
+for (const dir of ['year', 'companies', 'products', 'research', 'people', 'evals', 'papers']) {
   const abs = path.join(ROOT, dir);
   if (!fs.existsSync(abs)) throw new Error('缺少生成目录 ' + dir + '，请先运行 node scripts/build-archive.js');
   for (const name of fs.readdirSync(abs)) {
@@ -78,6 +78,8 @@ const required = [
   'companies/meta.html',
   'companies/xai.html',
   'companies/zhipu.html',
+  'companies/nvidia.html',
+  'companies/huawei.html',
   'products/index.html',
   'products/chatgpt.html',
   'products/claude.html',
@@ -90,6 +92,8 @@ const required = [
   'products/grok.html',
   'products/glm.html',
   'products/manus.html',
+  'products/qwen.html',
+  'products/kimi.html',
   'research/index.html',
   'research/world-models.html',
   'research/asi-labs.html',
@@ -98,6 +102,8 @@ const required = [
   'research/neuromorphic.html',
   'research/autonomous-labs.html',
   'people/index.html',
+  'evals/index.html',
+  'papers/index.html',
   'events/ai-2026.html',
   'events/2026-01.md',
   'assets/logos/anthropic.svg',
