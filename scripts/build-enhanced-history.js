@@ -22,7 +22,7 @@ const newHtml = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code 架构演进与能力边界深度解构 · v0.2 → v2.1.302</title>
+<title>Claude Code 架构演进与能力边界深度解构 · v0.2 → v2.1.303</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
@@ -439,12 +439,12 @@ const newHtml = `<!DOCTYPE html>
 
   <section class="hero">
     <div class="eyebrow"><span class="dot"></span>EXPERT ARCHITECTURAL DOSSIER · 系统架构与能力边界解构</div>
-    <h1>Claude Code 架构演进与能力边界深度解构<br/><em>从终端代理到 Agent 操作系统（v0.2 → v2.1.302）</em></h1>
-    <p class="sub">穿透发布日志与公关话术，从系统架构与编译器工程第一性原理出发，系统解构 Claude Code 的底层状态机演变、物理瓶颈突破（注意力衰退、Prompt Cache 击穿、128MB OOM 防护）、失效操作包线以及跨云多代理的算力经济学实证。</p>
+    <h1>Claude Code 架构演进与能力边界深度解构<br/><em>从终端代理到 Agent 操作系统（v0.2 → v2.1.303）</em></h1>
+    <p class="sub">穿透发布日志与公关话术，从系统架构与编译器工程第一性原理出发，系统解构 Claude Code 的底层状态机演变、物理瓶颈突破（注意力衰退、Prompt Cache 击穿、超过 128MB 的图片来源拒绝）、失效操作包线以及跨云多代理的算力经济学实证。</p>
     <div class="stats">
       <div class="stat"><div class="n">4 代</div><div class="l">Agent OS 架构跨越</div></div>
       <div class="stat"><div class="n">400+</div><div class="l">追踪提交与发布版本</div></div>
-      <div class="stat"><div class="n">v2.1.302</div><div class="l">当前最新架构基线</div></div>
+      <div class="stat"><div class="n">v2.1.303</div><div class="l">当前最新版本（可靠性补丁）</div></div>
       <div class="stat"><div class="n">4 维</div><div class="l">实证边界与失效包线</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">系统调用直链权威规范</div></div>
     </div>
@@ -453,13 +453,13 @@ const newHtml = `<!DOCTYPE html>
   <!-- STICKY TABS BAR -->
   <nav class="tabs-sticky" aria-label="核心专栏导航">
     <div class="tabs">
-      <button class="tab active" data-m="journey"><span>🗺 演进旅程</span><span class="tab-badge" id="badge-journey">27</span></button>
+      <button class="tab active" data-m="journey"><span>🗺 演进旅程</span><span class="tab-badge" id="badge-journey">28</span></button>
       <button class="tab" data-m="arch"><span>🏛 架构解构</span><span class="tab-badge">4代</span></button>
       <button class="tab" data-m="bound"><span>⚡ 失效包线</span><span class="tab-badge">4项</span></button>
       <button class="tab" data-m="econ"><span>💰 算力经济</span><span class="tab-badge">推演器</span></button>
       <button class="tab" data-m="caps"><span>🧩 能力地图</span><span class="tab-badge" id="badge-caps">8类</span></button>
       <button class="tab" data-m="models"><span>🤖 模型谱系</span><span class="tab-badge">11款</span></button>
-      <button class="tab" data-m="docs"><span>📖 官方规约</span><span class="tab-badge">16部</span></button>
+      <button class="tab" data-m="docs"><span>📖 官方规约</span><span class="tab-badge">18部</span></button>
       <button class="tab" data-m="quiz"><span>🧠 架构测验</span><span class="tab-badge">8题</span></button>
     </div>
   </nav>
@@ -486,14 +486,14 @@ const newHtml = `<!DOCTYPE html>
         </div>
 
         <div class="quick-jumps">
-          <button class="jump-btn" data-target="latest">⚡ 最新 v2.1.302</button>
+          <button class="jump-btn" data-target="latest">⚡ 最新 v2.1.303</button>
           <button class="jump-btn" data-target="v2.0">📦 2.0 自主化</button>
           <button class="jump-btn" data-target="v1.0">🎉 1.0 GA</button>
           <button class="jump-btn" data-target="v0.2">🚪 最初起点</button>
         </div>
 
         <div class="nav-toolbar">
-          <span class="nav-count" id="nav-count">显示 27 个版本</span>
+          <span class="nav-count" id="nav-count">显示 28 个版本</span>
           <span class="kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> 切换 · <kbd>/</kbd> 搜索</span>
         </div>
         <div class="tl-list" id="tl"></div>
@@ -538,7 +538,7 @@ const newHtml = `<!DOCTYPE html>
       <div class="arch-card">
         <div class="arch-num">04</div>
         <h3>可编程 Agent 与自治隔离期 (v2.1.x)</h3>
-        <p><code>context: fork</code> 与 Agent Skills 2.0 规范让技能从提示词升格为具备权限边界的可执行程序包。引入 Ultracode 动态任务流编排与服务端/端侧双层 Auto Mode 智能风控（至 v2.1.302）。</p>
+        <p><code>context: fork</code> 与 Agent Skills 2.0 规范让技能从提示词升格为具备权限边界的可执行程序包。引入 Ultracode 动态任务流编排与服务端/端侧双层 Auto Mode 智能风控。版本线收到 v2.1.303，该版官方 changelog 只有可靠性修复。</p>
         <div class="arch-point"><b>注意力隔离</b>：子任务在独立 200K 上下文中执行脏活，彻底消除主会话注意力退化。</div>
         <div class="arch-point"><b>治理机制</b>：<code>availableModelsMatch</code> 与端侧分类器分离，实现企业级策略管控。</div>
       </div>
@@ -562,7 +562,7 @@ const newHtml = `<!DOCTYPE html>
         <span class="failure-tag">DEGRADATION · 语义退化</span>
         <h4>2. Prompt Cache 缓存击穿与注意力衰退 (Context Rotting)</h4>
         <p>虽然支持 1M 百万 Token，但在持续多轮的大型重构中，大量编译输出、测试 Trace 会迅速把有效指令推挤至注意力死角。一旦会话中途新增 MCP 工具或动态环境变量，前缀 Prompt Cache 将彻底失效，导致延迟骤增 5 倍且成本暴增。</p>
-        <div class="mitigation"><b>系统级防御</b>：v2.1.302 引入的 Idle Compaction 与 <code>context: fork</code> 正是用于强制在后台裁剪僵尸上下文。</div>
+        <div class="mitigation"><b>系统级防御</b>：Environment variables 写明 Idle compaction 自 v2.1.290 起对达到条件的会话默认开启，v2.1.302 在 <code>/config</code> 增加开关；<code>context: fork</code> 则把脏活留在子上下文。</div>
       </div>
 
       <div class="failure-card">
@@ -574,9 +574,9 @@ const newHtml = `<!DOCTYPE html>
 
       <div class="failure-card">
         <span class="failure-tag">CRITICAL · 物理内存保护</span>
-        <h4>4. 内存 OOM 物理上限（巨型资产与虚拟管道）</h4>
-        <p>在扫描构建产物、巨型测试数据集或 Linux 虚拟设备节点（如命名管道 FIFO）时，旧版 Read 工具无节制加载会导致 Node.js 堆内存瞬间击穿崩溃（Process Exit 137）。</p>
-        <div class="mitigation"><b>硬性物理阈值</b>：v2.1.302 首次正式硬编码了 <b>128 MB 强制拒绝阈值</b>，彻底隔离了这类内存致命崩溃。</div>
+        <h4>4. Read 对超大图片来源的内存保护</h4>
+        <p>旧版 Read 会把任意大小的图片，或名字像图片的管道与设备，整份读进内存。</p>
+        <div class="mitigation"><b>v2.1.302 的范围</b>：官方 changelog 写的是超过 <b>128 MB 的图片来源</b>会被拒绝。这不是对所有文本文件的体积上限。</div>
       </div>
     </div>
   </section>
@@ -643,7 +643,7 @@ const newHtml = `<!DOCTYPE html>
         <h4 style="font-family:var(--serif);font-size:15px;color:var(--tx);margin-bottom:8px">2. 为什么在 v2.1.302 允许端侧独立配置 Auto Mode 模型？</h4>
         <p style="color:var(--tx2);font-size:13px;line-height:1.75">
           在早期版本中，Auto Mode 权限风控会调用云端大模型做分类，不仅耗费宝贵的主模型配额，在私有化或高隔离内网部署时还带来了额外的外联开销。<br/>
-          通过引入 <code>CLAUDE_CODE_AUTO_MODE_MODEL</code>，企业可以指定本地端侧或低延迟端点的小模型专门负责审查「是否允许读取该文件 / 是否放行此 shell 命令」，与负责复杂代码生成的后端主模型彻底解耦，在保障安全合规的前提下，将权限决策延迟降低至 1/5。
+          v2.1.302 changelog 增加了 <code>CLAUDE_CODE_AUTO_MODE_MODEL</code>，用来选择客户端 Auto Mode 分类器的模型，且明确不改变服务端 Auto Mode 的模型。2026-10-18 的 Environment variables 与 Configure auto mode 还没有这个名字，所以这里只记 changelog 原文，不外推延迟或费用降幅。
         </p>
       </div>
     </div>
@@ -681,7 +681,7 @@ const newHtml = `<!DOCTYPE html>
   <section id="v-docs" style="display:none">
     <h2 style="font-size:22px;margin:0 0 10px;font-weight:650;font-family:var(--serif)">官方手册与协议规范权威直链</h2>
     <p style="color:var(--tx2);font-size:14px;margin:0 0 24px;line-height:1.6">
-      直链 Anthropic 官方技术文档与行业开放标准。涵盖安装配置、命令行交互、记忆体系、MCP、智能体编排与企业管控。
+      直链 2026-10-18 的 code.claude.com/docs。旧的 docs.anthropic.com/agents-and-tools/claude-code 路径已替换为现行页面。changelog 与手册不一致的地方标了待核。
     </p>
     <div class="doc-grid" id="docgrid"></div>
   </section>
@@ -689,7 +689,7 @@ const newHtml = `<!DOCTYPE html>
   <!-- TAB 8: QUIZ -->
   <section class="quiz" id="v-quiz" style="display:none">
     <h3>🧠 架构深度测验 · 测视你对 Agent OS 的理解层次</h3>
-    <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
+    <p class="lead">从 v0.2 到 v2.1.303。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
     
     <div class="quiz-progress-wrap">
       <div class="quiz-progress-bar" id="quiz-progress"></div>
@@ -707,7 +707,7 @@ const newHtml = `<!DOCTYPE html>
 
   <div class="foot">
     数据整理自 Anthropic 官方 changelog 与 <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">code.claude.com/docs/en/changelog</a>、GitHub anthropics/claude-code<br/>
-    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.302（2026-10-16）架构演进 · 深度解构专档
+    整理时间：2026-10-19 · 覆盖 v0.2.21（2025-04）→ v2.1.303（2026-10-18）· 手册地址以 code.claude.com/docs 为准
   </div>
 </div>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code 架构演进与能力边界深度解构 · v0.2 → v2.1.302</title>
+<title>Claude Code 架构演进与能力边界深度解构 · v0.2 → v2.1.303</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
@@ -420,12 +420,12 @@
 
   <section class="hero">
     <div class="eyebrow"><span class="dot"></span>EXPERT ARCHITECTURAL DOSSIER · 系统架构与能力边界解构</div>
-    <h1>Claude Code 架构演进与能力边界深度解构<br/><em>从终端代理到 Agent 操作系统（v0.2 → v2.1.302）</em></h1>
-    <p class="sub">穿透发布日志与公关话术，从系统架构与编译器工程第一性原理出发，系统解构 Claude Code 的底层状态机演变、物理瓶颈突破（注意力衰退、Prompt Cache 击穿、128MB OOM 防护）、失效操作包线以及跨云多代理的算力经济学实证。</p>
+    <h1>Claude Code 架构演进与能力边界深度解构<br/><em>从终端代理到 Agent 操作系统（v0.2 → v2.1.303）</em></h1>
+    <p class="sub">穿透发布日志与公关话术，从系统架构与编译器工程第一性原理出发，系统解构 Claude Code 的底层状态机演变、物理瓶颈突破（注意力衰退、Prompt Cache 击穿、超过 128MB 的图片来源拒绝）、失效操作包线以及跨云多代理的算力经济学实证。</p>
     <div class="stats">
       <div class="stat"><div class="n">4 代</div><div class="l">Agent OS 架构跨越</div></div>
       <div class="stat"><div class="n">400+</div><div class="l">追踪提交与发布版本</div></div>
-      <div class="stat"><div class="n">v2.1.302</div><div class="l">当前最新架构基线</div></div>
+      <div class="stat"><div class="n">v2.1.303</div><div class="l">当前最新版本（可靠性补丁）</div></div>
       <div class="stat"><div class="n">4 维</div><div class="l">实证边界与失效包线</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">系统调用直链权威规范</div></div>
     </div>
@@ -434,13 +434,13 @@
   <!-- STICKY TABS BAR -->
   <nav class="tabs-sticky" aria-label="核心专栏导航">
     <div class="tabs">
-      <button class="tab active" data-m="journey"><span>🗺 演进旅程</span><span class="tab-badge" id="badge-journey">27</span></button>
+      <button class="tab active" data-m="journey"><span>🗺 演进旅程</span><span class="tab-badge" id="badge-journey">28</span></button>
       <button class="tab" data-m="arch"><span>🏛 架构解构</span><span class="tab-badge">4代</span></button>
       <button class="tab" data-m="bound"><span>⚡ 失效包线</span><span class="tab-badge">4项</span></button>
       <button class="tab" data-m="econ"><span>💰 算力经济</span><span class="tab-badge">推演器</span></button>
       <button class="tab" data-m="caps"><span>🧩 能力地图</span><span class="tab-badge" id="badge-caps">8类</span></button>
       <button class="tab" data-m="models"><span>🤖 模型谱系</span><span class="tab-badge">11款</span></button>
-      <button class="tab" data-m="docs"><span>📖 官方规约</span><span class="tab-badge">16部</span></button>
+      <button class="tab" data-m="docs"><span>📖 官方规约</span><span class="tab-badge">18部</span></button>
       <button class="tab" data-m="quiz"><span>🧠 架构测验</span><span class="tab-badge">8题</span></button>
     </div>
   </nav>
@@ -467,14 +467,14 @@
         </div>
 
         <div class="quick-jumps">
-          <button class="jump-btn" data-target="latest">⚡ 最新 v2.1.302</button>
+          <button class="jump-btn" data-target="latest">⚡ 最新 v2.1.303</button>
           <button class="jump-btn" data-target="v2.0">📦 2.0 自主化</button>
           <button class="jump-btn" data-target="v1.0">🎉 1.0 GA</button>
           <button class="jump-btn" data-target="v0.2">🚪 最初起点</button>
         </div>
 
         <div class="nav-toolbar">
-          <span class="nav-count" id="nav-count">显示 27 个版本</span>
+          <span class="nav-count" id="nav-count">显示 28 个版本</span>
           <span class="kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> 切换 · <kbd>/</kbd> 搜索</span>
         </div>
         <div class="tl-list" id="tl"></div>
@@ -519,7 +519,7 @@
       <div class="arch-card">
         <div class="arch-num">04</div>
         <h3>可编程 Agent 与自治隔离期 (v2.1.x)</h3>
-        <p><code>context: fork</code> 与 Agent Skills 2.0 规范让技能从提示词升格为具备权限边界的可执行程序包。引入 Ultracode 动态任务流编排与服务端/端侧双层 Auto Mode 智能风控（至 v2.1.302）。</p>
+        <p><code>context: fork</code> 与 Agent Skills 2.0 规范让技能从提示词升格为具备权限边界的可执行程序包。引入 Ultracode 动态任务流编排与服务端/端侧双层 Auto Mode 智能风控。版本线收到 v2.1.303，该版官方 changelog 只有可靠性修复。</p>
         <div class="arch-point"><b>注意力隔离</b>：子任务在独立 200K 上下文中执行脏活，彻底消除主会话注意力退化。</div>
         <div class="arch-point"><b>治理机制</b>：<code>availableModelsMatch</code> 与端侧分类器分离，实现企业级策略管控。</div>
       </div>
@@ -543,7 +543,7 @@
         <span class="failure-tag">DEGRADATION · 语义退化</span>
         <h4>2. Prompt Cache 缓存击穿与注意力衰退 (Context Rotting)</h4>
         <p>虽然支持 1M 百万 Token，但在持续多轮的大型重构中，大量编译输出、测试 Trace 会迅速把有效指令推挤至注意力死角。一旦会话中途新增 MCP 工具或动态环境变量，前缀 Prompt Cache 将彻底失效，导致延迟骤增 5 倍且成本暴增。</p>
-        <div class="mitigation"><b>系统级防御</b>：v2.1.302 引入的 Idle Compaction 与 <code>context: fork</code> 正是用于强制在后台裁剪僵尸上下文。</div>
+        <div class="mitigation"><b>系统级防御</b>：Environment variables 写明 Idle compaction 自 v2.1.290 起对达到条件的会话默认开启，v2.1.302 在 <code>/config</code> 增加开关；<code>context: fork</code> 则把脏活留在子上下文。</div>
       </div>
 
       <div class="failure-card">
@@ -555,9 +555,9 @@
 
       <div class="failure-card">
         <span class="failure-tag">CRITICAL · 物理内存保护</span>
-        <h4>4. 内存 OOM 物理上限（巨型资产与虚拟管道）</h4>
-        <p>在扫描构建产物、巨型测试数据集或 Linux 虚拟设备节点（如命名管道 FIFO）时，旧版 Read 工具无节制加载会导致 Node.js 堆内存瞬间击穿崩溃（Process Exit 137）。</p>
-        <div class="mitigation"><b>硬性物理阈值</b>：v2.1.302 首次正式硬编码了 <b>128 MB 强制拒绝阈值</b>，彻底隔离了这类内存致命崩溃。</div>
+        <h4>4. Read 对超大图片来源的内存保护</h4>
+        <p>旧版 Read 会把任意大小的图片，或名字像图片的管道与设备，整份读进内存。</p>
+        <div class="mitigation"><b>v2.1.302 的范围</b>：官方 changelog 写的是超过 <b>128 MB 的图片来源</b>会被拒绝。这不是对所有文本文件的体积上限。</div>
       </div>
     </div>
   </section>
@@ -624,7 +624,7 @@
         <h4 style="font-family:var(--serif);font-size:15px;color:var(--tx);margin-bottom:8px">2. 为什么在 v2.1.302 允许端侧独立配置 Auto Mode 模型？</h4>
         <p style="color:var(--tx2);font-size:13px;line-height:1.75">
           在早期版本中，Auto Mode 权限风控会调用云端大模型做分类，不仅耗费宝贵的主模型配额，在私有化或高隔离内网部署时还带来了额外的外联开销。<br/>
-          通过引入 <code>CLAUDE_CODE_AUTO_MODE_MODEL</code>，企业可以指定本地端侧或低延迟端点的小模型专门负责审查「是否允许读取该文件 / 是否放行此 shell 命令」，与负责复杂代码生成的后端主模型彻底解耦，在保障安全合规的前提下，将权限决策延迟降低至 1/5。
+          v2.1.302 changelog 增加了 <code>CLAUDE_CODE_AUTO_MODE_MODEL</code>，用来选择客户端 Auto Mode 分类器的模型，且明确不改变服务端 Auto Mode 的模型。2026-10-18 的 Environment variables 与 Configure auto mode 还没有这个名字，所以这里只记 changelog 原文，不外推延迟或费用降幅。
         </p>
       </div>
     </div>
@@ -662,7 +662,7 @@
   <section id="v-docs" style="display:none">
     <h2 style="font-size:22px;margin:0 0 10px;font-weight:650;font-family:var(--serif)">官方手册与协议规范权威直链</h2>
     <p style="color:var(--tx2);font-size:14px;margin:0 0 24px;line-height:1.6">
-      直链 Anthropic 官方技术文档与行业开放标准。涵盖安装配置、命令行交互、记忆体系、MCP、智能体编排与企业管控。
+      直链 2026-10-18 的 code.claude.com/docs。旧的 docs.anthropic.com/agents-and-tools/claude-code 路径已替换为现行页面。changelog 与手册不一致的地方标了待核。
     </p>
     <div class="doc-grid" id="docgrid"></div>
   </section>
@@ -670,7 +670,7 @@
   <!-- TAB 8: QUIZ -->
   <section class="quiz" id="v-quiz" style="display:none">
     <h3>🧠 架构深度测验 · 测视你对 Agent OS 的理解层次</h3>
-    <p class="lead">从 v0.2 到 v2.1.302，20 个月。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
+    <p class="lead">从 v0.2 到 v2.1.303。答完看看你对系统调用模型、注意力隔离与物理失效包线的理解深度。</p>
     
     <div class="quiz-progress-wrap">
       <div class="quiz-progress-bar" id="quiz-progress"></div>
@@ -688,7 +688,7 @@
 
   <div class="foot">
     数据整理自 Anthropic 官方 changelog 与 <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">code.claude.com/docs/en/changelog</a>、GitHub anthropics/claude-code<br/>
-    整理时间：2026-10 · 覆盖 v0.2.21（2025-04）→ v2.1.302（2026-10-16）架构演进 · 深度解构专档
+    整理时间：2026-10-19 · 覆盖 v0.2.21（2025-04）→ v2.1.303（2026-10-18）· 手册地址以 code.claude.com/docs 为准
   </div>
 </div>
 
@@ -707,7 +707,7 @@ const ERAS = [
    feat:"Skill 热重载、context: fork、1M 上下文、Agent Skills 2.0。"},
   {id:"e5", color:"#326548", date:"2026.04 — 2026.07", name:"2.1 中期：能力分级", sub:"v2.1.100 — v2.1.270",
    feat:"Effort 等级、Dynamic Workflows、Fable 分级、Auto Mode 成熟。"},
-  {id:"e6", color:"#9d341f", date:"2026.09 — 至今", name:"2.1 近期：换代与企业管控", sub:"v2.1.271 — v2.1.302",
+  {id:"e6", color:"#9d341f", date:"2026.09 — 至今", name:"2.1 近期：换代与企业管控", sub:"v2.1.271 — v2.1.303",
    feat:"Opus 5.5 / Sonnet 5.5 默认、模型管控、空闲压缩、端侧 Auto Mode 分离。"}
 ];
 
@@ -718,13 +718,13 @@ const VERSIONS = [
    features:[
      {icon:"🚪", t:"从 Anthropic 内部走到公开", b:"Anthropic 内部用了近一年（2024-09 起步）的工具，第一次对外发布。",
       w:"<b>意义</b>：不再需要申请内测资格。<br/><b>适合</b>：所有想尝试终端 Agent 的开发者。<br/><b>注意</b>：早期 API 额度有限，经常需要排队。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"⌨️", t:"实时 steering（边跑边纠正）", b:"Claude 干活的时候你还能打字打断、纠正方向。",
       w:"<b>为什么是里程碑</b>：这是「协作」和「等待」的分界线。以前的 AI 工具是提交-等待-收货，现在是随时插话。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"📋", t:"Todo 列表与消息排队", b:"复杂任务自动拆解成待办清单；你连续发的多条消息会排队而不是互相覆盖。",
       w:"<b>现实用法</b>：一口气把需求说清楚，Claude 边执行边勾选清单，你随时插话。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"}
+      doc:"https://code.claude.com/docs/en/interactive-mode"}
    ]},
 
   {era:"e1", ver:"v0.2.21 — v0.2.108", date:"2025-04 → 2025-06", model:null, title:"基础能力飞速补齐", major:false,
@@ -736,10 +736,10 @@ const VERSIONS = [
       doc:"https://modelcontextprotocol.io"},
      {icon:"🧠", t:"Thinking mode（思维链推理）", b:"让 Claude 先推理再动手，解决「不思考就乱改」的问题。",
       w:"<b>怎么用</b>：<code>Tab</code> 切换。2.0 之后这条能力演化为 Ultracode 与 Effort 等级体系。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"🔤", t:"Vim 模式 + fuzzy 命令匹配", b:"<code>hjkl</code> 导航、<code>/pattern</code> 搜索输出、命令名模糊匹配。",
       w:"<b>适合谁</b>：终端老手。500 行测试结果里 <code>/FAIL</code> 直接跳到失败行。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"}
+      doc:"https://code.claude.com/docs/en/interactive-mode"}
    ]},
 
   {era:"e2", ver:"v1.0.0", date:"2025-05-22", model:"Claude Sonnet 4 / Opus 4", title:"正式发布（GA）", major:true,
@@ -748,13 +748,13 @@ const VERSIONS = [
    features:[
      {icon:"🎉", t:"从研究预览到生产可用", b:"版本号从 0.2 直接跳到 1.0。",
       w:"<b>意义</b>：接口和配置格式开始稳定，配置文件具备向下兼容承诺。<br/><b>普及度</b>：发布首周突破 10 万活跃用户。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"🖥", t:"原生 VS Code 扩展", b:"侧边栏直接调用 Claude，改动实时同步到编辑器。",
       w:"<b>适合谁</b>：不习惯纯终端的团队。<br/><b>今天</b>：VS Code 扩展已支持内联 diff、长回复书签等深度交互。",
       doc:"https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"},
      {icon:"🔙", t:"/rewind 与 /usage", b:"这两个命令从 1.0 就是刚需：一个是后悔药，一个是账本。",
       w:"<b>/rewind</b>：回退代码改动。<br/><b>/usage</b>：看当前计费周期的额度消耗与 token 统计。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/checkpoints"}
+      doc:"https://code.claude.com/docs/en/checkpointing"}
    ]},
 
   {era:"e2", ver:"v1.0.30+", date:"2025-06", model:null, title:"Hooks 系统登场", major:false,
@@ -763,10 +763,10 @@ const VERSIONS = [
    features:[
      {icon:"🪝", t:"生命周期事件挂钩 (Hooks)", b:"Claude 改完文件自动跑测试、提交前自动 lint——不用每次手动提醒。",
       w:"<b>怎么用</b>：在 <code>settings.json</code> 里配 events → commands。<br/><b>典型事件</b>：PostToolUse 跑测试、PreToolUse 拦截危险命令、UserPromptSubmit 设置会话上下文。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/hooks"},
+      doc:"https://code.claude.com/docs/en/hooks"},
      {icon:"📈", t:"从「单轮响应」到「闭环编排」", b:"Hooks 让开发者定义了行为边界与自动化防护网，避免低级语法错误带入生产。",
       w:"<b>今天</b>：Hooks 已支持 10+ 种细粒度事件类型，并可与 Subagents 和 Skills 组合生效。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/hooks"}
+      doc:"https://code.claude.com/docs/en/hooks"}
    ]},
 
   {era:"e2", ver:"v1.0.50+", date:"2025-07", model:null, title:"原生 Windows 支持 + MCP 强化", major:false,
@@ -775,10 +775,10 @@ const VERSIONS = [
    features:[
      {icon:"🪟", t:"Windows 成为一等公民", b:"原生支持 PowerShell 与 CMD，不再需要折腾 WSL 或 Git Bash 环境。",
       w:"<b>今天</b>：Windows 上可直接使用原生二进制运行，具备完全一致的终端交互体验。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"🧩", t:"MCP 多配置文件", b:"按项目/按用户配置不同的 MCP server。",
       w:"<b>用法</b>：项目级 <code>.mcp.json</code> 随 git 共享，用户级 <code>~/.claude.json</code> 保留私有服务配置。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/mcp"}
+      doc:"https://code.claude.com/docs/en/mcp"}
    ]},
 
   {era:"e2", ver:"v1.0.77 — v1.0.126", date:"2025-09 → 2025-10", model:"Opus 4.1", title:"上下文可视化与记忆编辑", major:false,
@@ -787,10 +787,10 @@ const VERSIONS = [
    features:[
      {icon:"📊", t:"/context 可视化", b:"看清上下文窗口被什么占满了：CLAUDE.md、工具定义、对话历史各占多少比例。",
       w:"<b>为什么必须</b>：百万上下文虽大，但大型 monorepo 和多工具调用会快速填满。<br/><b>搭配 /compact</b>：精准压缩过长历史，保留关键上下文结论。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"🧠", t:"/memory 交互式编辑", b:"直接查看与修改 CLAUDE.md 中的规则与指令，无需退出会话手动编辑。",
       w:"<b>为什么关键</b>：CLAUDE.md 是项目的宪法。改一行规则，效果往往胜过更换模型。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/memory"}
+      doc:"https://code.claude.com/docs/en/memory"}
    ]},
 
   {era:"e3", ver:"v2.0.0", date:"2025-09-29", model:"Sonnet 4.5", title:"2.0 大版本：敢放手让它干活", major:true,
@@ -799,16 +799,16 @@ const VERSIONS = [
    features:[
      {icon:"⏪", t:"Checkpoints：按两下 Esc 回到过去", b:"每次动作执行前自动保存快照，连按两次 Esc 或执行 <code>/rewind</code> 瞬间还原代码与对话。",
       w:"<b>回退选项</b>：可单独恢复代码、单独恢复对话，或两者同时回滚。<br/><b>核心价值</b>：试错成本归零，敢放手让它进行大规模重构。<br/><b>限制</b>：追踪 Claude 编辑的文件；建议仍配合 git 分支。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/checkpoints"},
+      doc:"https://code.claude.com/docs/en/checkpointing"},
      {icon:"🖥", t:"全新原生 VS Code 扩展", b:"彻底抛弃旧桥接模式，采用全原生架构重写。侧边栏 + 内联 Diff 实时展现改动。",
       w:"<b>适合人群</b>：习惯 IDE 工作流的开发者。<br/><b>演进</b>：后续版本增加了回复书签、鼠标交互与快捷跳转。",
       doc:"https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"},
      {icon:"🔀", t:"Subagents / Hooks / 后台任务三件套", b:"支持多任务并行开发，后台执行长耗时任务，主会话完全不被卡死。",
       w:"<b>组合打法</b>：Subagent 拆分子任务并行 → Hooks 自动验证结果 → 后台任务持续运行 dev server。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents"},
+      doc:"https://code.claude.com/docs/en/sub-agents"},
      {icon:"📦", t:"SDK 更名 Claude Agent SDK", b:"从「Claude Code CLI 的封装」升格为面向通用「Agent 平台」的 SDK。",
       w:"<b>为什么改名</b>：支持开发者直接用 TypeScript/Python 构建具备 subagents、tools、hooks 协同能力的定制 Agent。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/sdk"}
+      doc:"https://code.claude.com/docs/en/agent-sdk/overview"}
    ]},
 
   {era:"e3", ver:"v2.0.51", date:"2025-11", model:"Claude Opus 4.5", title:"Opus 4.5 + Desktop App", major:false,
@@ -817,13 +817,13 @@ const VERSIONS = [
    features:[
      {icon:"🧠", t:"Opus 4.5 成新默认模型", b:"高难度复杂推理、跨模块架构设计与长代码生成能力大幅跃升。",
       w:"<b>选型建议</b>：复杂架构用 Opus 4.5；日常小改动用 <code>/model</code> 切到 Sonnet 节省额度。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"🖥", t:"Claude Code Desktop 登场", b:"官方图形化桌面客户端，集成内置浏览器预览、模拟器联动与可视化会话管理。",
       w:"<b>今天</b>：引入了 <code>claude --desktop</code>，实现终端与桌面客户端无缝接力。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"📋", t:"Plan Mode 只读规划模式", b:"连按两次 Shift+Tab 切换为只读分析规划，先产出系统方案再执行改动。",
       w:"<b>为什么关键</b>：彻底隔离「架构思考」与「代码修改」，防止 Agent 未审慎规划就盲目编辑。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"}
+      doc:"https://code.claude.com/docs/en/interactive-mode"}
    ]},
 
   {era:"e3", ver:"v2.0.52 — v2.0.74", date:"2025-12", model:null, title:"插件系统发布", major:false,
@@ -832,10 +832,10 @@ const VERSIONS = [
    features:[
      {icon:"🧩", t:"插件架构：从个人配置到团队分发", b:"将命令、子智能体与 Hooks 打包为标准插件，团队成员可一键安装共享。",
       w:"<b>意义</b>：摆脱以往依靠口口相传拷贝配置的繁琐方式。<br/><b>进阶</b>：支持私有源与后续推出的 <code>claude plugin eval</code> 质量评测。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"},
+      doc:"https://code.claude.com/docs/en/plugins/overview"},
      {icon:"⚙️", t:"官方 TypeScript / Python SDK 进阶", b:"以代码优先的方式定义 Agent、状态流转与执行沙箱。",
       w:"<b>适合场景</b>：把 Claude Code 嵌入企业内部研发流水线与 CI/CD 系统。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/sdk"}
+      doc:"https://code.claude.com/docs/en/agent-sdk/overview"}
    ]},
 
   {era:"e4", ver:"v2.1.0", date:"2026-01-07", model:null, title:"Skills 热重载 + context: fork", major:true,
@@ -844,13 +844,13 @@ const VERSIONS = [
    features:[
      {icon:"♻️", t:"Skill 热重载：保存即生效", b:"编辑保存 SKILL.md 后，正在运行的会话自动热加载新配置，无需重启。",
       w:"<b>开发流</b>：编辑 → 保存 → 直接在当前窗口触发验证。<br/><b>意义</b>：技能调试周期从数分钟缩短至秒级。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/skills"},
+      doc:"https://code.claude.com/docs/en/skills"},
      {icon:"🌿", t:"context: fork 隔离执行", b:"Skill 的指令作为独立子 Agent 的任务提示词，拥有独立 200K 上下文，执行完毕将精简结论汇总回主会话。",
       w:"<b>解决痛点</b>：跑批量扫描、运行长日志测试等脏活不再撑爆主对话上下文。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/skills"},
+      doc:"https://code.claude.com/docs/en/skills"},
      {icon:"⇧", t:"Shift+Enter 原生多行换行", b:"现代主流终端（iTerm2、Kitty、Ghostty、WezTerm 等）开箱即用原生多行换行输入。",
       w:"<b>改进</b>：告别以往手打 <code>\\n</code> 的糟糕体验。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"}
+      doc:"https://code.claude.com/docs/en/interactive-mode"}
    ]},
 
   {era:"e4", ver:"v2.1.32", date:"2026-02-12", model:"Claude Opus 4.6", title:"1M 上下文 Beta + Agent Teams", major:false,
@@ -859,13 +859,13 @@ const VERSIONS = [
    features:[
      {icon:"📏", t:"1M 上下文窗口 (Beta)", b:"上下文容量从 200K 跃升至 100 万 token，完整中型代码库可一次性加载。",
       w:"<b>发展</b>：该能力于 3 月中旬全面 GA，并在后续 Opus 5.5 / Sonnet 5.5 中成为默认标配。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"👥", t:"Agent Teams 多智能体协同", b:"主协调 Agent（Orchestrator）向多个专职子智能体分发不同领域的独立任务并汇总报告。",
       w:"<b>典型形态</b>：安全审计、测试用例编写、性能分析并行并发推进。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents"},
+      doc:"https://code.claude.com/docs/en/sub-agents"},
      {icon:"🧠", t:"Auto Memory 自动偏好学习", b:"Claude 会自动从开发者的日常修正中学习命名规则、技术栈偏好与习惯。",
       w:"<b>省力</b>：无需每次重复强调规范。<br/><b>管控</b>：可通过 <code>/memory</code> 随时审查与纠偏自动沉淀的记忆。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/memory"}
+      doc:"https://code.claude.com/docs/en/memory"}
    ]},
 
   {era:"e4", ver:"v2.1.78", date:"2026-03-19", model:null, title:"Agent Skills 2.0：Skill 从指令变成程序", major:false,
@@ -874,10 +874,10 @@ const VERSIONS = [
    features:[
      {icon:"📦", t:"Skill 从「提示词」变成「程序」", b:"每个 Skill 采用独立目录结构：SKILL.md、scripts/、reference.md 按需按层加载。",
       w:"<b>好处</b>：指令主体精炼，庞大的参考资料与辅助脚本按需按需读取，显著节约上下文。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/skills"},
+      doc:"https://code.claude.com/docs/en/skills"},
      {icon:"❗", t:"动态上下文注入：!`command`", b:"在 Skill 模板中编写 <code>!`git status`</code>，Agent 收到请求前在本地优先执行并将实时结果填入提示词。",
       w:"<b>效果</b>：Agent 拿到的永远是真实的最新分支、环境与测试数据，消除幻觉与时间滞后。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/skills"},
+      doc:"https://code.claude.com/docs/en/skills"},
      {icon:"🌐", t:"开放标准 agentskills.io", b:"Anthropic 倡导的 Agent Skills 开放标准，使所编写的技能具备跨工具、跨平台通用性。",
       w:"<b>生态价值</b>：技能资产不被单一工具锁定，多套 AI 编程框架间可直接复用。",
       doc:"https://agentskills.io"}
@@ -889,13 +889,13 @@ const VERSIONS = [
    features:[
      {icon:"🎚", t:"/effort 交互式推理滑杆", b:"推理强度从二元开关变为连续精细调节，提供 low、medium、high、xhigh 多档位。",
       w:"<b>选档指南</b>：日常修补选 low/medium；核心算法重构选 high/xhigh。<br/><b>按键绑定</b>：支持在 <code>keybindings.json</code> 中自定义快捷键。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"🔍", t:"/ultrareview 深度架构审查", b:"启动独立审查 Agent 对改动进行多维度深度推演，覆盖并发安全、向后兼容性与边缘异常。",
       w:"<b>区别</b>：普通的 <code>/code-review</code> 关注快速语法与常规 bug，ultrareview 侧重系统级架构审查。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"🔕", t:"/fewer-permission-prompts", b:"基于历史会话与操作记录，自动提炼生成精确的工具执行白名单规则，大幅减少弹窗打扰。",
       w:"<b>用法</b>：一键提炼写入 <code>.claude/settings.json</code>，兼顾安全性与流畅度。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"}
+      doc:"https://code.claude.com/docs/en/permissions"}
    ]},
 
   {era:"e5", ver:"v2.1.113 — v2.1.119", date:"2026-04-17 → 04-23", model:null, title:"原生编译二进制成为默认分发", major:false,
@@ -904,10 +904,10 @@ const VERSIONS = [
    features:[
      {icon:"⚡", t:"原生二进制分发", b:"采用原生编译技术，终端秒级启动，大幅降低高负荷研发时的内存占用。",
       w:"<b>安装</b>：支持 <code>curl -fsSL https://claude.ai/install.sh | sh</code> 原生安装并具备静默自动更新特性。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"⚙️", t:"/config 设置实时持久化", b:"交互式配置各项行为偏好，修改立即生效并落盘存储，无需重启当前会话。",
       w:"<b>稳定性</b>：优化了 Tab 切换与键位误触体验。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
+      doc:"https://code.claude.com/docs/en/settings"}
    ]},
 
   {era:"e5", ver:"v2.1.154", date:"2026-05-28", model:"Claude Opus 4.8", title:"Dynamic Workflows + Ultracode + Fast Mode", major:true,
@@ -916,13 +916,13 @@ const VERSIONS = [
    features:[
      {icon:"🕸", t:"Dynamic Workflows 动态编排", b:"Claude 可以为超大规模复杂工程编写自洽调度脚本，并发调用上百个子 Agent 协作。",
       w:"<b>应用场景</b>：整库 API 迁移、大规模架构重构、批量安全漏洞修复。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/workflows"},
+      doc:"https://code.claude.com/docs/en/workflows"},
      {icon:"⚡", t:"Fast Mode 快速低费率模式", b:"在保证核心大模型能力不缩水的前提下，极大提升输出吞吐率并将 token 成本降至 1/3。",
       w:"<b>适用</b>：高频小步迭代场景。<br/><b>限制</b>：主要针对 Anthropic Console 与官方订阅用户。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"🔥", t:"Ultracode 模式", b:"当检测到复杂工程任务时，自动激活动态任务编排与高强度推理链路。",
       w:"<b>演化</b>：在后续 v2.1.284 中正式独立为 <code>/effort</code> 菜单中的自由切换开关。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/workflows"}
+      doc:"https://code.claude.com/docs/en/workflows"}
    ]},
 
   {era:"e5", ver:"v2.1.157 — v2.1.170", date:"2026-05 → 06-09", model:"Claude Fable 5", title:"插件系统强化 + Fable 5 顶尖档位", major:false,
@@ -931,10 +931,10 @@ const VERSIONS = [
    features:[
      {icon:"🪜", t:"四级模型阶梯成型", b:"形成 Haiku（超快极简）→ Sonnet（均衡主力）→ Opus（高强推理）→ Fable（顶尖算力）完整梯度。",
       w:"<b>选型思维</b>：按问题难度梯度动态指定，防止在简易任务上过度消耗算力预算。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"🛡", t:"Safe Mode 安全运行模式", b:"在非信任代码库或高危环境中自动拦截敏感文件变更与不可逆 shell 命令。",
       w:"<b>协同</b>：后续被结合至服务端的 Auto Mode 智能风控体系中。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"}
+      doc:"https://code.claude.com/docs/en/permissions"}
    ]},
 
   {era:"e5", ver:"v2.1.166 — v2.1.198", date:"2026-06 → 07-01", model:null, title:"容错降级与后台化", major:false,
@@ -943,13 +943,13 @@ const VERSIONS = [
    features:[
      {icon:"🪂", t:"fallbackModel 三级降级容灾", b:"当遭遇限流或上游服务波动时，自动降级至备选模型平滑推进，避免流程中断。",
       w:"<b>配置</b>：在 <code>settings.json</code> 里配置 <code>fallbackModel</code> 数组，最多支持三级备援。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"},
+      doc:"https://code.claude.com/docs/en/settings"},
      {icon:"🌀", t:"Subagents 默认后台执行", b:"子智能体在后台静默运行，主对话终端持续可用；支持完成提醒与 <code>/tasks</code> 状态监管。",
       w:"<b>提升</b>：彻底消除等待长任务时的终端冻结。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents"},
+      doc:"https://code.claude.com/docs/en/sub-agents"},
      {icon:"🧩", t:"Sonnet 5 原生 1M 上下文", b:"Sonnet 系列直接具备原生 1M 上下文，无需额外加 [1m] 标志。",
       w:"<b>影响</b>：极大降低了处理巨型项目的平均推理开销。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"}
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"}
    ]},
 
   {era:"e5", ver:"v2.1.207", date:"2026-07-11", model:"Opus 4.8", title:"Auto Mode 全云端覆盖", major:false,
@@ -958,10 +958,10 @@ const VERSIONS = [
    features:[
      {icon:"🤖", t:"Auto Mode 智能风控决策", b:"使用独立分类模型评估动作风险，自动放行只读与安全改动，仅在真正高危时征询确认。",
       w:"<b>革命性提升</b>：大幅减少 80% 以上繁琐的人工批准弹窗打扰。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"},
+      doc:"https://code.claude.com/docs/en/permissions"},
      {icon:"☁️", t:"主流云厂商统一基准", b:"Bedrock 与 Vertex AI 默认模型统一对齐，适配企业多云与私有网络合规要求。",
       w:"<b>注意</b>：第三方云端托管目前不支持 Fast Mode 与网页协同等专属 SaaS 服务。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"}
+      doc:"https://code.claude.com/docs/en/overview"}
    ]},
 
   {era:"e6", ver:"v2.1.269 — v2.1.278", date:"2026-09-11 → 09-19", model:null, title:"插件评测 + 网关计费 + AGENTS.md", major:false,
@@ -970,13 +970,13 @@ const VERSIONS = [
    features:[
      {icon:"🧪", t:"claude plugin eval 插件评测", b:"运行基准测试套件、自动化打分，并将插件增强效果与裸机基线做精准客观对比。",
       w:"<b>命令</b>：<code>claude plugin eval init</code> 自动脚手架生成评测用例与评分规则。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"},
+      doc:"https://code.claude.com/docs/en/plugins/overview"},
      {icon:"📄", t:"AGENTS.md 开源规范兼容", b:"若项目未配置 CLAUDE.md，自动优先读取 AGENTS.md 中的指导策略。",
       w:"<b>价值</b>：便于与其他 AI 协作工具共存，维护一套项目指令即可。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/memory"},
+      doc:"https://code.claude.com/docs/en/memory"},
      {icon:"💰", t:"网关预算支出金额直显", b:"<code>/usage</code> 与状态栏直观展现当月已耗费金额与设定的预算上限（如 $271.40 / $500.00）。",
       w:"<b>适用</b>：需要对模型消耗实施精细化成本管控的团队管理者。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
+      doc:"https://code.claude.com/docs/en/settings"}
    ]},
 
   {era:"e6", ver:"v2.1.280", date:"2026-09-22", model:"Claude Opus 5.5", title:"Opus 5.5 成为默认模型 · 全员 1M 上下文", major:false,
@@ -985,13 +985,13 @@ const VERSIONS = [
    features:[
      {icon:"🧠", t:"Opus 5.5 上位默认模型", b:"<code>claude-opus-5-5</code> 取代旧版成为默认 Opus 模型，高阶逻辑推理与代码重构能力全方位提升。",
       w:"<b>调用习惯</b>：输入「使用 opus」默认命中 5.5；如需切回旧版可执行 <code>/model claude-opus-4-7</code>。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"📏", t:"1M 上下文默认标配", b:"默认即拥有百万 token 上下文，无需额外附加 <code>[1m]</code> 后缀标识。",
       w:"<b>意义</b>：中大型代码库的工程上下文一网打尽，彻底告别频繁的上下文截断。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"🖱", t:"全屏模式支持鼠标交互", b:"在全屏视图（Ctrl+T）下支持鼠标滚轮滚动长列表，并可直接点击切换 <code>/plugin</code> 技能开关。",
       w:"<b>体验提升</b>：兼顾纯键盘极客与习惯鼠标浏览的开发者。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"}
+      doc:"https://code.claude.com/docs/en/interactive-mode"}
    ]},
 
   {era:"e6", ver:"v2.1.283", date:"2026-09-25", model:null, title:"团队级模型管控 & /doctor prompt-audit", major:false,
@@ -1000,10 +1000,10 @@ const VERSIONS = [
    features:[
      {icon:"🔒", t:"团队级模型策略白名单 / 黑名单", b:"新增两个企业托管配置（Managed Settings）：<code>availableModelsMatch</code>（正则白名单）与 <code>deniedModels</code>（黑名单列表）。",
       w:"<b>配置示例</b>：<code>\"availableModelsMatch\": \"^claude-opus-5-5$\"</code> 或 <code>\"deniedModels\": [\"claude-sonnet-4-5\"]</code>。<br/><b>价值</b>：满足合规与成本风控要求，统一组织内部模型使用版本。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"},
+      doc:"https://code.claude.com/docs/en/settings"},
      {icon:"🩺", t:"/doctor prompt-audit 提示词体检", b:"深度扫描工程中的 CLAUDE.md、skills、subagents 与自定义命令，揪出为老模型编写的已失效技巧。",
       w:"<b>用法</b>：<code>/doctor prompt-audit</code>。<br/><b>排查重点</b>：消除冗余的绕过机制与过时 API 调用习惯，避免 CLAUDE.md 无序膨胀。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/memory"}
+      doc:"https://code.claude.com/docs/en/memory"}
    ]},
 
   {era:"e6", ver:"v2.1.284", date:"2026-09-28", model:"Claude Sonnet 5.5", title:"Sonnet 5.5 上位 & 默认 Auto Mode", major:false,
@@ -1012,13 +1012,13 @@ const VERSIONS = [
    features:[
      {icon:"🚀", t:"Claude Sonnet 5.5 成为默认 Sonnet", b:"性能全面逼近前代顶尖 Opus，具备 1M 原生上下文，输入 $2 / 输出 $10 per Mtok，缓存读取 $0.20/Mtok。",
       w:"<b>体验</b>：执行效率极高且成本极其经济，成为日常研发综合首选。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"},
+      doc:"https://code.claude.com/docs/en/how-claude-code-works"},
      {icon:"⚡", t:"Ultracode 独立为独立开关", b:"从过去依附于特定 effort 档位，解耦为 <code>/effort</code> 菜单里一个独立的随时开启/关闭的开关。",
       w:"<b>应用</b>：需要高可靠性、写单元测试、架构级重构时激活；轻量任务随时关闭以提速。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/workflows"},
+      doc:"https://code.claude.com/docs/en/workflows"},
      {icon:"🤖", t:"启动默认进入 Auto Mode", b:"未在配置中显式声明权限模式时，系统默认激活 Auto Mode 智能风控判断。",
       w:"<b>用户友好</b>：开箱即可干活，告别繁重的一步一确认。<br/><b>调整</b>：在 <code>/config</code> 中可切换为 default 或 accept-edits 传统模式。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"}
+      doc:"https://code.claude.com/docs/en/permissions"}
    ]},
 
   {era:"e6", ver:"v2.1.285", date:"2026-09-29", model:null, title:"一键直达桌面 & 错误信息白话提示", major:false,
@@ -1027,13 +1027,13 @@ const VERSIONS = [
    features:[
      {icon:"🖥", t:"claude --desktop：终端直达桌面客户端", b:"命令行新参数：<code>claude --desktop</code> 或 <code>claude --desktop .</code>，一键唤起桌面应用无缝接管当前工程上下文。",
       w:"<b>场景</b>：命令行启动探索，桌面客户端联动浏览器进行可视化复杂调试。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+      doc:"https://code.claude.com/docs/en/overview"},
      {icon:"🚫", t:"CLAUDE_CODE_DISABLE_WEB_FETCH=1", b:"新增环境变量支持彻底关闭内置的 WebFetch 联网工具。",
       w:"<b>价值</b>：适用于金融、政企等高安全性隔离内网与严格合规要求的开发构建节点。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"},
+      doc:"https://code.claude.com/docs/en/settings"},
      {icon:"💬", t:"插件市场错误信息人性化", b:"安装与更新插件出错时，错误描述从生涩的系统底层错误码转换为清晰易懂的指引。",
       w:"<b>体验</b>：明确区分出是网络连通问题、版本兼容冲突还是权限缺失，降低排错门槛。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"}
+      doc:"https://code.claude.com/docs/en/plugins/overview"}
    ]},
 
   {era:"e6", ver:"v2.1.286", date:"2026-09-30", model:null, title:"VSCode 书签 & 全屏体验打磨", major:false,
@@ -1045,10 +1045,10 @@ const VERSIONS = [
       doc:"https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"},
      {icon:"🖱", t:"全屏长列表支持鼠标滚轮滚动", b:"在全屏视图下，<code>/skills</code>、<code>/tasks</code> 等超长列表可直接使用鼠标滚轮平滑滚动翻阅。",
       w:"<b>适用</b>：在安装了数十个技能或多任务并发时极大提升浏览效率。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode"},
+      doc:"https://code.claude.com/docs/en/interactive-mode"},
      {icon:"📊", t:"连续权限弹窗堆积计数提示", b:"当批量任务在极短时间内产生多条权限确认诉求时，头部明确提示「X 个请求等待批准」。",
       w:"<b>保障</b>：彻底避免遗漏未决弹窗而导致子任务误判超时挂起。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"}
+      doc:"https://code.claude.com/docs/en/permissions"}
    ]},
 
   {era:"e6", ver:"v2.1.300", date:"2026-10-14", model:null, title:"Virtual Text 模组支持 & 智能体轨迹透视", major:false,
@@ -1057,13 +1057,13 @@ const VERSIONS = [
    features:[
      {icon:"🪟", t:"模组扩展：virtualText 输入装饰", b:"新增 <code>virtualText</code> 接口，允许模组与插件在终端输入框内渲染指引与占位文本，且绝不混入草稿或实际发送的 Prompt。",
       w:"<b>意义</b>：插件作者可以提供类似 IDE ghost text 的优雅引导体验，不破坏原有命令缓冲区。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/plugins"},
+      doc:"https://code.claude.com/docs/en/plugins/overview"},
      {icon:"📜", t:"$.ui.view({ agentId }) 轨迹即时透视", b:"主界面允许直接呼出任意 Subagent 的完整执行流水与 Tool Call 记录，调用 <code>$.ui.view({})</code> 平滑返回原视图。",
       w:"<b>调试利器</b>：再也不用盲目猜测子智能体在后台卡在哪个外部调用环节。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents"},
+      doc:"https://code.claude.com/docs/en/sub-agents"},
      {icon:"⏱", t:"OpenTelemetry 缓存分级指标", b:"在遥测事件中拆分 <code>cache_creation_5m_tokens</code> 与 <code>cache_creation_1h_tokens</code>，精确度量短/长缓存生命周期。",
       w:"<b>企业价值</b>：帮助工程团队精细化分析 Prompt Cache 经济学效益与复用率。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
+      doc:"https://code.claude.com/docs/en/settings"}
    ]},
 
   {era:"e6", ver:"v2.1.301", date:"2026-10-15", model:null, title:"跨模型切换上下文额度保护", major:false,
@@ -1072,25 +1072,37 @@ const VERSIONS = [
    features:[
      {icon:"🛡", t:"模型切换额度防护", b:"彻底杜绝从大上下文窗口模型（如 1M Opus）切回低成本模型时因隐式自动总结导致的非预期额度扣减。",
       w:"<b>价值</b>：消除开发者的费用焦虑，确保 <code>/model</code> 切换操作纯粹无额外隐形成本。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts"}
+      doc:"https://code.claude.com/docs/en/model-config"}
    ]},
 
-  {era:"e6", ver:"v2.1.302", date:"2026-10-16", model:null, title:"端侧独立 Auto Mode 分离 & 空闲自动压缩（当前最新）", major:true,
-   desc:"新增 CLAUDE_CODE_AUTO_MODE_MODEL 环境变量支持端侧独立分类模型；/config 引入空闲上下文压缩开关；Read 工具 128MB 保护防止内存崩溃；多云诊断与异步配置竞态全量修复。",
-   tags:["v2.1.302","auto-mode-model","idle-compact","read-safety","multi-cloud-fix"],
+  {era:"e6", ver:"v2.1.302", date:"2026-10-16", model:null, title:"端侧 Auto Mode 分离、空闲压缩与 fork 默认开启", major:true,
+   desc:"新增 CLAUDE_CODE_AUTO_MODE_MODEL；/config 增加 Idle compaction 开关；Read 拒绝超过 128 MB 的图片来源。fork 子智能体在 claude -p、Agent SDK、桌面端与 VS Code 默认开启。另有多云诊断与配置落盘修复。",
+   tags:["v2.1.302","auto-mode-model","idle-compact","read-safety","fork-default"],
    features:[
-     {icon:"🎛", t:"CLAUDE_CODE_AUTO_MODE_MODEL 端侧模型分离", b:"新增环境变量，允许为客户端本地 Auto Mode 权限评估指定专属轻量模型，与服务端 Auto Mode 模型完全解耦独立。",
-      w:"<b>适用场景</b>：在私有环境或特定提供商端点上，可自由指定轻快小模型负责权限放行推断，进一步压降延迟与费用。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions"},
-     {icon:"🧹", t:"/config 空闲上下文自动压缩 (Idle Compaction)", b:"在 <code>/config</code> 中增加 Idle Compaction 开关行，当终端会话进入空闲时在后台智能整理上下文并给出操作提示。",
-      w:"<b>体验提升</b>：长会话在休息后重回终端时，上下文窗口已处于最精简高效状态。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"},
-     {icon:"🚨", t:"Read 工具 128 MB 巨型文件与设备管道防护", b:"对于超过 128 MB 的巨型图片或被命名为图片扩展名的系统设备管道进行前置拦截，彻底消除进程 OOM 风险。",
-      w:"<b>工程稳健性</b>：防范在意外扫描全盘构建产物或特殊虚拟文件系统时引发的致命崩溃。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"},
+     {icon:"🎛", t:"CLAUDE_CODE_AUTO_MODE_MODEL 端侧模型分离", b:"changelog 新增该环境变量，用来选择客户端 Auto Mode 分类器所用模型，不改变服务端 Auto Mode 的模型。",
+      w:"<b>待核</b>：2026-10-18 的 Environment variables 与 Configure auto mode 两页都还没有这个变量名。本档只按 changelog 原文记录，不把它写成已经写进手册的配置项。",
+      doc:"https://code.claude.com/docs/en/changelog"},
+     {icon:"🧹", t:"/config 空闲上下文自动压缩 (Idle Compaction)", b:"<code>/config</code> 增加 Idle compaction 一行，可关闭或重新打开；压缩后的提示会说明如何关掉。",
+      w:"<b>手册</b>：Environment variables 写明该能力自 v2.1.290 起可用，对达到条件的会话默认开启；关闭方式是把 <code>idleCompaction</code> 设为 false。阈值 <code>CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS</code> 默认 200000，低于 100000 会被抬到 100000。",
+      doc:"https://code.claude.com/docs/en/env-vars"},
+     {icon:"🌿", t:"fork 子智能体的默认范围", b:"v2.1.302 changelog：fork 子智能体在 claude -p、Agent SDK、桌面端与 VS Code 默认开启，与终端一致；<code>CLAUDE_CODE_FORK_SUBAGENT=0</code> 关闭，<code>claude mcp serve</code> 不提供该类型。",
+      w:"<b>待核</b>：同日在线的 Environment variables 仍写「只在交互会话默认开启，claude -p 与 Agent SDK 要设为 1」。两处不一致，本档不把其中一处写成已经盖棺的默认值。",
+      doc:"https://code.claude.com/docs/en/env-vars"},
+     {icon:"🚨", t:"Read 工具拒绝超过 128 MB 的图片来源", b:"Read 不再把任意大小的图片，或名字像图片的管道与设备，整份读进内存。超过 128 MB 的图片来源会被拒绝。",
+      w:"<b>范围</b>：changelog 写的是 image sources，不是所有文本文件。",
+      doc:"https://code.claude.com/docs/en/changelog"},
      {icon:"🛠", t:"多云切换诊断与异步配置竞态修复", b:"修复会话中途切换至 Vertex/Bedrock 时的 Extra inputs 误报；修复网关前缀（anthropic/claude-opus-4-1）导致 /autocompact 和 /effort 记错模型；修复命令行子命令退出时设置未及落盘的问题；修复 Git reftable 格式下插件版本未知缺陷。",
-      w:"<b>企业多云就绪</b>：大幅提升跨云平台（AWS / GCP / Console）无缝切换与高并发脚本调用的稳定性。",
-      doc:"https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration"}
+      w:"<b>企业多云就绪</b>：提升跨云平台切换与脚本调用时配置落盘的稳定性。来源为该版本官方 changelog，不是事后复盘。",
+      doc:"https://code.claude.com/docs/en/changelog"}
+   ]},
+
+  {era:"e6", ver:"v2.1.303", date:"2026-10-18", model:null, title:"可靠性补丁（当前最新）", major:false,
+   desc:"官方 changelog 与 GitHub tag v2.1.303 只写了 Bug fixes and reliability improvements，没有逐条列出修复项。可核对的架构行为仍以 v2.1.302 为准。",
+   tags:["v2.1.303","bugfix","reliability"],
+   features:[
+     {icon:"🩹", t:"官方未逐条公开修复项", b:"2026-10-18 发布。CHANGELOG.md 与 code.claude.com 的 changelog 对该版本只有一行说明。",
+      w:"<b>事实边界</b>：未公开的具体缺陷不记入本档。若后续 changelog 补列，再按原文补记。<br/><b>基线</b>：端侧分类模型、Idle compaction 开关、128 MB 图片拒绝与 fork 默认开启，仍是 v2.1.302 的变更。",
+      doc:"https://code.claude.com/docs/en/changelog"}
    ]}
 ];
 
@@ -1114,7 +1126,8 @@ const CAPS = [
     {w:"Dynamic Workflows", t:"<b>2026-05</b> · v2.1.154。代码驱动编排数十至上百 subagents"},
     {w:"默认后台静默执行", t:"<b>2026-07</b> · v2.1.198。消除繁琐等待，随时状态监管"},
     {w:"Ultracode 独立开关", t:"<b>2026-09</b> · v2.1.284。<code>/effort</code> 自由启闭高阶推理编排"},
-    {w:"智能体轨迹透视", t:"<b>2026-10</b> · v2.1.300。<code>$.ui.view({ agentId })</code> 即时呼出执行轨迹"}
+    {w:"智能体轨迹透视", t:"<b>2026-10</b> · v2.1.300。<code>$.ui.view({ agentId })</code> 即时呼出执行轨迹"},
+    {w:"fork 默认范围", t:"<b>2026-10</b> · v2.1.302 changelog 写终端外默认开启；env-vars 页仍写仅交互会话默认。⚠ 待核"}
   ]},
   {icon:"🛡", name:"权限控制与企业管控", sub:"PERMISSIONS & GOVERNANCE", color:"#d96e6e", lines:[
     {w:"/permissions 规则体系", t:"<b>2025-07</b> · v1.0.x。通配符匹配如 <code>Bash(npm *)</code>"},
@@ -1169,127 +1182,153 @@ const MODELS = [
   {n:"Claude Fable 5.1", w:"2026-09", ctx:"1M", p:"—", def:false, note:"顶尖算力升级，需显式声明调用"}
 ];
 
-/* ---------- official docs directory ---------- */
+/* ---------- official docs directory ----------
+   地址取自 2026-10-18 的 https://code.claude.com/docs/llms.txt
+   ---------- */
 const OFFICIAL_DOCS = [
   {
     cat: "入门与核心命令",
-    title: "Overview & CLI 安装与起步",
-    desc: "Claude Code 的整体定位、安装方式（curl 原生二进制）、命令行基础参数及环境配置指南。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview",
+    title: "Overview 总览与安装起步",
+    desc: "Claude Code 的定位：在终端、IDE、桌面端和浏览器里读代码、改文件、跑命令。安装与第一次改动见 Quickstart。",
+    url: "https://code.claude.com/docs/en/overview",
     cmd: "curl -fsSL https://claude.ai/install.sh | sh",
-    ver: "v0.2 → v2.1.302"
+    ver: "手册截至 v2.1.303"
   },
   {
     cat: "交互与控制",
-    title: "Interactive Mode & Steering 交互控制",
-    desc: "实时打断引导、键盘快捷键（Shift+Enter / Ctrl+T）、/model、/effort 滑杆与全屏操作手册。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/interactive-mode",
-    cmd: "/model · /effort · Ctrl+T",
+    title: "Interactive mode 键盘与输入",
+    desc: "当前交互模式参考：快捷键、输入模式，以及会话里的交互功能。全屏渲染另见 Fullscreen rendering。",
+    url: "https://code.claude.com/docs/en/interactive-mode",
+    cmd: "/model · Shift+Enter · Ctrl+T",
     ver: "v0.2.21+"
   },
   {
     cat: "核心架构",
-    title: "Concepts 核心概念与执行模式",
-    desc: "Agent 执行循环机制、Prompt Cache 命中逻辑、百万 Token 上下文管理与 Plan Mode 只读规划模式。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/concepts",
-    cmd: "Shift+Tab × 2 进入 Plan Mode",
+    title: "How Claude Code works 执行循环",
+    desc: "Agent 循环、内置工具，以及它如何和项目交互。上下文如何被填满见 Explore the context window；缓存行为见 prompt caching。",
+    url: "https://code.claude.com/docs/en/how-claude-code-works",
+    cmd: "Shift+Tab 切换权限模式",
     ver: "v1.0.0+"
   },
   {
     cat: "项目规则与记忆",
-    title: "Memory & CLAUDE.md / AGENTS.md 指令",
-    desc: "项目宪法编写规范、/memory 交互式编辑、Auto Memory 自动习得机制及 /doctor prompt-audit 体检。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/memory",
-    cmd: "/memory · /doctor prompt-audit",
+    title: "Memory：CLAUDE.md 与 AGENTS.md",
+    desc: "用 CLAUDE.md 或 AGENTS.md 给持久指令，并用 auto memory 积累项目经验。目录里还有哪些文件，见 Explore the .claude directory。",
+    url: "https://code.claude.com/docs/en/memory",
+    cmd: "/memory · /doctor",
     ver: "v1.0.0+"
   },
   {
     cat: "协议与工具连接",
-    title: "Model Context Protocol (MCP) 开放标准",
-    desc: "Anthropic 官方开源协议，让 Claude 安全连接外部数据源、数据库、Figma、Slack 与本地服务。",
-    url: "https://modelcontextprotocol.io",
-    cmd: "claude mcp add <server-name>",
+    title: "Connect Claude Code to tools via MCP",
+    desc: "把 MCP server 接到 Claude Code。协议本身仍在 modelcontextprotocol.io；本档直链的是产品侧连接说明。",
+    url: "https://code.claude.com/docs/en/mcp",
+    cmd: "claude mcp add",
     ver: "v0.2.21+"
   },
   {
     cat: "智能体扩展",
-    title: "Subagents 子智能体与多代理协同",
-    desc: "专职子智能体定义、后台并行执行、Agent Teams 协同架构、$.ui.view 轨迹查看与 /tasks 监管规范。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/subagents",
-    cmd: "/tasks · $.ui.view({ agentId })",
-    ver: "v2.0.0 → v2.1.300+"
+    title: "Subagents 与并行 Agent",
+    desc: "自定义子智能体，以及和 agent view、agent teams、dynamic workflows 的分工。总览页是 Run agents in parallel。",
+    url: "https://code.claude.com/docs/en/sub-agents",
+    cmd: "/tasks · claude agents",
+    ver: "v2.0.0+"
   },
   {
     cat: "生命周期编排",
-    title: "Hooks 事件驱动自动化系统",
-    desc: "PreToolUse、PostToolUse 等十余种生命周期事件挂钩配置，自动执行代码检查、格式化与安全防护。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/hooks",
-    cmd: "settings.json -> hooks",
+    title: "Hooks：自动动作与事件参考",
+    desc: "改文件、任务结束或需要确认时跑命令。操作说明在 hooks guide，事件、JSON 与退出码在 Hooks reference。",
+    url: "https://code.claude.com/docs/en/hooks-guide",
+    cmd: "settings.json → hooks",
     ver: "v1.0.30+"
   },
   {
     cat: "技能体系与标准",
-    title: "Agent Skills 2.0 与开放规范",
-    desc: "目录化 Skill 结构、!`command` 动态上下文注入、细粒度权限控制与 agentskills.io 跨平台标准。",
-    url: "https://agentskills.io",
-    cmd: "SKILL.md · !`command`",
+    title: "Skills：扩展 Claude 的技能",
+    desc: "创建、管理和分享 skills，含自定义命令与内置技能。跨工具开放标准仍见 agentskills.io。",
+    url: "https://code.claude.com/docs/en/skills",
+    cmd: "SKILL.md",
     ver: "v2.1.78+"
   },
   {
     cat: "版本回退与时光机",
-    title: "Checkpoints 时光机与 /rewind",
-    desc: "按两次 Esc 瞬间回退改动。支持仅恢复代码、仅恢复对话或两者同步恢复，保障大胆试错零成本。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/checkpoints",
+    title: "Checkpointing 检查点与回退",
+    desc: "跟踪、回退和总结 Claude 的编辑与对话。现行页名是 Checkpointing，不再使用旧的 checkpoints 路径。",
+    url: "https://code.claude.com/docs/en/checkpointing",
     cmd: "Esc Esc · /rewind",
     ver: "v2.0.0+"
   },
   {
     cat: "风控与安全决策",
-    title: "Permissions、Auto Mode 与安全管控",
-    desc: "细粒度权限白名单、服务端 Auto Mode 智能风控分类器、CLAUDE_CODE_AUTO_MODE_MODEL 端侧分离与安全管控设置。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/permissions",
-    cmd: "CLAUDE_CODE_AUTO_MODE_MODEL · deniedModels",
-    ver: "v1.0.0 → v2.1.302"
+    title: "Permissions 与权限模式",
+    desc: "细粒度权限规则、模式和托管策略。模式怎么选见 Choose a permission mode；组织级 Auto Mode 分类器见 Configure auto mode。",
+    url: "https://code.claude.com/docs/en/permissions",
+    cmd: "Shift+Tab · /permissions",
+    ver: "v1.0.0 → v2.1.303"
   },
   {
     cat: "动态编排与自动化",
-    title: "Workflows & Ultracode 动态任务流",
-    desc: "脚本驱动的超大规模并行 Subagent 编排，整库迁移重构与并发审计，搭配 Ultracode 增强推理模式。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/workflows",
-    cmd: "/workflows · /effort -> Ultracode",
+    title: "Dynamic workflows 动态工作流",
+    desc: "由 Claude 编写、可以重跑的脚本编排大量 subagent，用于代码库审计、大规模迁移和交叉核验。",
+    url: "https://code.claude.com/docs/en/workflows",
+    cmd: "dynamic workflows",
     ver: "v2.1.154+"
   },
   {
     cat: "开发环境插件",
-    title: "VS Code 官方原生扩展",
-    desc: "微软 VS Code 原生扩展应用市场主页：集成内联差异对比、侧边栏即时协同与长回复书签钉选功能。",
-    url: "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+    title: "Use Claude Code in VS Code",
+    desc: "现行 VS Code 说明：安装、内联 diff、@ 提及、计划审阅和快捷键。扩展市场页仍是 anthropic.claude-code。",
+    url: "https://code.claude.com/docs/en/vs-code",
     cmd: "ext install anthropic.claude-code",
-    ver: "v1.0.0 → v2.1.286+"
+    ver: "v1.0.0+"
   },
   {
     cat: "程序化构建 SDK",
-    title: "Claude Agent SDK (TypeScript / Python)",
-    desc: "以纯代码方式定义智能体、工具集合、状态流转与企业自动化流水线嵌入的官方开发套件。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/sdk",
+    title: "Agent SDK overview",
+    desc: "把 Claude Code 当作库来做生产 Agent。TypeScript 与 Python 的完整 API 在 Agent SDK reference。",
+    url: "https://code.claude.com/docs/en/agent-sdk/overview",
     cmd: "npm install @anthropic-ai/claude-agent-sdk",
     ver: "v2.0.0+"
   },
   {
     cat: "配置与企业策略",
-    title: "Configuration & Managed Settings 配置",
-    desc: "用户级与项目级 settings.json 参数详析、环境变量、空闲上下文压缩与集中式策略分发说明。",
-    url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/configuration",
+    title: "Settings 作用域与优先级",
+    desc: "改哪一层 settings、多项同时存在时谁生效。全部键见 All settings；环境变量见 Environment variables。",
+    url: "https://code.claude.com/docs/en/settings",
     cmd: "/config · .claude/settings.json",
-    ver: "v1.0.0 → v2.1.302"
+    ver: "v1.0.0 → v2.1.303"
+  },
+  {
+    cat: "环境变量",
+    title: "Environment variables 环境变量",
+    desc: "控制 Claude Code 行为的环境变量参考。FORK_SUBAGENT、IDLE_COMPACT 与 AUTO_MODE_SERVER 在此页有条目；AUTO_MODE_MODEL 目前只出现在 v2.1.302 changelog。",
+    url: "https://code.claude.com/docs/en/env-vars",
+    cmd: "CLAUDE_CODE_FORK_SUBAGENT",
+    ver: "手册截至 v2.1.303"
+  },
+  {
+    cat: "模型与推理",
+    title: "Model configuration 模型配置",
+    desc: "选择模型、effort、扩展上下文和 auto-compact 窗口。更快的 Opus 输出见 fast mode。",
+    url: "https://code.claude.com/docs/en/model-config",
+    cmd: "/model · /effort",
+    ver: "v2.1.111+"
+  },
+  {
+    cat: "Auto Mode",
+    title: "Configure auto mode 组织级分类器",
+    desc: "告诉 Auto Mode 分类器组织信任哪些仓库、存储桶和域名，覆盖默认拦截与放行，并用 auto-mode 子命令查看生效配置。",
+    url: "https://code.claude.com/docs/en/auto-mode-config",
+    cmd: "auto-mode",
+    ver: "v2.1.302+"
   },
   {
     cat: "官方逐版发布记录",
     title: "Claude Code Changelog 官方发布流水",
-    desc: "Anthropic 官方实时更新的逐版本发布日志与补丁说明，核查最新版本与功能变动的权威事实来源。",
+    desc: "由 GitHub CHANGELOG.md 生成。v2.1.303（2026-10-18）只记录了可靠性修复，未逐条列出。",
     url: "https://code.claude.com/docs/en/changelog",
-    cmd: "code.claude.com/docs/en/changelog",
-    ver: "全量追踪至 v2.1.302"
+    cmd: "claude --version",
+    ver: "追踪至 v2.1.303"
   }
 ];
 
@@ -1307,9 +1346,9 @@ const QUIZ = [
    o:[{t:"Skill 从静态「指令文本」变成了具备权限与生命周期的模块化「程序包」",ok:true,e:"正确。可执行子 agent、注入动态数据、细粒度限制权限、挂 hooks——具备目录化程序属性。"},
       {t:"Skill 必须全用 TypeScript 编写",ok:false,e:"Skill 主体仍然采用标准的 Markdown 与 YAML frontmatter。"},
       {t:"Skill 被 Claude Code 独占锁定，不再开源",ok:false,e:"Anthropic 在 v2.1.78 推出了跨工具开放标准 agentskills.io。"}]},
-  {q:"在最新的 v2.1.302 中，为什么官方强制为 Read 工具硬编码了 128 MB 限制？",
+  {q:"在 v2.1.302 中，为什么官方为 Read 工具加上了 128 MB 限制？",
    o:[{t:"为了限制用户阅读长小说",ok:false,e:"文本文件极少达到 128MB。"},
-      {t:"防御扫描大构建产物或虚拟命名管道（FIFO）时引发的致命内存击穿（OOM）",ok:true,e:"正确。防止将无限流设备或巨型非代码二进制整盘读入 Node 堆内存导致进程崩溃。"},
+      {t:"拒绝把超过 128 MB 的图片，或名字像图片的管道与设备，整份读进内存",ok:true,e:"正确。官方 changelog 写的是 image sources over 128 MB are now refused，针对的是图片来源，不是所有文本文件。"},
       {t:"为了配合云端限流配额",ok:false,e:"这是端侧运行时物理内存保护机制。"}]},
   {q:"v2.1.302 新增的环境变量 CLAUDE_CODE_AUTO_MODE_MODEL 的核心用途是？",
    o:[{t:"彻底关闭服务端的 Auto Mode 权限审查",ok:false,e:"关闭 Auto Mode 需在设置中将 defaultMode 设为 default 或 accept-edits。"},
@@ -1328,6 +1367,8 @@ const QUIZ = [
       {t:"扫描 CLAUDE.md 与 skills 中的过时提示技巧并协助瘦身",ok:true,e:"正确。定位为老版本模型编写的失效 workaround 与过期 API 引用，保持规则精炼。"},
       {t:"扫描项目 npm 依赖库中的安全漏洞",ok:false,e:"那是代码安全审计范畴，并非 prompt-audit 的用途。"}]}
 ];
+
+
 
 
 
