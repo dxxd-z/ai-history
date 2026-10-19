@@ -118,7 +118,55 @@ function validateAll() {
   validateInbox(errors);
   validatePublishWhitelist(errors);
   validateEvals(errors, ids);
+  validatePapers(errors, ids);
   return errors;
+}
+
+function validatePapers(errors, ids) {
+  const data = readJson('archive/papers.json');
+  const seen = new Set();
+  const kinds = new Set(['论文', '技术报告', '长文', '发布说明']);
+  (data.how || []).forEach((item, index) => {
+    if (!item.id || !item.title || !item.plain) errors.push(`archive/papers.json how[${index}] 缺少 id、title 或 plain`);
+    if (item.id && seen.has(item.id)) errors.push(`archive/papers.json how[${index}] id 重复：${item.id}`);
+    if (item.id) seen.add(item.id);
+  });
+  const paperIds = new Set();
+  (data.groups || []).forEach((group, groupIndex) => {
+    if (!group.id || !group.title || !group.sec || !group.question) errors.push(`archive/papers.json groups[${groupIndex}] 缺少 id、title、sec 或 question`);
+    (group.items || []).forEach((item, index) => {
+      const where = `archive/papers.json groups[${groupIndex}].items[${index}]`;
+      if (!item.id || !ID_RE.test(item.id)) errors.push(`${where} 缺少合法 id`);
+      else if (seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+      else {
+        seen.add(item.id);
+        paperIds.add(item.id);
+      }
+      for (const key of ['year', 'title', 'kind', 'authors', 'mechanism', 'read', 'limit', 'source']) {
+        if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+      }
+      if (item.kind && !kinds.has(item.kind)) errors.push(`${where} 的 kind 无法识别`);
+      if (item.source && !/^https?:\/\//.test(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+      if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
+      (item.links || []).forEach((link, linkIndex) => {
+        if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
+        else if (!/^https?:\/\//.test(link.href) && !link.href.startsWith('../')) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
+      });
+    });
+  });
+  if (!paperIds.size) errors.push('archive/papers.json 没有论文');
+  (data.judgments || []).forEach((item, index) => {
+    const where = `archive/papers.json judgments[${index}]`;
+    if (!item.id || !item.title || !item.plain) errors.push(`${where} 缺少 id、title 或 plain`);
+    if (!Array.isArray(item.reads) || !item.reads.length) errors.push(`${where} 缺少 reads`);
+    (item.reads || []).forEach(id => {
+      if (!paperIds.has(id)) errors.push(`${where} 找不到论文：${id}`);
+    });
+  });
+  if (!Array.isArray(data.deferred) || !data.deferred.length) errors.push('archive/papers.json 缺少 deferred');
+  for (const item of data.deferred || []) {
+    if (!item.id || !item.title || !item.reason) errors.push('papers deferred 有条目缺少 id、title 或 reason');
+  }
 }
 
 function validateEvals(errors, ids) {
