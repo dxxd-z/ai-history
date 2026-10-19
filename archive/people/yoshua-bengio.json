@@ -1,0 +1,44 @@
+{
+  "id": "yoshua-bengio",
+  "name": "约书亚·本吉奥",
+  "nameEn": "Yoshua Bengio",
+  "tags": ["意见领袖", "原创思想者", "前沿实践者"],
+  "role": "LawZero 科学主任；蒙特利尔大学教授；Mila 创始人",
+  "summary": "深度学习的早期作者之一。2025 年创立非营利组织 LawZero，2026 年仍在做 Scientist AI：一种被设计成不追求自身目标的模型。",
+  "bio": "档案里的早期位置，是 1998 年与 Yann LeCun、Leon Bottou、Patrick Haffner 一起提出 LeNet-5。LawZero 的团队页写他是蒙特利尔大学正教授、Mila 创始人与科学顾问，2018 年图灵奖得主。同一页写：2023 年他决定把之后的职业生涯用于降低灾难性 AI 风险；这条新方向在 2025 年落成 LawZero。他在该机构的职务是联合主席兼科学主任。2026 年 9 月 16 日，加拿大和德国宣布拟向 LawZero 提供合计最高 3 亿加元的资金，用于 Scientist AI。",
+  "achievements": [
+    {
+      "text": "1998 年的 LeNet-5 论文，档案记他与 LeCun、Bottou、Haffner 合作。网络含 2 个卷积层、2 个子采样层和 3 个全连接层，MNIST 错误率约 0.95%。",
+      "source": "history/era-2.json"
+    },
+    {
+      "text": "LawZero 团队页写他获得 2018 年图灵奖，并在 2025 年创立 LawZero。机构在蒙特利尔，从 Mila 孵化，目标是把安全研究做成可用的技术系统。",
+      "source": "https://lawzero.org/en/team/yoshua-bengio"
+    },
+    {
+      "text": "2026 年 9 月 16 日，加拿大创新部与德国数字转型部在蒙特利尔 ALL IN 大会宣布：加拿大拟投 1.5 亿加元，德国拟投 1 亿欧元，合计最高约 3 亿加元，支持 LawZero 的 Scientist AI。德国资金尚需欧盟委员会通知程序。",
+      "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html"
+    }
+  ],
+  "views": [
+    {
+      "text": "2026 年 9 月 16 日他在资助公告里的表述是：风险在加快，优先事项应是把 AI 做成可以信任的替代方案；安全本身就是一种能力，科学创新和公共安全必须一起推进。",
+      "source": "https://lawzero.org/en/news/lawzero-receives-commitment-300m-joint-funding-canada-and-germany"
+    },
+    {
+      "text": "加拿大政府公报对 Scientist AI 的定义是：它被设计成透明地推理，给出有证据的输出，而不被自身目标带偏。这和被设计成自主行动、追求目标的前沿系统相对。",
+      "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html"
+    }
+  ],
+  "directions": [
+    {
+      "text": "当前项目是 Scientist AI 的原型，不是已经发布的成品。The Logic 在 2026 年 9 月 17 日引他的话说：目标是在同等算力下把安全做得更好，同时不损失能力。近期会先发布可以套在现有系统上的技术护栏。",
+      "source": "https://thelogic.co/news/yoshua-bengio-lawzero-safe-ai/"
+    },
+    {
+      "text": "这笔政府资金要支持的还包括加拿大的研究与算力、以及柏林办公室。德国部分尚未走完欧盟通知程序，本页不把欧洲办公室写成已经开张。",
+      "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,50 @@
+{
+  "id": "andrej-karpathy",
+  "name": "安德烈·卡帕西",
+  "nameEn": "Andrej Karpathy",
+  "tags": ["意见领袖", "原创思想者", "前沿实践者"],
+  "role": "Anthropic 预训练团队成员（2026-05-19 起）",
+  "summary": "OpenAI 创始成员、前特斯拉 AI 负责人，也是把神经网络课程公开讲清楚的人。2026 年 5 月回到研发，在 Anthropic 用 Claude 加速预训练研究；教育工作他自己说先暂停、以后再继续。",
+  "bio": "他的个人站点写自己是 AI 研究者和教育者，OpenAI 创始成员，后来任特斯拉 AI 总监，领导自动驾驶的计算机视觉团队。TechCrunch 写的时间是：2017 年离开 OpenAI 加入特斯拉，负责 Autopilot 与 Full Self-Driving，2022 年离开；之后回到 OpenAI 约一年，2024 年离开并创办 Eureka Labs。VentureBeat 引他的个人站点称，回到 OpenAI 的那一年他带的是中期训练和合成数据。2024 年 7 月 16 日 Eureka Labs 发布，第一门课是 LLM101n。2026 年 5 月 19 日他在 X 上宣布加入 Anthropic 预训练团队。预训练负责人 Nicholas Joseph 同日写道：他将建立一个用 Claude 加速预训练研究本身的小组。",
+  "achievements": [
+    {
+      "text": "2017 年 11 月发表《Software 2.0》：把神经网络的权重写成一种新的软件。数据集规定行为，网络结构给出骨架，训练负责填上权重。",
+      "source": "https://karpathy.medium.com/software-2-0-a64152b37c35"
+    },
+    {
+      "text": "《Neural Networks: Zero to Hero》从微积分级别的反向传播讲起，用代码一路写到语言模型。课程页由他本人维护。",
+      "source": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+      "text": "2024 年 7 月 16 日发布 Eureka Labs。教师仍设计课程，AI 助教负责陪学生走完材料。LLM101n 计划带学生从头训练自己的模型；课程仓库当时注明课还在做，仓库先归档。",
+      "source": "https://eurekalabs.ai/"
+    },
+    {
+      "text": "2026 年 5 月 19 日加入 Anthropic 预训练团队。公司对 TechCrunch 确认：他负责组建一个用 Claude 加速预训练研究的小组。预训练是给 Claude 核心能力的大规模训练。",
+      "source": "https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/"
+    }
+  ],
+  "views": [
+    {
+      "text": "Software 2.0 的判断是：很多现实问题里，收集数据、写清想要的行为，比人手写程序更容易。因此大量 Software 1.0 会被移植成由数据编译出来的网络。",
+      "source": "https://karpathy.medium.com/software-2-0-a64152b37c35"
+    },
+    {
+      "text": "2026 年 5 月 19 日他写道：未来几年会是前沿大语言模型特别成形的时期；他想回到研发。同一则更新说，教育仍是长期承诺，打算以后再继续。路透社和 TechCrunch 都引了这段话。",
+      "source": "https://www.reuters.com/business/autos-transportation/former-tesla-ai-executive-openai-founding-member-andrej-karpathy-joins-anthropic-2026-05-19/"
+    }
+  ],
+  "directions": [
+    {
+      "text": "当前职务是预训练研究，而且是用模型来加速预训练研究本身。这比月志里「模型驱动的预训练研究工作流」更具体，两边说的是同一件加入。",
+      "source": "events/2026-05.md"
+    },
+    {
+      "text": "Eureka Labs 和公开课程没有在加入当天被写成已经结束。他的原话是教育先放一放，以后再做。本页不把 LLM101n 写成已经开课。",
+      "source": "https://eurekalabs.ai/"
+    }
+  ],
+  "links": [
+    { "href": "companies/anthropic.html", "label": "Anthropic 公司档案" }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "john-jumper",
+  "name": "约翰·江珀",
+  "nameEn": "John Jumper",
+  "tags": ["前沿实践者"],
+  "role": "AlphaFold 领衔科学家；2026 年 6 月去向待核",
+  "pending": true,
+  "summary": "与哈萨比斯同因蛋白质结构预测获 2024 年诺贝尔化学奖。2026 年 6 月档案转述他前往 Anthropic，入职日期没有单独核实。",
+  "bio": "前沿研究档案把 AlphaFold 2 在 CASP14 达到实验解析级别精度，写成他与 Demis Hassabis 主导的工作，两人因此获 2024 年诺贝尔化学奖。2026 年 6 月的人才流动条目把他写入「此前离开」：离开 Google，前往 Anthropic。句子是对 Bloomberg 报道的转述。公司档案两处都标了待核，并写明具体职务和入职日期没有展开。",
+  "achievements": [
+    {
+      "text": "AlphaFold 2 的 CASP14 结果与 2024 年诺贝尔化学奖，档案写在他与 Demis Hassabis 名下。",
+      "source": "archive/research/ai-for-science.json"
+    }
+  ],
+  "views": [],
+  "directions": [
+    {
+      "text": "已经写明的研究主线是蛋白质结构预测。AlphaFold 3 的条目没有点他的名，不把后续模型写成他的个人作品。",
+      "source": "archive/research/ai-for-science.json"
+    },
+    {
+      "text": "前往 Anthropic 保持待核。未核之前，不写他在那里的课题。",
+      "source": "events/2026-06.md",
+      "pending": true
+    }
+  ],
+  "links": [
+    { "href": "research/ai-for-science.html", "label": "AI for Science" },
+    { "href": "companies/google.html", "label": "Google 公司档案" },
+    { "href": "companies/anthropic.html", "label": "Anthropic 公司档案" }
+  ]
+}

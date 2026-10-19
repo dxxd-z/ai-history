@@ -1,0 +1,64 @@
+{
+  "id": "fei-fei-li",
+  "name": "李飞飞",
+  "nameEn": "Fei-Fei Li",
+  "tags": ["意见领袖", "原创思想者", "前沿实践者"],
+  "role": "World Labs 联合创始人兼 CEO；斯坦福人工智能实验室主任",
+  "summary": "用 ImageNet 把视觉变成可比较的数据基准，2024 年创立 World Labs 做空间智能。2026 年实验室发布世界模型 Atlas，并与 AMD 签署收购协议；协议写明交割后她将任 AMD 首席科学家，交割尚未完成。",
+  "bio": "2009 年，档案记她的团队在 CVPR 发布 ImageNet 并开源；2010 年她用其中约 120 万张、1000 类图像发起 ILSVRC。2024 年 9 月 13 日，档案记 World Labs 宣布筹集 2.3 亿美元，由斯坦福大学李飞飞教授等人创立。2026 年 2 月，路透社报道 World Labs 再融资 10 亿美元，投资方包括 AMD、英伟达等；月志转引的 Crunchbase 汇总把估值写成 60 亿美元。2026 年 9 月 4 日的对谈仍称她为斯坦福人工智能实验室主任、World Labs 联合创始人。9 月 28 日 AMD 宣布已签署最终协议，拟以约 82 亿美元全股票收购 World Labs，交割后她将出任 AMD 执行副总裁兼首席科学家，向 Lisa Su 汇报。公司写明交割预计在 2026 年底前，尚需监管批准。本页不把 AMD 职务写成已经就任。",
+  "achievements": [
+    {
+      "text": "ImageNet 按档案所记含 14,197,122 张人工标注图像、21,841 个类别。标注在 2008 年 7 月至 2010 年 4 月间完成。该论文在档案中被记为 2019 年 CVPR 十年影响力奖。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2024 年 9 月 13 日 World Labs 宣布筹集 2.3 亿美元，从 2D 像素转向有 3D 几何与物理因果的空间环境。",
+      "source": "archive/research/world-models.json"
+    },
+    {
+      "text": "2026 年 2 月 18 日，路透社报道 World Labs 完成 10 亿美元融资，投资方包括 AMD、英伟达、Autodesk、Emerson Collective 等。",
+      "source": "https://www.reuters.com/business/ai-pioneer-fei-fei-lis-world-labs-raises-1-billion-funding-2026-02-18/"
+    },
+    {
+      "text": "月志转引的 Crunchbase 汇总把这笔融资写成 10 亿美元、估值 60 亿美元。估值没有出现在上面的路透社导语里，本页不把它写成公司公告。",
+      "source": "events/2026-02.md",
+      "pending": true
+    },
+    {
+      "text": "2026 年 9 月 1 日 World Labs 发布 Atlas：从头预训练的全向世界模型，输入可以是文本、图像、视频和 3D，用于生成、重建和模拟。当时进入部分合作方的早期访问。",
+      "source": "https://www.worldlabs.ai/blog/atlas"
+    }
+  ],
+  "views": [
+    {
+      "text": "档案对 ImageNet 的归纳是：她押的是数据，而不是当时更主流的「先改算法」。这是档案的判断，不是引语。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "World Labs 对世界模型的定义是：生成、重建并模拟世界如何呈现、如何变化，从而渲染想象中的世界、高保真模拟真实世界，并帮助机器人规划动作。",
+      "source": "https://www.worldlabs.ai/blog/atlas"
+    },
+    {
+      "text": "2026 年 9 月她与联合创始人讨论 Atlas 时，把「新视角预测」当作空间智能的一个基本操作：给定场景的若干视图，预测另一个空间和时间位置应看到什么。她同时说，机器人应用的一大约束是拿不到足够的真实世界训练数据。",
+      "source": "https://a16z.com/podcast/fei-fei-li-the-race-to-build-world-models-for-ai/"
+    }
+  ],
+  "directions": [
+    {
+      "text": "Atlas 继续做相机可控的生成、从少量图像重建场景，以及从视频做时空模拟，并准备接到 Marble 等产品上。博客写性能会随训练算力上升，他们预期这趋势还在。",
+      "source": "https://www.worldlabs.ai/blog/atlas"
+    },
+    {
+      "text": "机器人是另一条正在做的线。2026 年 7 月 28 日的对谈页写，World Labs 收购了 SceniX，把模拟接到真实机器人训练上。这是对谈页的记述，本档案没有单独的收购公告。",
+      "source": "https://a16z.com/podcast/fei-fei-li-on-spatial-intelligence-and-robotics/",
+      "pending": true
+    },
+    {
+      "text": "2026 年 9 月 28 日 AMD 与 World Labs 签署收购协议，估值约 82 亿美元。交割后团队继续做模型研究，她将任 AMD 执行副总裁兼首席科学家。公告写预计 2026 年底前交割。截至该公告，交割还没有发生。",
+      "source": "https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute"
+    }
+  ],
+  "links": [
+    { "href": "research/world-models.html", "label": "世界模型" }
+  ]
+}

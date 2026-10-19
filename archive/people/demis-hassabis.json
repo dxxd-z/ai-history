@@ -1,0 +1,39 @@
+{
+  "id": "demis-hassabis",
+  "name": "德米斯·哈萨比斯",
+  "nameEn": "Demis Hassabis",
+  "tags": ["原创思想者", "前沿实践者"],
+  "role": "档案所称 Google DeepMind CEO",
+  "summary": "DeepMind 创立者之一，把路线写成从神经科学原理走向通用智能。2026 年 6 月档案仍用 DeepMind CEO 称呼他。",
+  "bio": "2010 年，档案记 Hassabis、Shane Legg、Mustafa Suleyman 在伦敦创立 DeepMind Technologies。公司档案写他推动 DeepMind 从 Atari、AlphaGo 走到 AlphaFold，并因蛋白质结构预测与 John Jumper 同获 2024 年诺贝尔化学奖，统领 Google 前沿 AI 与 Gemini 研发。2026 年 6 月的人才流动记录仍称他为 DeepMind CEO。本页不补奖项以外的个人履历。",
+  "achievements": [
+    {
+      "text": "2010 年参与创立 DeepMind。档案所记目标是从神经科学原理出发开发通用人工智能。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "AlphaFold 2 在 CASP14 盲测中被档案写成达到实验解析级别精度。他与 John Jumper 因蛋白质结构预测获 2024 年诺贝尔化学奖。",
+      "source": "archive/research/ai-for-science.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "创立时写下的研究立场是：通过学习来掌握复杂领域中的规律。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2026 年 6 月档案转述他的说法：当前市场下人才流动属常态；Anthropic 与 OpenAI 即将 IPO，可提供大厂没有的后期股权激励。这是月志对 Bloomberg 报道的转述，不是逐字引语。",
+      "source": "events/2026-06.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "公司档案把他的职务范围写成统领 Google 前沿 AI 与 Gemini 研发。本档案没有把他 2026 年的个人论文单列，不另补课题清单。",
+      "source": "archive/companies/google.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/google.html", "label": "Google 公司档案" },
+    { "href": "research/ai-for-science.html", "label": "AI for Science" }
+  ]
+}

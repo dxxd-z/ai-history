@@ -427,6 +427,7 @@ const newHtml = `<!DOCTYPE html>
     <a href="companies/index.html">公司档案</a>
     <a href="products/index.html" aria-current="page">产品档案</a>
     <a href="research/index.html">前沿研究</a>
+    <a href="people/index.html">人物志</a>
   </nav>
 
   <nav class="crumbs">
