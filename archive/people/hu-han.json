@@ -1,0 +1,25 @@
+{
+  "id": "hu-han",
+  "name": "胡瀚",
+  "tags": ["前沿实践者"],
+  "role": "Winverse AI 创立者；档案记为前腾讯具身大模型科学家",
+  "summary": "2026 年 10 月，档案记 DeepSeek 以 4 亿美元领投他创立的 Winverse AI。更早经历只写到前腾讯具身大模型科学家。",
+  "bio": "具身智能档案在 2026 年 10 月 13 日写下：深度求索斥资 4 亿美元，领投前腾讯具身大模型科学家胡瀚创立的 Winverse AI。公司档案的 DeepSeek 条目用的是同一件事。腾讯时期的职级和论文，本档案没有写，不补。英文姓名档案没有给出，本页不用转写。",
+  "achievements": [
+    {
+      "text": "创立 Winverse AI。2026 年 10 月 13 日，档案记 DeepSeek 以 4 亿美元领投。",
+      "source": "archive/research/embodied-ai.json"
+    }
+  ],
+  "views": [],
+  "directions": [
+    {
+      "text": "档案写 Winverse 聚焦产业级通用具身智能底座。没有更细的课题列表。",
+      "source": "archive/research/embodied-ai.json"
+    }
+  ],
+  "links": [
+    { "href": "research/embodied-ai.html", "label": "具身智能" },
+    { "href": "companies/deepseek.html", "label": "DeepSeek 公司档案" }
+  ]
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物志 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.people-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:8px}
+.person{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ink);padding:16px 18px 12px;box-shadow:0 1px 0 var(--ink)}
+.person[hidden]{display:none}
+.person summary{display:grid;gap:6px;cursor:pointer;list-style:none}
+.person summary::-webkit-details-marker{display:none}
+.person summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.person-kicker{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-family:var(--display);font-size:.78rem;letter-spacing:.08em;color:var(--acc);min-height:1.2em}
+.person-en{letter-spacing:.04em}
+.person-name{font-family:var(--serif);font-size:1.55rem;font-weight:650;line-height:1.3;letter-spacing:-.02em}
+.person-role{color:var(--tx);font-family:var(--serif);font-size:.95rem}
+.person-tags{display:flex;gap:8px 14px;flex-wrap:wrap}
+.person-tags span{border-bottom:1px solid var(--acc);font-size:.8rem;color:var(--tx2)}
+.person-summary{color:var(--tx2)}
+.twist{font-family:var(--display);font-size:.78rem;letter-spacing:.12em;color:var(--acc)}
+.when-open{display:none}
+.person details[open] .when-open{display:inline}
+.person details[open] .when-closed{display:none}
+.person-body{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.person-body h3{font-family:var(--serif);font-size:1.05rem;font-weight:650;margin:16px 0 6px}
+.person-body h3 .sec{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:2px}
+.person-body p{color:var(--tx2)}
+.person-body ul{margin:0 0 0 1.1rem;color:var(--tx2)}
+.person-body li{margin:8px 0}
+.person-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px}
+@media(max-width:800px){.people-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html" aria-current="page">人物志</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">PEOPLE</p>
+    <div class="title-row"><h1>人物志</h1></div>
+    <p class="sub">只收档案还能对上近期去向的人：仍被写成实验室创立者、在职研究者，或在 2026 年有公开表态。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。</p>
+  </div>
+  <p class="hero-year" aria-hidden="true">13</p>
+</section>
+<p class="note">发展全景里更早的作者，若档案没有写到 2024 年之后仍在进行的实验室或公开表态，这里不单开卡片。公司页写过、但明确不补职务的人，也不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
+<div class="filters" role="toolbar" aria-label="按身份筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="意见领袖" aria-pressed="false">意见领袖</button><button type="button" data-filter="原创思想者" aria-pressed="false">原创思想者</button><button type="button" data-filter="前沿实践者" aria-pressed="false">前沿实践者</button></div>
+<p class="note filter-count" aria-live="polite">13 人</p>
+<div class="people-grid"><article class="person" id="yann-lecun" data-tags="意见领袖|原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Yann LeCun</span></span>
+      <span class="person-name">杨立昆</span>
+      <span class="person-role">AMI Labs 创始人；档案记为前 Meta 首席 AI 科学家</span>
+      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">卷积网络的早期作者。2026 年离开 Meta，在巴黎用 AMI Labs 继续做不依赖自回归文本的世界模型。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>档案里的杨立昆，从 1989 年在 AT&amp;T 贝尔实验室把反向传播接进卷积网络，到 1998 年与 Bottou、Bengio、Haffner 提出 LeNet-5。2022 年他发表一份把世界模型放进认知架构的立场论文。公司档案记他为前 Meta 首席 AI 科学家。2026 年 1 月的月志写他离职 Meta，随后在巴黎创立 AMI Labs。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>1989 年与 Denker 等人发表手写数字识别论文，把反向传播、局部感受野和权重共享用在美国邮政编码数字上，错误率 1%，拒识率约 9%。<span class="src">history/era-2.json</span></li><li>1998 年的 LeNet-5 含 2 个卷积层、2 个子采样层和 3 个全连接层，档案所记 MNIST 错误率约 0.95%，并被 NCR 等厂商用于读取银行支票。<span class="src">history/era-2.json</span></li><li>2022 年 6 月发表《A Path Towards Autonomous Machine Intelligence》，把世界模型、感知、记忆、内在成本与规划写成同一张架构，主推 JEPA。<span class="src">archive/research/world-models.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案对这条路线的转述是：语言是高度抽象的二手符号，只预测下一个词，学不到惯性、遮挡和重力这类连续物理规律。立场论文记在他名下。<span class="src">archive/research/world-models.json</span></li><li>JEPA 不重建每一个像素，只在抽象表征里预测下一时刻的世界状态。这是档案对他所主推架构的归纳，不是另找的语录。<span class="src">archive/research/world-models.json</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>AMI Labs 被写成聚焦联合嵌入预测架构（JEPA），以及不依赖自回归文本的物理通用智能。<span class="src">events/2026-01.md</span></li></ul></section>
+      <p class="person-links"><a href="../research/world-models.html">世界模型</a><a href="../companies/meta.html">Meta 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="fei-fei-li" data-tags="意见领袖|原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Fei-Fei Li</span></span>
+      <span class="person-name">李飞飞</span>
+      <span class="person-role">World Labs 创立者之一；档案仍称斯坦福大学教授</span>
+      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">用 ImageNet 把视觉变成可比较的数据基准。2024 年参与创立 World Labs，转向有几何和物理约束的空间智能。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>2009 年，档案记她的团队在 CVPR 发布 ImageNet 并开源，按 WordNet 组织图像；2010 年她用其中一部分发起 ILSVRC。2024 年 9 月 13 日，档案记 World Labs 宣布筹集 2.3 亿美元，由斯坦福大学李飞飞教授等人创立。2026 年前沿研究页仍把这家实验室列为空间智能机构。本档案没有另写她是否离开教职。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>ImageNet 按档案所记含 14,197,122 张人工标注图像、21,841 个类别。标注在 2008 年 7 月至 2010 年 4 月间，约 4.9 万名来自 167 个国家的标注者经 Amazon Mechanical Turk 完成。<span class="src">history/era-3.json</span></li><li>2010 年用其中约 120 万张、1000 类图像发起 ILSVRC。该论文在档案中被记为 2019 年 CVPR 十年影响力奖。<span class="src">history/era-3.json</span></li><li>2024 年 9 月 13 日 World Labs 宣布筹集 2.3 亿美元，做从 2D 像素迈向 3D 几何与物理因果的空间环境。<span class="src">archive/research/world-models.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案对 ImageNet 的归纳是：她押的是数据，而不是当时更主流的「先改算法」。原句写视觉的瓶颈不是算法不够聪明，而是数据不够丰富。这是档案的判断，不是引语。<span class="src">history/era-3.json</span></li><li>空间智能在档案里被写成：把 2D 生成推进成有 3D 几何约束、可以当作机器人与 Agent 试炼场的环境。<span class="src">archive/research/world-models.json</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>World Labs 的机构说明是：用大型空间几何模型，生成和理解具有 3D 物理一致性的动态场景。<span class="src">archive/research/world-models.json</span></li><li>2026 年本档案没有给 World Labs 单独记一条新发布。当前方向仍以上面这条机构说明为准，不补当年进展。<span class="src">archive/research/world-models.json</span></li></ul></section>
+      <p class="person-links"><a href="../research/world-models.html">世界模型</a></p>
+    </div>
+  </details>
+</article><article class="person" id="demis-hassabis" data-tags="原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Demis Hassabis</span></span>
+      <span class="person-name">德米斯·哈萨比斯</span>
+      <span class="person-role">档案所称 Google DeepMind CEO</span>
+      <span class="person-tags"><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">DeepMind 创立者之一，把路线写成从神经科学原理走向通用智能。2026 年 6 月档案仍用 DeepMind CEO 称呼他。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>2010 年，档案记 Hassabis、Shane Legg、Mustafa Suleyman 在伦敦创立 DeepMind Technologies。公司档案写他推动 DeepMind 从 Atari、AlphaGo 走到 AlphaFold，并因蛋白质结构预测与 John Jumper 同获 2024 年诺贝尔化学奖，统领 Google 前沿 AI 与 Gemini 研发。2026 年 6 月的人才流动记录仍称他为 DeepMind CEO。本页不补奖项以外的个人履历。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2010 年参与创立 DeepMind。档案所记目标是从神经科学原理出发开发通用人工智能。<span class="src">history/era-3.json</span></li><li>AlphaFold 2 在 CASP14 盲测中被档案写成达到实验解析级别精度。他与 John Jumper 因蛋白质结构预测获 2024 年诺贝尔化学奖。<span class="src">archive/research/ai-for-science.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>创立时写下的研究立场是：通过学习来掌握复杂领域中的规律。<span class="src">history/era-3.json</span></li><li>2026 年 6 月档案转述他的说法：当前市场下人才流动属常态；Anthropic 与 OpenAI 即将 IPO，可提供大厂没有的后期股权激励。这是月志对 Bloomberg 报道的转述，不是逐字引语。<span class="src">events/2026-06.md</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>公司档案把他的职务范围写成统领 Google 前沿 AI 与 Gemini 研发。本档案没有把他 2026 年的个人论文单列，不另补课题清单。<span class="src">archive/companies/google.json</span></li></ul></section>
+      <p class="person-links"><a href="../companies/google.html">Google 公司档案</a><a href="../research/ai-for-science.html">AI for Science</a></p>
+    </div>
+  </details>
+</article><article class="person" id="ilya-sutskever" data-tags="原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Ilya Sutskever</span></span>
+      <span class="person-name">伊利亚·苏茨克维</span>
+      <span class="person-role">Safe Superintelligence 联合创立者；档案记为 OpenAI 前首席科学家</span>
+      <span class="person-tags"><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">AlexNet 的作者之一。2024 年参与创立 SSI，公开使命只有安全的超级智能，不做大众产品。2026 年档案没有新的个人论文。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>2012 年 9 月 30 日，档案记他与 Alex Krizhevsky 在 Geoffrey Hinton 指导下，以团队名 SuperVision 提交 AlexNet。2024 年 6 月 19 日的研究档案写：OpenAI 前首席科学家离职后创立 Safe Superintelligence，与 Daniel Gross、Daniel Levy 一起，地点写为特拉维夫和硅谷。2026 年前沿研究页仍把 SSI 列为在列实验室，但没有新的个人条目。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>AlexNet 为 8 层卷积网络、约 6000 万参数。档案所记论文口径的 top-5 错误率 15.3%，次优 ISI 方案为 26.2%。训练用两块 NVIDIA GTX 580。<span class="src">history/era-4.json</span></li><li>2024 年 6 月 19 日联合创立 SSI。档案把它写成不推出大众商业化应用、以免管理层被商业分心的单一目标实验室。<span class="src">archive/research/asi-labs.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>能归到创立者名下的是机构使命，不是演讲稿：直奔安全的高置信度超级智能，并避免用大众产品把注意力拉开。<span class="src">archive/research/asi-labs.json</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>SSI 的档案说明仍是唯一使命：安全的高置信度超级智能。2026 年没有 SSI 的新产品或论文条目，当前方向不补档案外的进展。<span class="src">archive/research/asi-labs.json</span></li></ul></section>
+      <p class="person-links"><a href="../research/asi-labs.html">超级智能与安全</a></p>
+    </div>
+  </details>
+</article><article class="person" id="dario-amodei" data-tags="意见领袖|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Dario Amodei</span></span>
+      <span class="person-name">达里奥·阿莫代伊</span>
+      <span class="person-role">档案所称 Anthropic CEO</span>
+      <span class="person-tags"><span>意见领袖</span><span>前沿实践者</span></span>
+      <span class="person-summary">2026 年档案仍称他为 Anthropic CEO。9 月 12 日他公开主张放慢能力提升，并在实验室内部放置独立评估者。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>公司档案写明：更早的任职经历没有收录。本页沿用这个边界，不补创立 Anthropic 之前的履历。档案能对上的身份是 Anthropic CEO。2026 年 5 月的记录里，他谈过 PwC 部署 Claude 后，保险核保从 10 周缩短到 10 天。2026 年 9 月 12 日，月志把他的放慢主张写成公司 CEO 的公开立场。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2026 年 9 月 12 日公开提出一套具体做法：在前沿实验室内部安插独立安全评估者，给予内部访问权，并允许其在有限范围内公开发表研究结果。<span class="src">events/2026-09.md</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>应当有意识地放慢 AI 能力提升的速度。月志把它记成表态，不是逐字引语。<span class="src">events/2026-09.md</span></li><li>2026 年 5 月他用 PwC 的部署举例：保险核保从 10 周缩短到 10 天。这是部署效果的说法，月志没有给出核保样本的原始材料。<span class="src">events/2026-05.md</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>他点名的方向是把独立评估者放进实验室内部，而不是只在发布之后做外部评论。<span class="src">events/2026-09.md</span></li><li>2026 年 10 月公司向国会递交安全立法草案、并迁移到代码系统 Scion。月志没有点他的名，这两件事不写入个人方向。<span class="src">archive/companies/anthropic.json</span></li></ul></section>
+      <p class="person-links"><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="andrej-karpathy" data-tags="意见领袖|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Andrej Karpathy</span></span>
+      <span class="person-name">安德烈·卡帕西</span>
+      <span class="person-role">Anthropic 预训练团队成员（档案记 2026-05-19 加入）</span>
+      <span class="person-tags"><span>意见领袖</span><span>前沿实践者</span></span>
+      <span class="person-summary">月志称他是前 OpenAI 联创、前特斯拉 AI 高管和 AI 教育者。2026 年 5 月回到研发，做模型驱动的预训练流程。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>本档案里他的主条目是 2026 年 5 月 19 日：加入 Anthropic 预训练团队，负责模型驱动的预训练研究工作流。月志同时给他三个此前身份：前 OpenAI 联创、前特斯拉 AI 高管、AI 教育者。更早的论文和课程目录没有单列，这里不补。5 月之后没有新的职务或论文条目。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2026 年 5 月 19 日加入 Anthropic 预训练团队。月志把这件事记成一个信号：在能力主要由内部工程团队主导的阶段，引入以可复现的预训练方法论闻名的研究者。<span class="src">events/2026-05.md</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>当月留下的原话，档案只记了一句：很高兴能回到研发。此后的社交媒体不转写成本页观点。<span class="src">events/2026-05.md</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>模型驱动的预训练研究工作流。这是月志写下的职责，不是一份公开的课题列表。<span class="src">events/2026-05.md</span></li></ul></section>
+      <p class="person-links"><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="liang-wenfeng" data-tags="前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Liang Wenfeng</span></span>
+      <span class="person-name">梁文锋</span>
+      <span class="person-role">深度求索创始人</span>
+      <span class="person-tags"><span>前沿实践者</span></span>
+      <span class="person-summary">档案里 DeepSeek 开放权重、MoE 和降本工程的负责人。2026 年 6 月媒体记他个人出资参与首轮外部融资，公司没有正式公告。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>公司档案写他领导 DeepSeek 的开放权重路线，主导自研 MoE、纯强化学习，以及基于国产算力的降本。2026 年 6 月，月志称多家媒体确认公司完成首轮外部融资，他个人出资约 200 亿元，为最大单一出资方；外部资金多进入他管理的有限合伙，外部股东无投票权，股权锁定五年。同一条写明：官方未正式公告，估值口径各家不同。融资数字因此标成待核。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>公司档案把开放权重、自研 MoE、纯强化学习和国产算力上的降本记在他领导的团队名下。<span class="src">archive/companies/deepseek.json</span></li><li>2026 年 6 月媒体报道他个人出资约 200 亿元，参与超过 500 亿元人民币的首轮外部融资，并打破此前不融资的做法。官方未公告，估值口径不一致。<span class="pending">待核</span><span class="src">events/2026-06.md</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>月志把他此前的原则写成「不融资、不上市、不商业化」。2026 年 6 月只把融资写成对「不融资」的打破。上市和商业化两条，档案没有写成已经放弃。<span class="src">events/2026-06.md</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>技术路线仍是档案所写的开放权重与极低成本。2026 年 10 月公司领投 Winverse 是公司事件，月志没有写这 4 亿美元由他个人拍板，不上升为个人课题。<span class="src">archive/companies/deepseek.json</span></li></ul></section>
+      <p class="person-links"><a href="../companies/deepseek.html">DeepSeek 公司档案</a><a href="../products/deepseek.html">DeepSeek 产品档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="tang-jie" data-tags="原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Tang Jie</span></span>
+      <span class="person-name">唐杰</span>
+      <span class="person-role">智谱 AI 首席科学家、清华大学教授</span>
+      <span class="person-tags"><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">档案写他在清华任教，并领导 ChatGLM 与 GLM-4、GLM-5 的架构。2026 年智谱仍在发布这一系列的后续模型。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>公司档案对他只有这些身份：清华大学计算机系教授；领导 ChatGLM、GLM-4 与 GLM-5 系列架构；被写成在做国产大模型的算法工作。更早的论文目录没有收，不补。2026 年的 GLM-5.1 至 GLM-5.3 是公司产品条目。他在档案里的角色是首席科学家，不是每一条发布的署名作者。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>领导 ChatGLM、GLM-4 与 GLM-5 系列架构。档案没有按论文拆开他的个人署名。<span class="src">archive/companies/zhipu.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><p class="note">本档案没有收录可单独引用的公开观点。没有来源的句子不补。</p></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>档案给出的方向是 GLM 系列的架构与算法。2026 年产品仍沿 GLM-5 往下编号，不把每次发布改写成他的新课题。<span class="src">archive/companies/zhipu.json</span></li></ul></section>
+      <p class="person-links"><a href="../companies/zhipu.html">智谱公司档案</a><a href="../products/glm.html">GLM 产品档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="john-jumper" data-tags="前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">John Jumper</span><span class="pending">待核</span></span>
+      <span class="person-name">约翰·江珀</span>
+      <span class="person-role">AlphaFold 领衔科学家；2026 年 6 月去向待核</span>
+      <span class="person-tags"><span>前沿实践者</span></span>
+      <span class="person-summary">与哈萨比斯同因蛋白质结构预测获 2024 年诺贝尔化学奖。2026 年 6 月档案转述他前往 Anthropic，入职日期没有单独核实。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>前沿研究档案把 AlphaFold 2 在 CASP14 达到实验解析级别精度，写成他与 Demis Hassabis 主导的工作，两人因此获 2024 年诺贝尔化学奖。2026 年 6 月的人才流动条目把他写入「此前离开」：离开 Google，前往 Anthropic。句子是对 Bloomberg 报道的转述。公司档案两处都标了待核，并写明具体职务和入职日期没有展开。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>AlphaFold 2 的 CASP14 结果与 2024 年诺贝尔化学奖，档案写在他与 Demis Hassabis 名下。<span class="src">archive/research/ai-for-science.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><p class="note">本档案没有收录可单独引用的公开观点。没有来源的句子不补。</p></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>已经写明的研究主线是蛋白质结构预测。AlphaFold 3 的条目没有点他的名，不把后续模型写成他的个人作品。<span class="src">archive/research/ai-for-science.json</span></li><li>前往 Anthropic 保持待核。未核之前，不写他在那里的课题。<span class="pending">待核</span><span class="src">events/2026-06.md</span></li></ul></section>
+      <p class="person-links"><a href="../research/ai-for-science.html">AI for Science</a><a href="../companies/google.html">Google 公司档案</a><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="noam-shazeer" data-tags="原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Noam Shazeer</span><span class="pending">待核</span></span>
+      <span class="person-name">诺姆·沙泽尔</span>
+      <span class="person-role">档案所称 Transformer 论文核心作者之一、Character.AI 创始人；2026 年 6 月去向待核</span>
+      <span class="person-tags"><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">公司档案用论文作者和 Character.AI 创始人介绍他。2026 年 6 月的转述写他离开 Google、前往 OpenAI，任职没有单独核实。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>Google 公司档案给他的身份是：Transformer 论文核心作者之一，Character.AI 创始人。同一条注明，2026 年 6 月档案记其离开 Google、前往 OpenAI，具体履历与任职未单独核实，并标了待核。论文作者名单、Character.AI 的产品细节，本档案都没有展开，这里不补。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>档案称他是 Transformer 论文核心作者之一，也是 Character.AI 创始人。没有在本档案里另附论文页码或公司时间表。<span class="src">archive/companies/google.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><p class="note">本档案没有收录可单独引用的公开观点。没有来源的句子不补。</p></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>2026 年 6 月转述的去向是 OpenAI。课题、职级和入职日期都没有写下。<span class="pending">待核</span><span class="src">events/2026-06.md</span></li></ul></section>
+      <p class="person-links"><a href="../companies/google.html">Google 公司档案</a><a href="../companies/openai.html">OpenAI 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="sergey-levine" data-tags="原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Sergey Levine</span></span>
+      <span class="person-name">谢尔盖·莱文</span>
+      <span class="person-role">Physical Intelligence 创立者之一</span>
+      <span class="person-tags"><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">档案记他与 Karol Hausman 等前 Google、加州大学伯克利分校的学者创立 Physical Intelligence，目标是一个能控制不同机器人的基础模型。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>具身智能档案没有给他年表，只在机构说明里点名：Physical Intelligence 由 Sergey Levine、Karol Hausman 等前 Google、加州大学伯克利分校的学者创立。机构页用现在时把它列为通用具身控制模型的先锋。伯克利时期的论文目录，本档案没有收，不补。2026 年的具身条目没有再用他的名字签署新发布。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>参与创立 Physical Intelligence。档案把这家实验室写成通用具身控制模型的先锋。<span class="src">archive/research/embodied-ai.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>能引用的是机构目标，不是他的演讲：做一个可以控制任何机器人的单一基础模型，而不是为每种本体各写一套策略。他是档案点名的创立者之一。<span class="src">archive/research/embodied-ai.json</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>通用机器人基础模型。2026 年本档案没有用他的名字记下新的模型发布，方向停在这条机构说明。<span class="src">archive/research/embodied-ai.json</span></li></ul></section>
+      <p class="person-links"><a href="../research/embodied-ai.html">具身智能</a></p>
+    </div>
+  </details>
+</article><article class="person" id="hu-han" data-tags="前沿实践者">
+  <details>
+    <summary>
+      
+      <span class="person-name">胡瀚</span>
+      <span class="person-role">Winverse AI 创立者；档案记为前腾讯具身大模型科学家</span>
+      <span class="person-tags"><span>前沿实践者</span></span>
+      <span class="person-summary">2026 年 10 月，档案记 DeepSeek 以 4 亿美元领投他创立的 Winverse AI。更早经历只写到前腾讯具身大模型科学家。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>具身智能档案在 2026 年 10 月 13 日写下：深度求索斥资 4 亿美元，领投前腾讯具身大模型科学家胡瀚创立的 Winverse AI。公司档案的 DeepSeek 条目用的是同一件事。腾讯时期的职级和论文，本档案没有写，不补。英文姓名档案没有给出，本页不用转写。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>创立 Winverse AI。2026 年 10 月 13 日，档案记 DeepSeek 以 4 亿美元领投。<span class="src">archive/research/embodied-ai.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><p class="note">本档案没有收录可单独引用的公开观点。没有来源的句子不补。</p></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>档案写 Winverse 聚焦产业级通用具身智能底座。没有更细的课题列表。<span class="src">archive/research/embodied-ai.json</span></li></ul></section>
+      <p class="person-links"><a href="../research/embodied-ai.html">具身智能</a><a href="../companies/deepseek.html">DeepSeek 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="elon-musk" data-tags="意见领袖">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Elon Musk</span></span>
+      <span class="person-name">埃隆·马斯克</span>
+      <span class="person-role">档案所称 xAI / SpaceXAI 创始人</span>
+      <span class="person-tags"><span>意见领袖</span></span>
+      <span class="person-summary">2026 年档案里他推动的是组织与算力：xAI 并入 SpaceX、Terafab，以及 OpenAI 诉讼中的出庭记录。本页不把他写成模型论文的作者。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>公司档案写他推动 xAI 并入 SpaceX，并把孟菲斯 Colossus 与 Terafab 记在他主导的范围内。月志的时间是：2026 年 3 月 21 日宣布 Terafab 落户得州奥斯汀；4 月 28 日在奥克兰出庭，案件是 OpenAI 对 Altman、Brockman、OpenAI 与微软的诉讼；5 月 7 日宣布成立不到三年的 xAI 不再独立运营，并入 SpaceX 并更名 SpaceXAI。帖子和演讲没有整理成观点集。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2026 年 3 月 21 日宣布 Terafab 落户奥斯汀。档案所记构想是设计、制造、封装与测试放在一起，目标支撑每年最高 1 太瓦级算力，场景包括自动驾驶出租车、人形机器人和太空数据中心。<span class="src">events/2026-03.md</span></li><li>2026 年 5 月 7 日宣布 xAI 并入 SpaceX 并更名 SpaceXAI，Grok 与 X 平台的 AI 业务同步转入。月志称 xAI 成立不到三年、累计融资超过 400 亿美元。<span class="src">events/2026-05.md</span></li><li>公司档案另把他写成 Colossus 集群和后来收购 Cursor 这条线的推动者。收购本身是公司决策，不改写成个人论文。<span class="src">archive/companies/xai.json</span></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案没有整理他的帖子。能归到他名下的是宣布本身：把芯片制造、自动驾驶、人形机器人和太空数据中心放进同一个算力计划。<span class="src">events/2026-03.md</span></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>没有论文课题。2026 年记在他名下的推进是算力与组织：Terafab，以及 xAI 并入 SpaceX 之后的 SpaceXAI。<span class="src">events/2026-05.md</span></li></ul></section>
+      <p class="person-links"><a href="../companies/xai.html">xAI / SpaceXAI 公司档案</a></p>
+    </div>
+  </details>
+</article></div>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('.person');
+  var count = document.querySelector('.filter-count');
+  function apply(key) {
+    var n = 0;
+    cards.forEach(function (card) {
+      var tags = (card.getAttribute('data-tags') || '').split('|');
+      var show = key === 'all' || tags.indexOf(key) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    if (count) count.textContent = n + ' 人';
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-filter') === key ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { apply(button.getAttribute('data-filter')); });
+  });
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.hidden = false;
+    var panel = target.querySelector('details');
+    if (panel) panel.open = true;
+  }
+  apply('all');
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
+</body>
+</html>

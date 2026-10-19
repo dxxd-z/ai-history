@@ -1,0 +1,30 @@
+{
+  "id": "sergey-levine",
+  "name": "谢尔盖·莱文",
+  "nameEn": "Sergey Levine",
+  "tags": ["原创思想者", "前沿实践者"],
+  "role": "Physical Intelligence 创立者之一",
+  "summary": "档案记他与 Karol Hausman 等前 Google、加州大学伯克利分校的学者创立 Physical Intelligence，目标是一个能控制不同机器人的基础模型。",
+  "bio": "具身智能档案没有给他年表，只在机构说明里点名：Physical Intelligence 由 Sergey Levine、Karol Hausman 等前 Google、加州大学伯克利分校的学者创立。机构页用现在时把它列为通用具身控制模型的先锋。伯克利时期的论文目录，本档案没有收，不补。2026 年的具身条目没有再用他的名字签署新发布。",
+  "achievements": [
+    {
+      "text": "参与创立 Physical Intelligence。档案把这家实验室写成通用具身控制模型的先锋。",
+      "source": "archive/research/embodied-ai.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "能引用的是机构目标，不是他的演讲：做一个可以控制任何机器人的单一基础模型，而不是为每种本体各写一套策略。他是档案点名的创立者之一。",
+      "source": "archive/research/embodied-ai.json"
+    }
+  ],
+  "directions": [
+    {
+      "text": "通用机器人基础模型。2026 年本档案没有用他的名字记下新的模型发布，方向停在这条机构说明。",
+      "source": "archive/research/embodied-ai.json"
+    }
+  ],
+  "links": [
+    { "href": "research/embodied-ai.html", "label": "具身智能" }
+  ]
+}

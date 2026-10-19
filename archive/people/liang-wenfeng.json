@@ -1,0 +1,36 @@
+{
+  "id": "liang-wenfeng",
+  "name": "梁文锋",
+  "nameEn": "Liang Wenfeng",
+  "tags": ["前沿实践者"],
+  "role": "深度求索创始人",
+  "summary": "档案里 DeepSeek 开放权重、MoE 和降本工程的负责人。2026 年 6 月媒体记他个人出资参与首轮外部融资，公司没有正式公告。",
+  "bio": "公司档案写他领导 DeepSeek 的开放权重路线，主导自研 MoE、纯强化学习，以及基于国产算力的降本。2026 年 6 月，月志称多家媒体确认公司完成首轮外部融资，他个人出资约 200 亿元，为最大单一出资方；外部资金多进入他管理的有限合伙，外部股东无投票权，股权锁定五年。同一条写明：官方未正式公告，估值口径各家不同。融资数字因此标成待核。",
+  "achievements": [
+    {
+      "text": "公司档案把开放权重、自研 MoE、纯强化学习和国产算力上的降本记在他领导的团队名下。",
+      "source": "archive/companies/deepseek.json"
+    },
+    {
+      "text": "2026 年 6 月媒体报道他个人出资约 200 亿元，参与超过 500 亿元人民币的首轮外部融资，并打破此前不融资的做法。官方未公告，估值口径不一致。",
+      "source": "events/2026-06.md",
+      "pending": true
+    }
+  ],
+  "views": [
+    {
+      "text": "月志把他此前的原则写成「不融资、不上市、不商业化」。2026 年 6 月只把融资写成对「不融资」的打破。上市和商业化两条，档案没有写成已经放弃。",
+      "source": "events/2026-06.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "技术路线仍是档案所写的开放权重与极低成本。2026 年 10 月公司领投 Winverse 是公司事件，月志没有写这 4 亿美元由他个人拍板，不上升为个人课题。",
+      "source": "archive/companies/deepseek.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/deepseek.html", "label": "DeepSeek 公司档案" },
+    { "href": "products/deepseek.html", "label": "DeepSeek 产品档案" }
+  ]
+}

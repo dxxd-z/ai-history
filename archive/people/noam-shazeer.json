@@ -1,0 +1,28 @@
+{
+  "id": "noam-shazeer",
+  "name": "诺姆·沙泽尔",
+  "nameEn": "Noam Shazeer",
+  "tags": ["原创思想者", "前沿实践者"],
+  "role": "档案所称 Transformer 论文核心作者之一、Character.AI 创始人；2026 年 6 月去向待核",
+  "pending": true,
+  "summary": "公司档案用论文作者和 Character.AI 创始人介绍他。2026 年 6 月的转述写他离开 Google、前往 OpenAI，任职没有单独核实。",
+  "bio": "Google 公司档案给他的身份是：Transformer 论文核心作者之一，Character.AI 创始人。同一条注明，2026 年 6 月档案记其离开 Google、前往 OpenAI，具体履历与任职未单独核实，并标了待核。论文作者名单、Character.AI 的产品细节，本档案都没有展开，这里不补。",
+  "achievements": [
+    {
+      "text": "档案称他是 Transformer 论文核心作者之一，也是 Character.AI 创始人。没有在本档案里另附论文页码或公司时间表。",
+      "source": "archive/companies/google.json"
+    }
+  ],
+  "views": [],
+  "directions": [
+    {
+      "text": "2026 年 6 月转述的去向是 OpenAI。课题、职级和入职日期都没有写下。",
+      "source": "events/2026-06.md",
+      "pending": true
+    }
+  ],
+  "links": [
+    { "href": "companies/google.html", "label": "Google 公司档案" },
+    { "href": "companies/openai.html", "label": "OpenAI 公司档案" }
+  ]
+}

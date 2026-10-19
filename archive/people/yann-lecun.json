@@ -1,0 +1,43 @@
+{
+  "id": "yann-lecun",
+  "name": "杨立昆",
+  "nameEn": "Yann LeCun",
+  "tags": ["意见领袖", "原创思想者", "前沿实践者"],
+  "role": "AMI Labs 创始人；档案记为前 Meta 首席 AI 科学家",
+  "summary": "卷积网络的早期作者。2026 年离开 Meta，在巴黎用 AMI Labs 继续做不依赖自回归文本的世界模型。",
+  "bio": "档案里的杨立昆，从 1989 年在 AT&T 贝尔实验室把反向传播接进卷积网络，到 1998 年与 Bottou、Bengio、Haffner 提出 LeNet-5。2022 年他发表一份把世界模型放进认知架构的立场论文。公司档案记他为前 Meta 首席 AI 科学家。2026 年 1 月的月志写他离职 Meta，随后在巴黎创立 AMI Labs。",
+  "achievements": [
+    {
+      "text": "1989 年与 Denker 等人发表手写数字识别论文，把反向传播、局部感受野和权重共享用在美国邮政编码数字上，错误率 1%，拒识率约 9%。",
+      "source": "history/era-2.json"
+    },
+    {
+      "text": "1998 年的 LeNet-5 含 2 个卷积层、2 个子采样层和 3 个全连接层，档案所记 MNIST 错误率约 0.95%，并被 NCR 等厂商用于读取银行支票。",
+      "source": "history/era-2.json"
+    },
+    {
+      "text": "2022 年 6 月发表《A Path Towards Autonomous Machine Intelligence》，把世界模型、感知、记忆、内在成本与规划写成同一张架构，主推 JEPA。",
+      "source": "archive/research/world-models.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "档案对这条路线的转述是：语言是高度抽象的二手符号，只预测下一个词，学不到惯性、遮挡和重力这类连续物理规律。立场论文记在他名下。",
+      "source": "archive/research/world-models.json"
+    },
+    {
+      "text": "JEPA 不重建每一个像素，只在抽象表征里预测下一时刻的世界状态。这是档案对他所主推架构的归纳，不是另找的语录。",
+      "source": "archive/research/world-models.json"
+    }
+  ],
+  "directions": [
+    {
+      "text": "AMI Labs 被写成聚焦联合嵌入预测架构（JEPA），以及不依赖自回归文本的物理通用智能。",
+      "source": "events/2026-01.md"
+    }
+  ],
+  "links": [
+    { "href": "research/world-models.html", "label": "世界模型" },
+    { "href": "companies/meta.html", "label": "Meta 公司档案" }
+  ]
+}

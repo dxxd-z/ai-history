@@ -1,0 +1,38 @@
+{
+  "id": "elon-musk",
+  "name": "埃隆·马斯克",
+  "nameEn": "Elon Musk",
+  "tags": ["意见领袖"],
+  "role": "档案所称 xAI / SpaceXAI 创始人",
+  "summary": "2026 年档案里他推动的是组织与算力：xAI 并入 SpaceX、Terafab，以及 OpenAI 诉讼中的出庭记录。本页不把他写成模型论文的作者。",
+  "bio": "公司档案写他推动 xAI 并入 SpaceX，并把孟菲斯 Colossus 与 Terafab 记在他主导的范围内。月志的时间是：2026 年 3 月 21 日宣布 Terafab 落户得州奥斯汀；4 月 28 日在奥克兰出庭，案件是 OpenAI 对 Altman、Brockman、OpenAI 与微软的诉讼；5 月 7 日宣布成立不到三年的 xAI 不再独立运营，并入 SpaceX 并更名 SpaceXAI。帖子和演讲没有整理成观点集。",
+  "achievements": [
+    {
+      "text": "2026 年 3 月 21 日宣布 Terafab 落户奥斯汀。档案所记构想是设计、制造、封装与测试放在一起，目标支撑每年最高 1 太瓦级算力，场景包括自动驾驶出租车、人形机器人和太空数据中心。",
+      "source": "events/2026-03.md"
+    },
+    {
+      "text": "2026 年 5 月 7 日宣布 xAI 并入 SpaceX 并更名 SpaceXAI，Grok 与 X 平台的 AI 业务同步转入。月志称 xAI 成立不到三年、累计融资超过 400 亿美元。",
+      "source": "events/2026-05.md"
+    },
+    {
+      "text": "公司档案另把他写成 Colossus 集群和后来收购 Cursor 这条线的推动者。收购本身是公司决策，不改写成个人论文。",
+      "source": "archive/companies/xai.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "档案没有整理他的帖子。能归到他名下的是宣布本身：把芯片制造、自动驾驶、人形机器人和太空数据中心放进同一个算力计划。",
+      "source": "events/2026-03.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "没有论文课题。2026 年记在他名下的推进是算力与组织：Terafab，以及 xAI 并入 SpaceX 之后的 SpaceXAI。",
+      "source": "events/2026-05.md"
+    }
+  ],
+  "links": [
+    { "href": "companies/xai.html", "label": "xAI / SpaceXAI 公司档案" }
+  ]
+}

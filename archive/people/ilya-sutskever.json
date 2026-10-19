@@ -1,0 +1,34 @@
+{
+  "id": "ilya-sutskever",
+  "name": "伊利亚·苏茨克维",
+  "nameEn": "Ilya Sutskever",
+  "tags": ["原创思想者", "前沿实践者"],
+  "role": "Safe Superintelligence 联合创立者；档案记为 OpenAI 前首席科学家",
+  "summary": "AlexNet 的作者之一。2024 年参与创立 SSI，公开使命只有安全的超级智能，不做大众产品。2026 年档案没有新的个人论文。",
+  "bio": "2012 年 9 月 30 日，档案记他与 Alex Krizhevsky 在 Geoffrey Hinton 指导下，以团队名 SuperVision 提交 AlexNet。2024 年 6 月 19 日的研究档案写：OpenAI 前首席科学家离职后创立 Safe Superintelligence，与 Daniel Gross、Daniel Levy 一起，地点写为特拉维夫和硅谷。2026 年前沿研究页仍把 SSI 列为在列实验室，但没有新的个人条目。",
+  "achievements": [
+    {
+      "text": "AlexNet 为 8 层卷积网络、约 6000 万参数。档案所记论文口径的 top-5 错误率 15.3%，次优 ISI 方案为 26.2%。训练用两块 NVIDIA GTX 580。",
+      "source": "history/era-4.json"
+    },
+    {
+      "text": "2024 年 6 月 19 日联合创立 SSI。档案把它写成不推出大众商业化应用、以免管理层被商业分心的单一目标实验室。",
+      "source": "archive/research/asi-labs.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "能归到创立者名下的是机构使命，不是演讲稿：直奔安全的高置信度超级智能，并避免用大众产品把注意力拉开。",
+      "source": "archive/research/asi-labs.json"
+    }
+  ],
+  "directions": [
+    {
+      "text": "SSI 的档案说明仍是唯一使命：安全的高置信度超级智能。2026 年没有 SSI 的新产品或论文条目，当前方向不补档案外的进展。",
+      "source": "archive/research/asi-labs.json"
+    }
+  ],
+  "links": [
+    { "href": "research/asi-labs.html", "label": "超级智能与安全" }
+  ]
+}

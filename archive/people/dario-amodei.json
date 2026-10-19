@@ -1,0 +1,38 @@
+{
+  "id": "dario-amodei",
+  "name": "达里奥·阿莫代伊",
+  "nameEn": "Dario Amodei",
+  "tags": ["意见领袖", "前沿实践者"],
+  "role": "档案所称 Anthropic CEO",
+  "summary": "2026 年档案仍称他为 Anthropic CEO。9 月 12 日他公开主张放慢能力提升，并在实验室内部放置独立评估者。",
+  "bio": "公司档案写明：更早的任职经历没有收录。本页沿用这个边界，不补创立 Anthropic 之前的履历。档案能对上的身份是 Anthropic CEO。2026 年 5 月的记录里，他谈过 PwC 部署 Claude 后，保险核保从 10 周缩短到 10 天。2026 年 9 月 12 日，月志把他的放慢主张写成公司 CEO 的公开立场。",
+  "achievements": [
+    {
+      "text": "2026 年 9 月 12 日公开提出一套具体做法：在前沿实验室内部安插独立安全评估者，给予内部访问权，并允许其在有限范围内公开发表研究结果。",
+      "source": "events/2026-09.md"
+    }
+  ],
+  "views": [
+    {
+      "text": "应当有意识地放慢 AI 能力提升的速度。月志把它记成表态，不是逐字引语。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "text": "2026 年 5 月他用 PwC 的部署举例：保险核保从 10 周缩短到 10 天。这是部署效果的说法，月志没有给出核保样本的原始材料。",
+      "source": "events/2026-05.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "他点名的方向是把独立评估者放进实验室内部，而不是只在发布之后做外部评论。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "text": "2026 年 10 月公司向国会递交安全立法草案、并迁移到代码系统 Scion。月志没有点他的名，这两件事不写入个人方向。",
+      "source": "archive/companies/anthropic.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/anthropic.html", "label": "Anthropic 公司档案" }
+  ]
+}

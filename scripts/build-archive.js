@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志。
  *
- * 新增一年、一家公司或一个产品：加一个 JSON，再运行 npm run build。
+ * 新增一年、一家公司、一个产品或一位人物：加一个 JSON，再运行 npm run build。
  */
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +16,7 @@ const NAV = [
   { href: 'companies/index.html', label: '公司档案' },
   { href: 'products/index.html', label: '产品档案' },
   { href: 'research/index.html', label: '前沿研究' },
+  { href: 'people/index.html', label: '人物志' },
 ];
 
 function readJsonDir(rel) {
@@ -50,7 +51,7 @@ function logoChip(item, base) {
   return `<span class="logo-chip"><img class="logo" src="${esc(base + item.logo)}" alt="${esc(logoAlt(item))}" width="24" height="24" loading="lazy"></span>`;
 }
 
-function shell({ title, base, current, kicker, heading, lede, mark, logo, body }) {
+function shell({ title, base, current, kicker, heading, lede, mark, logo, body, extraStyle = '', extraScript = '' }) {
   const nav = NAV.map(item => {
     const here = item.href === current ? ' aria-current="page"' : '';
     return `<a href="${esc(base + item.href)}"${here}>${item.label}</a>`;
@@ -129,7 +130,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 @media(max-width:1000px){.wrap{padding:24px 28px 72px}}
 @media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
 @media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}${extraStyle ? `\n${extraStyle}` : ''}
 </style>
 </head>
 <body>
@@ -148,7 +149,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </section>
 ${body}
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
-</div>
+</div>${extraScript ? `\n${extraScript}` : ''}
 </body>
 </html>
 `;
@@ -271,6 +272,134 @@ ${topic.watch ? `<h2><span class="sec">WATCH</span>继续看</h2><p>${esc(topic.
   });
 }
 
+const PERSON_TAGS = ['意见领袖', '原创思想者', '前沿实践者'];
+
+function validatePerson(person) {
+  const id = person.id || '(无 id)';
+  for (const key of ['id', 'name', 'role', 'summary', 'bio']) {
+    if (!person[key] || typeof person[key] !== 'string') throw new Error(`${id} 缺少 ${key}`);
+  }
+  if (!/^[a-z0-9-]+$/.test(person.id)) throw new Error(`${id} 的 id 只能用小写字母、数字和连字符`);
+  if (!Array.isArray(person.tags) || person.tags.length === 0) throw new Error(`${id} 至少要有一个身份`);
+  for (const tag of person.tags) {
+    if (!PERSON_TAGS.includes(tag)) throw new Error(`${id} 的身份不在范围内：${tag}`);
+  }
+  for (const listName of ['achievements', 'views', 'directions']) {
+    if (!Array.isArray(person[listName])) throw new Error(`${id} 的 ${listName} 必须是数组`);
+  }
+  if (!person.achievements.length) throw new Error(`${id} 的关键成就为空`);
+  if (!person.directions.length) throw new Error(`${id} 的当前研究方向为空`);
+  for (const listName of ['achievements', 'views', 'directions']) {
+    for (const item of person[listName]) {
+      if (!item.text || !item.source) throw new Error(`${id} 的${listName}有条目缺少 text 或 source`);
+    }
+  }
+  for (const link of person.links || []) {
+    if (!link.href || !link.label) throw new Error(`${id} 的链接缺少 href 或 label`);
+    if (link.href.startsWith('/') || link.href.includes('..')) throw new Error(`${id} 的链接要用站内相对路径`);
+  }
+}
+
+function personFactList(items, empty) {
+  if (!items.length) return `<p class="note">${esc(empty)}</p>`;
+  return `<ul>${items.map(item => `<li>${esc(item.text)}${pending(item)}${sourceLine(item.source)}</li>`).join('')}</ul>`;
+}
+
+function personGazetteCard(person) {
+  const tags = person.tags.map(tag => `<span>${esc(tag)}</span>`).join('');
+  const links = (person.links || []).map(link => `<a href="../${esc(link.href)}">${esc(link.label)}</a>`).join('');
+  const en = person.nameEn ? `<span class="person-en">${esc(person.nameEn)}</span>` : '';
+  const badge = person.pending ? pending({ pending: true }) : '';
+  const kicker = (en || badge) ? `<span class="person-kicker">${en}${badge}</span>` : '';
+  return `<article class="person" id="${esc(person.id)}" data-tags="${esc(person.tags.join('|'))}">
+  <details>
+    <summary>
+      ${kicker}
+      <span class="person-name">${esc(person.name)}</span>
+      <span class="person-role">${esc(person.role)}</span>
+      <span class="person-tags">${tags}</span>
+      <span class="person-summary">${esc(person.summary)}</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>${esc(person.bio)}</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3>${personFactList(person.achievements, '')}</section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3>${personFactList(person.views, '本档案没有收录可单独引用的公开观点。没有来源的句子不补。')}</section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3>${personFactList(person.directions, '')}</section>
+      ${links ? `<p class="person-links">${links}</p>` : ''}
+    </div>
+  </details>
+</article>`;
+}
+
+const PEOPLE_STYLE = `
+.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.people-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:8px}
+.person{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ink);padding:16px 18px 12px;box-shadow:0 1px 0 var(--ink)}
+.person[hidden]{display:none}
+.person summary{display:grid;gap:6px;cursor:pointer;list-style:none}
+.person summary::-webkit-details-marker{display:none}
+.person summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.person-kicker{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-family:var(--display);font-size:.78rem;letter-spacing:.08em;color:var(--acc);min-height:1.2em}
+.person-en{letter-spacing:.04em}
+.person-name{font-family:var(--serif);font-size:1.55rem;font-weight:650;line-height:1.3;letter-spacing:-.02em}
+.person-role{color:var(--tx);font-family:var(--serif);font-size:.95rem}
+.person-tags{display:flex;gap:8px 14px;flex-wrap:wrap}
+.person-tags span{border-bottom:1px solid var(--acc);font-size:.8rem;color:var(--tx2)}
+.person-summary{color:var(--tx2)}
+.twist{font-family:var(--display);font-size:.78rem;letter-spacing:.12em;color:var(--acc)}
+.when-open{display:none}
+.person details[open] .when-open{display:inline}
+.person details[open] .when-closed{display:none}
+.person-body{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.person-body h3{font-family:var(--serif);font-size:1.05rem;font-weight:650;margin:16px 0 6px}
+.person-body h3 .sec{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:2px}
+.person-body p{color:var(--tx2)}
+.person-body ul{margin:0 0 0 1.1rem;color:var(--tx2)}
+.person-body li{margin:8px 0}
+.person-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px}
+@media(max-width:800px){.people-grid{grid-template-columns:1fr}}
+`;
+
+const PEOPLE_SCRIPT = `<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('.person');
+  var count = document.querySelector('.filter-count');
+  function apply(key) {
+    var n = 0;
+    cards.forEach(function (card) {
+      var tags = (card.getAttribute('data-tags') || '').split('|');
+      var show = key === 'all' || tags.indexOf(key) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    if (count) count.textContent = n + ' 人';
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-filter') === key ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { apply(button.getAttribute('data-filter')); });
+  });
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.hidden = false;
+    var panel = target.querySelector('details');
+    if (panel) panel.open = true;
+  }
+  apply('all');
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>`;
+
 function byPreferred(items, order) {
   return items.slice().sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -283,7 +412,18 @@ const years = readJsonDir('years');
 const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu']);
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
+const people = byPreferred(readJsonDir('people'), [
+  'yann-lecun', 'fei-fei-li', 'demis-hassabis', 'ilya-sutskever', 'dario-amodei', 'andrej-karpathy',
+  'liang-wenfeng', 'tang-jie', 'john-jumper', 'noam-shazeer', 'sergey-levine', 'hu-han', 'elon-musk',
+]);
 if (!years.length) throw new Error('archive/years 为空');
+if (!people.length) throw new Error('archive/people 为空');
+people.forEach(validatePerson);
+const seenPerson = new Set();
+for (const person of people) {
+  if (seenPerson.has(person.id)) throw new Error('人物 id 重复：' + person.id);
+  seenPerson.add(person.id);
+}
 
 const current = years.find(year => year.status === 'open') || years[years.length - 1];
 writePage('year/index.html', yearPage(current));
@@ -322,4 +462,24 @@ writePage('research/index.html', shell({
 }));
 research.forEach(topic => writePage(`research/${topic.id}.html`, researchPage(topic)));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个`);
+const filterButtons = [['all', '全部'], ...PERSON_TAGS.map(tag => [tag, tag])].map(([key, label], index) => {
+  const pressed = index === 0 ? 'true' : 'false';
+  return `<button type="button" data-filter="${esc(key)}" aria-pressed="${pressed}">${esc(label)}</button>`;
+}).join('');
+writePage('people/index.html', shell({
+  title: '人物志 · AI 发展学习档案',
+  base: '../',
+  current: 'people/index.html',
+  kicker: 'PEOPLE',
+  heading: '人物志',
+  lede: '只收档案还能对上近期去向的人：仍被写成实验室创立者、在职研究者，或在 2026 年有公开表态。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。',
+  mark: String(people.length).padStart(2, '0'),
+  extraStyle: PEOPLE_STYLE,
+  extraScript: PEOPLE_SCRIPT,
+  body: `<p class="note">发展全景里更早的作者，若档案没有写到 2024 年之后仍在进行的实验室或公开表态，这里不单开卡片。公司页写过、但明确不补职务的人，也不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
+<div class="filters" role="toolbar" aria-label="按身份筛选">${filterButtons}</div>
+<p class="note filter-count" aria-live="polite">${people.length} 人</p>
+<div class="people-grid">${people.map(personGazetteCard).join('')}</div>`,
+}));
+
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位`);

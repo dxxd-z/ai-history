@@ -1,0 +1,46 @@
+{
+  "id": "fei-fei-li",
+  "name": "李飞飞",
+  "nameEn": "Fei-Fei Li",
+  "tags": ["意见领袖", "原创思想者", "前沿实践者"],
+  "role": "World Labs 创立者之一；档案仍称斯坦福大学教授",
+  "summary": "用 ImageNet 把视觉变成可比较的数据基准。2024 年参与创立 World Labs，转向有几何和物理约束的空间智能。",
+  "bio": "2009 年，档案记她的团队在 CVPR 发布 ImageNet 并开源，按 WordNet 组织图像；2010 年她用其中一部分发起 ILSVRC。2024 年 9 月 13 日，档案记 World Labs 宣布筹集 2.3 亿美元，由斯坦福大学李飞飞教授等人创立。2026 年前沿研究页仍把这家实验室列为空间智能机构。本档案没有另写她是否离开教职。",
+  "achievements": [
+    {
+      "text": "ImageNet 按档案所记含 14,197,122 张人工标注图像、21,841 个类别。标注在 2008 年 7 月至 2010 年 4 月间，约 4.9 万名来自 167 个国家的标注者经 Amazon Mechanical Turk 完成。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2010 年用其中约 120 万张、1000 类图像发起 ILSVRC。该论文在档案中被记为 2019 年 CVPR 十年影响力奖。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2024 年 9 月 13 日 World Labs 宣布筹集 2.3 亿美元，做从 2D 像素迈向 3D 几何与物理因果的空间环境。",
+      "source": "archive/research/world-models.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "档案对 ImageNet 的归纳是：她押的是数据，而不是当时更主流的「先改算法」。原句写视觉的瓶颈不是算法不够聪明，而是数据不够丰富。这是档案的判断，不是引语。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "空间智能在档案里被写成：把 2D 生成推进成有 3D 几何约束、可以当作机器人与 Agent 试炼场的环境。",
+      "source": "archive/research/world-models.json"
+    }
+  ],
+  "directions": [
+    {
+      "text": "World Labs 的机构说明是：用大型空间几何模型，生成和理解具有 3D 物理一致性的动态场景。",
+      "source": "archive/research/world-models.json"
+    },
+    {
+      "text": "2026 年本档案没有给 World Labs 单独记一条新发布。当前方向仍以上面这条机构说明为准，不补当年进展。",
+      "source": "archive/research/world-models.json"
+    }
+  ],
+  "links": [
+    { "href": "research/world-models.html", "label": "世界模型" }
+  ]
+}
