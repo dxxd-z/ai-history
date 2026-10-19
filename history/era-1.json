@@ -8,140 +8,174 @@
   },
   "events": [
     {
+      "id": "1943-mcculloch-pitts",
       "date": "1943",
       "title": "McCulloch-Pitts 神经元：第一个数学神经元",
       "cat": "基础理论",
       "type": "breakthrough",
       "what": "神经生理学家 Warren McCulloch 与逻辑学家 Walter Pitts 在《Bulletin of Mathematical Biophysics》发表《A Logical Calculus of the Ideas Immanent in Nervous Activity》，用命题逻辑证明由简单阈值单元（人工神经元）构成的网络可以实现任何逻辑函数。",
-      "why": "第一次把「智能」翻译成可计算的形式化对象，奠定连接主义（connectionism）路线的理论起点，也是今天深度学习最古老的祖先。"
+      "why": "第一次把「智能」翻译成可计算的形式化对象，奠定连接主义（connectionism）路线的理论起点，也是今天深度学习最古老的祖先。",
+      "sourceOptional": true
     },
     {
+      "id": "1948-e1-02",
       "date": "1948",
       "title": "香农信息论与维纳《控制论》",
       "cat": "基础理论",
       "type": "milestone",
       "what": "Claude Shannon 发表《A Mathematical Theory of Communication》建立信息论与熵；Norbert Wiener 出版《Cybernetics: Or Control and Communication in the Animal and the Machine》，提出反馈（feedback）是动物与机器共有的控制机制。",
-      "why": "为「机器能否自我调节与学习」提供了通信与控制的数学语言，是 AI 作为独立学科的外部理论土壤，也是后来所有强化学习与控制思想的源头。"
+      "why": "为「机器能否自我调节与学习」提供了通信与控制的数学语言，是 AI 作为独立学科的外部理论土壤，也是后来所有强化学习与控制思想的源头。",
+      "sourceOptional": true
     },
     {
+      "id": "1950-e1-03",
       "date": "1950",
       "title": "图灵《计算机器与智能》与图灵测试",
       "cat": "基础理论",
       "type": "milestone",
       "what": "Alan Turing 在《Mind》发表《Computing Machinery and Intelligence》，不正面回答「机器能思考吗」，而是把它改写为可操作的「模仿游戏」（imitation game）：若人机对话中机器的回答让人无法分辨，就被视为拥有智能。",
-      "why": "把一个哲学问题变成了一个可检验的工程判据，一举确立了 AI 领域的核心问题设定；图灵测试沿用至今，也是每一次 AI 争论的默认标尺。"
+      "why": "把一个哲学问题变成了一个可检验的工程判据，一举确立了 AI 领域的核心问题设定；图灵测试沿用至今，也是每一次 AI 争论的默认标尺。",
+      "sourceOptional": true
     },
     {
+      "id": "1951-snarc",
       "date": "1951",
       "title": "SNARC：第一台神经网络机器",
       "cat": "训练方法",
       "type": "breakthrough",
       "what": "Marvin Minsky 与 Dean Edmonds 在哈佛研制出 Stochastic Neural Analog Reinforcement Calculator（SNARC），用约 3000 个真空管和可调权重的 40 个类神经元单元，模拟老鼠走迷宫时的强化学习。",
-      "why": "把 McCulloch-Pitts 的抽象神经元第一次做成会随奖惩而自行调整权重的物理机器，证明「学习」可以被硬件化——这是现代神经网络训练范式的最早实证。"
+      "why": "把 McCulloch-Pitts 的抽象神经元第一次做成会随奖惩而自行调整权重的物理机器，证明「学习」可以被硬件化——这是现代神经网络训练范式的最早实证。",
+      "sourceOptional": true
     },
     {
+      "id": "1956-e1-05",
       "date": "1956夏",
       "title": "达特茅斯会议：「人工智能」一词诞生",
       "cat": "基础理论",
       "type": "milestone",
       "what": "1955 年 8 月 John McCarthy、Marvin Minsky、Nathaniel Rochester、Claude Shannon 联名向洛克菲勒基金会递交研讨会提议书，1956 年 6 月至 8 月在达特茅斯学院举办为期约八周的工作坊，McCarthy 在提议书中首次提出 artificial intelligence 一词。",
-      "why": "AI 作为一门学科正式成立，拥有了名称、资助、共同体和共同的研究纲领。McCarthy 选这个名字正是为了和维纳的 cybernetics 划清界限——这一命名决定塑造了此后二十年符号主义的主导地位。"
+      "why": "AI 作为一门学科正式成立，拥有了名称、资助、共同体和共同的研究纲领。McCarthy 选这个名字正是为了和维纳的 cybernetics 划清界限——这一命名决定塑造了此后二十年符号主义的主导地位。",
+      "sourceOptional": true
     },
     {
+      "id": "1956-logic-theorist",
       "date": "1956",
       "title": "逻辑理论家（Logic Theorist）：第一个会「思考」的程序",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "Allen Newell、Herbert Simon 与 Cliff Shaw 推出 Logic Theorist，用替换与搜索规则在《数学原理》（Principia Mathematica）中自动证明定理，其中对某条定理给出了比原书更简洁的证明。",
-      "why": "第一次证明符号操作可以实现人类级别的逻辑推理，是符号主义 AI 的开山之作；它也把「把思维当作可搜索的符号空间」这一核心信念带进了整个领域。"
+      "why": "第一次证明符号操作可以实现人类级别的逻辑推理，是符号主义 AI 的开山之作；它也把「把思维当作可搜索的符号空间」这一核心信念带进了整个领域。",
+      "sourceOptional": true
     },
     {
+      "id": "1957-rosenblatt-perceptron",
       "date": "1957",
       "title": "Rosenblatt 感知机（Perceptron）",
       "cat": "训练方法",
       "type": "breakthrough",
       "what": "Frank Rosenblatt 在康奈尔航空实验室提出感知机——一种可通过调整输入权重来学习分类的单层人工神经网络，1958 年由美国海军支持研制出 Mark I 感知机硬件，《纽约时报》大幅报道其「将能走、能说、能看、能写」。",
-      "why": "「机器能从样本中自己学出规则」第一次成为可运行的系统，把连接主义从理论推入工程；同一时期 Herbert Simon 预言「十年之内计算机将成为国际象棋冠军」，这份乐观既是日后 funding 的来源，也是日后幻灭的根源。"
+      "why": "「机器能从样本中自己学出规则」第一次成为可运行的系统，把连接主义从理论推入工程；同一时期 Herbert Simon 预言「十年之内计算机将成为国际象棋冠军」，这份乐观既是日后 funding 的来源，也是日后幻灭的根源。",
+      "sourceOptional": true
     },
     {
+      "id": "1958-lisp",
       "date": "1958",
       "title": "LISP：为符号而生的人工智能语言",
       "cat": "架构",
       "type": "milestone",
       "what": "John McCarthy 在 MIT 开发出 LISP（LISt Processing），一种以符号列表处理和递归为核心的高层语言，专为符号计算与定理证明设计。",
-      "why": "成为此后三十年 AI 研究的事实通用语言，符号主义的整个黄金时代都写在 LISP 上；其表达式与数据结构的思想至今仍渗透在现代语言设计里。"
+      "why": "成为此后三十年 AI 研究的事实通用语言，符号主义的整个黄金时代都写在 LISP 上；其表达式与数据结构的思想至今仍渗透在现代语言设计里。",
+      "sourceOptional": true
     },
     {
+      "id": "1959-mit-ai-lab",
       "date": "1959",
       "title": "「机器学习」被命名，MIT AI Lab 成立",
       "cat": "训练方法",
       "type": "milestone",
       "what": "IBM 的 Arthur Samuel 在其跳棋程序中证明计算机可以通过经验自我改进，并据此使用并推广了 machine learning 一词。同年 McCarthy 与 Minsky 在 MIT 共同创立人工智能实验室。",
-      "why": "「学习」第一次被确立为区别于手工编程的独立研究对象，机器学习这门学科的命名先于其真正诞生约半个世纪；MIT AI Lab 则成为此后符号主义研究的中心。"
+      "why": "「学习」第一次被确立为区别于手工编程的独立研究对象，机器学习这门学科的命名先于其真正诞生约半个世纪；MIT AI Lab 则成为此后符号主义研究的中心。",
+      "sourceOptional": true
     },
     {
+      "id": "1965-dendral",
       "date": "1965",
       "title": "DENDRAL：第一个专家系统",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "Joshua Lederberg、Edward Feigenbaum 与 Carl Djerassi 在斯坦福启动 DENDRAL 项目，用规则模拟有机化学家依据质谱数据推断分子结构的过程，1970 年前后投入实际使用。",
-      "why": "确立了「知识库 + 推理引擎」这一此后所有专家系统的标准架构，并首次证明窄领域知识可以被有效编码进机器，成为连接理论与产业的第一座桥。"
+      "why": "确立了「知识库 + 推理引擎」这一此后所有专家系统的标准架构，并首次证明窄领域知识可以被有效编码进机器，成为连接理论与产业的第一座桥。",
+      "sourceOptional": true
     },
     {
+      "id": "1966-eliza-eliza",
       "date": "1966",
       "title": "ELIZA：第一个对话程序与「ELIZA 效应」",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "Joseph Weizenbaum 在 MIT 写出 ELIZA，一个仅靠模式匹配和复述来模拟罗杰式心理治疗师的程序。Weizenbaum 的秘书拒绝让他进入房间，因为要私下和 ELZA 谈话。",
-      "why": "第一次暴露了人类会向机器投射理解与情感的倾向，成为后来人机交互与 AI 伦理讨论的起点；也第一次说明「像语言」与「懂语言」之间存在本质落差。"
+      "why": "第一次暴露了人类会向机器投射理解与情感的倾向，成为后来人机交互与 AI 伦理讨论的起点；也第一次说明「像语言」与「懂语言」之间存在本质落差。",
+      "sourceOptional": true
     },
     {
+      "id": "1966-shakey",
       "date": "1966-1972",
       "title": "Shakey：第一台能规划自己动作的移动机器人",
       "cat": "Agent",
       "type": "breakthrough",
       "what": "Stanford Research Institute（SRI）开发 Shakey，是首个把感知、建模、规划与执行整合起来的通用移动机器人，能够在房间中自主导航、绕过障碍并推动箱子。",
-      "why": "把 AI 从纸面程序变成有身体、能感知环境的实体，第一次实现「感知—规划—行动」闭环，定义了此后所有机器人 Agent 的基本架构。"
+      "why": "把 AI 从纸面程序变成有身体、能感知环境的实体，第一次实现「感知—规划—行动」闭环，定义了此后所有机器人 Agent 的基本架构。",
+      "sourceOptional": true
     },
     {
+      "id": "1969-e1-13",
       "date": "1969",
       "title": "《感知机》一书：连接主义被打入冷宫",
       "cat": "训练方法",
       "type": "milestone",
       "what": "Marvin Minsky 与 Seymour Papert 出版《Perceptrons: An Introduction to Computational Geometry》，从数学上证明单层感知机无法解决 XOR 这类线性不可分问题，且多层的训练代价在当时的算力下不可承受。",
-      "why": "资金迅速从神经网络转向符号主义，神经网络研究停滞十余年。这个错误结论在 1986 年反向传播被重新推广后才被彻底翻案，而当年的多元研究组也因此断代——成为 AI 史上代价最惨重的一次误判。"
+      "why": "资金迅速从神经网络转向符号主义，神经网络研究停滞十余年。这个错误结论在 1986 年反向传播被重新推广后才被彻底翻案，而当年的多元研究组也因此断代——成为 AI 史上代价最惨重的一次误判。",
+      "sourceOptional": true
     },
     {
+      "id": "1970-shrdlu",
       "date": "1970-1971",
       "title": "SHRDLU：会听人话的积木世界",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "MIT 博士生 Terry Winograd 在博士论文中构建 SHRDLU，在一个由彩色积木构成的「微型世界」里理解英文指令并驱动机械臂搬动积木，论文发表于 1971 年。",
-      "why": "第一次让人看到自然语言理解与人机交互的真实可能性；也第一次暴露其脆弱性——换个世界模型就全面失效。「窄成功不等于通用智能」这个误判由此埋下。"
+      "why": "第一次让人看到自然语言理解与人机交互的真实可能性；也第一次暴露其脆弱性——换个世界模型就全面失效。「窄成功不等于通用智能」这个误判由此埋下。",
+      "sourceOptional": true
     },
     {
+      "id": "1972-mycin",
       "date": "1972",
       "title": "MYCIN：会开抗生素处方的专家系统",
       "cat": "推理能力",
       "type": "breakthrough",
       "what": "斯坦福的 Edward Shortliffe 在 Bruce Buchanan 指导下开发 MYCIN，用约 600 条产生式规则诊断严重细菌感染并推荐抗生素，评测中准确率与传染病专家相当甚至更高。同一时期 Alain Colmerauer 在马赛大学开发出 Prolog 逻辑编程语言。",
-      "why": "MYCIN 用 certainty factor 处理不确定性，确立了专家系统的通用范式，但因责任与法律问题从未真正进入临床；Prolog 则成为整个 1970 年代逻辑 AI 的主力语言。"
+      "why": "MYCIN 用 certainty factor 处理不确定性，确立了专家系统的通用范式，但因责任与法律问题从未真正进入临床；Prolog 则成为整个 1970 年代逻辑 AI 的主力语言。",
+      "sourceOptional": true
     },
     {
+      "id": "1973-ai",
       "date": "1973",
       "title": "莱特希尔报告与第一次 AI 寒冬",
       "cat": "治理监管",
       "type": "milestone",
       "what": "英国科学工程研究理事会委托数学家 James Lighthill 评估 AI 进展，报告断言该领域在组合爆炸（combinatorial explosion）上无解，成果「完全失败」。英国政府随即停止除爱丁堡与苏塞克斯外几乎全部 AI 资助，美国 DARPA 同步大幅收紧拨款。",
-      "why": "宣告了 1956-1973 的「黄金年代」结束，1974-1980 进入第一次 AI 寒冬：实验室关闭、招生锐减、论文数下降近一半。它第一次让整个领域学会了「能力边界 vs. 承诺水平」这个此后反复重演的教训。"
+      "why": "宣告了 1956-1973 的「黄金年代」结束，1974-1980 进入第一次 AI 寒冬：实验室关闭、招生锐减、论文数下降近一半。它第一次让整个领域学会了「能力边界 vs. 承诺水平」这个此后反复重演的教训。",
+      "sourceOptional": true
     },
     {
+      "id": "1974-e1-17",
       "date": "1974-1980",
       "title": "寒冬中的暗流：知识表示与案例推理",
       "cat": "架构",
       "type": "milestone",
       "what": "经费断流的十年里研究并未停止：Minsky 于 1975 年提出用于知识表示的 Frames（框架）理论；Roger Schank 1977 年提出 script（脚本）模型，Janet Kolodner 由此在 1970 年代末发展出 case-based reasoning（案例推理）的基本思想，核心假设是「相似的问题有相似的解」。",
-      "why": "这两条线是符号主义在寒冬中的延续与转向：Frames 走向了后来的知识图谱，案例推理则成为绕开「知识获取瓶颈」和组合爆炸的关键替代方案，一直活到今天的 RAG 与智能体记忆设计里。"
+      "why": "这两条线是符号主义在寒冬中的延续与转向：Frames 走向了后来的知识图谱，案例推理则成为绕开「知识获取瓶颈」和组合爆炸的关键替代方案，一直活到今天的 RAG 与智能体记忆设计里。",
+      "sourceOptional": true
     }
   ]
 }

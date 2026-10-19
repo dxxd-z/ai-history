@@ -32,7 +32,9 @@
       "title": "OpenAI 发布 Sora 与世界模拟器争议",
       "what": "Sora 展现出超长高画质视频生成能力，官方称其为'世界模拟器（World Simulators）'；但因其无法内生维持物理刚体碰撞和因果一致性，引发学界关于像素生成与因果模型的论战。",
       "why": "将世界模型概念推向全球公共视野，同时暴露了单纯像素扩散模型难以习得真实物理动力学的短板。",
-      "source": "history/era-5.json"
+      "dispute": "发布说明使用了世界模拟器这一说法。全景条目不把它写成已经证明刚体碰撞或物理因果。",
+      "source": "https://openai.com/index/video-generation-models-as-world-simulators/",
+      "eventId": "sora-2024"
     },
     {
       "date": "2024-09-13",

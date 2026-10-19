@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/**
+ * 构建前检查。
+ *
+ * - history/era-*.json 的事件要有稳定 id。没有外部链接的旧条目必须标明 sourceOptional。
+ * - 新事件、公司决策、产品版本、研究里程碑、年内重点、人物条目都要有 source 或 eventId。
+ * - eventId 必须指向一条已经存在的全景事件。
+ * - inbox/*.json 可以是草稿，但 status 为 confirmed 时必须有 source。发布脚本不复制 inbox。
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const DIMS = ['基础理论', '算力', '架构', '训练方法', '推理能力', '多模态', 'Agent', '产业与资本', '治理监管'];
+const CLAIM_KEYS = ['decisions', 'versions', 'milestones', 'keyEvents', 'people', 'institutions'];
+const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+}
+
+function loadEvents() {
+  const events = [];
+  for (let n = 1; n <= 5; n++) {
+    const data = readJson(`history/era-${n}.json`);
+    data.events.forEach((event, index) => events.push({ event, era: n, index, file: `history/era-${n}.json` }));
+  }
+  return events;
+}
+
+function validateHistory(errors) {
+  const seen = new Map();
+  for (const { event, index, file } of loadEvents()) {
+    const where = `${file} events[${index}]`;
+    if (!event.id || !ID_RE.test(event.id)) errors.push(`${where} 缺少合法 id`);
+    else if (seen.has(event.id)) errors.push(`${where} 的 id 与 ${seen.get(event.id)} 重复：${event.id}`);
+    else seen.set(event.id, where);
+    for (const key of ['date', 'title', 'cat', 'type', 'what', 'why']) {
+      if (!event[key]) errors.push(`${where} 缺少 ${key}`);
+    }
+    if (event.cat && !DIMS.includes(event.cat)) errors.push(`${where} 的维度不在九类之中：${event.cat}`);
+    if (event.type && !['breakthrough', 'milestone'].includes(event.type)) errors.push(`${where} 的 type 无法识别`);
+    if (!event.source && !event.sourceOptional) errors.push(`${where} 既没有 source，也没有 sourceOptional`);
+    if (event.sourceOptional && event.source) errors.push(`${where} 已有 source，不必再标 sourceOptional`);
+    if (event.eventId) errors.push(`${where} 全景事件本身不能再引用 eventId`);
+  }
+  return seen;
+}
+
+function walkArchiveFiles() {
+  const files = [];
+  function walk(dir) {
+    for (const name of fs.readdirSync(dir)) {
+      const abs = path.join(dir, name);
+      if (fs.statSync(abs).isDirectory()) walk(abs);
+      else if (name.endsWith('.json')) files.push(abs);
+    }
+  }
+  walk(path.join(ROOT, 'archive'));
+  return files;
+}
+
+function validateClaims(errors, ids) {
+  for (const abs of walkArchiveFiles()) {
+    const rel = path.relative(ROOT, abs);
+    const data = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    const lists = CLAIM_KEYS.flatMap(key => (data[key] || []).map((item, index) => ({ item, where: `${rel} ${key}[${index}]` })));
+    if (data.sinceLog && Array.isArray(data.sinceLog.items)) {
+      data.sinceLog.items.forEach((item, index) => lists.push({ item, where: `${rel} sinceLog.items[${index}]` }));
+    }
+    for (const listName of ['achievements', 'views', 'directions']) {
+      (data[listName] || []).forEach((item, index) => {
+        if (item && typeof item === 'object' && 'text' in item) lists.push({ item, where: `${rel} ${listName}[${index}]` });
+      });
+    }
+    for (const { item, where } of lists) {
+      if (item.eventId && !ID_RE.test(item.eventId)) errors.push(`${where} 的 eventId 不合法`);
+      const message = claimError(item, ids);
+      if (message) errors.push(`${where} ${message}`);
+    }
+  }
+}
+
+function validateCoverage(errors) {
+  const coverage = readJson('archive/coverage.json');
+  if (!Array.isArray(coverage.deferred) || !coverage.deferred.length) errors.push('archive/coverage.json 缺少 deferred');
+  for (const item of coverage.deferred || []) {
+    if (!item.id || !item.title || !item.reason) errors.push('coverage.deferred 有条目缺少 id、title 或 reason');
+  }
+}
+
+function inboxError(name, item) {
+  if (item.status === 'confirmed' && !item.source) return `inbox/${name} 已确认但没有 source，不能进入发布`;
+  return '';
+}
+
+function validateInbox(errors) {
+  const dir = path.join(ROOT, 'inbox');
+  if (!fs.existsSync(dir)) return;
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith('.json')) continue;
+    const item = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+    const message = inboxError(name, item);
+    if (message) errors.push(message);
+  }
+}
+
+function validatePublishWhitelist(errors) {
+  const text = fs.readFileSync(path.join(__dirname, 'publish-site.js'), 'utf8');
+  if (text.includes('inbox/')) errors.push('publish-site.js 不应复制 inbox');
+}
+
+function validateAll() {
+  const errors = [];
+  const ids = validateHistory(errors);
+  validateClaims(errors, ids);
+  validateCoverage(errors);
+  validateInbox(errors);
+  validatePublishWhitelist(errors);
+  return errors;
+}
+
+function claimError(item, ids) {
+  if (!item.source && !item.eventId) return '缺少 source 或 eventId';
+  if (item.eventId && !ids.has(item.eventId)) return `找不到全景事件：${item.eventId}`;
+  return '';
+}
+
+function selfTest() {
+  const ids = new Map([['h100-2022', 'history/era-5.json']]);
+  const cases = [
+    [claimError({ title: '无来源' }, ids), '缺少 source 或 eventId'],
+    [claimError({ eventId: 'missing-id' }, ids), '找不到全景事件：missing-id'],
+    [claimError({ eventId: 'h100-2022' }, ids), ''],
+    [inboxError('draft.json', { status: 'draft' }), ''],
+    [inboxError('ok.json', { status: 'confirmed' }), 'inbox/ok.json 已确认但没有 source，不能进入发布'],
+    [inboxError('sourced.json', { status: 'confirmed', source: 'https://example.com' }), ''],
+  ];
+  const failed = cases.filter(([actual, expected]) => actual !== expected);
+  if (failed.length) {
+    console.error(failed);
+    process.exit(1);
+  }
+  console.log('self-test ok');
+}
+
+if (process.argv.includes('--self-test')) {
+  selfTest();
+} else {
+  const errors = validateAll();
+  if (errors.length) {
+    console.error(errors.join('\n'));
+    process.exit(1);
+  }
+  console.log('档案检查通过');
+}

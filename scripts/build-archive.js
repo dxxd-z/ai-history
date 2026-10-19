@@ -115,6 +115,8 @@ h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing
 .pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
 .meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
 .src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
 .entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
@@ -173,15 +175,35 @@ function personCard(person) {
 }
 
 function eventCard(item) {
+  const panorama = item.eventId ? `<a class="src" href="../ai-history.html#ev-${esc(item.eventId)}">发展全景中的同一条</a>` : '';
   return `<li>
   <p class="meta">${esc(item.date)}${pending(item)}</p>
   <div>
     <h3>${esc(item.title || item.name)}</h3>
     <p>${esc(item.why || item.note || item.what || '')}</p>
-    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>` : ''}
-    ${sourceLine(item.source)}
+    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>\n    ` : ''}${item.dispute ? `<p class="note">争议：${esc(item.dispute)}</p>\n    ` : ''}${sourceLine(item.source)}${panorama ? `\n    ${panorama}` : ''}
   </div>
 </li>`;
+}
+
+function priceChart() {
+  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'price-landmarks.json'), 'utf8'));
+  const logs = spec.points.map(point => Math.log10(point.usdPerMillion));
+  const min = Math.min(...logs);
+  const max = Math.max(...logs);
+  const span = max - min || 1;
+  const row = 36;
+  const height = 20 + spec.points.length * row;
+  const bars = spec.points.map((point, index) => {
+    const y = 8 + index * row;
+    const width = 28 + ((Math.log10(point.usdPerMillion) - min) / span) * 250;
+    const label = `${point.label} · ${point.date}`;
+    return `<text x="0" y="${y + 14}" fill="#1c1914" font-size="13">${esc(label)}</text><rect x="250" y="${y}" width="${width.toFixed(1)}" height="18" fill="#9d341f"></rect><text x="${(258 + width).toFixed(1)}" y="${y + 13}" fill="#1c1914" font-size="12">${esc(point.display)}</text>`;
+  }).join('');
+  return `<figure class="price-chart"><svg viewBox="0 0 640 ${height}" role="img" aria-label="${esc(spec.title)}">
+  <title>${esc(spec.title)}</title>
+  ${bars}
+</svg><figcaption>${esc(spec.title)}。单位：${esc(spec.unit)}。纵轴是模型与日期，横轴是对数刻度下的柱长。来源 ${esc(spec.source)}。${esc(spec.note)}</figcaption></figure>`;
 }
 
 function yearPage(year) {
@@ -204,6 +226,7 @@ function yearPage(year) {
     lede: esc(year.thesis),
     mark: String(year.year),
     body: `<p class="note">${esc(year.coverage)} · 来源 ${esc(year.source)} · <a href="../${esc(year.fullLog)}">完整事件档</a></p>
+${year.year === 2026 ? priceChart() : ''}
 <h2><span class="sec">DIRECTIONS</span>这一年要盯住的方向</h2><div class="grid-2">${directions}</div>
 <h2><span class="sec">QUARTERS</span>${quarterHeading}</h2><div class="${quarterClass}">${quarters}</div>
 <h2><span class="sec">KEY EVENTS</span>重点事件</h2><ol class="tl">${events}</ol>
@@ -226,9 +249,9 @@ function companyPage(company) {
     logo: logoChip(company, '../'),
     body: `<div class="chips">${chips}</div>
 <h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl">${decisions}</ol>
-<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
+${people ? `<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
 <p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
-<ol class="tl">${people}</ol>`,
+<ol class="tl">${people}</ol>` : ''}`,
   });
 }
 
@@ -409,8 +432,8 @@ function byPreferred(items, order) {
 }
 
 const years = readJsonDir('years');
-const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu']);
-const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
+const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu', 'nvidia', 'huawei']);
+const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 const people = byPreferred(readJsonDir('people'), [
   'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio',
@@ -436,8 +459,9 @@ writePage('companies/index.html', shell({
   current: 'companies/index.html',
   kicker: 'COMPANIES',
   heading: '先看公司怎么做决定',
-  lede: '每家公司一份档案：概况、关键决策，以及档案里已经点名的人。新增公司时，在 archive/companies/ 放一个 JSON，再运行 npm run build。',
-  body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join(''),
+  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。',
+  body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join('')
+    + `<h2><span class="sec">DEFERRED</span>先不做公司全文的</h2><ul class="deferred">${JSON.parse(fs.readFileSync(path.join(ROOT, 'archive', 'coverage.json'), 'utf8')).deferred.map(item => `<li><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('')}</ul>`,
 }));
 companies.forEach(company => writePage(`companies/${company.id}.html`, companyPage(company)));
 

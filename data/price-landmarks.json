@@ -1,0 +1,12 @@
+{
+  "title": "2026 年 9 月档案写明的标准输入价",
+  "unit": "美元 / 百万 token",
+  "source": "events/2026-09.md",
+  "note": "DeepSeek V4.1-Flash 的离峰缓存输入价 0.003 美元是另一种计价，没有放进同一组柱。柱长取价格的对数，避免 10 美元把 0.10 美元压成看不见。",
+  "points": [
+    { "label": "GPT-6 Astra", "date": "2026-09-03", "usdPerMillion": 10, "display": "$10" },
+    { "label": "Claude Opus 5.5", "date": "2026-09-22", "usdPerMillion": 4, "display": "$4" },
+    { "label": "GPT-6 Sol", "date": "2026-09-22", "usdPerMillion": 2, "display": "$2" },
+    { "label": "GPT-6 Luna", "date": "2026-09-22", "usdPerMillion": 0.1, "display": "$0.10" }
+  ]
+}
