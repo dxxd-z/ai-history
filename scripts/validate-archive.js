@@ -117,7 +117,34 @@ function validateAll() {
   validateCoverage(errors);
   validateInbox(errors);
   validatePublishWhitelist(errors);
+  validateEvals(errors, ids);
   return errors;
+}
+
+function validateEvals(errors, ids) {
+  const data = readJson('archive/evals.json');
+  const seen = new Set();
+  const items = [];
+  (data.reading || []).forEach((item, index) => items.push([item, `archive/evals.json reading[${index}]`]));
+  (data.groups || []).forEach((group, groupIndex) => {
+    if (!group.id || !group.title || !group.sec) errors.push(`archive/evals.json groups[${groupIndex}] 缺少 id、title 或 sec`);
+    (group.items || []).forEach((item, index) => items.push([item, `archive/evals.json groups[${groupIndex}].items[${index}]`]));
+  });
+  if (!items.length) errors.push('archive/evals.json 没有条目');
+  for (const [item, where] of items) {
+    if (!item.id || !ID_RE.test(item.id)) errors.push(`${where} 缺少合法 id`);
+    else if (seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+    else seen.add(item.id);
+    for (const key of ['abbr', 'expansion', 'plain', 'score', 'caveat', 'source']) {
+      if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+    }
+    if (item.source && !/^https?:\/\//.test(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+    if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
+  }
+  if (!Array.isArray(data.deferred) || !data.deferred.length) errors.push('archive/evals.json 缺少 deferred');
+  for (const item of data.deferred || []) {
+    if (!item.id || !item.title || !item.reason) errors.push('evals deferred 有条目缺少 id、title 或 reason');
+  }
 }
 
 function claimError(item, ids) {

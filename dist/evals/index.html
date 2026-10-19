@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评测 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:28px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-eval-section][hidden],[data-eval-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">发展全景</a><a href="../year/index.html">年内发展</a><a href="../companies/index.html">公司档案</a><a href="../products/index.html">产品档案</a><a href="../research/index.html">前沿研究</a><a href="../people/index.html">人物志</a><a href="../evals/index.html" aria-current="page">评测</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">EVALUATIONS</p>
+    <div class="title-row"><h1>先把缩写展开</h1></div>
+    <p class="sub">月志和发布稿里的分数，先看缩写指哪张卷、数字是哪种计分。版本、工具、厂商自报和第三方复测，都不能当成同一个数。这一页不给模型排名。</p>
+  </div>
+  <p class="hero-year" aria-hidden="true">37</p>
+</section>
+<form class="eval-find" role="search">
+  <label for="eval-q">查缩写</label>
+  <input id="eval-q" type="search" placeholder="例如 HLE、Elo、SWE" autocomplete="off">
+</form>
+<nav class="eval-jump" aria-label="缩写"><a class="jump-sec" href="#reading">怎么读分数</a><a href="#accuracy">%</a><a href="#pass-at-k">pass@k</a><a href="#elo">Elo</a><a href="#composite">指数</a><a href="#wer">WER</a><a href="#settings">版本</a><a class="jump-sec" href="#knowledge">知识与推理</a><a href="#mmlu">MMLU</a><a href="#gpqa">GPQA</a><a href="#hle">HLE</a><a href="#arc-agi">ARC-AGI</a><a href="#ifeval">IFEval</a><a class="jump-sec" href="#math">数学</a><a href="#aime">AIME</a><a href="#frontiermath">FrontierMath</a><a href="#gsm8k">GSM8K</a><a href="#math-dataset">MATH</a><a class="jump-sec" href="#code">代码与软件工程</a><a href="#humaneval">HumanEval</a><a href="#mbpp">MBPP</a><a href="#swe-bench">SWE-bench</a><a href="#swe-bench-verified">SWE-bench Verified</a><a href="#swe-bench-multilingual">SWE-bench Multilingual</a><a href="#swe-bench-pro">SWE-bench Pro</a><a href="#livecodebench">LiveCodeBench</a><a href="#scicode">SciCode</a><a href="#paperbench">PaperBench</a><a href="#deepswe">DeepSWE</a><a href="#frontierswe">FrontierSWE</a><a href="#octocodingbench">OctoCodingBench</a><a class="jump-sec" href="#agents">智能体与电脑操作</a><a href="#osworld">OSWorld</a><a href="#terminal-bench">Terminal-Bench</a><a href="#gaia">GAIA</a><a href="#webarena">WebArena</a><a href="#bfcl">BFCL</a><a href="#tau-bench">τ-bench</a><a href="#agents-last-exam">ALE</a><a href="#cybergym">CyberGym</a><a href="#automationbench">AutomationBench</a><a class="jump-sec" href="#preference">综合榜与人类偏好</a><a href="#chatbot-arena">Arena</a><a href="#frontend-code-arena">Frontend Code Arena</a><a href="#aa-intelligence">AA 智能指数</a><a href="#aa-omniscience">AA-Omniscience</a><a class="jump-sec" href="#speech">语音与早期语言评测</a><a href="#fleurs">FLEURS</a><a href="#bleu">BLEU</a><a href="#glue">GLUE</a></nav>
+<p id="eval-empty" class="note" hidden>没有对上的缩写。可以换一个写法，或看页尾尚未单列的名称。</p>
+<section data-eval-section id="reading">
+<h2><span class="sec">HOW TO READ</span>怎么读分数</h2>
+<p class="note">下面几条不是考试名称。它们决定一个数字到底是正确率、抽样通过率、偏好分、综合指数，还是越低越好的错误率。</p>
+<article class="eval" id="accuracy">
+  <p class="meta">%</p>
+  <h3>accuracy / resolution rate</h3>
+  <p>知识题和多数智能体任务公布的是比例：做对或做完的题，除以这套题的题量。软件工程榜常写成 % Resolved，意思是测试通过的题目占比。</p>
+  <p class="note">怎么读：越高越好。先确认分母是哪一套题、哪一种设置。</p>
+  <p class="note">边界：80% 和 80 分不一定是一回事。偏好分、综合指数、词错误率都不是这个百分数。</p>
+  <a class="src" href="https://www.swebench.com/">https://www.swebench.com/</a>
+</article>
+<article class="eval" id="pass-at-k">
+  <p class="meta">pass@k</p>
+  <h3>pass at k</h3>
+  <p>同一题独立生成 k 次，只要有一次通过测试，这题就记为通过，再对题目取平均。k 写在 @ 后面。HumanEval 等编程题常用这种计分。</p>
+  <p class="note">怎么读：越高越好。pass@1 是只生成一次。</p>
+  <p class="note">边界：k 越大越容易碰上一次做对，所以 pass@1 和更大的 k 不能比。</p>
+  <a class="src" href="https://arxiv.org/abs/2107.03374">https://arxiv.org/abs/2107.03374</a>
+</article>
+<article class="eval" id="elo">
+  <p class="meta">Elo</p>
+  <h3>Elo rating</h3>
+  <p>名字来自国际象棋的等级分。模型榜用它概括匿名对照投票：两个回答放在一起，人选一个，经常被选中的模型分更高。</p>
+  <p class="note">怎么读：不是百分数，也没有满分 100。分差表示在这张榜里的相对强弱，绝对数字取决于起点和对手池。</p>
+  <p class="note">边界：聊天偏好和前端代码偏好即使都叫 Elo 或点数，也不能放在一起比。</p>
+  <a class="src" href="https://arxiv.org/abs/2403.04132">https://arxiv.org/abs/2403.04132</a>
+</article>
+<article class="eval" id="composite">
+  <p class="meta">指数</p>
+  <h3>composite index</h3>
+  <p>把好几张卷子按权重合成一个数。本档案月志里的 Artificial Analysis 智能指数就是这种数，不是一次考试。</p>
+  <p class="note">怎么读：指数本身不是任何一张卷的正确率。换一套成分或权重，数字的含义就变了。</p>
+  <p class="note">边界：读到「智能指数」时，先看是哪一版。成分表会更换。</p>
+  <a class="src" href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">https://artificialanalysis.ai/methodology/intelligence-benchmarking</a>
+</article>
+<article class="eval" id="wer">
+  <p class="meta">WER</p>
+  <h3>Word Error Rate</h3>
+  <p>词错误率。语音转写把识别结果和参考文本对齐，插入、删除、替换都算错，再除以参考文本的词数。</p>
+  <p class="note">怎么读：越低越好。</p>
+  <p class="note">边界：和正确率方向相反。错误数可以多过参考词数，所以它也可以高于 100%。</p>
+  <a class="src" href="https://arxiv.org/abs/2205.12446">https://arxiv.org/abs/2205.12446</a>
+</article>
+<article class="eval" id="settings">
+  <p class="meta">版本</p>
+  <h3>version and setting</h3>
+  <p>名称相同，后面的版本号、子集、是否允许工具、采样次数，都是考试设置的一部分。Terminal-Bench 从 2.0 换到 3.0，就是因为旧题变容易，换了一套更难的题。</p>
+  <p class="note">怎么读：只有设置对齐，两个百分数才能相减。</p>
+  <p class="note">边界：厂商发布稿是自报分数。脚手架和第三方复测不同，数字经常对不上。本档案保留月志里的原话，不把自报改写成独立复测。</p>
+  <a class="src" href="https://www.tbench.ai/news/terminal-bench-3-0">https://www.tbench.ai/news/terminal-bench-3-0</a>
+</article>
+</section>
+<section data-eval-section id="knowledge">
+<h2><span class="sec">KNOWLEDGE</span>知识与推理</h2>
+<article class="eval" id="mmlu">
+  <p class="meta">MMLU</p>
+  <h3>Measuring Massive Multitask Language Understanding</h3>
+  <p>用几十个学科的选择题，看模型能不能答对人文、社科、理工和职业考试里的知识题。发展全景里的 2020 年条目指的就是这一套。</p>
+  <p class="note">怎么读：正确率，越高越好。</p>
+  <p class="note">边界：题库公开多年，高分不一定等于没见过题。后来更难的版本不要和这套旧分相减。</p>
+  <a class="src" href="https://arxiv.org/abs/2009.03300">https://arxiv.org/abs/2009.03300</a>
+  <a class="src" href="../ai-history.html#ev-mmlu-2020">发展全景中的同一条</a>
+</article>
+<article class="eval" id="gpqa">
+  <p class="meta">GPQA</p>
+  <h3>Graduate-Level Google-Proof Q&amp;A</h3>
+  <p>生物、物理、化学的研究生水平选择题。Google-proof 的意思是：不在该领域、但可以上网搜索的人，仍然很难答对。用来减少「会搜网页就得分」。</p>
+  <p class="note">怎么读：正确率。Diamond 是质检最严的子集，和全集不是同一个分母。</p>
+  <p class="note">边界：只写 GPQA、不写 Diamond 或其他子集时，分母可能不同。</p>
+  <a class="src" href="https://arxiv.org/abs/2311.12022">https://arxiv.org/abs/2311.12022</a>
+</article>
+<article class="eval" id="hle">
+  <p class="meta">HLE</p>
+  <h3>Humanity's Last Exam</h3>
+  <p>专家编写的高难题，覆盖数学、科学和人文等学科，用来接替已经被刷高的旧知识考试。</p>
+  <p class="note">怎么读：正确率。带工具和不带工具是两种考法：带工具时可以使用检索或代码执行。</p>
+  <p class="note">边界：本档案月志里的「HLE（带工具）」不能和未注明工具的分数比。题库也会修订。</p>
+  <a class="src" href="https://arxiv.org/abs/2501.14249">https://arxiv.org/abs/2501.14249</a>
+</article>
+<article class="eval" id="arc-agi">
+  <p class="meta">ARC-AGI</p>
+  <h3>Abstraction and Reasoning Corpus for AGI</h3>
+  <p>François Chollet 发起的抽象推理测验。每题给几张带颜色的格子图，要求找出变换规则并填出答案。考的是没见过的规律，不是背知识。AGI 在这里是测验名字的一部分，不是证明模型已经达到通用人工智能。</p>
+  <p class="note">怎么读：解出的题目比例，越高越好。</p>
+  <p class="note">边界：ARC-AGI、ARC-AGI-2、ARC-AGI-3 是不同的卷子。本档案把 77.1% 记在 ARC-AGI-2 上，把 30.2% 记在 ARC-AGI-3 上，两个百分数不能相减。</p>
+  <a class="src" href="https://arcprize.org/arc-agi">https://arcprize.org/arc-agi</a>
+</article>
+<article class="eval" id="ifeval">
+  <p class="meta">IFEval</p>
+  <h3>Instruction-Following Evaluation</h3>
+  <p>检查模型是否遵守可以自动验证的格式要求，例如「只输出 JSON」或「回答恰好三段」。</p>
+  <p class="note">怎么读：有两种口径。prompt-level 是整条指令全部遵守才算过；instruction-level 按里面的单条要求分别计。</p>
+  <p class="note">边界：两种口径的百分数不能并成一个。它不衡量答案对不对，只衡量约束有没有照做。</p>
+  <a class="src" href="https://arxiv.org/abs/2311.07911">https://arxiv.org/abs/2311.07911</a>
+</article>
+</section>
+<section data-eval-section id="math">
+<h2><span class="sec">MATH</span>数学</h2>
+<article class="eval" id="aime">
+  <p class="meta">AIME</p>
+  <h3>American Invitational Mathematics Examination</h3>
+  <p>美国数学邀请赛。本来是给人考的竞赛，后来被拿来当模型的数学题库。每年有新卷。</p>
+  <p class="note">怎么读：做对题数占该卷题量的比例，不是 Elo，也不是等级分。</p>
+  <p class="note">边界：AIME 2024 和 AIME 2026 不是同一张卷。有的发布稿会多次采样再取平均，那个数和只答一次也不一样。</p>
+  <a class="src" href="https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination">https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination</a>
+</article>
+<article class="eval" id="frontiermath">
+  <p class="meta">FrontierMath</p>
+  <h3>FrontierMath</h3>
+  <p>Epoch AI 组织数学家出的研究级数学题。名称不是首字母缩写：Frontier 表示前沿难度，Math 表示数学。</p>
+  <p class="note">怎么读：做对的比例。Tier 4 是最难的一档，和总分或更低档不是同一个分母。</p>
+  <p class="note">边界：不同档位不能横比。本档案里的 FrontierMath Tier 4 只和同一档比较。</p>
+  <a class="src" href="https://arxiv.org/abs/2411.04872">https://arxiv.org/abs/2411.04872</a>
+</article>
+<article class="eval" id="gsm8k">
+  <p class="meta">GSM8K</p>
+  <h3>Grade School Math 8K</h3>
+  <p>小学程度的应用题。8K 指题量大约八千，不是上下文长度。</p>
+  <p class="note">怎么读：最终答案正确的比例。</p>
+  <p class="note">边界：前沿模型在这套题上已经很高，分差经常不再说明能力差距。</p>
+  <a class="src" href="https://arxiv.org/abs/2110.14168">https://arxiv.org/abs/2110.14168</a>
+</article>
+<article class="eval" id="math-dataset">
+  <p class="meta">MATH</p>
+  <h3>MATH</h3>
+  <p>Hendrycks 等人做的竞赛数学题库。这里的 MATH 是数据集的名字，不是泛指数学能力，也不是后来抽出来的子集。</p>
+  <p class="note">怎么读：最终答案正确的比例。</p>
+  <p class="note">边界：只写 MATH 时，要确认是全集还是某个子集。子集的分母更小。</p>
+  <a class="src" href="https://arxiv.org/abs/2103.03874">https://arxiv.org/abs/2103.03874</a>
+</article>
+</section>
+<section data-eval-section id="code">
+<h2><span class="sec">CODE</span>代码与软件工程</h2>
+<article class="eval" id="humaneval">
+  <p class="meta">HumanEval</p>
+  <h3>HumanEval</h3>
+  <p>Codex 论文里手写的 Python 函数题。名字表示题目由人编写，不是一组首字母。</p>
+  <p class="note">怎么读：常用 pass@k。pass@1 是只生成一次并通过单元测试的比例。</p>
+  <p class="note">边界：题量小，也容易被训练数据见过。不同的 k 不能比。</p>
+  <a class="src" href="https://arxiv.org/abs/2107.03374">https://arxiv.org/abs/2107.03374</a>
+</article>
+<article class="eval" id="mbpp">
+  <p class="meta">MBPP</p>
+  <h3>Mostly Basic Python Problems</h3>
+  <p>短小的 Python 基础编程题，比 HumanEval 更偏入门。</p>
+  <p class="note">怎么读：通过测试的比例，也常配合 pass@k。</p>
+  <p class="note">边界：和 HumanEval 不是同一套题，两个通过率不能合成一个编程分。</p>
+  <a class="src" href="https://arxiv.org/abs/2108.07732">https://arxiv.org/abs/2108.07732</a>
+</article>
+<article class="eval" id="swe-bench">
+  <p class="meta">SWE-bench</p>
+  <h3>Software Engineering Benchmark</h3>
+  <p>SWE 是 Software Engineering。题目来自真实 GitHub issue：给一个代码仓库和问题描述，模型要改出能通过测试的补丁。</p>
+  <p class="note">怎么读：解决率，也就是测试通过的题目比例。</p>
+  <p class="note">边界：全集、Lite、Verified、Multilingual、Pro 的题量和语言都不同。只写 SWE-bench、不写子集时，分母不清楚。</p>
+  <a class="src" href="https://arxiv.org/abs/2310.06770">https://arxiv.org/abs/2310.06770</a>
+</article>
+<article class="eval" id="swe-bench-verified">
+  <p class="meta">SWE-bench Verified</p>
+  <h3>SWE-bench Verified</h3>
+  <p>从 SWE-bench 里人工筛过、确认题目可解的子集。Verified 是「已核过」的意思，不是新的首字母缩写。</p>
+  <p class="note">怎么读：同样是解决率。现行榜是 500 题。</p>
+  <p class="note">边界：它通常高于全集，不能据此说模型变强了。也不能和 Pro 的分数相减。</p>
+  <a class="src" href="https://openai.com/index/introducing-swe-bench-verified/">https://openai.com/index/introducing-swe-bench-verified/</a>
+</article>
+<article class="eval" id="swe-bench-multilingual">
+  <p class="meta">SWE-bench Multilingual</p>
+  <h3>SWE-bench Multilingual</h3>
+  <p>同一类「改仓库、过测试」的题，但从 Python 扩到多种编程语言。Multilingual 表示多语言，不是另一套缩写。</p>
+  <p class="note">怎么读：解决率。官方页面写的是 300 题、9 种语言。</p>
+  <p class="note">边界：和 Verified 的 Python 题不是同一张卷。</p>
+  <a class="src" href="https://www.swebench.com/multilingual">https://www.swebench.com/multilingual</a>
+</article>
+<article class="eval" id="swe-bench-pro">
+  <p class="meta">SWE-bench Pro</p>
+  <h3>SWE-bench Pro</h3>
+  <p>Scale AI 做的更长程软件工程题。Pro 不是首字母缩写，用来和原来的 SWE-bench 分开。改动往往跨多个文件。</p>
+  <p class="note">怎么读：解决率。论文按 pass@1 报告。</p>
+  <p class="note">边界：论文给出的规模是 1865 题、41 个仓库，并分成公开、留出和商业代码。和 Verified 差一截，通常是题更难，不是同一次考试的两个分数。</p>
+  <a class="src" href="https://arxiv.org/abs/2509.16941">https://arxiv.org/abs/2509.16941</a>
+</article>
+<article class="eval" id="livecodebench">
+  <p class="meta">LiveCodeBench</p>
+  <h3>LiveCodeBench</h3>
+  <p>持续从编程竞赛网站收集新题，并记下题目出现的日期，用来减轻「训练时已经见过这道题」。名称不是首字母缩写。</p>
+  <p class="note">怎么读：常用 pass@1，也就是一次生成通过测试的比例。</p>
+  <p class="note">边界：带版本号或日期窗口的，是不同的题目集合。本档案里的 LiveCodeBench v6 不能和更早的窗口比。</p>
+  <a class="src" href="https://arxiv.org/abs/2403.07974">https://arxiv.org/abs/2403.07974</a>
+</article>
+<article class="eval" id="scicode">
+  <p class="meta">SciCode</p>
+  <h3>SciCode</h3>
+  <p>科学家编写的科研编程题，覆盖数学、物理、化学、生物等。模型要按子问题写出能通过测试的代码。论文没有把它定义成一组首字母：Sci 指科学，Code 指写代码。</p>
+  <p class="note">怎么读：子问题通过率和整题通过率是两种口径。</p>
+  <p class="note">边界：发布稿如果没写是哪一种口径，就不能和另一个 SciCode 分数比。</p>
+  <a class="src" href="https://arxiv.org/abs/2407.13168">https://arxiv.org/abs/2407.13168</a>
+</article>
+<article class="eval" id="paperbench">
+  <p class="meta">PaperBench</p>
+  <h3>PaperBench</h3>
+  <p>OpenAI 的智能体评测：只给论文，不给作者原来的代码，要求智能体自己把实验复现出来。Paper 指论文，不是首字母缩写。</p>
+  <p class="note">怎么读：按评分细则拆开的子项完成度，取平均。不是「整篇论文复现成功或失败」的单一比例。</p>
+  <p class="note">边界：脚手架、允许的时间和评分方式都会改变分数。</p>
+  <a class="src" href="https://openai.com/index/paperbench/">https://openai.com/index/paperbench/</a>
+</article>
+<article class="eval" id="deepswe">
+  <p class="meta">DeepSWE</p>
+  <h3>DeepSWE</h3>
+  <p>deepswe.datacurve.ai 上的长程软件工程评测。SWE 沿用 Software Engineering。站点说明它测的是原创的长程软件工程任务，用来减轻直接改编公开提交带来的污染。</p>
+  <p class="note">怎么读：任务通过率。</p>
+  <p class="note">边界：DeepSWE 和 DeepSWE v1.1 不是同一套题。本档案 7 月、8 月的分数要连同版本一起读。</p>
+  <a class="src" href="https://deepswe.datacurve.ai/">https://deepswe.datacurve.ai/</a>
+</article>
+<article class="eval" id="frontierswe">
+  <p class="meta">FrontierSWE</p>
+  <h3>FrontierSWE</h3>
+  <p>面向更长时间、更大规模的软件工程任务。SWE 仍是 Software Engineering。Frontier 表示难度靠近当时的前沿，不是另一个词的缩写。</p>
+  <p class="note">怎么读：公开榜用多次试验的平均通过率，不是单次正确率的别名。</p>
+  <p class="note">边界：题量、时限和试验次数以具体版本为准。和 SWE-bench Verified 的解决率不是同一把尺子。</p>
+  <a class="src" href="https://www.frontierswe.com/">https://www.frontierswe.com/</a>
+</article>
+<article class="eval" id="octocodingbench">
+  <p class="meta">OctoCodingBench</p>
+  <h3>OctoCodingBench</h3>
+  <p>MiniMax 放出的编程智能体评测，看做事过程里有没有遵守约束，而不只是代码最后能不能跑。Octo 是他们的命名，本页没有核到对应的首字母全称。</p>
+  <p class="note">怎么读：两条比例要分开。CSR 是 Check-level Success Rate，单条约束的遵守比例。ISR 是 Instance-level Success Rate，一个任务里所有约束同时遵守的比例。ISR 通常低很多。</p>
+  <p class="note">边界：只报一个 OctoCodingBench 分数时，先确认是 CSR 还是 ISR。</p>
+  <a class="src" href="https://www.minimax.io/news/production-grade-benchmark-for-coding-agents">https://www.minimax.io/news/production-grade-benchmark-for-coding-agents</a>
+</article>
+</section>
+<section data-eval-section id="agents">
+<h2><span class="sec">AGENTS</span>智能体与电脑操作</h2>
+<article class="eval" id="osworld">
+  <p class="meta">OSWorld</p>
+  <h3>OSWorld</h3>
+  <p>在真实桌面环境里完成开放任务，例如操作软件、浏览器和文件。论文里的 OS 指操作系统这一层的电脑使用，World 指可交互环境，不是另一套隐藏缩写。</p>
+  <p class="note">怎么读：任务成功率。</p>
+  <p class="note">边界：OSWorld、OSWorld-Verified、OSWorld 2.0 是不同题集。本档案把人类基线 72.4% 记在 OSWorld-Verified 上，不要挪到其他版本。</p>
+  <a class="src" href="https://arxiv.org/abs/2404.07972">https://arxiv.org/abs/2404.07972</a>
+</article>
+<article class="eval" id="terminal-bench">
+  <p class="meta">Terminal-Bench</p>
+  <h3>Terminal-Bench</h3>
+  <p>在真实终端里完成可以自动验收的任务，例如配置环境、修改系统、运行实验。名称不是缩写。Terminal 指命令行，Bench 指评测。</p>
+  <p class="note">怎么读：解决率：最终环境通过测试的任务比例。测试看结果，不规定必须敲哪些命令。</p>
+  <p class="note">边界：2.0、2.1、3.0、4.0 是不同题集。3.0 更难，分数下降不等于模型退步。本档案里这几个版本都出现过。</p>
+  <a class="src" href="https://arxiv.org/abs/2601.11868">https://arxiv.org/abs/2601.11868</a>
+</article>
+<article class="eval" id="gaia">
+  <p class="meta">GAIA</p>
+  <h3>General AI Assistants</h3>
+  <p>给通用助手的问题，经常要浏览网页、读文件、分多步推理，最后给出一个可以核对的短答案。</p>
+  <p class="note">怎么读：最终答案对上的比例。题目分三档难度。</p>
+  <p class="note">边界：不同档位、以及允不允许使用工具，都是不同的考法。</p>
+  <a class="src" href="https://arxiv.org/abs/2311.12983">https://arxiv.org/abs/2311.12983</a>
+</article>
+<article class="eval" id="webarena">
+  <p class="meta">WebArena</p>
+  <h3>WebArena</h3>
+  <p>在自建的网站环境里完成网页任务，例如购物、论坛和内容管理。这里的 Arena 是场地，不是聊天对战榜。</p>
+  <p class="note">怎么读：任务成功率。</p>
+  <p class="note">边界：和 Chatbot Arena、Frontend Code Arena 不是同一种分。后两者来自人类偏好投票。</p>
+  <a class="src" href="https://arxiv.org/abs/2307.13854">https://arxiv.org/abs/2307.13854</a>
+</article>
+<article class="eval" id="bfcl">
+  <p class="meta">BFCL</p>
+  <h3>Berkeley Function-Calling Leaderboard</h3>
+  <p>伯克利的函数调用榜。看模型能不能按说明选出函数、填对参数，并在多轮里把工具用对。</p>
+  <p class="note">怎么读：各类调用的正确率。有的榜会再合成一个总分。</p>
+  <p class="note">边界：版本号不同，题类就不同。本档案 2026-09 月志写的是 BFCL v4。</p>
+  <a class="src" href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html">https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html</a>
+</article>
+<article class="eval" id="tau-bench">
+  <p class="meta">τ-bench</p>
+  <h3>Tool-Agent-User Benchmark</h3>
+  <p>也写成 TAU-bench。论文用 τ 代表工具、智能体、用户三方。看智能体能不能在和用户来回对话时调用工具，并遵守领域规则。</p>
+  <p class="note">怎么读：任务成功率。同一任务会换不同的用户说法，所以单次通过和多种说法都通过不是一个数。</p>
+  <p class="note">边界：零售、航空等领域是分开的分。论文之后的版本也不能和原文的分数直接比。</p>
+  <a class="src" href="https://arxiv.org/abs/2406.12045">https://arxiv.org/abs/2406.12045</a>
+</article>
+<article class="eval" id="agents-last-exam">
+  <p class="meta">ALE</p>
+  <h3>Agents' Last Exam</h3>
+  <p>用真实职业流程考智能体。任务跨多个行业，往往又要操作图形界面，又要使用命令行，最后按交付物或里程碑打分。ALE 是这个全称的缩写。</p>
+  <p class="note">怎么读：任务完全通过的比例。</p>
+  <p class="note">边界：论文把它做成会继续加题的榜。不同日期、不同脚手架的分数不能直接相减。</p>
+  <a class="src" href="https://arxiv.org/abs/2606.05405">https://arxiv.org/abs/2606.05405</a>
+</article>
+<article class="eval" id="cybergym">
+  <p class="meta">CyberGym</p>
+  <h3>CyberGym</h3>
+  <p>伯克利的网络安全能力评测。Cyber 指网络安全，Gym 沿用「可交互环境」的叫法。主要看智能体能否根据漏洞说明和代码库，写出能复现该漏洞的验证。</p>
+  <p class="note">怎么读：复现成功的比例，越高表示这项能力越强。</p>
+  <p class="note">边界：这是能力测量，不是操作步骤。只给说明，或还给更多信息，是不同设置。</p>
+  <a class="src" href="https://arxiv.org/abs/2506.02548">https://arxiv.org/abs/2506.02548</a>
+</article>
+<article class="eval" id="automationbench">
+  <p class="meta">AutomationBench</p>
+  <h3>AutomationBench</h3>
+  <p>名称不是首字母缩写。本页核对到的定义来自 Artificial Analysis 的成分说明：让智能体调用 REST API，完成软件服务里的流程。</p>
+  <p class="note">怎么读：按任务是否客观完成来计。该说明里，触发安全护栏的任务不计分。</p>
+  <p class="note">边界：本页没有另核独立论文。不要把它当成 Terminal-Bench。</p>
+  <a class="src" href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">https://artificialanalysis.ai/methodology/intelligence-benchmarking</a>
+</article>
+</section>
+<section data-eval-section id="preference">
+<h2><span class="sec">PREFERENCE</span>综合榜与人类偏好</h2>
+<article class="eval" id="chatbot-arena">
+  <p class="meta">Arena</p>
+  <h3>Chatbot Arena</h3>
+  <p>LMSYS 发起的匿名对照投票：同一句话发给两个模型，人选择更喜欢哪一个，再换成 Elo。现在的站点也使用 Arena 这个名字。发展全景里有 2023 年的条目。</p>
+  <p class="note">怎么读：等级分，不是正确率。分高表示在该榜的对战里更常被选中。</p>
+  <p class="note">边界：聊天榜和代码榜不是同一批投票。本档案里 Gemma 4 的 Arena Elo 1452、Gemini Flash-Lite 的 Elo 1432 是偏好分，不能和百分数相加。</p>
+  <a class="src" href="https://arxiv.org/abs/2403.04132">https://arxiv.org/abs/2403.04132</a>
+  <a class="src" href="../ai-history.html#ev-chatbot-arena-2023">发展全景中的同一条</a>
+</article>
+<article class="eval" id="frontend-code-arena">
+  <p class="meta">Frontend Code Arena</p>
+  <h3>Frontend Code Arena</h3>
+  <p>Arena 上的前端盲测。用户把同一个要求发给两个模型，再选择更喜欢的页面。月志里的 Code Arena、Frontend Code Arena 指这一类榜。</p>
+  <p class="note">怎么读：偏好分，不是做对题的百分数。名次和分数是两件事：第一名是相对排名，1679 这类数字是该榜上的偏好分。</p>
+  <p class="note">边界：和聊天 Arena 的 Elo 不能跨榜比较。另有一篇同名论文 CodeArena（arXiv:2503.01295），讲的是另一套代码生成评测平台，不是这张盲测榜。</p>
+  <a class="src" href="https://arena.ai/leaderboard/code/webdev">https://arena.ai/leaderboard/code/webdev</a>
+</article>
+<article class="eval" id="aa-intelligence">
+  <p class="meta">AA 智能指数</p>
+  <h3>Artificial Analysis Intelligence Index</h3>
+  <p>月志里的 AA 通常指 Artificial Analysis，不是一次考试。智能指数把多张卷子加权，用来粗看综合能力。</p>
+  <p class="note">怎么读：指数，不是某一张卷的正确率。</p>
+  <p class="note">边界：方法论页在 2026 年 10 月写的是 v4.3.2，由 10 项评测加权。更早的月志分数不一定用这一套成分。</p>
+  <a class="src" href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">https://artificialanalysis.ai/methodology/intelligence-benchmarking</a>
+</article>
+<article class="eval" id="aa-omniscience">
+  <p class="meta">AA-Omniscience</p>
+  <h3>Artificial Analysis Omniscience Index</h3>
+  <p>同一家机构的知识和幻觉测验，看模型在不该瞎猜的时候会不会承认不知道。Omniscience 是指数名称，不是「模型已经全知」的结论。</p>
+  <p class="note">怎么读：答对加分、答错扣分、拒答记零。说明里的范围是 -100 到 100。准确率和幻觉率是另外两项。</p>
+  <p class="note">边界：它只是智能指数里的一个成分，两个数不能互相代替。</p>
+  <a class="src" href="https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark">https://artificialanalysis.ai/articles/aa-omniscience-knowledge-hallucination-benchmark</a>
+</article>
+</section>
+<section data-eval-section id="speech">
+<h2><span class="sec">SPEECH</span>语音与早期语言评测</h2>
+<article class="eval" id="fleurs">
+  <p class="meta">FLEURS</p>
+  <h3>Few-shot Learning Evaluation of Universal Representations of Speech</h3>
+  <p>多语言语音评测。本档案用它读语音转写：看识别结果和参考文本差多少。</p>
+  <p class="note">怎么读：这里看的是词错误率 WER，越低越好。</p>
+  <p class="note">边界：3.8% 的词错误率不是「只对了 3.8%」。语言覆盖不同，平均词错误率也不能直接代表每一种语言。</p>
+  <a class="src" href="https://arxiv.org/abs/2205.12446">https://arxiv.org/abs/2205.12446</a>
+</article>
+<article class="eval" id="bleu">
+  <p class="meta">BLEU</p>
+  <h3>Bilingual Evaluation Understudy</h3>
+  <p>机器翻译的旧指标。把模型译文和人工参考译文做词组重叠。Understudy 原指替身：用自动重叠代替一部分人工评判。</p>
+  <p class="note">怎么读：越高越好，通常落在 0 到 100 附近。它不是准确率。两句话意思相同但用词不同时，分数会偏低。</p>
+  <p class="note">边界：参考译文不同，分数就会变。对话质量很少再用它来概括。</p>
+  <a class="src" href="https://aclanthology.org/P02-1040/">https://aclanthology.org/P02-1040/</a>
+</article>
+<article class="eval" id="glue">
+  <p class="meta">GLUE</p>
+  <h3>General Language Understanding Evaluation</h3>
+  <p>2018 年前后的英语理解合集，把若干分类和推理任务合成一个平均分。发展全景里有对应条目。</p>
+  <p class="note">怎么读：各子任务分数的平均，越高越好。</p>
+  <p class="note">边界：子任务的指标并不完全一样，平均分会掩盖单科。它衡量的是当时的句子理解，不是今天的智能体任务。</p>
+  <a class="src" href="https://arxiv.org/abs/1804.07461">https://arxiv.org/abs/1804.07461</a>
+  <a class="src" href="../ai-history.html#ev-glue-2018">发展全景中的同一条</a>
+</article>
+</section>
+<section data-eval-deferred>
+<h2><span class="sec">DEFERRED</span>档案里出现、本页尚未单列</h2>
+<ul class="deferred"><li id="frontier-bench"><b>Frontier-Bench v0.1</b> 2026-07 月志写了分数。公开检索没有核到可引用的题集说明，本页不补全称。</li><li id="deepsearchqa"><b>DeepSearchQA</b> 2026-09 月志转引了分数。本页没有核到独立的题集说明，先不写成已确认的考试定义。</li><li id="zai-code-bench"><b>Z.ai Code Bench</b> 2026-08 月志里的厂商自建榜。名称不是通用缩写，题集边界未在本页核对。</li></ul>
+</section>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+<script>
+(function () {
+  var input = document.getElementById('eval-q');
+  var empty = document.getElementById('eval-empty');
+  if (!input) return;
+  if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    document.querySelectorAll('[data-eval-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!q;
+    var deferred = document.querySelector('[data-eval-deferred]');
+    if (deferred) deferred.hidden = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

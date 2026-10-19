@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志、评测说明。
  *
  * 新增一年、一家公司、一个产品或一位人物：加一个 JSON，再运行 npm run build。
  */
@@ -17,6 +17,7 @@ const NAV = [
   { href: 'products/index.html', label: '产品档案' },
   { href: 'research/index.html', label: '前沿研究' },
   { href: 'people/index.html', label: '人物志' },
+  { href: 'evals/index.html', label: '评测' },
 ];
 
 function readJsonDir(rel) {
@@ -431,6 +432,102 @@ function byPreferred(items, order) {
   });
 }
 
+const EVAL_STYLE = `.eval-find{display:flex;align-items:center;gap:12px;margin-top:28px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-eval-section][hidden],[data-eval-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
+
+const EVAL_SCRIPT = `<script>
+(function () {
+  var input = document.getElementById('eval-q');
+  var empty = document.getElementById('eval-empty');
+  if (!input) return;
+  if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var show = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    document.querySelectorAll('[data-eval-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!q;
+    var deferred = document.querySelector('[data-eval-deferred]');
+    if (deferred) deferred.hidden = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+    if (empty) empty.hidden = n !== 0;
+  }
+  input.addEventListener('input', apply);
+})();
+</script>`;
+
+function evalArticle(item) {
+  const panorama = item.eventId ? `<a class="src" href="../ai-history.html#ev-${esc(item.eventId)}">发展全景中的同一条</a>` : '';
+  return `<article class="eval" id="${esc(item.id)}">
+  <p class="meta">${esc(item.abbr)}</p>
+  <h3>${esc(item.expansion)}</h3>
+  <p>${esc(item.plain)}</p>
+  <p class="note">怎么读：${esc(item.score)}</p>
+  <p class="note">边界：${esc(item.caveat)}</p>
+  ${sourceLine(item.source)}${panorama ? `\n  ${panorama}` : ''}
+</article>`;
+}
+
+function evalSection(group) {
+  const note = group.note ? `<p class="note">${esc(group.note)}</p>\n` : '';
+  return `<section data-eval-section id="${esc(group.id)}">
+<h2><span class="sec">${esc(group.sec)}</span>${esc(group.title)}</h2>
+${note}${group.items.map(evalArticle).join('\n')}
+</section>`;
+}
+
+function evalsPage(data) {
+  const tests = data.groups.reduce((sum, group) => sum + group.items.length, 0);
+  const jump = [`<a class="jump-sec" href="#reading">怎么读分数</a>`]
+    .concat(data.reading.map(item => `<a href="#${esc(item.id)}">${esc(item.abbr)}</a>`));
+  data.groups.forEach(group => {
+    jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
+    group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.abbr)}</a>`));
+  });
+  const deferred = (data.deferred || []).map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
+  return shell({
+    title: '评测 · AI 发展学习档案',
+    base: '../',
+    current: 'evals/index.html',
+    kicker: 'EVALUATIONS',
+    heading: '先把缩写展开',
+    lede: '月志和发布稿里的分数，先看缩写指哪张卷、数字是哪种计分。版本、工具、厂商自报和第三方复测，都不能当成同一个数。这一页不给模型排名。',
+    mark: String(tests).padStart(2, '0'),
+    extraStyle: EVAL_STYLE,
+    extraScript: EVAL_SCRIPT,
+    body: `<form class="eval-find" role="search">
+  <label for="eval-q">查缩写</label>
+  <input id="eval-q" type="search" placeholder="例如 HLE、Elo、SWE" autocomplete="off">
+</form>
+<nav class="eval-jump" aria-label="缩写">${jump.join('')}</nav>
+<p id="eval-empty" class="note" hidden>没有对上的缩写。可以换一个写法，或看页尾尚未单列的名称。</p>
+<section data-eval-section id="reading">
+<h2><span class="sec">HOW TO READ</span>怎么读分数</h2>
+<p class="note">下面几条不是考试名称。它们决定一个数字到底是正确率、抽样通过率、偏好分、综合指数，还是越低越好的错误率。</p>
+${data.reading.map(evalArticle).join('\n')}
+</section>
+${data.groups.map(evalSection).join('\n')}
+<section data-eval-deferred>
+<h2><span class="sec">DEFERRED</span>档案里出现、本页尚未单列</h2>
+<ul class="deferred">${deferred}</ul>
+</section>`,
+  });
+}
+
 const years = readJsonDir('years');
 const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu', 'nvidia', 'huawei']);
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi']);
@@ -507,4 +604,8 @@ writePage('people/index.html', shell({
 <div class="people-grid">${people.map(personGazetteCard).join('')}</div>`,
 }));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位`);
+const evals = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'evals.json'), 'utf8'));
+writePage('evals/index.html', evalsPage(evals));
+const evalCount = evals.groups.reduce((sum, group) => sum + group.items.length, 0);
+
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项`);
