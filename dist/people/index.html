@@ -116,14 +116,86 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <p class="eyebrow">PEOPLE</p>
     <div class="title-row"><h1>人物志</h1></div>
-    <p class="sub">只收档案还能对上近期去向的人：仍被写成实验室创立者、在职研究者，或在 2026 年有公开表态。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。</p>
+    <p class="sub">收仍在公开做研究、教学或实验室的人。Andrej Karpathy、李飞飞这一类，既有自己的技术路线，也持续把判断说出来。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">13</p>
+  <p class="hero-year" aria-hidden="true">15</p>
 </section>
-<p class="note">发展全景里更早的作者，若档案没有写到 2024 年之后仍在进行的实验室或公开表态，这里不单开卡片。公司页写过、但明确不补职务的人，也不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
+<p class="note">能对上本档案月志的职务，用来源路径。档案还没单列、但 2026 年已有本人页面或机构公告的，用外部来源，并写明哪些句子尚未交割、尚未核验。公司页明确不补职务的人，不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
 <div class="filters" role="toolbar" aria-label="按身份筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="意见领袖" aria-pressed="false">意见领袖</button><button type="button" data-filter="原创思想者" aria-pressed="false">原创思想者</button><button type="button" data-filter="前沿实践者" aria-pressed="false">前沿实践者</button></div>
-<p class="note filter-count" aria-live="polite">13 人</p>
-<div class="people-grid"><article class="person" id="yann-lecun" data-tags="意见领袖|原创思想者|前沿实践者">
+<p class="note filter-count" aria-live="polite">15 人</p>
+<div class="people-grid"><article class="person" id="andrej-karpathy" data-tags="意见领袖|原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Andrej Karpathy</span></span>
+      <span class="person-name">安德烈·卡帕西</span>
+      <span class="person-role">Anthropic 预训练团队成员（2026-05-19 起）</span>
+      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">OpenAI 创始成员、前特斯拉 AI 负责人，也是把神经网络课程公开讲清楚的人。2026 年 5 月回到研发，在 Anthropic 用 Claude 加速预训练研究；教育工作他自己说先暂停、以后再继续。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>他的个人站点写自己是 AI 研究者和教育者，OpenAI 创始成员，后来任特斯拉 AI 总监，领导自动驾驶的计算机视觉团队。TechCrunch 写的时间是：2017 年离开 OpenAI 加入特斯拉，负责 Autopilot 与 Full Self-Driving，2022 年离开；之后回到 OpenAI 约一年，2024 年离开并创办 Eureka Labs。VentureBeat 引他的个人站点称，回到 OpenAI 的那一年他带的是中期训练和合成数据。2024 年 7 月 16 日 Eureka Labs 发布，第一门课是 LLM101n。2026 年 5 月 19 日他在 X 上宣布加入 Anthropic 预训练团队。预训练负责人 Nicholas Joseph 同日写道：他将建立一个用 Claude 加速预训练研究本身的小组。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2017 年 11 月发表《Software 2.0》：把神经网络的权重写成一种新的软件。数据集规定行为，网络结构给出骨架，训练负责填上权重。<a class="src" href="https://karpathy.medium.com/software-2-0-a64152b37c35">https://karpathy.medium.com/software-2-0-a64152b37c35</a></li><li>《Neural Networks: Zero to Hero》从微积分级别的反向传播讲起，用代码一路写到语言模型。课程页由他本人维护。<a class="src" href="https://karpathy.ai/zero-to-hero.html">https://karpathy.ai/zero-to-hero.html</a></li><li>2024 年 7 月 16 日发布 Eureka Labs。教师仍设计课程，AI 助教负责陪学生走完材料。LLM101n 计划带学生从头训练自己的模型；课程仓库当时注明课还在做，仓库先归档。<a class="src" href="https://eurekalabs.ai/">https://eurekalabs.ai/</a></li><li>2026 年 5 月 19 日加入 Anthropic 预训练团队。公司对 TechCrunch 确认：他负责组建一个用 Claude 加速预训练研究的小组。预训练是给 Claude 核心能力的大规模训练。<a class="src" href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/">https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/</a></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>Software 2.0 的判断是：很多现实问题里，收集数据、写清想要的行为，比人手写程序更容易。因此大量 Software 1.0 会被移植成由数据编译出来的网络。<a class="src" href="https://karpathy.medium.com/software-2-0-a64152b37c35">https://karpathy.medium.com/software-2-0-a64152b37c35</a></li><li>2026 年 5 月 19 日他写道：未来几年会是前沿大语言模型特别成形的时期；他想回到研发。同一则更新说，教育仍是长期承诺，打算以后再继续。路透社和 TechCrunch 都引了这段话。<a class="src" href="https://www.reuters.com/business/autos-transportation/former-tesla-ai-executive-openai-founding-member-andrej-karpathy-joins-anthropic-2026-05-19/">https://www.reuters.com/business/autos-transportation/former-tesla-ai-executive-openai-founding-member-andrej-karpathy-joins-anthropic-2026-05-19/</a></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>当前职务是预训练研究，而且是用模型来加速预训练研究本身。这比月志里「模型驱动的预训练研究工作流」更具体，两边说的是同一件加入。<span class="src">events/2026-05.md</span></li><li>Eureka Labs 和公开课程没有在加入当天被写成已经结束。他的原话是教育先放一放，以后再做。本页不把 LLM101n 写成已经开课。<a class="src" href="https://eurekalabs.ai/">https://eurekalabs.ai/</a></li></ul></section>
+      <p class="person-links"><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
+    </div>
+  </details>
+</article><article class="person" id="fei-fei-li" data-tags="意见领袖|原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Fei-Fei Li</span></span>
+      <span class="person-name">李飞飞</span>
+      <span class="person-role">World Labs 联合创始人兼 CEO；斯坦福人工智能实验室主任</span>
+      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">用 ImageNet 把视觉变成可比较的数据基准，2024 年创立 World Labs 做空间智能。2026 年实验室发布世界模型 Atlas，并与 AMD 签署收购协议；协议写明交割后她将任 AMD 首席科学家，交割尚未完成。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>2009 年，档案记她的团队在 CVPR 发布 ImageNet 并开源；2010 年她用其中约 120 万张、1000 类图像发起 ILSVRC。2024 年 9 月 13 日，档案记 World Labs 宣布筹集 2.3 亿美元，由斯坦福大学李飞飞教授等人创立。2026 年 2 月，路透社报道 World Labs 再融资 10 亿美元，投资方包括 AMD、英伟达等；月志转引的 Crunchbase 汇总把估值写成 60 亿美元。2026 年 9 月 4 日的对谈仍称她为斯坦福人工智能实验室主任、World Labs 联合创始人。9 月 28 日 AMD 宣布已签署最终协议，拟以约 82 亿美元全股票收购 World Labs，交割后她将出任 AMD 执行副总裁兼首席科学家，向 Lisa Su 汇报。公司写明交割预计在 2026 年底前，尚需监管批准。本页不把 AMD 职务写成已经就任。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>ImageNet 按档案所记含 14,197,122 张人工标注图像、21,841 个类别。标注在 2008 年 7 月至 2010 年 4 月间完成。该论文在档案中被记为 2019 年 CVPR 十年影响力奖。<span class="src">history/era-3.json</span></li><li>2024 年 9 月 13 日 World Labs 宣布筹集 2.3 亿美元，从 2D 像素转向有 3D 几何与物理因果的空间环境。<span class="src">archive/research/world-models.json</span></li><li>2026 年 2 月 18 日，路透社报道 World Labs 完成 10 亿美元融资，投资方包括 AMD、英伟达、Autodesk、Emerson Collective 等。<a class="src" href="https://www.reuters.com/business/ai-pioneer-fei-fei-lis-world-labs-raises-1-billion-funding-2026-02-18/">https://www.reuters.com/business/ai-pioneer-fei-fei-lis-world-labs-raises-1-billion-funding-2026-02-18/</a></li><li>月志转引的 Crunchbase 汇总把这笔融资写成 10 亿美元、估值 60 亿美元。估值没有出现在上面的路透社导语里，本页不把它写成公司公告。<span class="pending">待核</span><span class="src">events/2026-02.md</span></li><li>2026 年 9 月 1 日 World Labs 发布 Atlas：从头预训练的全向世界模型，输入可以是文本、图像、视频和 3D，用于生成、重建和模拟。当时进入部分合作方的早期访问。<a class="src" href="https://www.worldlabs.ai/blog/atlas">https://www.worldlabs.ai/blog/atlas</a></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案对 ImageNet 的归纳是：她押的是数据，而不是当时更主流的「先改算法」。这是档案的判断，不是引语。<span class="src">history/era-3.json</span></li><li>World Labs 对世界模型的定义是：生成、重建并模拟世界如何呈现、如何变化，从而渲染想象中的世界、高保真模拟真实世界，并帮助机器人规划动作。<a class="src" href="https://www.worldlabs.ai/blog/atlas">https://www.worldlabs.ai/blog/atlas</a></li><li>2026 年 9 月她与联合创始人讨论 Atlas 时，把「新视角预测」当作空间智能的一个基本操作：给定场景的若干视图，预测另一个空间和时间位置应看到什么。她同时说，机器人应用的一大约束是拿不到足够的真实世界训练数据。<a class="src" href="https://a16z.com/podcast/fei-fei-li-the-race-to-build-world-models-for-ai/">https://a16z.com/podcast/fei-fei-li-the-race-to-build-world-models-for-ai/</a></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>Atlas 继续做相机可控的生成、从少量图像重建场景，以及从视频做时空模拟，并准备接到 Marble 等产品上。博客写性能会随训练算力上升，他们预期这趋势还在。<a class="src" href="https://www.worldlabs.ai/blog/atlas">https://www.worldlabs.ai/blog/atlas</a></li><li>机器人是另一条正在做的线。2026 年 7 月 28 日的对谈页写，World Labs 收购了 SceniX，把模拟接到真实机器人训练上。这是对谈页的记述，本档案没有单独的收购公告。<span class="pending">待核</span><a class="src" href="https://a16z.com/podcast/fei-fei-li-on-spatial-intelligence-and-robotics/">https://a16z.com/podcast/fei-fei-li-on-spatial-intelligence-and-robotics/</a></li><li>2026 年 9 月 28 日 AMD 与 World Labs 签署收购协议，估值约 82 亿美元。交割后团队继续做模型研究，她将任 AMD 执行副总裁兼首席科学家。公告写预计 2026 年底前交割。截至该公告，交割还没有发生。<a class="src" href="https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute">https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute</a></li></ul></section>
+      <p class="person-links"><a href="../research/world-models.html">世界模型</a></p>
+    </div>
+  </details>
+</article><article class="person" id="andrew-ng" data-tags="意见领袖|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Andrew Ng</span></span>
+      <span class="person-name">吴恩达</span>
+      <span class="person-role">DeepLearning.AI 创始人；LandingAI 执行主席；Coursera 联合创始人兼主席</span>
+      <span class="person-tags"><span>意见领袖</span><span>前沿实践者</span></span>
+      <span class="person-summary">把机器学习和深度学习课程做成公共基础设施的人。2026 年仍在写给开发者的公开信，当前题目是 AI 工程技能、编码代理，以及可验证任务和需要判断的任务之间的差距。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>他的个人站点写：DeepLearning.AI 创始人，AI Fund 管理合伙人，AI Aspire 管理合伙人，LandingAI 执行主席，Coursera 联合创始人兼主席，斯坦福大学客座教授。更早的职务写在同一页：Google Brain 创始负责人，百度副总裁兼首席科学家，曾领导约 1300 人的 AI 团队，并曾任斯坦福人工智能实验室主任。站点写已有超过 800 万人上过他的 AI 课。档案里能对上的早期技术条目，是 2010 年他与 Rajat Raina 用 GPU 做大规模无监督深度网络。2026 年 10 月 16 日，DeepLearning.AI 的 The Batch 仍在发他的公开信。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2010 年与 Rajat Raina 在 ICML 发表用 GPU 做大规模无监督深度学习的论文。档案记他们用 16 块 GPU 训练约 14 层、7 万神经元的网络，同一台机器上 GPU 约为 CPU 的 70 倍。<span class="src">history/era-3.json</span></li><li>个人站点写他是 Coursera 联合创始人兼主席，也是 LandingAI 执行主席。LandingAI 的领导页写该公司由他在 2017 年创立，他现在负责的技术方向包括把商业文档抽成结构化数据。<a class="src" href="https://landing.ai/leadership/andrew-ng">https://landing.ai/leadership/andrew-ng</a></li><li>2026 年 3 月他发布 Context Hub：一个开放的命令行工具，让编码代理取到仍有效的 API 文档，而不是沿用训练语料里的旧接口。<a class="src" href="https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work">https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work</a></li><li>2026 年 8 月 14 日起，他用连续公开信发布 AI Engineering Skills Map。10 月 16 日的信仍在讨论可验证任务和无法验证的判断之间的差距。<a class="src" href="https://www.deeplearning.ai/the-batch/tag/letters">https://www.deeplearning.ai/the-batch/tag/letters</a></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>2026 年 8 月他写：相对 2022 年，AI 已经改变了做软件的方式。他认为眼下最值得学的四项技能是构建并部署 AI 应用、软件工程基本功、使用编码代理，以及参与塑造产品而不是只实现别人写好的规格。<a class="src" href="https://charonhub.deeplearning.ai/the-ai-engineering-skills-map/">https://charonhub.deeplearning.ai/the-ai-engineering-skills-map/</a></li><li>2026 年 10 月 16 日他写：大语言模型在数学、代码这类可以核验的任务上的进展，不能直接外推到需要判断、难以核验的问题上。两边的差距比多数人以为的更大。<a class="src" href="https://www.deeplearning.ai/the-batch/tag/letters">https://www.deeplearning.ai/the-batch/tag/letters</a></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>个人站点写，他现在的时间主要放在 AI 培训和他的创业项目上，寻找负责任地加快 AI 采用的办法。2026 年的公开信把 DeepLearning.AI 的重点写成帮开发者获得上面的工程技能。<a class="src" href="https://www.andrewng.org/">https://www.andrewng.org/</a></li><li>编码代理是他 2026 年反复写的一条线：代理需要当前文档，也应该能把试出来的接口经验交还给下一次调用。Context Hub 是这件事的一个工具，不是一份实验室论文。<a class="src" href="https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work">https://www.deeplearning.ai/the-batch/lets-help-agents-share-their-work</a></li></ul></section>
+      
+    </div>
+  </details>
+</article><article class="person" id="yoshua-bengio" data-tags="意见领袖|原创思想者|前沿实践者">
+  <details>
+    <summary>
+      <span class="person-kicker"><span class="person-en">Yoshua Bengio</span></span>
+      <span class="person-name">约书亚·本吉奥</span>
+      <span class="person-role">LawZero 科学主任；蒙特利尔大学教授；Mila 创始人</span>
+      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
+      <span class="person-summary">深度学习的早期作者之一。2025 年创立非营利组织 LawZero，2026 年仍在做 Scientist AI：一种被设计成不追求自身目标的模型。</span>
+      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
+    </summary>
+    <div class="person-body">
+      <section><h3><span class="sec">BIO</span>简历生平</h3><p>档案里的早期位置，是 1998 年与 Yann LeCun、Leon Bottou、Patrick Haffner 一起提出 LeNet-5。LawZero 的团队页写他是蒙特利尔大学正教授、Mila 创始人与科学顾问，2018 年图灵奖得主。同一页写：2023 年他决定把之后的职业生涯用于降低灾难性 AI 风险；这条新方向在 2025 年落成 LawZero。他在该机构的职务是联合主席兼科学主任。2026 年 9 月 16 日，加拿大和德国宣布拟向 LawZero 提供合计最高 3 亿加元的资金，用于 Scientist AI。</p></section>
+      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>1998 年的 LeNet-5 论文，档案记他与 LeCun、Bottou、Haffner 合作。网络含 2 个卷积层、2 个子采样层和 3 个全连接层，MNIST 错误率约 0.95%。<span class="src">history/era-2.json</span></li><li>LawZero 团队页写他获得 2018 年图灵奖，并在 2025 年创立 LawZero。机构在蒙特利尔，从 Mila 孵化，目标是把安全研究做成可用的技术系统。<a class="src" href="https://lawzero.org/en/team/yoshua-bengio">https://lawzero.org/en/team/yoshua-bengio</a></li><li>2026 年 9 月 16 日，加拿大创新部与德国数字转型部在蒙特利尔 ALL IN 大会宣布：加拿大拟投 1.5 亿加元，德国拟投 1 亿欧元，合计最高约 3 亿加元，支持 LawZero 的 Scientist AI。德国资金尚需欧盟委员会通知程序。<a class="src" href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html">https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html</a></li></ul></section>
+      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>2026 年 9 月 16 日他在资助公告里的表述是：风险在加快，优先事项应是把 AI 做成可以信任的替代方案；安全本身就是一种能力，科学创新和公共安全必须一起推进。<a class="src" href="https://lawzero.org/en/news/lawzero-receives-commitment-300m-joint-funding-canada-and-germany">https://lawzero.org/en/news/lawzero-receives-commitment-300m-joint-funding-canada-and-germany</a></li><li>加拿大政府公报对 Scientist AI 的定义是：它被设计成透明地推理，给出有证据的输出，而不被自身目标带偏。这和被设计成自主行动、追求目标的前沿系统相对。<a class="src" href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html">https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html</a></li></ul></section>
+      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>当前项目是 Scientist AI 的原型，不是已经发布的成品。The Logic 在 2026 年 9 月 17 日引他的话说：目标是在同等算力下把安全做得更好，同时不损失能力。近期会先发布可以套在现有系统上的技术护栏。<a class="src" href="https://thelogic.co/news/yoshua-bengio-lawzero-safe-ai/">https://thelogic.co/news/yoshua-bengio-lawzero-safe-ai/</a></li><li>这笔政府资金要支持的还包括加拿大的研究与算力、以及柏林办公室。德国部分尚未走完欧盟通知程序，本页不把欧洲办公室写成已经开张。<a class="src" href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html">https://www.canada.ca/en/innovation-science-economic-development/news/2026/09/canada-and-germany-invest-in-lawzero-to-build-a-new-approach-to-safe-sovereign-ai.html</a></li></ul></section>
+      
+    </div>
+  </details>
+</article><article class="person" id="yann-lecun" data-tags="意见领袖|原创思想者|前沿实践者">
   <details>
     <summary>
       <span class="person-kicker"><span class="person-en">Yann LeCun</span></span>
@@ -139,24 +211,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
       <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案对这条路线的转述是：语言是高度抽象的二手符号，只预测下一个词，学不到惯性、遮挡和重力这类连续物理规律。立场论文记在他名下。<span class="src">archive/research/world-models.json</span></li><li>JEPA 不重建每一个像素，只在抽象表征里预测下一时刻的世界状态。这是档案对他所主推架构的归纳，不是另找的语录。<span class="src">archive/research/world-models.json</span></li></ul></section>
       <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>AMI Labs 被写成聚焦联合嵌入预测架构（JEPA），以及不依赖自回归文本的物理通用智能。<span class="src">events/2026-01.md</span></li></ul></section>
       <p class="person-links"><a href="../research/world-models.html">世界模型</a><a href="../companies/meta.html">Meta 公司档案</a></p>
-    </div>
-  </details>
-</article><article class="person" id="fei-fei-li" data-tags="意见领袖|原创思想者|前沿实践者">
-  <details>
-    <summary>
-      <span class="person-kicker"><span class="person-en">Fei-Fei Li</span></span>
-      <span class="person-name">李飞飞</span>
-      <span class="person-role">World Labs 创立者之一；档案仍称斯坦福大学教授</span>
-      <span class="person-tags"><span>意见领袖</span><span>原创思想者</span><span>前沿实践者</span></span>
-      <span class="person-summary">用 ImageNet 把视觉变成可比较的数据基准。2024 年参与创立 World Labs，转向有几何和物理约束的空间智能。</span>
-      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
-    </summary>
-    <div class="person-body">
-      <section><h3><span class="sec">BIO</span>简历生平</h3><p>2009 年，档案记她的团队在 CVPR 发布 ImageNet 并开源，按 WordNet 组织图像；2010 年她用其中一部分发起 ILSVRC。2024 年 9 月 13 日，档案记 World Labs 宣布筹集 2.3 亿美元，由斯坦福大学李飞飞教授等人创立。2026 年前沿研究页仍把这家实验室列为空间智能机构。本档案没有另写她是否离开教职。</p></section>
-      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>ImageNet 按档案所记含 14,197,122 张人工标注图像、21,841 个类别。标注在 2008 年 7 月至 2010 年 4 月间，约 4.9 万名来自 167 个国家的标注者经 Amazon Mechanical Turk 完成。<span class="src">history/era-3.json</span></li><li>2010 年用其中约 120 万张、1000 类图像发起 ILSVRC。该论文在档案中被记为 2019 年 CVPR 十年影响力奖。<span class="src">history/era-3.json</span></li><li>2024 年 9 月 13 日 World Labs 宣布筹集 2.3 亿美元，做从 2D 像素迈向 3D 几何与物理因果的空间环境。<span class="src">archive/research/world-models.json</span></li></ul></section>
-      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>档案对 ImageNet 的归纳是：她押的是数据，而不是当时更主流的「先改算法」。原句写视觉的瓶颈不是算法不够聪明，而是数据不够丰富。这是档案的判断，不是引语。<span class="src">history/era-3.json</span></li><li>空间智能在档案里被写成：把 2D 生成推进成有 3D 几何约束、可以当作机器人与 Agent 试炼场的环境。<span class="src">archive/research/world-models.json</span></li></ul></section>
-      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>World Labs 的机构说明是：用大型空间几何模型，生成和理解具有 3D 物理一致性的动态场景。<span class="src">archive/research/world-models.json</span></li><li>2026 年本档案没有给 World Labs 单独记一条新发布。当前方向仍以上面这条机构说明为准，不补当年进展。<span class="src">archive/research/world-models.json</span></li></ul></section>
-      <p class="person-links"><a href="../research/world-models.html">世界模型</a></p>
     </div>
   </details>
 </article><article class="person" id="demis-hassabis" data-tags="原创思想者|前沿实践者">
@@ -210,24 +264,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
       <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2026 年 9 月 12 日公开提出一套具体做法：在前沿实验室内部安插独立安全评估者，给予内部访问权，并允许其在有限范围内公开发表研究结果。<span class="src">events/2026-09.md</span></li></ul></section>
       <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>应当有意识地放慢 AI 能力提升的速度。月志把它记成表态，不是逐字引语。<span class="src">events/2026-09.md</span></li><li>2026 年 5 月他用 PwC 的部署举例：保险核保从 10 周缩短到 10 天。这是部署效果的说法，月志没有给出核保样本的原始材料。<span class="src">events/2026-05.md</span></li></ul></section>
       <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>他点名的方向是把独立评估者放进实验室内部，而不是只在发布之后做外部评论。<span class="src">events/2026-09.md</span></li><li>2026 年 10 月公司向国会递交安全立法草案、并迁移到代码系统 Scion。月志没有点他的名，这两件事不写入个人方向。<span class="src">archive/companies/anthropic.json</span></li></ul></section>
-      <p class="person-links"><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
-    </div>
-  </details>
-</article><article class="person" id="andrej-karpathy" data-tags="意见领袖|前沿实践者">
-  <details>
-    <summary>
-      <span class="person-kicker"><span class="person-en">Andrej Karpathy</span></span>
-      <span class="person-name">安德烈·卡帕西</span>
-      <span class="person-role">Anthropic 预训练团队成员（档案记 2026-05-19 加入）</span>
-      <span class="person-tags"><span>意见领袖</span><span>前沿实践者</span></span>
-      <span class="person-summary">月志称他是前 OpenAI 联创、前特斯拉 AI 高管和 AI 教育者。2026 年 5 月回到研发，做模型驱动的预训练流程。</span>
-      <span class="twist" aria-hidden="true"><span class="when-closed">展开</span><span class="when-open">收起</span></span>
-    </summary>
-    <div class="person-body">
-      <section><h3><span class="sec">BIO</span>简历生平</h3><p>本档案里他的主条目是 2026 年 5 月 19 日：加入 Anthropic 预训练团队，负责模型驱动的预训练研究工作流。月志同时给他三个此前身份：前 OpenAI 联创、前特斯拉 AI 高管、AI 教育者。更早的论文和课程目录没有单列，这里不补。5 月之后没有新的职务或论文条目。</p></section>
-      <section><h3><span class="sec">WORK</span>关键成就</h3><ul><li>2026 年 5 月 19 日加入 Anthropic 预训练团队。月志把这件事记成一个信号：在能力主要由内部工程团队主导的阶段，引入以可复现的预训练方法论闻名的研究者。<span class="src">events/2026-05.md</span></li></ul></section>
-      <section><h3><span class="sec">VIEWS</span>关键观点</h3><ul><li>当月留下的原话，档案只记了一句：很高兴能回到研发。此后的社交媒体不转写成本页观点。<span class="src">events/2026-05.md</span></li></ul></section>
-      <section><h3><span class="sec">NOW</span>当前研究方向</h3><ul><li>模型驱动的预训练研究工作流。这是月志写下的职责，不是一份公开的课题列表。<span class="src">events/2026-05.md</span></li></ul></section>
       <p class="person-links"><a href="../companies/anthropic.html">Anthropic 公司档案</a></p>
     </div>
   </details>

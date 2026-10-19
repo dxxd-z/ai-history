@@ -413,7 +413,8 @@ const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 const people = byPreferred(readJsonDir('people'), [
-  'yann-lecun', 'fei-fei-li', 'demis-hassabis', 'ilya-sutskever', 'dario-amodei', 'andrej-karpathy',
+  'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio',
+  'yann-lecun', 'demis-hassabis', 'ilya-sutskever', 'dario-amodei',
   'liang-wenfeng', 'tang-jie', 'john-jumper', 'noam-shazeer', 'sergey-levine', 'hu-han', 'elon-musk',
 ]);
 if (!years.length) throw new Error('archive/years 为空');
@@ -472,11 +473,11 @@ writePage('people/index.html', shell({
   current: 'people/index.html',
   kicker: 'PEOPLE',
   heading: '人物志',
-  lede: '只收档案还能对上近期去向的人：仍被写成实验室创立者、在职研究者，或在 2026 年有公开表态。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。',
+  lede: '收仍在公开做研究、教学或实验室的人。Andrej Karpathy、李飞飞这一类，既有自己的技术路线，也持续把判断说出来。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。',
   mark: String(people.length).padStart(2, '0'),
   extraStyle: PEOPLE_STYLE,
   extraScript: PEOPLE_SCRIPT,
-  body: `<p class="note">发展全景里更早的作者，若档案没有写到 2024 年之后仍在进行的实验室或公开表态，这里不单开卡片。公司页写过、但明确不补职务的人，也不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
+  body: `<p class="note">能对上本档案月志的职务，用来源路径。档案还没单列、但 2026 年已有本人页面或机构公告的，用外部来源，并写明哪些句子尚未交割、尚未核验。公司页明确不补职务的人，不在这里扩写。新增人物时，在 archive/people/ 放一个 JSON，再运行 npm run build。</p>
 <div class="filters" role="toolbar" aria-label="按身份筛选">${filterButtons}</div>
 <p class="note filter-count" aria-live="polite">${people.length} 人</p>
 <div class="people-grid">${people.map(personGazetteCard).join('')}</div>`,
