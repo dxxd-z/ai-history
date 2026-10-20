@@ -180,6 +180,26 @@ function validateModels(errors) {
     if (price && price.cache != null && (!Number.isFinite(price.cache) || price.cache < 0)) {
       errors.push(`${where} 的 cache 必须是非负数字`);
     }
+    if (price && price.bands != null) {
+      if (!Array.isArray(price.bands) || price.bands.length < 2) errors.push(`${where} 的 price.bands 至少要有两档`);
+      (price.bands || []).forEach((band, bandIndex) => {
+        for (const key of ['label', 'input', 'cache', 'output']) {
+          if (!band || !band[key]) errors.push(`${where} price.bands[${bandIndex}] 缺少 ${key}`);
+        }
+      });
+    }
+    const context = item.context;
+    if (!context || !context.label) errors.push(`${where} 缺少 context.label`);
+    else if (context.label === '未记') {
+      if (context.tokens != null) errors.push(`${where} 未记的上下文不能再写 tokens`);
+    } else if (!Number.isInteger(context.tokens) || context.tokens <= 0) {
+      errors.push(`${where} 的 context.tokens 必须是正整数`);
+    }
+    if (context && context.output != null && (!Number.isInteger(context.output) || context.output <= 0)) {
+      errors.push(`${where} 的 context.output 必须是正整数`);
+    }
+    if (context && context.output != null && !context.outputLabel) errors.push(`${where} 写了 context.output 就要写 outputLabel`);
+    if (context && context.note != null && !String(context.note).trim()) errors.push(`${where} 的 context.note 是空的`);
     if (!Array.isArray(item.links) || !item.links.length) errors.push(`${where} 缺少评测或定价链接`);
     (item.links || []).forEach((link, linkIndex) => {
       if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
