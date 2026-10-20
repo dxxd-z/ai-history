@@ -834,6 +834,8 @@ const MODEL_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-to
 .compare .who{white-space:normal;min-width:6.5rem;color:var(--tx2)}
 .compare .num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
 .compare a{color:inherit;text-decoration:none;border-bottom:1px solid var(--acc)}
+.compare tr.top td,.compare tr.top a{color:var(--acc)}
+.compare tr.top .name{font-weight:650}
 .compare tr[hidden]{display:none}
 .model-reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:8px 28px;margin-top:28px}
 .model-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:12px;margin-top:14px}
@@ -877,19 +879,23 @@ const MODEL_SCRIPT = `<script>
   function byName(a, b) {
     return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'zh');
   }
-  function byNumber(attr, a, b) {
+  function byNumber(attr, a, b, direction) {
     var pa = a.getAttribute(attr) || '';
     var pb = b.getAttribute(attr) || '';
     if (!pa !== !pb) return pa ? -1 : 1;
-    if (pa && pb && Number(pa) !== Number(pb)) return Number(pa) - Number(pb);
+    if (pa && pb && Number(pa) !== Number(pb)) {
+      var diff = Number(pa) - Number(pb);
+      return direction === 'desc' ? -diff : diff;
+    }
     return 0;
   }
   function compareRows(a, b) {
-    if (sort === 'price') {
-      var byPrice = byNumber('data-price', a, b);
+    if (sort === 'price' || sort === 'cache' || sort === 'output') {
+      var priceAttr = sort === 'cache' ? 'data-cache' : sort === 'output' ? 'data-output' : 'data-price';
+      var byPrice = byNumber(priceAttr, a, b, 'desc');
       if (byPrice) return byPrice;
     } else if (sort === 'context') {
-      var byContext = byNumber('data-context', b, a);
+      var byContext = byNumber('data-context', a, b, 'desc');
       if (byContext) return byContext;
     }
     var byDate = b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
@@ -994,10 +1000,36 @@ function modelCompanyCell(model) {
   return `${name}${product}`;
 }
 
+function usdSortValue(model, key) {
+  const price = model.price || {};
+  if (price.currency !== 'USD' || !Number.isFinite(price[key]) || price[key] < 0) return '';
+  if ((key === 'input' || key === 'output') && (price.kind !== 'io' || price[key] <= 0)) return '';
+  return String(price[key]);
+}
+
 function modelAttrs(model) {
-  const comparable = model.price.kind === 'io' && model.price.currency === 'USD' && Number.isFinite(model.price.input);
   const tokens = Number.isInteger(model.context && model.context.tokens) ? String(model.context.tokens) : '';
-  return `data-access="${esc(model.access)}" data-scene="${esc(model.scene)}" data-date="${esc(model.released)}" data-name="${esc(model.name)}" data-price="${comparable ? esc(String(model.price.input)) : ''}" data-context="${esc(tokens)}"`;
+  return `data-access="${esc(model.access)}" data-scene="${esc(model.scene)}" data-date="${esc(model.released)}" data-name="${esc(model.name)}" data-price="${esc(usdSortValue(model, 'input'))}" data-cache="${esc(usdSortValue(model, 'cache'))}" data-output="${esc(usdSortValue(model, 'output'))}" data-context="${esc(tokens)}"`;
+}
+
+const TOP_PRICE_FAMILY = {
+  'companies/openai.html': 'openai',
+  'companies/anthropic.html': 'anthropic',
+  'companies/google.html': 'gemini',
+};
+
+function topPricedIds(models) {
+  const best = new Map();
+  for (const model of models) {
+    const family = TOP_PRICE_FAMILY[model.companyHref];
+    const raw = usdSortValue(model, 'input');
+    if (!family || raw === '') continue;
+    const amount = Number(raw);
+    const current = best.get(family);
+    if (!current || amount > current.amount) best.set(family, { amount, ids: [model.id] });
+    else if (amount === current.amount) current.ids.push(model.id);
+  }
+  return new Set([...best.values()].flatMap(item => item.ids));
 }
 
 function modelFacePrices(price) {
@@ -1019,10 +1051,12 @@ function modelLinks(model) {
   return `<p class="links"><span class="field">链接</span>${anchors}</p>`;
 }
 
-function modelCompareRow(model) {
+function modelCompareRow(model, topIds) {
   const context = model.context || {};
-  const cells = (model.price.rows || []).map(row => `<td class="num">${esc(row.text)}</td>`).join('');
-  return `<tr data-id="${esc(model.id)}" ${modelAttrs(model)}>
+  const byLabel = new Map((model.price.rows || []).map(row => [row.label, row.text]));
+  const cells = ['缓存', '输入', '输出'].map(label => `<td class="num">${esc(byLabel.get(label) || '未记')}</td>`).join('');
+  const top = topIds.has(model.id) ? ' class="top"' : '';
+  return `<tr data-id="${esc(model.id)}"${top} ${modelAttrs(model)}>
   <td class="name"><a href="#${esc(model.id)}">${esc(model.name)}</a>${pending(model)}</td>
   <td class="who">${esc(model.company)}</td>
   <td>${esc(model.released)}</td>
@@ -1078,13 +1112,14 @@ function modelsPage(data) {
   const reading = data.reading.map((item, index) => `<article class="card" id="${esc(item.id)}"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(item.title)}</h3><p>${esc(item.plain)}</p></article>`).join('');
   const accessFilters = modelFilterButtons([['all', '全部'], ['closed', '闭源'], ['open-weights', '开放权重'], ['unstated', '未写明']], 'data-access-filter');
   const sceneFilters = modelFilterButtons([['all', '全部场景'], ...data.scenes.map(scene => [scene.id, scene.label])], 'data-scene-filter');
-  const sortFilters = modelFilterButtons([['date', '按发布时间'], ['context', '按上下文'], ['price', '按标准输入价']], 'data-sort');
+  const sortFilters = modelFilterButtons([['date', '按发布时间'], ['context', '按上下文'], ['price', '按输入价从高到低']], 'data-sort');
   const tableRows = [];
   const cards = [];
+  const topIds = topPricedIds(data.models);
   data.models.forEach(model => {
     if (!scenes.has(model.scene)) throw new Error(`${model.id} 的场景不在列表里`);
     if (!model.price || (model.price.rows || []).length !== 3) throw new Error(`${model.id} 的价格不是三行`);
-    tableRows.push(modelCompareRow(model));
+    tableRows.push(modelCompareRow(model, topIds));
     cards.push(modelCard(model));
   });
   const deferred = data.deferred.map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
@@ -1094,16 +1129,16 @@ function modelsPage(data) {
     current: 'models/index.html',
     kicker: `MODELS · 截至 ${data.asOf}`,
     heading: '跟当前还在对照的型号',
-    lede: '顶部的表把名称、上下文、最大输出，以及每百万 token 的输入、缓存、输出排在一起。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。',
+    lede: '顶部的表把名称、上下文、最大输出，以及每百万 token 的缓存、输入、输出排在一起。点价格列时从高到低排。强调色标出 OpenAI、Anthropic、Gemini 里标准输入价最高的型号。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。',
     mark: String(data.models.length).padStart(2, '0'),
     extraStyle: MODEL_STYLE,
     extraScript: MODEL_SCRIPT,
     body: `<p class="note">对照停在 ${esc(data.asOf)}。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
 <h2><span class="sec">COMPARE</span>对照</h2>
-<p class="note">主档是卡片上的三行。有峰谷时用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
+<p class="note">价格列是缓存、输入、输出。点这三列时从高到低排。强调色是 OpenAI、Anthropic、Gemini 里标准输入价最高的型号，价格相同的都标上。有峰谷时主档用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
 <div class="compare-wrap"><table class="compare">
 <thead><tr>
-<th>模型</th><th>公司</th><th><button type="button" data-sort="date" aria-pressed="true">发布</button></th><th><button type="button" data-sort="context" aria-pressed="false">上下文</button></th><th>最大输出</th><th><button type="button" data-sort="price" aria-pressed="false">输入</button></th><th>缓存</th><th>输出</th><th>开放</th>
+<th>模型</th><th>公司</th><th><button type="button" data-sort="date" aria-pressed="true">发布</button></th><th><button type="button" data-sort="context" aria-pressed="false">上下文</button></th><th>最大输出</th><th><button type="button" data-sort="cache" aria-pressed="false">缓存</button></th><th><button type="button" data-sort="price" aria-pressed="false">输入</button></th><th><button type="button" data-sort="output" aria-pressed="false">输出</button></th><th>开放</th>
 </tr></thead>
 <tbody>${tableRows.join('')}</tbody>
 </table></div>
