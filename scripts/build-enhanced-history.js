@@ -430,6 +430,7 @@ const newHtml = `<!DOCTYPE html>
     <a href="people/index.html">人物志</a>
     <a href="evals/index.html">评测</a>
     <a href="papers/index.html">论文</a>
+    <a href="study/index.html">精进</a>
   </nav>
 
   <nav class="crumbs">
