@@ -8,7 +8,7 @@
     {
       "id": "how-level",
       "title": "分级看的是前置知识",
-      "plain": "入门假定会写 Python，微积分只需要直觉。中级假定能读论文的方法节，并改一个训练或工具调用脚本。高级假定要判断数据、并行、上下文和失败模式。级别不是荣誉。"
+      "plain": "每一级卡片写着进入之前要会什么。前置知识一节只补缺口：Python、矩阵、导数、张量形状和命令行。已经会的跳过。级别不是荣誉。"
     },
     {
       "id": "how-chinese",
@@ -39,17 +39,32 @@
     {
       "id": "intro",
       "label": "入门",
-      "plain": "会写 Python。目标是讲清损失、梯度、注意力和词表在做什么，并能改一段提示或一个小例子。"
+      "plain": "目标是讲清损失、梯度、注意力和词表，并能改一段提示或一个小例子。",
+      "needs": [
+        "Python：能写函数，用列表和字典，读写一个文本文件，看懂报错里的行号。",
+        "线性代数要知道向量和矩阵乘法在做什么。微积分要有导数和链式法则的图像。",
+        "概率先认得随机、期望和条件概率。能读英文页面，不要求写英文。"
+      ]
     },
     {
       "id": "mid",
       "label": "中级",
-      "plain": "能读方法节。目标是自己写出一个小语言模型，或一个看得见控制流的工具调用循环，并知道该测什么。"
+      "plain": "目标是自己写出一个小语言模型，或一个看得见控制流的工具调用循环，并知道该测什么。",
+      "needs": [
+        "能改一个 PyTorch 脚本，说清一批输入的张量形状。",
+        "能用命令行克隆仓库、运行脚本，并把报错读完。",
+        "能读英文论文的方法节，分得清模型、损失和实验设置。"
+      ]
     },
     {
       "id": "advanced",
       "label": "高级",
-      "plain": "能对系统设计下判断。目标是数据、并行、上下文预算、失败模式和评测版本，而不是再收藏一个框架。"
+      "plain": "目标是判断数据、并行、上下文预算、失败模式和评测版本。",
+      "needs": [
+        "能跟着系统讲义估算显存、通信和耗时的数量级。",
+        "能在远程机器上跑作业，并读懂日志里的一步失败。",
+        "认得期望、条件概率，以及策略和回报这两个词的定义。"
+      ]
     }
   ],
   "paths": [
@@ -57,25 +72,126 @@
       "id": "path-intro",
       "level": "intro",
       "title": "先看见，再动手",
-      "plain": "会写 Python 即可开始。梯度有了图像之后，用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。",
+      "plain": "Python、矩阵乘法和链式法则已经有了，就可以开始。缺任何一项，先做前置知识里对应的一条。然后用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。",
       "reads": ["nn-visual", "d2l", "illustrated-transformer", "karpathy-llm-hour", "minbpe", "prompt-docs"]
     },
     {
       "id": "path-mid",
       "level": "mid",
       "title": "写一个小模型，再写一个小循环",
-      "plain": "先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。",
+      "plain": "先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。张量形状或命令行不稳时，先补前置里的 PyTorch 张量页和 Missing Semester。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。",
       "reads": ["zero-to-hero", "llm-from-scratch", "anthropic-effective-agents", "chip-agents", "smolagents", "willison"]
     },
     {
       "id": "path-advanced",
       "level": "advanced",
       "title": "算账，并看住上下文",
-      "plain": "公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。科学空间用来核对公式，不代替这条路径。",
+      "plain": "公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。期望或远程机器不稳时，回到前置里的数学书和 Missing Semester。科学空间用来核对公式，不代替这条路径。",
       "reads": ["cs336", "nanochat", "context-engineering", "twelve-factor", "scaling-book", "gpu-puzzles"]
     }
   ],
   "groups": [
+    {
+      "id": "prep",
+      "sec": "PREREQUISITES",
+      "title": "前置知识",
+      "question": "缺哪一项就补哪一项。已经会的跳过，不必按顺序学完。",
+      "items": [
+        {
+          "id": "python-tutorial",
+          "title": "Python 教程",
+          "kind": "教程",
+          "level": "intro",
+          "lang": "中文",
+          "who": "Python 软件基金会",
+          "why": "入门路径里的笔记本都假定你能读 Python。官方中文教程是稳定入口。",
+          "use": "读到数据结构、模块、错误和异常。能写一个函数，读一个文本文件，看懂报错行号，就可以停。",
+          "limit": "类、装饰器和标准库全貌先跳过。它不教数组运算。",
+          "source": "https://docs.python.org/zh-cn/3/tutorial/",
+          "links": [
+            { "label": "廖雪峰 Python 教程", "href": "https://liaoxuefeng.com/books/python/introduction/index.html" }
+          ]
+        },
+        {
+          "id": "linalg-visual",
+          "title": "Essence of Linear Algebra",
+          "kind": "视频",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Grant Sanderson（3Blue1Brown）",
+          "why": "神经网络里的一层，大多是矩阵乘法。这组动画讲清向量、线性组合和矩阵乘法在做什么。",
+          "use": "看到矩阵乘法为止。行列式、特征值和抽象向量空间后补。",
+          "limit": "没有习题。符号不稳时打开 Mathematics for Machine Learning 的线性代数部分。",
+          "source": "https://www.3blue1brown.com/?topic=linear-algebra",
+          "links": [
+            { "label": "Mathematics for Machine Learning", "href": "#mml-book" }
+          ]
+        },
+        {
+          "id": "calc-visual",
+          "title": "Essence of Calculus",
+          "kind": "视频",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Grant Sanderson（3Blue1Brown）",
+          "why": "反向传播用的是链式法则。这组视频把导数讲成一小段上的线性近似。",
+          "use": "看到链式法则就可以去看神经网络动画。积分和泰勒展开不是这条路径的前置。",
+          "limit": "没有习题，也不出现损失函数。",
+          "source": "https://www.3blue1brown.com/?topic=calculus"
+        },
+        {
+          "id": "mml-book",
+          "title": "Mathematics for Machine Learning",
+          "kind": "书",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong",
+          "why": "视频只有图像。这本书把线性代数、概率和连续优化收成可以按章查阅的符号。免费。",
+          "use": "哪一块符号读不懂，就读对应章。概率部分至少要能认出期望和条件概率。不要从头当主课。",
+          "limit": "它不教神经网络，也没有编程作业。",
+          "source": "https://mml-book.github.io/"
+        },
+        {
+          "id": "matrix-calculus",
+          "title": "The Matrix Calculus You Need for Deep Learning",
+          "kind": "教程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Terence Parr、Jeremy Howard",
+          "why": "论文里的梯度是对矩阵求导，不是对一个数求导。这篇把链式法则收成深度学习里实际出现的形状。",
+          "use": "导数的图像已经有了，准备读方法节或改损失函数时再读。",
+          "limit": "它是讲解，不是课。优化器的收敛证明不在这里。",
+          "source": "https://explained.ai/matrix-calculus/"
+        },
+        {
+          "id": "pytorch-tensors",
+          "title": "Tensors",
+          "kind": "教程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "PyTorch",
+          "why": "中级要改训练脚本时，卡住的通常是形状和广播，不是优化理论。",
+          "use": "做完这一页，能说出一个批次输入的形状，并让两个张量按批次相加。",
+          "limit": "这是接口说明。自动求导的机制在 Zero to Hero 第一讲。版本更新时以当页为准。",
+          "source": "https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html"
+        },
+        {
+          "id": "missing-semester",
+          "title": "The Missing Semester of Your CS Education",
+          "kind": "课程",
+          "level": "mid",
+          "lang": "双语",
+          "who": "MIT",
+          "why": "克隆仓库、看日志、在远程机器上跑命令。这些不是模型知识，但中级以后的代码路径都用得到。",
+          "use": "先看 shell 和版本控制。要登录 GPU 机器时再看命令行环境那几讲。",
+          "limit": "它不教机器学习。密码学和网站部署的讲次与本页无关。中文镜像是译本，命令以英文原站为准。",
+          "source": "https://missing.csail.mit.edu/",
+          "links": [
+            { "label": "中文镜像", "href": "https://missing-semester-cn.github.io/" }
+          ]
+        }
+      ]
+    },
     {
       "id": "foundations",
       "sec": "FOUNDATIONS",
@@ -133,18 +249,6 @@
           "use": "作为动手学深度学习的替换，不要两门同时当主课。公式断掉时回到 3Blue1Brown 或动手学。",
           "limit": "库的接口会变。它教实践顺序，不教大模型训练系统。",
           "source": "https://course.fast.ai/"
-        },
-        {
-          "id": "mml-book",
-          "title": "Mathematics for Machine Learning",
-          "kind": "书",
-          "level": "intro",
-          "lang": "英文",
-          "who": "Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong",
-          "why": "线性代数、概率和优化三块，刚好够读论文里的符号。免费。",
-          "use": "哪一块符号读不懂，就读对应章。不要从头把它当主课。",
-          "limit": "它不教神经网络。",
-          "source": "https://mml-book.github.io/"
         },
         {
           "id": "udl",
@@ -833,6 +937,11 @@
       "id": "old-visuals",
       "title": "Distill 与 colah 的旧图解",
       "reason": "可视化质量高，但更新已经停止。注意力的现行图解用 Illustrated Transformer，不把停刊站点当入口。"
+    },
+    {
+      "id": "calc-textbooks",
+      "title": "整本高等数学或概率论教材",
+      "reason": "前置只用导数、矩阵乘法和期望。积分技巧和整本概率论不进入这一节。"
     },
     {
       "id": "community-sites",

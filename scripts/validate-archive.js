@@ -123,6 +123,10 @@ function validateAll() {
   return errors;
 }
 
+function studyHrefOk(href) {
+  return /^https?:\/\//.test(href) || href.startsWith('../') || href.startsWith('#');
+}
+
 function validateStudy(errors) {
   const data = readJson('archive/study.json');
   const seen = new Set();
@@ -136,13 +140,17 @@ function validateStudy(errors) {
     if (item.id) seen.add(item.id);
     (item.links || []).forEach((link, linkIndex) => {
       if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
-      else if (!/^https?:\/\//.test(link.href) && !link.href.startsWith('../')) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
+      else if (!studyHrefOk(link.href)) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
     });
   });
   const levelIds = new Set();
   (data.levels || []).forEach((level, index) => {
     const where = `archive/study.json levels[${index}]`;
     if (!level.id || !levels.has(level.id) || !level.label || !level.plain) errors.push(`${where} 缺少合法 id、label 或 plain`);
+    if (!Array.isArray(level.needs) || level.needs.length < 2) errors.push(`${where} 缺少 needs`);
+    (level.needs || []).forEach((line, lineIndex) => {
+      if (typeof line !== 'string' || !line.trim()) errors.push(`${where} needs[${lineIndex}] 为空`);
+    });
     if (level.id) levelIds.add(level.id);
   });
   if (levelIds.size !== 3) errors.push('archive/study.json 需要入门、中级、高级三级');
@@ -166,11 +174,14 @@ function validateStudy(errors) {
       if (item.source && !/^https?:\/\//.test(item.source)) errors.push(`${where} 的 source 需要是 URL`);
       (item.links || []).forEach((link, linkIndex) => {
         if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
-        else if (!/^https?:\/\//.test(link.href) && !link.href.startsWith('../')) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
+        else if (!studyHrefOk(link.href)) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
       });
     });
   });
   if (!resourceIds.size) errors.push('archive/study.json 没有材料');
+  if (![...resourceIds].includes('python-tutorial') || ![...resourceIds].includes('missing-semester')) {
+    errors.push('archive/study.json 缺少前置知识条目');
+  }
   (data.paths || []).forEach((item, index) => {
     const where = `archive/study.json paths[${index}]`;
     if (!item.id || !item.title || !item.plain || !item.level) errors.push(`${where} 缺少 id、title、plain 或 level`);
