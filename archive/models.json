@@ -5,7 +5,7 @@
     {
       "id": "price",
       "title": "先看这是哪一种价",
-      "plain": "每一条都写三档：输入、缓存、输出，单位是每百万 token。表上的缓存是读取或命中价。有峰谷的型号，输入和输出用离峰未命中。对照图只取美元标准输入。写入价、超过某一长度才变的加价，以及来源对不上的约数，写在备注里。"
+      "plain": "对照表和卡片上的三档是主档，单位是每百万 token：有峰谷时用离峰未命中，有长度或日期分界时用当前较短或仍在有效期内的那一档。点开卡片才看到另一档。缓存是读取或命中价。写入价、倍率档和来源对不上的约数，写在备注里。"
     },
     {
       "id": "access",
@@ -16,6 +16,11 @@
       "id": "scene",
       "title": "场景只收已经点名的用途",
       "plain": "最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。"
+    },
+    {
+      "id": "context",
+      "title": "上下文是窗口，不是改价的线",
+      "plain": "表上的上下文是一次请求能放下的窗口。超过 272K、20 万或 512K 才改价的，是分档，不写成窗口本身。最大输出单独一列。官方没写的格子写未记。月志只给约数的，保留「约」。"
     }
   ],
   "scenes": [
@@ -45,6 +50,11 @@
       "access": "closed",
       "scene": "agent",
       "bestFor": "复杂的智能体流程、编程、Computer Use 和网络安全。官方把它写成这些场景上更快、更便宜的 Flash 档。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "调用说明写的窗口是 1,000,000。该页没有标最大输出。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -66,7 +76,7 @@
             "text": "$0.60"
           }
         ],
-        "note": "统一定价，没有峰谷。缓存是读取价。博客称智能体任务的整体使用成本比上一代低 70%，这是厂商说法。权重写的是稍后放出，截至 2026-10-20 还不能记成开放权重。参数量和上下文长度博客没有写。"
+        "note": "统一定价，没有峰谷。缓存是读取价。博客称智能体任务的整体使用成本比上一代低 70%，这是厂商说法。调用说明把它称作开放权重；博客仍写权重稍后放出。看到可下载的权重之前，开放方式仍记闭源。"
       },
       "source": "https://www.minimax.io/blog/minimax-m31f",
       "links": [
@@ -101,7 +111,14 @@
       "released": "2026-10-14",
       "access": "closed",
       "scene": "agent",
-      "bestFor": "高难度编码、高等数学与多步骤 Agent。上下文记为 100 万 token。",
+      "bestFor": "高难度编码、高等数学与多步骤 Agent。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "output": 65536,
+        "outputLabel": "6.6 万",
+        "note": "官方窗口 1,048,576，输入和输出共用。默认同步最大输出 65,536。长解码可以把输出放到整个窗口。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -123,7 +140,21 @@
             "text": "$10"
           }
         ],
-        "note": "付费档标准价，写到 2026-11-30。12 月 1 日起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存，不支持显式缓存。11 月起每月 $19.99 及以上才能用 Pro 与 Argon，那是订阅门槛，不是 token 单价。"
+        "note": "付费档标准价，写到 2026-11-30。12 月 1 日起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存，不支持显式缓存。11 月起每月 $19.99 及以上才能用 Pro 与 Argon，那是订阅门槛，不是 token 单价。",
+        "bands": [
+          {
+            "label": "至 2026-11-30",
+            "input": "$2",
+            "cache": "$0.10",
+            "output": "$10"
+          },
+          {
+            "label": "2026-12-01 起",
+            "input": "$4",
+            "cache": "$0.20",
+            "output": "$20"
+          }
+        ]
       },
       "source": "https://blog.google/technology/ai/gemini-4-argon",
       "links": [
@@ -159,6 +190,13 @@
       "access": "closed",
       "scene": "volume",
       "bestFor": "高通量、成本敏感的任务，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号总览写窗口 100 万、同步最大输出 128K。超过 10 万 token 的提示另计价。Batch 在指定 beta 头下可到 300K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -180,7 +218,21 @@
             "text": "$0.50"
           }
         ],
-        "note": "不超过 10 万 token 提示的标准价。超过 10 万时输入 $0.50、缓存读取 $0.05、输出 $2.50。5 分钟缓存写入 $0.125，1 小时写入 $0.20。"
+        "note": "不超过 10 万 token 提示的标准价。超过 10 万时输入 $0.50、缓存读取 $0.05、输出 $2.50。5 分钟缓存写入 $0.125，1 小时写入 $0.20。",
+        "bands": [
+          {
+            "label": "不超过 10 万",
+            "input": "$0.10",
+            "cache": "$0.01",
+            "output": "$0.50"
+          },
+          {
+            "label": "超过 10 万",
+            "input": "$0.50",
+            "cache": "$0.05",
+            "output": "$2.50"
+          }
+        ]
       },
       "source": "https://www.anthropic.com/claude-haiku-5-5",
       "links": [
@@ -216,6 +268,13 @@
       "access": "closed",
       "scene": "unspecified",
       "bestFor": "档案未单列专门场景。公司档案只记下新闻室把日期标在 9 月 28 日，Claude Code 档案把它和 Opus 5.5 写成默认主力。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号总览写窗口 100 万、同步最大输出 128K。Batch 在指定 beta 头下可到 300K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -239,9 +298,9 @@
         ],
         "note": "标准输入、缓存读取和输出。5 分钟缓存写入 $2.50，1 小时写入 $4。10 月 7 日缓存读取从 $0.20 降到 $0.10。9 月月志没有给它单独一条，发布日仍待核。"
       },
+      "source": "archive/companies/anthropic.json",
       "note": "9 月月志没有给它单独一条。",
       "pending": true,
-      "source": "archive/companies/anthropic.json",
       "links": [
         {
           "label": "定价",
@@ -275,6 +334,13 @@
       "access": "closed",
       "scene": "frontier",
       "bestFor": "100 万 token 上下文的降价前沿档。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "月志与型号总览都写 100 万窗口。同步最大输出 128K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -323,6 +389,84 @@
       ]
     },
     {
+      "id": "gpt-6-1-sol",
+      "name": "GPT-6.1 Sol",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-09-29",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "复杂编程、计算机使用和专业工作。官方把它写成 GPT-6 Sol 的升级，在这些任务上接近 Astra，标准输入和输出价约为一五分之一。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "窗口 1,050,000。最大输入 922,000，最大输出 128,000。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "cache": 0.1,
+        "output": 10,
+        "display": "$2 / $10",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$2"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.10"
+          },
+          {
+            "label": "输出",
+            "text": "$10"
+          }
+        ],
+        "note": "2026-09-29 进入 API，模型名 gpt-6.1-sol。先给 ChatGPT Work 与 Codex 的 Plus、Pro、Business、Enterprise、Edu，还没有进入 Chat。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入 $4、缓存 $0.20、输出 $15。缓存写入 $2.50。10 月 8 日上了 Ultrafast，定价页写它是标准价的 6 倍。上下文 105 万 token。GPT-6 Sol 仍在定价页上。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$2",
+            "cache": "$0.10",
+            "output": "$10"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$4",
+            "cache": "$0.20",
+            "output": "$15"
+          }
+        ]
+      },
+      "source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gpt-6-1-sol"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#deepswe"
+        }
+      ]
+    },
+    {
       "id": "gpt-6-sol",
       "name": "GPT-6 Sol",
       "company": "OpenAI",
@@ -332,6 +476,13 @@
       "access": "closed",
       "scene": "unspecified",
       "bestFor": "档案未单列专门场景。月志只把它写成长期降价后的一档，不是限时折扣。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -353,7 +504,21 @@
             "text": "$10"
           }
         ],
-        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。"
+        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。 9 月 29 日的 GPT-6.1 Sol 是更新的一档，缓存命中 $0.10，这一条仍留在定价页上。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$2",
+            "cache": "$0.20",
+            "output": "$10"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$4",
+            "cache": "$0.40",
+            "output": "$15"
+          }
+        ]
       },
       "source": "events/2026-09.md",
       "links": [
@@ -389,6 +554,13 @@
       "access": "closed",
       "scene": "volume",
       "bestFor": "要反复调用的多轮 Agent、批量处理和前台服务。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -410,7 +582,21 @@
             "text": "$0.50"
           }
         ],
-        "note": "不超过 272K 输入的标准价，长期定价，不是限时折扣。超过 272K 时输入 $0.20、缓存 $0.02、输出 $0.75。缓存写入 $0.125。"
+        "note": "不超过 272K 输入的标准价，长期定价，不是限时折扣。超过 272K 时输入 $0.20、缓存 $0.02、输出 $0.75。缓存写入 $0.125。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$0.10",
+            "cache": "$0.01",
+            "output": "$0.50"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$0.20",
+            "cache": "$0.02",
+            "output": "$0.75"
+          }
+        ]
       },
       "source": "events/2026-09.md",
       "links": [
@@ -444,6 +630,11 @@
       "access": "unstated",
       "scene": "unspecified",
       "bestFor": "100 万 token 上下文和视觉输入的预览档。月志没有点名单一行业。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "9 月月志写 100 万 token 上下文。最大输出那一页没有写。"
+      },
       "price": {
         "kind": "cny",
         "currency": "CNY",
@@ -467,8 +658,8 @@
         ],
         "note": "2026-10-20 定价页以人民币计价：未命中输入、缓存命中、输出。9 月月志写成 $1 / $2.70，没有缓存价，对照图不用那一档换算。10 月 14 日 00:30 起缓存命中从 0.35 元改为 0.70 元；此前已经按量调用过的用户仍按 0.35 元。"
       },
-      "note": "稀疏 MoE，总参数 600B、激活 27B。Artificial Analysis 总分 44，Terminal-Bench 4.0 记为 33.3%。",
       "source": "events/2026-09.md",
+      "note": "稀疏 MoE，总参数 600B、激活 27B。Artificial Analysis 总分 44，Terminal-Bench 4.0 记为 33.3%。",
       "links": [
         {
           "label": "定价",
@@ -501,6 +692,11 @@
       "license": "MIT",
       "scene": "agent",
       "bestFor": "检索、工具调用和安全向任务。月志同时写普通编码弱：SWE-bench Pro 59.6%，低于同条里的 Claude Opus 5。",
+      "context": {
+        "tokens": 256000,
+        "label": "25.6 万",
+        "note": "9 月月志写 25.6 万 token。"
+      },
       "price": {
         "kind": "unlisted",
         "display": "未记",
@@ -551,6 +747,13 @@
       "license": "MIT",
       "scene": "agent",
       "bestFor": "编程、智能体和视觉任务上的当前 Flash 档。官方写它适配 DeepSeek Harness、腾讯 CodeBuddy 与 WorkBuddy。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 384000,
+        "outputLabel": "38.4 万",
+        "note": "上下文 100 万 token。定价页最大输出 384K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -572,10 +775,24 @@
             "text": "$0.60"
           }
         ],
-        "note": "离峰未命中输入、离峰缓存命中和离峰输出。高峰是输入和输出的两倍：未命中输入 $0.30，输出 $1.20，缓存命中 $0.006。高峰时段为周一到周五 UTC 01:00–04:00 与 06:00–10:00。API 名仍是 deepseek-flash。9 月 10 日首发记为 552B，prefill 激活 8B；1017 的模型卡把总参数写成约 763B，没有沿用 8B。上下文 100 万 token，定价页最大输出 384K。"
+        "note": "离峰未命中输入、离峰缓存命中和离峰输出。高峰是输入和输出的两倍：未命中输入 $0.30，输出 $1.20，缓存命中 $0.006。高峰时段为周一到周五 UTC 01:00–04:00 与 06:00–10:00。API 名仍是 deepseek-flash。9 月 10 日首发记为 552B，prefill 激活 8B；1017 的模型卡把总参数写成约 763B，没有沿用 8B。上下文 100 万 token，定价页最大输出 384K。",
+        "bands": [
+          {
+            "label": "离峰",
+            "input": "$0.15",
+            "cache": "$0.003",
+            "output": "$0.60"
+          },
+          {
+            "label": "高峰",
+            "input": "$0.30",
+            "cache": "$0.006",
+            "output": "$1.20"
+          }
+        ]
       },
-      "note": "官方新闻称这是 9 月 10 日 V4.1-Flash 的小更新，调用方式不变。权重在 Hugging Face 与 ModelScope。",
       "source": "https://api-docs.deepseek.com/news/news261017/",
+      "note": "官方新闻称这是 9 月 10 日 V4.1-Flash 的小更新，调用方式不变。权重在 Hugging Face 与 ModelScope。",
       "links": [
         {
           "label": "定价",
@@ -609,6 +826,13 @@
       "access": "closed",
       "scene": "frontier",
       "bestFor": "105 万 token 上下文的旗舰调用。敏感网络能力不在公开版里，走可信访问；公开版会拒绝部分高风险提示。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "窗口 1,050,000。最大输入 922,000，最大输出 128,000。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -630,10 +854,24 @@
             "text": "$50"
           }
         ],
-        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $20、缓存 $2、输出 $75。缓存写入 $12.50。"
+        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $20、缓存 $2、输出 $75。缓存写入 $12.50。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$10",
+            "cache": "$1",
+            "output": "$50"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$20",
+            "cache": "$2",
+            "output": "$75"
+          }
+        ]
       },
-      "note": "9 月 3 日先给 Daybreak Access，次日进入付费 ChatGPT、API 与 AWS。月志记它是第一个达到网络安全 Critical 的型号。",
       "source": "events/2026-09.md",
+      "note": "9 月 3 日先给 Daybreak Access，次日进入付费 ChatGPT、API 与 AWS。月志记它是第一个达到网络安全 Critical 的型号。",
       "links": [
         {
           "label": "定价",
@@ -658,6 +896,124 @@
       ]
     },
     {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "company": "Meta (Meta AI)",
+      "companyHref": "companies/meta.html",
+      "released": "2026-10-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "前沿编程、长时间运行的智能体和计算机使用。官方写它会规划长任务、交给子代理，并从错误里恢复。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "发布说明写 100 万 token。最大输出没有另标。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 4,
+        "cache": 0.2,
+        "output": 20,
+        "display": "$4 / $20",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$4"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.20"
+          },
+          {
+            "label": "输出",
+            "text": "$20"
+          }
+        ],
+        "note": "2026-10-12 发布，API 名 muse-wonder-1.0，同时进入 Meta Model API 与 Muse Code。上下文 100 万 token。闭源。Muse Wonder Full 是另一条，没有百万 token 单价。"
+      },
+      "source": "https://research.meta.ai/blog/muse-wonder",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://dev.meta.ai/models/muse-wonder"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/muse-wonder"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "muse-wonder-full",
+      "name": "Muse Wonder Full",
+      "company": "Meta (Meta AI)",
+      "companyHref": "companies/meta.html",
+      "released": "2026-10-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "官方把它写成这一系列里最强的一档，面向关键开发流程。没有单独的 API 百万 token 单价。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "型号页写 100 万 token。它走订阅，没有百万 token 单价。"
+      },
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "未记"
+          },
+          {
+            "label": "缓存",
+            "text": "未记"
+          },
+          {
+            "label": "输出",
+            "text": "未记"
+          }
+        ],
+        "note": "只随 Muse Code 的 Power Usage（每月 $50）和 Maximum Usage（每月 $200）提供。那是订阅价，不是每百万 token 的单价。型号页称它在第三方的 DeepSWE 与 SWE-Marathon 上领先，这是厂商转述。上下文 100 万 token。"
+      },
+      "source": "https://dev.meta.ai/models/muse-wonder",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://dev.meta.ai/models/muse-wonder"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/muse-wonder-full"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#deepswe"
+        }
+      ]
+    },
+    {
       "id": "muse-spark-1-3",
       "name": "Muse Spark 1.3",
       "company": "Meta (Meta AI)",
@@ -666,6 +1022,11 @@
       "access": "closed",
       "scene": "volume",
       "bestFor": "档案未单列专门场景。月志只把它记成当时最便宜的公开模型之一。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "note": "模型文档写各版 Spark 的窗口都是 1,048,576，输入和请求的输出共用。型号页把这个数写成 1M。最大输出没有在这两页标出。"
+      },
       "price": {
         "kind": "approx",
         "display": "约 $0.10",
@@ -683,9 +1044,10 @@
             "text": "未记"
           }
         ],
-        "note": "9 月月志只写约 $0.10，没有拆成输入、缓存和输出。Artificial Analysis 的文章把 1.3 写成与 1.2 相同的 $1.25 / $4.25、缓存命中 $0.15。两处没有对上，三档不改写成已确认。8 月月志里 1.2 的标准价是 $1.25 / $4.25。开放方式沿用 8 月对 Muse Spark 的闭源写法。"
+        "note": "型号页把 muse-spark-1.3-contributor 写成输入 $0.10、缓存 $0.002、输出 $0.20，并注明用于改进产品。9 月月志只写约 $0.10。第三方文章另有 $1.25 / $4.25、缓存命中 $0.15。标准按量价没有和其中一档对上，三行仍写未记。"
       },
       "source": "events/2026-09.md",
+      "pending": true,
       "links": [
         {
           "label": "文字 Arena",
@@ -703,8 +1065,7 @@
           "label": "评测说明",
           "href": "evals/index.html#aa-intelligence"
         }
-      ],
-      "pending": true
+      ]
     },
     {
       "id": "gemini-3-8-flash",
@@ -716,6 +1077,13 @@
       "access": "closed",
       "scene": "volume",
       "bestFor": "长上下文推理与编码的快模型。同日另有受限访问的网络安全版 Gemini 3.8 Flash Cyber。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "output": 65536,
+        "outputLabel": "6.6 万",
+        "note": "型号页写输入上限 1,048,576、输出上限 65,536。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -737,7 +1105,21 @@
             "text": "$3.75"
           }
         ],
-        "note": "gemini-3.8-flash 付费档引入价，写到 2026-12-31。2027-01-01 起输入 $1.50、缓存 $0.15、输出 $7.50。另有缓存存储费，引入期 $0.50 / 百万 token / 小时。数字和 3.7 Flash 的引入价相同，但这是这一档自己的定价页。"
+        "note": "gemini-3.8-flash 付费档引入价，写到 2026-12-31。2027-01-01 起输入 $1.50、缓存 $0.15、输出 $7.50。另有缓存存储费，引入期 $0.50 / 百万 token / 小时。数字和 3.7 Flash 的引入价相同，但这是这一档自己的定价页。",
+        "bands": [
+          {
+            "label": "至 2026-12-31",
+            "input": "$0.75",
+            "cache": "$0.075",
+            "output": "$3.75"
+          },
+          {
+            "label": "2027-01-01 起",
+            "input": "$1.50",
+            "cache": "$0.15",
+            "output": "$7.50"
+          }
+        ]
       },
       "source": "events/2026-09.md",
       "links": [
@@ -773,6 +1155,13 @@
       "access": "closed",
       "scene": "frontier",
       "bestFor": "100 万 token 上下文、最大 128K 输出的旗舰档。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "9 月月志与型号总览都写 100 万窗口、最大输出 128K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -830,6 +1219,13 @@
       "access": "closed",
       "scene": "unspecified",
       "bestFor": "与 Fable 5.1 共享底层，访问是限量的。专门场景没有另写。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "上下文说明把它和 Fable 5.1 列在同一档 100 万窗口里，单次输出最高 128K。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -888,6 +1284,11 @@
       "license": "MIT",
       "scene": "volume",
       "bestFor": "可私有部署的多模态快档。月志写测试推理跑在国产 AI 芯片上。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "定价页备注里的 100 万 token。最大输出没有写在这一条。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -945,6 +1346,13 @@
       "access": "unstated",
       "scene": "agent",
       "bestFor": "基座与 GLM-5.2 相同，靠后训练拉开的长程任务和代码。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "8 月月志写 1M 上下文、128K 最大输出。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -968,9 +1376,9 @@
         ],
         "note": "定价页的标准价。缓存存储限时免费。开放方式仍待核，价格不改变那一条。"
       },
+      "source": "events/2026-08.md",
       "note": "8 月月志写旗舰权重因安全评估延期，8 月 26 日先放出的是 Flash。9 月月志末尾又写旗舰权重已开源。两处没有对上，开放方式不改写成已确认。",
       "pending": true,
-      "source": "events/2026-08.md",
       "links": [
         {
           "label": "定价",
@@ -995,15 +1403,20 @@
       ]
     },
     {
-      "id": "grok-4-6",
-      "name": "Grok 4.6",
+      "id": "grok-4-7",
+      "name": "Grok 4.7",
       "company": "xAI / SpaceXAI",
       "companyHref": "companies/xai.html",
       "productHref": "products/grok.html",
-      "released": "2026-08-12",
+      "released": "2026-09-21",
       "access": "closed",
       "scene": "agent",
-      "bestFor": "长时运行的 Agent，以及复杂的交互式视觉工作。",
+      "bestFor": "编码和知识工作。官方写成能把困难任务做更久，标价和速度与 Grok 4.6 相同。",
+      "context": {
+        "tokens": 500000,
+        "label": "50 万",
+        "note": "发布说明写 50 万 token。20 万是改价分界，不是窗口。最大输出没有另标。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -1025,7 +1438,97 @@
             "text": "$6"
           }
         ],
-        "note": "20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。"
+        "note": "2026-09-21 发布。新的、更大的基座，不是 4.6 的同基座后训练。表上是 20 万 token 提示以内的价。达到 20 万后整次请求按输入 $4、缓存 $1、输出 $12。Fast 变体的输出速度和价格都是两倍，只在 Cursor 与 Grok Build，不在公开 API。上下文 50 万 token。",
+        "bands": [
+          {
+            "label": "20 万以内",
+            "input": "$2",
+            "cache": "$0.50",
+            "output": "$6"
+          },
+          {
+            "label": "达到 20 万",
+            "input": "$4",
+            "cache": "$1",
+            "output": "$12"
+          }
+        ]
+      },
+      "source": "https://x.ai/news/grok-4-7",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://docs.x.ai/developers/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/grok-4-7"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#terminal-bench"
+        }
+      ]
+    },
+    {
+      "id": "grok-4-6",
+      "name": "Grok 4.6",
+      "company": "xAI / SpaceXAI",
+      "companyHref": "companies/xai.html",
+      "productHref": "products/grok.html",
+      "released": "2026-08-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "长时运行的 Agent，以及复杂的交互式视觉工作。",
+      "context": {
+        "tokens": 500000,
+        "label": "50 万",
+        "note": "8 月月志写 50 万 token。20 万是改价分界。最大输出没有另标。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "cache": 0.5,
+        "output": 6,
+        "display": "$2 / $6",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$2"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.50"
+          },
+          {
+            "label": "输出",
+            "text": "$6"
+          }
+        ],
+        "note": "20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。 9 月 21 日已有 Grok 4.7，价格结构相同，基座不同。",
+        "bands": [
+          {
+            "label": "20 万以内",
+            "input": "$2",
+            "cache": "$0.50",
+            "output": "$6"
+          },
+          {
+            "label": "达到 20 万",
+            "input": "$4",
+            "cache": "$1",
+            "output": "$12"
+          }
+        ]
       },
       "source": "events/2026-08.md",
       "links": [
@@ -1060,6 +1563,11 @@
       "access": "open-weights",
       "scene": "agent",
       "bestFor": "工程级复杂项目和长周期自主开发。9 月 2 日快照 Qwen3.8-Max-0902 沿用这个用途，价格没有另记。",
+      "context": {
+        "tokens": 1000000,
+        "label": "最高 100 万",
+        "note": "8 月月志写 API 上下文最高 100 万 token。最大输出没有写在这一条。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -1117,6 +1625,11 @@
       "access": "open-weights",
       "scene": "agent",
       "bestFor": "月志写的是 Agent 能力跃升后的大档。1.6T MoE / 49B 激活，100 万 token 上下文。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "月志写 100 万 token。最大输出没有写在这一条。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -1138,7 +1651,21 @@
             "text": "$1.98"
           }
         ],
-        "note": "离峰未命中输入、离峰缓存命中和离峰输出。高峰未命中输入 $1.32、缓存命中 $0.044、输出 $3.96。高峰时段与 Flash 相同。8 月月志把高峰未命中写成 9 元、输出 27 元。定价页当前版本号仍是 DeepSeek-V4-Pro-0813，不支持视觉。9 月 10 日新闻曾写 9 月 14 日起把该请求转到 Flash；2026-10-20 的定价页仍单列这一档。"
+        "note": "离峰未命中输入、离峰缓存命中和离峰输出。高峰未命中输入 $1.32、缓存命中 $0.044、输出 $3.96。高峰时段与 Flash 相同。8 月月志把高峰未命中写成 9 元、输出 27 元。定价页当前版本号仍是 DeepSeek-V4-Pro-0813，不支持视觉。9 月 10 日新闻曾写 9 月 14 日起把该请求转到 Flash；2026-10-20 的定价页仍单列这一档。",
+        "bands": [
+          {
+            "label": "离峰",
+            "input": "$0.66",
+            "cache": "$0.022",
+            "output": "$1.98"
+          },
+          {
+            "label": "高峰",
+            "input": "$1.32",
+            "cache": "$0.044",
+            "output": "$3.96"
+          }
+        ]
       },
       "source": "https://api-docs.deepseek.com/quick_start/pricing/",
       "links": [
@@ -1172,6 +1699,11 @@
       "access": "open-weights",
       "scene": "agent",
       "bestFor": "月志把它写成面向编程和长上下文的旗舰：100 万 token、原生多模态。428B MoE，激活约 23B。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "note": "调用说明与 6 月月志都写 100 万。512K 是改价分界，不是窗口。最大输出没有标。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -1193,10 +1725,24 @@
             "text": "$1.20"
           }
         ],
-        "note": "标准档、输入不超过 512K token，缓存是这一档的读取价。超过 512K 时定价页写成输入 $0.60、输出 $2.40。Priority 档是标准价的 1.5 倍。M3.1 Flash 是更新的低价档，这一条留着是因为定价页还在卖 M3。"
+        "note": "标准档、输入不超过 512K token，缓存是这一档的读取价。超过 512K 时定价页写成输入 $0.60、输出 $2.40。Priority 档是标准价的 1.5 倍。M3.1 Flash 是更新的低价档，这一条留着是因为定价页还在卖 M3。",
+        "bands": [
+          {
+            "label": "不超过 512K",
+            "input": "$0.30",
+            "cache": "$0.06",
+            "output": "$1.20"
+          },
+          {
+            "label": "超过 512K",
+            "input": "$0.60",
+            "cache": "未记",
+            "output": "$2.40"
+          }
+        ]
       },
-      "note": "6 月 12 日权重上线。月志把许可写成「MIT 式」，没有点名许可证全文，所以这里不标 MIT。发布记录在 events/2026-06.md。",
       "source": "events/2026-06.md",
+      "note": "6 月 12 日权重上线。月志把许可写成「MIT 式」，没有点名许可证全文，所以这里不标 MIT。发布记录在 events/2026-06.md。",
       "links": [
         {
           "label": "定价",
@@ -1230,6 +1776,11 @@
       "license": "修改版 MIT",
       "scene": "frontier",
       "bestFor": "约 104 万 token 的长上下文，以及文本、图像、视频。完整权重 7 月 27 日上线。",
+      "context": {
+        "tokens": 1040000,
+        "label": "约 104 万",
+        "note": "7 月月志写约 104 万 token，不是精确到个位的窗口。最大输出没有写在这一条。"
+      },
       "price": {
         "kind": "io",
         "currency": "USD",
@@ -1253,8 +1804,8 @@
         ],
         "note": "缓存是命中价。缓存写入 $3。定价说明页还出现过 $6 一档，页面没有标明它对应哪一种写入时长，这里不把它算进某一档。"
       },
-      "note": "修改版 MIT：年服务收入超过 2000 万美元的分发方需要另签商业协议。月志写 MXFP4 仍约需 1.4TB 内存。参数量以月志为准，产品档案没有另核。",
       "source": "events/2026-07.md",
+      "note": "修改版 MIT：年服务收入超过 2000 万美元的分发方需要另签商业协议。月志写 MXFP4 仍约需 1.4TB 内存。参数量以月志为准，产品档案没有另核。",
       "links": [
         {
           "label": "定价",
@@ -1284,6 +1835,11 @@
       "id": "fable-5",
       "title": "Claude Fable 5 与 Mythos 5",
       "reason": "2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。"
+    },
+    {
+      "id": "gpt-6-1-astra",
+      "title": "GPT-6.1 Astra",
+      "reason": "9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。"
     },
     {
       "id": "gpt-5-6",

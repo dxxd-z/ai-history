@@ -819,29 +819,46 @@ ${groups}
 const MODEL_ACCESS = { closed: '闭源', 'open-weights': '开放权重', unstated: '未写明' };
 
 const MODEL_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
-.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
-.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
-.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.filters button,.compare button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"],.compare button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible,.compare button:focus-visible,.model summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .eval-find{display:flex;align-items:center;gap:12px;margin-top:18px}
 .eval-find label{font-family:var(--serif)}
 .eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
-.model-list{margin-top:8px}
-.model{display:grid;grid-template-columns:minmax(16rem,1.15fr) minmax(0,1.45fr) 12.5rem;gap:6px 28px;border-top:1px solid var(--ink);padding:18px 0 14px}
+.compare-wrap{overflow-x:auto;margin-top:14px;border-top:2px solid var(--ink)}
+.compare{width:100%;border-collapse:separate;border-spacing:0;font-size:.8rem;line-height:1.35}
+.compare th,.compare td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:baseline}
+.compare th{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--tx3)}
+.compare .name,.compare th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.compare td.name{box-shadow:1px 0 0 var(--line);white-space:normal;min-width:8.5rem}
+.compare .who{white-space:normal;min-width:6.5rem;color:var(--tx2)}
+.compare .num{text-align:right;font-family:var(--display);font-variant-numeric:tabular-nums}
+.compare a{color:inherit;text-decoration:none;border-bottom:1px solid var(--acc)}
+.compare tr[hidden]{display:none}
+.model-reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:8px 28px;margin-top:28px}
+.model-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:12px;margin-top:14px}
+.model{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ink);box-shadow:0 1px 0 var(--ink)}
 .model[hidden]{display:none}
-.model h3{font-family:var(--serif);font-size:1.28rem;font-weight:650;line-height:1.35}
-.model .who{color:var(--tx2)}
-.model .price-line{display:flex;justify-content:flex-end;gap:12px;font-family:var(--display);font-size:1.2rem;line-height:1.4}
-.model .price-line .k{font-family:var(--sans);font-size:.78rem;color:var(--tx3);min-width:2.2rem;text-align:left}
-.model .links{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:8px}
-.model .price-col{text-align:right}
-.model .extra{grid-column:1 / -1}
-.field{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
-@media(max-width:800px){
-  .model{grid-template-columns:1fr;gap:10px}
-  .model .price-col{text-align:left}
-  .model .price-line{justify-content:flex-start}
-}
-@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
+.model summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;cursor:pointer;list-style:none}
+.model summary::-webkit-details-marker{display:none}
+.model .name{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.3}
+.model .who,.model .meta-line{color:var(--tx2);font-size:.84rem}
+.model .meta-line{white-space:nowrap}
+.model .ctx{font-family:var(--display);font-size:1.45rem;line-height:1.05}
+.model .face-price{grid-column:2;grid-row:1 / span 5;align-self:start;text-align:right;font-family:var(--display);font-size:.92rem;line-height:1.45}
+.model .k{display:block;font-family:var(--sans);font-size:.72rem;color:var(--tx3);font-weight:500}
+.model .face-price .k{display:inline;margin-right:2px}
+.model .chev{grid-column:1 / -1;font-family:var(--sans);font-size:.72rem;color:var(--acc)}
+.model details[open] summary{border-bottom:1px solid var(--line)}
+.model .detail{padding:10px 14px 12px}
+.model .detail p{margin-top:8px}
+.bands{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem}
+.bands th,.bands td{padding:3px 6px 3px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.bands th{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--tx3)}
+.bands td:not(:first-child),.bands th:not(:first-child){text-align:right;font-family:var(--display)}
+.model .links{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.field{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.08em;color:var(--acc);margin-bottom:2px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}.model-list{grid-template-columns:1fr}}`;
 
 const MODEL_SCRIPT = `<script>
 (function () {
@@ -849,6 +866,7 @@ const MODEL_SCRIPT = `<script>
   var empty = document.getElementById('model-empty');
   var count = document.getElementById('model-count');
   var body = document.querySelector('.model-list');
+  var tableBody = document.querySelector('.compare tbody');
   var accessButtons = document.querySelectorAll('[data-access-filter]');
   var sceneButtons = document.querySelectorAll('[data-scene-filter]');
   var sortButtons = document.querySelectorAll('[data-sort]');
@@ -856,6 +874,28 @@ const MODEL_SCRIPT = `<script>
   var scene = 'all';
   var sort = 'date';
   if (!body) return;
+  function byName(a, b) {
+    return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'zh');
+  }
+  function byNumber(attr, a, b) {
+    var pa = a.getAttribute(attr) || '';
+    var pb = b.getAttribute(attr) || '';
+    if (!pa !== !pb) return pa ? -1 : 1;
+    if (pa && pb && Number(pa) !== Number(pb)) return Number(pa) - Number(pb);
+    return 0;
+  }
+  function compareRows(a, b) {
+    if (sort === 'price') {
+      var byPrice = byNumber('data-price', a, b);
+      if (byPrice) return byPrice;
+    } else if (sort === 'context') {
+      var byContext = byNumber('data-context', b, a);
+      if (byContext) return byContext;
+    }
+    var byDate = b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+    if (byDate) return byDate;
+    return byName(a, b);
+  }
   function apply() {
     var q = input ? input.value.trim().toLowerCase() : '';
     var rows = Array.prototype.slice.call(body.querySelectorAll('article.model'));
@@ -869,20 +909,27 @@ const MODEL_SCRIPT = `<script>
     });
     var visible = rows.filter(function (row) { return !row.hidden; });
     var hidden = rows.filter(function (row) { return row.hidden; });
-    visible.sort(function (a, b) {
-      if (sort === 'price') {
-        var pa = a.getAttribute('data-price') || '';
-        var pb = b.getAttribute('data-price') || '';
-        if (!pa !== !pb) return pa ? -1 : 1;
-        if (pa && pb && Number(pa) !== Number(pb)) return Number(pa) - Number(pb);
-      }
-      var byDate = b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
-      if (byDate) return byDate;
-      return (a.querySelector('h3') ? a.querySelector('h3').textContent : '').localeCompare(b.querySelector('h3') ? b.querySelector('h3').textContent : '', 'zh');
-    });
+    visible.sort(compareRows);
     visible.concat(hidden).forEach(function (row) { body.appendChild(row); });
+    if (tableBody) {
+      var tableRows = Array.prototype.slice.call(tableBody.querySelectorAll('tr'));
+      var shown = new Set(visible.map(function (row) { return row.id; }));
+      tableRows.forEach(function (row) { row.hidden = !shown.has(row.getAttribute('data-id')); });
+      tableRows.sort(function (a, b) {
+        var ah = a.hidden ? 1 : 0;
+        var bh = b.hidden ? 1 : 0;
+        if (ah !== bh) return ah - bh;
+        return compareRows(a, b);
+      });
+      tableRows.forEach(function (row) { tableBody.appendChild(row); });
+    }
     if (count) count.textContent = '显示 ' + n + ' 个';
     if (empty) empty.hidden = n !== 0;
+  }
+  function openFromHash() {
+    var card = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    var details = card && card.querySelector('details');
+    if (details) details.open = true;
   }
   function press(buttons, attr, value) {
     buttons.forEach(function (button) {
@@ -914,7 +961,16 @@ const MODEL_SCRIPT = `<script>
     if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
     input.addEventListener('input', apply);
   }
+  document.querySelectorAll('.compare a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var card = document.getElementById(link.getAttribute('href').slice(1));
+      var details = card && card.querySelector('details');
+      if (details) details.open = true;
+    });
+  });
+  window.addEventListener('hashchange', openFromHash);
   apply();
+  openFromHash();
 })();
 </script>`;
 
@@ -938,36 +994,20 @@ function modelCompanyCell(model) {
   return `${name}${product}`;
 }
 
-function comparableModelPrices(models) {
-  return models
-    .filter(model => model.price && model.price.kind === 'io' && model.price.currency === 'USD' && Number.isFinite(model.price.input))
-    .slice()
-    .sort((a, b) => b.price.input - a.price.input || b.released.localeCompare(a.released) || a.name.localeCompare(b.name, 'zh'));
+function modelAttrs(model) {
+  const comparable = model.price.kind === 'io' && model.price.currency === 'USD' && Number.isFinite(model.price.input);
+  const tokens = Number.isInteger(model.context && model.context.tokens) ? String(model.context.tokens) : '';
+  return `data-access="${esc(model.access)}" data-scene="${esc(model.scene)}" data-date="${esc(model.released)}" data-name="${esc(model.name)}" data-price="${comparable ? esc(String(model.price.input)) : ''}" data-context="${esc(tokens)}"`;
 }
 
-function modelPriceChart(models) {
-  const points = comparableModelPrices(models);
-  if (!points.length) return '';
-  const logs = points.map(model => Math.log10(model.price.input));
-  const min = Math.min(...logs);
-  const max = Math.max(...logs);
-  const span = max - min || 1;
-  const row = 36;
-  const height = 20 + points.length * row;
-  const bars = points.map((model, index) => {
-    const y = 8 + index * row;
-    const width = 28 + ((Math.log10(model.price.input) - min) / span) * 220;
-    const label = `${model.name}`;
-    return `<text x="0" y="${y + 14}" fill="#1c1914" font-size="13">${esc(label)}</text><rect x="250" y="${y}" width="${width.toFixed(1)}" height="18" fill="#9d341f"></rect><text x="${(258 + width).toFixed(1)}" y="${y + 13}" fill="#1c1914" font-size="12">${esc(model.price.display)}</text>`;
-  }).join('');
-  return `<figure class="price-chart"><svg viewBox="0 0 680 ${height}" role="img" aria-label="可比较的标准输入价">
-  <title>可比较的标准输入价</title>
-  ${bars}
-</svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存读取、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>`;
+function modelFacePrices(price) {
+  return (price.rows || []).map(row => `<span class="k">${esc(row.label)}</span> ${esc(row.text)}`).join('<br>');
 }
 
-function modelPriceLines(price) {
-  return (price.rows || []).map(row => `<p class="price-line"><span class="k">${esc(row.label)}</span><span>${esc(row.text)}</span></p>`).join('');
+function modelBandTable(price) {
+  if (!Array.isArray(price.bands) || !price.bands.length) return '';
+  const rows = price.bands.map(band => `<tr><td>${esc(band.label)}</td><td>${esc(band.input)}</td><td>${esc(band.cache)}</td><td>${esc(band.output)}</td></tr>`).join('');
+  return `<table class="bands"><thead><tr><th>分档</th><th>输入</th><th>缓存</th><th>输出</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function modelLinks(model) {
@@ -979,28 +1019,50 @@ function modelLinks(model) {
   return `<p class="links"><span class="field">链接</span>${anchors}</p>`;
 }
 
-function modelRow(model) {
-  const comparable = model.price.kind === 'io' && model.price.currency === 'USD' && Number.isFinite(model.price.input);
+function modelCompareRow(model) {
+  const context = model.context || {};
+  const cells = (model.price.rows || []).map(row => `<td class="num">${esc(row.text)}</td>`).join('');
+  return `<tr data-id="${esc(model.id)}" ${modelAttrs(model)}>
+  <td class="name"><a href="#${esc(model.id)}">${esc(model.name)}</a>${pending(model)}</td>
+  <td class="who">${esc(model.company)}</td>
+  <td>${esc(model.released)}</td>
+  <td class="num">${esc(context.label || '未记')}</td>
+  <td class="num">${esc(context.outputLabel || '未记')}</td>
+  ${cells}
+  <td>${esc(MODEL_ACCESS[model.access] || model.access)}</td>
+</tr>`;
+}
+
+function modelCard(model) {
+  const context = model.context || {};
+  const contextNote = context.note ? `<p class="note">${esc(context.note)}</p>` : '';
   const priceNote = model.price.note ? `<p class="note">${esc(model.price.note)}</p>` : '';
-  const extra = model.note ? `<p class="extra note">${esc(model.note)}</p>` : '';
-  return `<article class="model" id="${esc(model.id)}" data-access="${esc(model.access)}" data-scene="${esc(model.scene)}" data-date="${esc(model.released)}" data-price="${comparable ? esc(String(model.price.input)) : ''}">
-  <div>
-    <h3><a href="#${esc(model.id)}">${esc(model.name)}</a>${pending(model)}</h3>
+  const extra = model.note ? `<p class="note">${esc(model.note)}</p>` : '';
+  const output = context.outputLabel ? `<p><span class="field">最大输出</span>${esc(context.outputLabel)}</p>` : '';
+  const more = Array.isArray(model.price.bands) && model.price.bands.length > 1 ? '详情 · 含分档' : '详情';
+  return `<article class="model" id="${esc(model.id)}" ${modelAttrs(model)}>
+<details>
+  <summary>
+    <span class="name">${esc(model.name)}${pending(model)}</span>
+    <span class="face-price"><span class="k">每百万 token</span><br>${modelFacePrices(model.price)}</span>
+    <span class="who">${esc(model.company)}</span>
+    <span class="meta-line">${esc(model.released)}</span>
+    <span class="meta-line">${esc(modelAccessLabel(model))}</span>
+    <span class="ctx"><span class="k">上下文</span>${esc(context.label || '未记')}</span>
+    <span class="chev">${more}</span>
+  </summary>
+  <div class="detail">
     <p class="who"><span class="field">公司</span>${modelCompanyCell(model)}</p>
-    <p class="who"><span class="field">发布</span>${esc(model.released)}</p>
-    <p class="who"><span class="field">开放方式</span>${esc(modelAccessLabel(model))}</p>
-  </div>
-  <div>
     <p><span class="field">最佳场景</span>${esc(model.bestFor)}</p>
+    ${output}
+    ${modelBandTable(model.price)}
+    ${contextNote}
+    ${priceNote}
+    ${extra}
     ${modelLinks(model)}
     ${modelSourceLink(model.source)}
   </div>
-  <div class="price-col">
-    <span class="field">每百万 token</span>
-    ${modelPriceLines(model.price)}
-    ${priceNote}
-  </div>
-  ${extra}
+</details>
 </article>`;
 }
 
@@ -1016,11 +1078,15 @@ function modelsPage(data) {
   const reading = data.reading.map((item, index) => `<article class="card" id="${esc(item.id)}"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(item.title)}</h3><p>${esc(item.plain)}</p></article>`).join('');
   const accessFilters = modelFilterButtons([['all', '全部'], ['closed', '闭源'], ['open-weights', '开放权重'], ['unstated', '未写明']], 'data-access-filter');
   const sceneFilters = modelFilterButtons([['all', '全部场景'], ...data.scenes.map(scene => [scene.id, scene.label])], 'data-scene-filter');
-  const sortFilters = modelFilterButtons([['date', '按发布时间'], ['price', '按标准输入价']], 'data-sort');
-  const rows = data.models.map(model => {
+  const sortFilters = modelFilterButtons([['date', '按发布时间'], ['context', '按上下文'], ['price', '按标准输入价']], 'data-sort');
+  const tableRows = [];
+  const cards = [];
+  data.models.forEach(model => {
     if (!scenes.has(model.scene)) throw new Error(`${model.id} 的场景不在列表里`);
-    return modelRow(model);
-  }).join('');
+    if (!model.price || (model.price.rows || []).length !== 3) throw new Error(`${model.id} 的价格不是三行`);
+    tableRows.push(modelCompareRow(model));
+    cards.push(modelCard(model));
+  });
   const deferred = data.deferred.map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
   return shell({
     title: '模型 · AI 发展学习档案',
@@ -1028,13 +1094,20 @@ function modelsPage(data) {
     current: 'models/index.html',
     kicker: `MODELS · 截至 ${data.asOf}`,
     heading: '跟当前还在对照的型号',
-    lede: '这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及每百万 token 的输入、缓存和输出价。链接指到 Arena、Artificial Analysis 和本档案的评测页。它不是排行榜，不抄榜上的名次。',
+    lede: '顶部的表把名称、上下文、最大输出，以及每百万 token 的输入、缓存、输出排在一起。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。',
     mark: String(data.models.length).padStart(2, '0'),
     extraStyle: MODEL_STYLE,
     extraScript: MODEL_SCRIPT,
     body: `<p class="note">对照停在 ${esc(data.asOf)}。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
-<div class="grid-3">${reading}</div>
-${modelPriceChart(data.models)}
+<h2><span class="sec">COMPARE</span>对照</h2>
+<p class="note">主档是卡片上的三行。有峰谷时用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
+<div class="compare-wrap"><table class="compare">
+<thead><tr>
+<th>模型</th><th>公司</th><th><button type="button" data-sort="date" aria-pressed="true">发布</button></th><th><button type="button" data-sort="context" aria-pressed="false">上下文</button></th><th>最大输出</th><th><button type="button" data-sort="price" aria-pressed="false">输入</button></th><th>缓存</th><th>输出</th><th>开放</th>
+</tr></thead>
+<tbody>${tableRows.join('')}</tbody>
+</table></div>
+<div class="model-reading">${reading}</div>
 <div class="filters" role="toolbar" aria-label="按开放方式筛选">${accessFilters}</div>
 <div class="filters" role="toolbar" aria-label="按场景筛选">${sceneFilters}</div>
 <form class="eval-find" role="search">
@@ -1044,7 +1117,7 @@ ${modelPriceChart(data.models)}
 <div class="filters" role="toolbar" aria-label="排序">${sortFilters}</div>
 <p id="model-count" class="note" aria-live="polite">显示 ${data.models.length} 个</p>
 <p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
-<div class="model-list">${rows}</div>
+<div class="model-list">${cards.join('')}</div>
 <h2><span class="sec">DEFERRED</span>先不放进当前表</h2>
 <ul class="deferred">${deferred}</ul>`,
   });
