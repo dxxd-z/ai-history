@@ -12,7 +12,7 @@
 - `people/index.html`：人物志。仍在活动的意见领袖、原创思想者和前沿实践者，数据在 `archive/people/`。点开卡片展开简历生平、关键成就、关键观点和当前研究方向。
 - `evals/index.html`：评测说明。大模型和智能体常用测试的缩写、全称、计分方式和版本边界，数据在 `archive/evals.json`。核不到全称的名称留在页尾。
 - `papers/index.html`：论文精读。改变机制判断的论文与长文，含读法和边界，数据在 `archive/papers.json`。月志里的发布稿不自动收入。
-- `study/index.html`：精进。人工智能、大模型和智能体的课程、书、教程、代码库、网站和账号，按入门、中级、高级分开。数据在 `archive/study.json`。星标清单和未核的整站教程不收入。
+- `study/index.html`：精进。人工智能、大模型和智能体的课程、书、教程、代码库、网站和账号，按入门、中级、高级分开，并写清每一级的前置知识。数据在 `archive/study.json`。星标清单和未核的整站教程不收入。
 - `history.html`：1943–2025 历史分期。
 - `claude-code-history.html`：Claude Code 完整研究与演进历史专档（含逐版本变更与核心功能官方手册直链）。
 - `events/ai-2026.html`、`events/ai-q3-2026.html`：2026 年事件全档。
