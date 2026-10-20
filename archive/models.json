@@ -1,0 +1,428 @@
+{
+  "asOf": "2026-10-16",
+  "unit": "美元 / 百万 token",
+  "reading": [
+    {
+      "id": "price",
+      "title": "先看这是哪一种价",
+      "plain": "写成 $10 / $50 的，是标准输入价 / 标准输出价，单位是美元每百万 token。离峰缓存输入、缓存读取、人民币峰谷价，以及只写了「约」的单价，都不和标准输入价排在同一张图里。"
+    },
+    {
+      "id": "access",
+      "title": "开放方式只写档案里的原话",
+      "plain": "权重可以下载，写成开放权重。月志点名 MIT 或修改版 MIT 的，标在后面。闭源是没有写下权重发布的 API 或订阅型号。月志没写许可的，写成未写明，不补成开源或闭源。"
+    },
+    {
+      "id": "scene",
+      "title": "场景只收已经点名的用途",
+      "plain": "最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。"
+    }
+  ],
+  "scenes": [
+    { "id": "frontier", "label": "长上下文旗舰" },
+    { "id": "agent", "label": "编码与长程任务" },
+    { "id": "volume", "label": "低价与高通量" },
+    { "id": "unspecified", "label": "未单列场景" }
+  ],
+  "models": [
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "company": "Google / Google DeepMind",
+      "companyHref": "companies/google.html",
+      "productHref": "products/gemini.html",
+      "released": "2026-10-14",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "高难度编码、高等数学与多步骤 Agent。上下文记为 100 万 token。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "API 的每百万 token 价格没有写入档案。11 月起 Pro 与 Argon 只对每月 $19.99 及以上的订阅开放，那是订阅门槛，不是 token 单价。"
+      },
+      "source": "https://blog.google/technology/ai/gemini-4-argon"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-10-07",
+      "access": "closed",
+      "scene": "volume",
+      "bestFor": "高通量、成本敏感的任务，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "官方称它是迄今最便宜、最快的小模型，但没有写下它自己的输入和输出单价。同日 Sonnet 5.5 的缓存读取降到 $0.10。"
+      },
+      "source": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-09-28",
+      "access": "closed",
+      "scene": "unspecified",
+      "bestFor": "档案未单列专门场景。公司档案只记下新闻室把日期标在 9 月 28 日，Claude Code 档案把它和 Opus 5.5 写成默认主力。",
+      "price": {
+        "kind": "partial",
+        "display": "缓存读取 $0.10",
+        "note": "10 月 7 日从每百万 token $0.20 下调。标准输入和输出价没有写进月志。"
+      },
+      "note": "9 月月志没有给它单独一条。",
+      "pending": true,
+      "source": "archive/companies/anthropic.json"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-09-22",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "100 万 token 上下文的降价前沿档。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 4,
+        "output": 20,
+        "display": "$4 / $20",
+        "note": "月志写缓存读取再降，但没有写下新的缓存读取数字。Terminal-Bench 4.0 记为 66.4%。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-09-22",
+      "access": "closed",
+      "scene": "unspecified",
+      "bestFor": "档案未单列专门场景。月志只把它写成长期降价后的一档，不是限时折扣。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "output": 10,
+        "display": "$2 / $10",
+        "note": "较 GPT-5.6 Sol 的促销价再降 50%。原因被记成缓存与推理效率。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-09-22",
+      "access": "closed",
+      "scene": "volume",
+      "bestFor": "要反复调用的多轮 Agent、批量处理和前台服务。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 0.1,
+        "output": 0.5,
+        "display": "$0.10 / $0.50",
+        "note": "长期定价，不是限时折扣。输入价较 GPT-5.6 Luna 再降 50%。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "company": "阶跃星辰",
+      "released": "2026-09-20",
+      "access": "unstated",
+      "scene": "unspecified",
+      "bestFor": "100 万 token 上下文和视觉输入的预览档。月志没有点名单一行业。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 1,
+        "output": 2.7,
+        "display": "$1 / $2.70",
+        "note": "月志写输出速度约 100 tokens/s。开放方式没有写。"
+      },
+      "note": "稀疏 MoE，总参数 600B、激活 27B。Artificial Analysis 总分 44，Terminal-Bench 4.0 记为 33.3%。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "atria-dawn-preview",
+      "name": "Atria Dawn Preview",
+      "company": "上海人工智能实验室",
+      "released": "2026-09-11",
+      "access": "open-weights",
+      "license": "MIT",
+      "scene": "agent",
+      "bestFor": "检索、工具调用和安全向任务。月志同时写普通编码弱：SWE-bench Pro 59.6%，低于同条里的 Claude Opus 5。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "先放了权重，没有 API 标价。上下文记为 25.6 万 token，底座是 GLM-5.2。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1-Flash",
+      "company": "深度求索 (DeepSeek)",
+      "companyHref": "companies/deepseek.html",
+      "productHref": "products/deepseek.html",
+      "released": "2026-09-10",
+      "access": "open-weights",
+      "license": "MIT",
+      "scene": "volume",
+      "bestFor": "把高频调用的缓存输入压到极低，并带原生视觉理解。",
+      "price": {
+        "kind": "cache",
+        "display": "离峰缓存输入 $0.003",
+        "note": "这不是标准输入价。552B MoE，prefill 激活 8B、decode 激活 16B，上下文 100 万 token。官方称 Terminal-Bench 2.1 为 90.6。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-09-03",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "105 万 token 上下文的旗舰调用。敏感网络能力不在公开版里，走可信访问；公开版会拒绝部分高风险提示。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 10,
+        "output": 50,
+        "display": "$10 / $50"
+      },
+      "note": "9 月 3 日先给 Daybreak Access，次日进入付费 ChatGPT、API 与 AWS。月志记它是第一个达到网络安全 Critical 的型号。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "muse-spark-1-3",
+      "name": "Muse Spark 1.3",
+      "company": "Meta (Meta AI)",
+      "companyHref": "companies/meta.html",
+      "released": "2026-09-02",
+      "access": "closed",
+      "scene": "volume",
+      "bestFor": "档案未单列专门场景。月志只把它记成当时最便宜的公开模型之一。",
+      "price": {
+        "kind": "approx",
+        "display": "约 $0.10",
+        "note": "没有拆成输入和输出，也没有写是不是缓存价。开放方式沿用 8 月对 Muse Spark 的闭源写法，9 月没有另写许可。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "company": "Google / Google DeepMind",
+      "companyHref": "companies/google.html",
+      "productHref": "products/gemini.html",
+      "released": "2026-09-02",
+      "access": "closed",
+      "scene": "volume",
+      "bestFor": "长上下文推理与编码的快模型。同日另有受限访问的网络安全版 Gemini 3.8 Flash Cyber。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "产品档案写明规格没有在这一条里展开。上一代 Gemini 3.7 Flash 的 $0.75 / $3.75 不是这一代的价格。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-09-01",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "100 万 token 上下文、最大 128K 输出的旗舰档。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 10,
+        "output": 50,
+        "display": "$10 / $50",
+        "note": "与 Fable 5 的输入输出价持平。缓存读取从 $1.00 降到 $0.25。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "claude-mythos-5-1",
+      "name": "Claude Mythos 5.1",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-09-01",
+      "access": "closed",
+      "scene": "unspecified",
+      "bestFor": "与 Fable 5.1 共享底层，访问是限量的。专门场景没有另写。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "月志把 $10 / $50 写在 Fable 5.1 上，没有给 Mythos 5.1 单独标价。"
+      },
+      "source": "events/2026-09.md"
+    },
+    {
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "company": "智谱 AI (Zhipu AI)",
+      "companyHref": "companies/zhipu.html",
+      "productHref": "products/glm.html",
+      "released": "2026-08-26",
+      "access": "open-weights",
+      "license": "MIT",
+      "scene": "volume",
+      "bestFor": "可私有部署的多模态快档。月志写测试推理跑在国产 AI 芯片上。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "320B 总参 / 18B 激活，100 万 token 上下文。没有写下输入和输出单价。"
+      },
+      "source": "events/2026-08.md"
+    },
+    {
+      "id": "glm-5-3",
+      "name": "GLM-5.3",
+      "company": "智谱 AI (Zhipu AI)",
+      "companyHref": "companies/zhipu.html",
+      "productHref": "products/glm.html",
+      "released": "2026-08-14",
+      "access": "unstated",
+      "scene": "agent",
+      "bestFor": "基座与 GLM-5.2 相同，靠后训练拉开的长程任务和代码。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "没有写下这一档的输入和输出单价。"
+      },
+      "note": "8 月月志写旗舰权重因安全评估延期，8 月 26 日先放出的是 Flash。9 月月志末尾又写旗舰权重已开源。两处没有对上，开放方式不改写成已确认。",
+      "pending": true,
+      "source": "events/2026-08.md"
+    },
+    {
+      "id": "grok-4-6",
+      "name": "Grok 4.6",
+      "company": "xAI / SpaceXAI",
+      "companyHref": "companies/xai.html",
+      "productHref": "products/grok.html",
+      "released": "2026-08-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "长时运行的 Agent，以及复杂的交互式视觉工作。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "output": 6,
+        "display": "$2 / $6",
+        "note": "这个单价写的是 20 万 token 提示以内。上下文 50 万 token，同一 1.5T 基座上的后训练升级。"
+      },
+      "source": "events/2026-08.md"
+    },
+    {
+      "id": "qwen3-8-max",
+      "name": "Qwen3.8-Max",
+      "company": "阿里云 / 阿里巴巴",
+      "productHref": "products/qwen.html",
+      "released": "2026-08-03",
+      "access": "open-weights",
+      "scene": "agent",
+      "bestFor": "工程级复杂项目和长周期自主开发。9 月 2 日快照 Qwen3.8-Max-0902 沿用这个用途，价格没有另记。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "output": 6,
+        "display": "$2 / $6",
+        "note": "缓存命中另计 $0.25。权重于 8 月 12–13 日上线。2.4T 总参 / 95B 激活，上下文最高 100 万 token。"
+      },
+      "source": "events/2026-08.md"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4-Pro",
+      "company": "深度求索 (DeepSeek)",
+      "companyHref": "companies/deepseek.html",
+      "productHref": "products/deepseek.html",
+      "released": "2026-04-24",
+      "access": "open-weights",
+      "scene": "agent",
+      "bestFor": "月志写的是 Agent 能力跃升后的大档。1.6T MoE / 49B 激活，100 万 token 上下文。",
+      "price": {
+        "kind": "cny",
+        "display": "高峰未命中输入 ¥9 / 输出 ¥27",
+        "note": "2026-08-17 起的人民币峰谷价，不是 4 月的 $1.74 / $3.48，也不能和美元标准价比。缓存命中高峰 ¥0.30、低谷 ¥0.15。低谷的未命中价月志只说约为高峰的一半，这里不换算。"
+      },
+      "source": "events/2026-08.md"
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "company": "月之暗面 Moonshot AI",
+      "productHref": "products/kimi.html",
+      "released": "2026-07-16",
+      "access": "open-weights",
+      "license": "修改版 MIT",
+      "scene": "frontier",
+      "bestFor": "约 104 万 token 的长上下文，以及文本、图像、视频。完整权重 7 月 27 日上线。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "note": "月志没有写下 API 的输入和输出单价。"
+      },
+      "note": "修改版 MIT：年服务收入超过 2000 万美元的分发方需要另签商业协议。月志写 MXFP4 仍约需 1.4TB 内存。参数量以月志为准，产品档案没有另核。",
+      "source": "events/2026-07.md"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "fable-5",
+      "title": "Claude Fable 5 与 Mythos 5",
+      "reason": "2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。"
+    },
+    {
+      "id": "gpt-5-6",
+      "title": "GPT-5.6 Sol / Terra / Luna",
+      "reason": "9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。"
+    },
+    {
+      "id": "llama-4",
+      "title": "Llama 4 Scout 与 Maverick",
+      "reason": "产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。"
+    },
+    {
+      "id": "muse-glimmer",
+      "title": "Muse Glimmer",
+      "reason": "Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。"
+    },
+    {
+      "id": "hy4",
+      "title": "腾讯混元 Hy4 preview",
+      "reason": "8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。"
+    },
+    {
+      "id": "gemini-3-7-flash",
+      "title": "Gemini 3.7 Flash 的 $0.75 / $3.75",
+      "reason": "这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。"
+    }
+  ]
+}
