@@ -11,12 +11,12 @@ const ROOT = path.join(__dirname, '..');
 const ARCHIVE = path.join(ROOT, 'archive');
 
 const NAV = [
-  { href: 'ai-history.html', label: '发展全景' },
-  { href: 'year/index.html', label: '年内发展' },
-  { href: 'companies/index.html', label: '公司档案' },
-  { href: 'products/index.html', label: '产品档案' },
-  { href: 'research/index.html', label: '前沿研究' },
-  { href: 'people/index.html', label: '人物志' },
+  { href: 'ai-history.html', label: '全景' },
+  { href: 'year/index.html', label: '年内' },
+  { href: 'companies/index.html', label: '公司' },
+  { href: 'products/index.html', label: '产品' },
+  { href: 'research/index.html', label: '前沿' },
+  { href: 'people/index.html', label: '人物' },
   { href: 'evals/index.html', label: '评测' },
   { href: 'papers/index.html', label: '论文' },
   { href: 'study/index.html', label: '精进' },
