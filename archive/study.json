@@ -3,7 +3,7 @@
     {
       "id": "how-one-gap",
       "title": "一条只补一个缺口",
-      "plain": "课程、书、教程、代码库、网站和账号分开收。同一条不兼做新闻、排名和框架广告。能学完的留下，星标清单不收。"
+      "plain": "课程、书、教程、代码库、网站和账号分开收录。同一条不兼做新闻、排名和框架广告。能学完的留下；只按星标数排序的清单不收。"
     },
     {
       "id": "how-level",
@@ -13,7 +13,7 @@
     {
       "id": "how-chinese",
       "title": "中文不凑数",
-      "plain": "中文材料要能独立成立：自己推导，或者带着可运行的代码。转述和速递只放在账号里，并写明要回到原文。"
+      "plain": "中文材料要能独立成立：要么自己推导，要么带可运行的代码。转述和快讯只放在账号一节，并写明要回到原文。"
     },
     {
       "id": "how-split",
@@ -32,7 +32,7 @@
     {
       "id": "how-stale",
       "title": "接口会过时，机制优先",
-      "plain": "智能体的库和产品教程按月腐烂。留下的是循环、上下文、工具权限和评测这些还能对上的部分。命令以当页文档为准。"
+      "plain": "智能体的代码库和产品教程每个月都会过时。留下来的是循环、上下文、工具权限和评测，这些不跟着接口一起过时。具体命令以当前页面的文档为准。"
     }
   ],
   "levels": [
@@ -72,21 +72,21 @@
       "id": "path-intro",
       "level": "intro",
       "title": "先看见，再动手",
-      "plain": "Python、矩阵乘法和链式法则已经有了，就可以开始。缺任何一项，先做前置知识里对应的一条。然后用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。",
+      "plain": "Python、矩阵乘法和链式法则已经会了，就可以开始。缺任何一项，先做前置知识里对应的一条。然后用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换《动手学深度学习》，二选一。经典机器学习的术语还拿不准时，再插进吴恩达的专项课。",
       "reads": ["nn-visual", "d2l", "illustrated-transformer", "karpathy-llm-hour", "minbpe", "prompt-docs"]
     },
     {
       "id": "path-mid",
       "level": "mid",
       "title": "写一个小模型，再写一个小循环",
-      "plain": "先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。张量形状或命令行不稳时，先补前置里的 PyTorch 张量页和 Missing Semester。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。",
+      "plain": "先用张量把解码器语言模型写出来，再读工程文章里对工作流和智能体的区分。张量形状或命令行还不熟时，先补前置里的 PyTorch 张量页和 Missing Semester。框架先放一放。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。",
       "reads": ["zero-to-hero", "llm-from-scratch", "anthropic-effective-agents", "chip-agents", "smolagents", "willison"]
     },
     {
       "id": "path-advanced",
       "level": "advanced",
-      "title": "算账，并看住上下文",
-      "plain": "公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。期望或远程机器不稳时，回到前置里的数学书和 Missing Semester。科学空间用来核对公式，不代替这条路径。",
+      "title": "先算数量级，再管住上下文",
+      "plain": "公开讲义能看到训练系统的全流程。接着看单机上可改的训练代码、上下文预算、自己掌握的控制流，以及硬件上的并行。期望或远程机器还不熟时，回到前置里的数学书和 Missing Semester。科学空间用来核对公式，不代替这条路径。",
       "reads": ["cs336", "nanochat", "context-engineering", "twelve-factor", "scaling-book", "gpu-puzzles"]
     }
   ],
@@ -121,7 +121,7 @@
           "who": "Grant Sanderson（3Blue1Brown）",
           "why": "神经网络里的一层，大多是矩阵乘法。这组动画讲清向量、线性组合和矩阵乘法在做什么。",
           "use": "看到矩阵乘法为止。行列式、特征值和抽象向量空间后补。",
-          "limit": "没有习题。符号不稳时打开 Mathematics for Machine Learning 的线性代数部分。",
+          "limit": "没有习题。公式符号还对不上时，打开 Mathematics for Machine Learning 的线性代数部分。",
           "source": "https://www.3blue1brown.com/?topic=linear-algebra",
           "links": [
             { "label": "Mathematics for Machine Learning", "href": "#mml-book" }
@@ -217,8 +217,8 @@
           "level": "intro",
           "lang": "英文",
           "who": "Andrew Ng 等，DeepLearning.AI",
-          "why": "监督学习和误差这组词，仍然是这门课讲得最整齐。",
-          "use": "优化、过拟合、训练偏差这些词不稳时再上。它不是深度学习的主课。",
+          "why": "监督学习、误差这些概念，这门课讲得最清楚。",
+          "use": "优化、过拟合、训练偏差这些词还拿不准时再学。它不是深度学习的主课。",
           "limit": "三门课停在经典机器学习。Transformer、大模型和智能体不在其中。",
           "source": "https://www.coursera.org/specializations/machine-learning-introduction"
         },
@@ -246,7 +246,7 @@
           "lang": "英文",
           "who": "Jeremy Howard 与 fast.ai",
           "why": "自上而下：先做出能用的模型，再补理论。适合已经会编程、不想从矩阵乘法开场的人。",
-          "use": "作为动手学深度学习的替换，不要两门同时当主课。公式断掉时回到 3Blue1Brown 或动手学。",
+          "use": "作为《动手学深度学习》的替换，不要两门同时当主课。公式接不上时，回到 3Blue1Brown 或《动手学深度学习》。",
           "limit": "库的接口会变。它教实践顺序，不教大模型训练系统。",
           "source": "https://course.fast.ai/"
         },
@@ -320,7 +320,7 @@
           "lang": "英文",
           "who": "Andrej Karpathy",
           "why": "一小时把预训练、采样、工具和安全风险放在同一张地图上。",
-          "use": "作为目录看，用来知道后面每一门课坐落在哪一块。",
+          "use": "当作一张地图来看，用来知道后面每一门课落在哪一块。",
           "limit": "录制时还没有后来的推理模型产品和计算机使用。地图的训练部分仍然成立，产品部分不要当成现状。",
           "source": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
         },
@@ -331,7 +331,7 @@
           "level": "intro",
           "lang": "英文",
           "who": "Andrej Karpathy",
-          "why": "模型看见的不是词，是词表里的编号。这个仓库把字节对编码收成能读完的代码。",
+          "why": "模型读到的不是词，是词表里的编号。这个仓库把字节对编码收成能读完的代码。",
           "use": "在写 Transformer 之前读完。练习是换一份小语料，看词表怎么变。",
           "limit": "只讲编码算法，不讲训练。",
           "source": "https://github.com/karpathy/minbpe"
@@ -355,7 +355,7 @@
           "level": "mid",
           "lang": "英文",
           "who": "Andrej Karpathy",
-          "why": "从反向传播写到一个小 GPT。语言建模被当作深度学习的练习场，而不是另一门专科。",
+          "why": "从反向传播写到一个小 GPT。语言建模在这里是深度学习的练习，不是另开的一门专业课。",
           "use": "按讲座顺序做。第一讲只假定 Python 和导数的直觉，后面几讲才进入 Transformer。",
           "limit": "它停在能训练的小模型。数据管线、分布式和后训练不在这套笔记本里。",
           "source": "https://karpathy.ai/zero-to-hero.html",
@@ -415,7 +415,7 @@
           "who": "斯坦福 CS224N",
           "why": "自然语言处理主课。词向量、Transformer 和上下文学习按学期更新讲义。",
           "use": "用当季或最近一季的讲义。作业按该季说明做。",
-          "limit": "学期之间的讲者和作业会换。旧笔记里的榜分不能当成现状。",
+          "limit": "学期之间的讲者和作业会换。旧笔记里的排行榜分数不能当成现状。",
           "source": "https://web.stanford.edu/class/cs224n/"
         },
         {
@@ -426,8 +426,8 @@
           "lang": "英文",
           "who": "Tatsunori Hashimoto、Percy Liang 等，斯坦福",
           "why": "从零实现分词、模型、训练、数据、对齐和推理强化学习。课程主页在 2026 年春季仍列出开课，并链回 2025、2024 的归档。",
-          "use": "中级路径做完再看公开讲义。作业几乎没有脚手架，集群只对选课学生开放。",
-          "limit": "它假定 PyTorch、GPU 和机器学习主课。公开材料不是一张证书。",
+          "use": "中级路径做完再看公开讲义。作业几乎不提供现成代码，集群只对选课学生开放。",
+          "limit": "它假定 PyTorch、GPU 和机器学习主课。公开材料不等于结课证书。",
           "source": "https://cs336.stanford.edu/",
           "links": [
             { "label": "2025 春季归档", "href": "https://cs336.stanford.edu/spring2025/" }
@@ -440,9 +440,9 @@
           "level": "advanced",
           "lang": "英文",
           "who": "Andrej Karpathy",
-          "why": "单机可改的训练支架，把分词、预训练、微调、评测和推理接成一条流水线。",
+          "why": "单机上可以改的训练代码，把分词、预训练、微调、评测和推理接成一条流水线。",
           "use": "先读 README，再看模型定义和训练入口。要不要租 GPU 是后一步。",
-          "limit": "实验支架，不是生产训练平台。费用和分数以仓库当页为准，早期介绍帖里的数字作者已标明过时。",
+          "limit": "这是实验代码，不是生产训练平台。费用和分数以仓库当页为准，早期介绍帖里的数字作者已标明过时。",
           "source": "https://github.com/karpathy/nanochat"
         },
         {
@@ -502,7 +502,7 @@
           "who": "Anthropic",
           "why": "把工作流和智能体分开，主张先做能测的简单系统。工程文里先读这一篇。",
           "use": "拿自己的任务对一下：固定步骤能做完，就不要先写一个自主循环。",
-          "limit": "例子围绕他们的接口。原则可以带走，代码片段要对照当季文档。文中的日期语境是 2024 年 12 月前后。",
+          "limit": "例子围绕他们的接口。原则可以带走，代码片段要对照当季文档。文中的时间是 2024 年 12 月前后。",
           "source": "https://www.anthropic.com/engineering/building-effective-agents"
         },
         {
@@ -514,7 +514,7 @@
           "who": "Chip Huyen",
           "why": "2025 年 1 月 7 日的长文，改自《AI Engineering》的智能体一章。重点是工具、规划和失败模式。",
           "use": "和 Anthropic 那篇对照着读。一篇讲模式选择，一篇讲失败从哪来。",
-          "limit": "作者写明这一章比书的其他部分更试验性。产品和榜以原文日期之后的版本为准。",
+          "limit": "作者写明这一章比书的其他部分更试验性。产品和排行榜以这篇之后的版本为准。",
           "source": "https://huyenchip.com/2025/01/07/agents.html"
         },
         {
@@ -536,7 +536,7 @@
           "level": "mid",
           "lang": "英文",
           "who": "Model Context Protocol",
-          "why": "工具怎么发现、怎么调用，需要一份协议说明，而不是每家一种插件故事。",
+          "why": "工具怎么发现、怎么调用，需要一份协议说明，而不是每家再讲一套插件。",
           "use": "先读协议站点。需要手做一遍时，用 Hugging Face 与 Anthropic 合作的 MCP 课程。",
           "limit": "规范版本会更替。课程把协议讲成练习，不代替规范。论文页写了它在本档案里的位置。",
           "source": "https://modelcontextprotocol.io/",
@@ -565,7 +565,7 @@
           "lang": "英文",
           "who": "OWASP GenAI Security Project",
           "why": "智能体一旦能调工具，提示注入和越权就是事故分类，不再是聊天趣味。",
-          "use": "做工具之前，把清单里和「不可信文本进入指令」有关的条目对到自己的系统上。",
+          "use": "做工具之前，把清单里和「不可信文本进入指令」有关的条目，对照到自己的系统上。",
           "limit": "这是风险分类，不是渗透步骤，也不是认证。条目版本以该项目当页为准。",
           "source": "https://genai.owasp.org/llm-top-10/"
         },
@@ -576,7 +576,7 @@
           "level": "mid",
           "lang": "英文",
           "who": "Simon Willison",
-          "why": "提示注入、工具输出和数据外泄的公开实验日志。智能体安全的现行笔记大多要回到这里的原始记录。",
+          "why": "提示注入、工具输出和数据外泄的公开实验日志。谈智能体安全的现行笔记，大多要回到这里的原始记录。",
           "use": "按标签读 prompt injection。把他复现的失败当成测试用例，而不是当成新闻。",
           "limit": "单篇是实验记录。产品行为会变，引用时写明帖子日期。",
           "source": "https://simonwillison.net/"
@@ -588,8 +588,8 @@
           "level": "advanced",
           "lang": "英文",
           "who": "Anthropic",
-          "why": "2025 年 9 月 29 日的工程文。把上下文当成有限资源：系统提示、工具、历史和检索在抢同一扇窗口。",
-          "use": "画自己系统里每一类令牌的来源，再决定什么该留在窗口外。",
+          "why": "2025 年 9 月 29 日的工程文。把上下文当成有限资源：系统提示、工具、历史和检索都在占用同一段上下文。",
+          "use": "画出自己系统里每一类 token 从哪来，再决定什么不该留在上下文里。",
           "limit": "工程备忘，不是实验结果论文。文中的产品能力会更新。",
           "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
         },
@@ -660,7 +660,7 @@
           "lang": "英文",
           "who": "Jacob Austin、Sholto Douglas 等",
           "why": "用屋顶线和并行把训练时间、显存和通信算出来。2025 年 2 月 4 日发布的免费系统讲义。",
-          "use": "在看任何「训练要多少卡」的说法之前，先用这里的账核对数量级。",
+          "use": "在看任何「训练要多少卡」的说法之前，先用这里的算法核对数量级。",
           "limit": "例子偏 TPU 和 JAX。原则可用于 GPU，命令不能照抄。",
           "source": "https://jax-ml.github.io/scaling-book/"
         },
@@ -671,7 +671,7 @@
           "level": "advanced",
           "lang": "英文",
           "who": "Sasha Rush",
-          "why": "用小题逼你写出核函数和多卡流水线，而不是只背名词。",
+          "why": "用小题逼你写出 GPU 内核和多卡流水线，而不是只背名词。",
           "use": "先做 GPU Puzzles，再做训练谜题。按作者说明在 Colab 里开 GPU。",
           "limit": "前一套走 Numba。和生产里的 CUDA 或 Triton 不是同一套接口。",
           "source": "https://github.com/srush/GPU-Puzzles",
@@ -686,7 +686,7 @@
           "level": "advanced",
           "lang": "英文",
           "who": "Hugging Face",
-          "why": "读工业实现时的共同代码。重点是一个解码器的前向，不是仓库全貌。",
+          "why": "读工业实现时，大家对着的是同一份代码。重点是一个解码器的前向，不是仓库全貌。",
           "use": "把自己在 nanoGPT 或从零书里写过的前向，对照库里的一份建模文件。",
           "limit": "抽象层厚。入门不要从这里开始。",
           "source": "https://github.com/huggingface/transformers"
@@ -732,7 +732,7 @@
           "who": "Sebastian Raschka",
           "why": "实现者写的模型笔记，密度高于发布稿，而且通常给出代码或公式入口。",
           "use": "当季的架构改动，先在这里找有没有一篇把差异写清楚的说明。",
-          "limit": "通讯体。判断和新闻要分开，数字回到论文。",
+          "limit": "这是通讯。判断和新闻要分开，数字回到论文。",
           "source": "https://magazine.sebastianraschka.com/"
         },
         {
@@ -792,7 +792,7 @@
           "who": "@rasbt",
           "why": "从零实现那本书的作者。账号讨论的是训练细节和论文差异。",
           "use": "看到书或杂志没有覆盖的新架构时，先看他有没有写差异。",
-          "limit": "线程会简化。公式回到他的长文或论文。",
+          "limit": "一串短帖会把问题写简。公式以他的长文或论文为准。",
           "source": "https://x.com/rasbt"
         },
         {
@@ -802,9 +802,9 @@
           "level": "mid",
           "lang": "英文",
           "who": "@srush_nlp",
-          "why": "GPU 谜题和逐行注解的作者。新的教学笔记本通常从这里指出去。",
+          "why": "GPU 谜题和逐行注解的作者。新的教学笔记本通常先在这里贴出链接。",
           "use": "谜题以 GitHub 仓库为准。账号用来知道有没有新的一套。",
-          "limit": "教学玩具和生产内核不是同一份代码。",
+          "limit": "教学用的小例子和生产里的内核不是同一份代码。",
           "source": "https://x.com/srush_nlp"
         },
         {
@@ -814,7 +814,7 @@
           "level": "mid",
           "lang": "英文",
           "who": "@DrJimFan",
-          "why": "智能体和具身方向的研究者，会把一篇工作讲成可以跟的问题。",
+          "why": "智能体和具身方向的研究者，会把一篇工作讲成可以顺着读下去的问题。",
           "use": "用他的帖子找到论文和项目页，再决定要不要读。",
           "limit": "所在机构的演示不等于普遍结果。",
           "source": "https://x.com/DrJimFan"
@@ -876,7 +876,7 @@
           "who": "@ylecun",
           "why": "仍在公开争论自回归路线的限度。人物志里有他。账号用来看路线分歧。",
           "use": "技术主张回到他的论文和演讲。不要把转发当成教程。",
-          "limit": "争论和转发很多。不当课程。",
+          "limit": "争论和转发很多，不要把它当课程。",
           "source": "https://x.com/ylecun",
           "links": [
             { "label": "人物志里的条目", "href": "../people/index.html#yann-lecun" }
@@ -890,7 +890,7 @@
           "lang": "英文",
           "who": "OpenAI、Anthropic、Google DeepMind、Hugging Face",
           "why": "模型何时上线，先看发布入口，再写进月志。这里不把公告当成教材。",
-          "use": "只在对上一条产品或论文时打开。机制去论文页。",
+          "use": "只有要对上某一条产品或论文时才打开。机制去论文页。",
           "limit": "官方帖是公告。能力数字以技术报告和评测版本为准。",
           "source": "https://x.com/OpenAI",
           "links": [
@@ -905,48 +905,48 @@
   "deferred": [
     {
       "id": "awesome-lists",
-      "title": "以星标排序的 awesome 清单",
-      "reason": "收录标准是仓库热度，不是能不能学完。本页按缺口收单条。"
+      "title": "按星标数排序的 awesome 清单",
+      "reason": "收录标准是仓库有多热，不是能不能学完。本页只按还缺什么，一次收一条。"
     },
     {
       "id": "framework-tours",
       "title": "LangChain、CrewAI 一类的框架速成",
-      "reason": "接口变化快，教程通常把循环藏进抽象。先读 Building Effective Agents，再用 smolagents 看见循环。"
+      "reason": "接口变化快，教程通常把循环藏进抽象。先读 Building Effective Agents，再用 smolagents 把循环本身看清楚。"
     },
     {
       "id": "firehose",
-      "title": "论文速递账号",
-      "reason": "一天几十条链接是目录，不是讲解。没有逐条写清机制的账号不收。"
+      "title": "每天转发大量论文的账号",
+      "reason": "一天几十条链接只是目录，不是讲解。没有逐条写清机制的账号不收。"
     },
     {
       "id": "bootcamps",
       "title": "未给出作业和边界的付费训练营",
-      "reason": "没有练习、没有失败案例、没有原文的「七天智能体」不进入正文。"
+      "reason": "没有练习、没有失败案例、也没有原文的「七天智能体」，不进入正文。"
     },
     {
       "id": "cookbook",
-      "title": "厂商食谱仓库整库",
-      "reason": "单条菜谱能用，但按接口版本腐烂。不把整库列为课程。官方的提示和智能体说明已单独收录。"
+      "title": "厂商的整套示例代码库",
+      "reason": "单独一条示例可以照着做，但接口一换就会失效。本页不把整个仓库当成一门课。官方的提示词说明和智能体说明已经单独收录。"
     },
     {
       "id": "dl-book",
       "title": "Deep Learning（Goodfellow、Bengio、Courville）",
-      "reason": "2016 年成书，没有 Transformer。查正则化和优化的经典定义时仍然有用，不列为现行课程。免费全文在 deeplearningbook.org。"
+      "reason": "2016 年成书，没有 Transformer。查正则化和优化的经典定义时仍然有用，不列为现在跟着学的课。免费全文在 deeplearningbook.org。"
     },
     {
       "id": "old-visuals",
       "title": "Distill 与 colah 的旧图解",
-      "reason": "可视化质量高，但更新已经停止。注意力的现行图解用 Illustrated Transformer，不把停刊站点当入口。"
+      "reason": "图画得好，但已经停止更新。注意力现在的图解用 Illustrated Transformer，不把停更的网站当作入口。"
     },
     {
       "id": "calc-textbooks",
       "title": "整本高等数学或概率论教材",
-      "reason": "前置只用导数、矩阵乘法和期望。积分技巧和整本概率论不进入这一节。"
+      "reason": "前置只用导数、矩阵乘法和期望。积分技巧和整本概率论不放进这一节。"
     },
     {
       "id": "community-sites",
-      "title": "社区教程整站",
-      "reason": "中文社区里有好的单篇，也有未核的编译。核过一篇再加，不整站收入。"
+      "title": "整站收录的社区教程",
+      "reason": "中文社区里有好的单篇，也有还没核对的转载和编译。核对过一篇再加一篇，不把整个网站收进来。"
     }
   ]
 }

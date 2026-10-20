@@ -785,7 +785,7 @@ ${group.items.map(item => studyArticle(item, true)).join('\n')}
     current: 'study/index.html',
     kicker: 'STUDY',
     heading: '少收，收到能学完',
-    lede: '人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。进入每一级之前，先看卡片上要会什么。',
+    lede: '人工智能、大模型和智能体的材料很多。这一页只留讲得清机制、并且能学完的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。进入每一级之前，先看卡片上要会什么。',
     mark: String(resources.length).padStart(2, '0'),
     extraStyle: STUDY_STYLE,
     extraScript: STUDY_SCRIPT,
@@ -797,7 +797,7 @@ ${group.items.map(item => studyArticle(item, true)).join('\n')}
 </form>
 <p id="study-count" class="note" aria-live="polite">显示 ${resources.length} 条</p>
 <nav class="eval-jump" aria-label="精进目录">${jump.join('')}</nav>
-<p id="study-empty" class="note" hidden>没有对上的材料。可以换一个词，或看页尾故意不收的范围。</p>
+<p id="study-empty" class="note" hidden>没有匹配的材料。可以换一个词，或看页尾列出的、故意不收的范围。</p>
 <section data-study-section id="how">
 <h2><span class="sec">HOW TO CHOOSE</span>怎么使用这一页</h2>
 ${principles}
