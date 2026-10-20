@@ -119,7 +119,71 @@ function validateAll() {
   validatePublishWhitelist(errors);
   validateEvals(errors, ids);
   validatePapers(errors, ids);
+  validateStudy(errors);
   return errors;
+}
+
+function validateStudy(errors) {
+  const data = readJson('archive/study.json');
+  const seen = new Set();
+  const levels = new Set(['intro', 'mid', 'advanced']);
+  const kinds = new Set(['课程', '书', '教程', '网站', '代码库', '视频', '手册', '账号']);
+  const langs = new Set(['中文', '英文', '双语']);
+  (data.principles || []).forEach((item, index) => {
+    const where = `archive/study.json principles[${index}]`;
+    if (!item.id || !item.title || !item.plain) errors.push(`${where} 缺少 id、title 或 plain`);
+    if (item.id && seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+    if (item.id) seen.add(item.id);
+    (item.links || []).forEach((link, linkIndex) => {
+      if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
+      else if (!/^https?:\/\//.test(link.href) && !link.href.startsWith('../')) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
+    });
+  });
+  const levelIds = new Set();
+  (data.levels || []).forEach((level, index) => {
+    const where = `archive/study.json levels[${index}]`;
+    if (!level.id || !levels.has(level.id) || !level.label || !level.plain) errors.push(`${where} 缺少合法 id、label 或 plain`);
+    if (level.id) levelIds.add(level.id);
+  });
+  if (levelIds.size !== 3) errors.push('archive/study.json 需要入门、中级、高级三级');
+  const resourceIds = new Set();
+  (data.groups || []).forEach((group, groupIndex) => {
+    if (!group.id || !group.title || !group.sec || !group.question) errors.push(`archive/study.json groups[${groupIndex}] 缺少 id、title、sec 或 question`);
+    (group.items || []).forEach((item, index) => {
+      const where = `archive/study.json groups[${groupIndex}].items[${index}]`;
+      if (!item.id || !ID_RE.test(item.id)) errors.push(`${where} 缺少合法 id`);
+      else if (seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+      else {
+        seen.add(item.id);
+        resourceIds.add(item.id);
+      }
+      for (const key of ['title', 'kind', 'level', 'who', 'why', 'use', 'limit', 'source']) {
+        if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+      }
+      if (item.kind && !kinds.has(item.kind)) errors.push(`${where} 的 kind 无法识别`);
+      if (item.level && !levels.has(item.level)) errors.push(`${where} 的 level 无法识别`);
+      if (item.lang && !langs.has(item.lang)) errors.push(`${where} 的 lang 无法识别`);
+      if (item.source && !/^https?:\/\//.test(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+      (item.links || []).forEach((link, linkIndex) => {
+        if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
+        else if (!/^https?:\/\//.test(link.href) && !link.href.startsWith('../')) errors.push(`${where} links[${linkIndex}] 的 href 无法识别`);
+      });
+    });
+  });
+  if (!resourceIds.size) errors.push('archive/study.json 没有材料');
+  (data.paths || []).forEach((item, index) => {
+    const where = `archive/study.json paths[${index}]`;
+    if (!item.id || !item.title || !item.plain || !item.level) errors.push(`${where} 缺少 id、title、plain 或 level`);
+    if (item.level && !levels.has(item.level)) errors.push(`${where} 的 level 无法识别`);
+    if (!Array.isArray(item.reads) || !item.reads.length) errors.push(`${where} 缺少 reads`);
+    (item.reads || []).forEach(id => {
+      if (!resourceIds.has(id)) errors.push(`${where} 找不到材料：${id}`);
+    });
+  });
+  if (!Array.isArray(data.deferred) || !data.deferred.length) errors.push('archive/study.json 缺少 deferred');
+  for (const item of data.deferred || []) {
+    if (!item.id || !item.title || !item.reason) errors.push('study deferred 有条目缺少 id、title 或 reason');
+  }
 }
 
 function validatePapers(errors, ids) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志、评测说明、论文精读。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、前沿研究、人物志、评测说明、论文精读、精进。
  *
  * 新增一年、一家公司、一个产品或一位人物：加一个 JSON，再运行 npm run build。
  */
@@ -19,6 +19,7 @@ const NAV = [
   { href: 'people/index.html', label: '人物志' },
   { href: 'evals/index.html', label: '评测' },
   { href: 'papers/index.html', label: '论文' },
+  { href: 'study/index.html', label: '精进' },
 ];
 
 function readJsonDir(rel) {
@@ -652,6 +653,163 @@ ${judgments}
   });
 }
 
+const STUDY_LEVELS = { intro: '入门', mid: '中级', advanced: '高级' };
+
+const STUDY_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:22px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-study-section][hidden],[data-study-deferred][hidden],article.eval[hidden]{display:none}
+.eval h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval{border-top:1px solid var(--ink);padding:18px 0 8px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.level-grid{margin-top:28px}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
+
+const STUDY_SCRIPT = `<script>
+(function () {
+  var input = document.getElementById('study-q');
+  var empty = document.getElementById('study-empty');
+  var count = document.getElementById('study-count');
+  var buttons = document.querySelectorAll('[data-level-filter]');
+  var level = 'all';
+  function apply() {
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var n = 0;
+    document.querySelectorAll('article.eval').forEach(function (card) {
+      var lv = card.getAttribute('data-level');
+      var levelOk = !lv || level === 'all' || lv === level;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !(levelOk && textOk);
+      if (!card.hidden && card.hasAttribute('data-resource')) n += 1;
+    });
+    document.querySelectorAll('[data-study-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.eval:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    if (jump) jump.hidden = !!(q || level !== 'all');
+    var deferred = document.querySelector('[data-study-deferred]');
+    if (deferred) {
+      var miss = !!q && deferred.textContent.toLowerCase().indexOf(q) === -1;
+      deferred.hidden = level !== 'all' || miss;
+    }
+    if (empty) empty.hidden = !!document.querySelector('article.eval:not([hidden])');
+    if (count) count.textContent = '显示 ' + n + ' 条';
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      level = button.getAttribute('data-level-filter');
+      buttons.forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  if (input) {
+    if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+    input.addEventListener('input', apply);
+  }
+})();
+</script>`;
+
+function studyLinks(item) {
+  const extra = (item.links || []).map(link => `<a class="src" href="${esc(link.href)}">${esc(link.label)}</a>`).join('\n  ');
+  return [sourceLine(item.source), extra].filter(Boolean).join('\n  ');
+}
+
+function studyArticle(item, resource) {
+  const level = STUDY_LEVELS[item.level] || item.level;
+  const meta = [item.kind, level, item.lang].filter(Boolean).join(' · ');
+  const resourceAttr = resource ? ' data-resource="true"' : '';
+  return `<article class="eval" id="${esc(item.id)}" data-level="${esc(item.level)}"${resourceAttr}>
+  <p class="meta">${esc(meta)}</p>
+  <h3>${esc(item.title)}</h3>
+  ${item.who ? `<p class="role">${esc(item.who)}</p>\n  ` : ''}<p>${esc(item.why || item.plain || '')}</p>
+  ${item.use ? `<p class="note">怎么用：${esc(item.use)}</p>\n  ` : ''}${item.limit ? `<p class="note">边界：${esc(item.limit)}</p>\n  ` : ''}${studyLinks(item)}
+</article>`;
+}
+
+function studyPage(data) {
+  const resources = data.groups.flatMap(group => group.items);
+  const byId = new Map(resources.map(item => [item.id, item]));
+  const jump = ['<a class="jump-sec" href="#how">怎么选</a>']
+    .concat(data.principles.map(item => `<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  jump.push('<a class="jump-sec" href="#paths">路径</a>');
+  data.paths.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  data.groups.forEach(group => {
+    jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
+    group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  });
+  const levelCards = data.levels.map((level, index) => `<article class="card"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(level.label)}</h3><p>${esc(level.plain)}</p></article>`).join('');
+  const filters = [['all', '全部'], ...data.levels.map(level => [level.id, level.label])].map(([key, label], index) => {
+    const pressed = index === 0 ? 'true' : 'false';
+    return `<button type="button" data-level-filter="${esc(key)}" aria-pressed="${pressed}">${esc(label)}</button>`;
+  }).join('');
+  const principles = data.principles.map(item => `<article class="eval" id="${esc(item.id)}">
+  <h3>${esc(item.title)}</h3>
+  <p>${esc(item.plain)}</p>
+  ${studyLinks(item)}
+</article>`).join('\n');
+  const paths = data.paths.map(item => {
+    const reads = item.reads.map(id => {
+      const resource = byId.get(id);
+      return `<a href="#${esc(id)}">${esc(resource ? resource.title : id)}</a>`;
+    }).join('、');
+    return `<article class="eval" id="${esc(item.id)}" data-level="${esc(item.level)}">
+  <p class="meta">${esc(STUDY_LEVELS[item.level] || item.level)}</p>
+  <h3>${esc(item.title)}</h3>
+  <p>${esc(item.plain)}</p>
+  <p class="note">顺着做：${reads}</p>
+</article>`;
+  }).join('\n');
+  const groups = data.groups.map(group => `<section data-study-section id="${esc(group.id)}">
+<h2><span class="sec">${esc(group.sec)}</span>${esc(group.title)}</h2>
+<p class="note">${esc(group.question)}</p>
+${group.items.map(item => studyArticle(item, true)).join('\n')}
+</section>`).join('\n');
+  const deferred = data.deferred.map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('');
+  return shell({
+    title: '精进 · AI 发展学习档案',
+    base: '../',
+    current: 'study/index.html',
+    kicker: 'STUDY',
+    heading: '少收，收到能学完',
+    lede: '人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。',
+    mark: String(resources.length).padStart(2, '0'),
+    extraStyle: STUDY_STYLE,
+    extraScript: STUDY_SCRIPT,
+    body: `<div class="grid-3 level-grid">${levelCards}</div>
+<div class="filters" role="toolbar" aria-label="按级别筛选">${filters}</div>
+<form class="eval-find" role="search">
+  <label for="study-q">查材料</label>
+  <input id="study-q" type="search" placeholder="例如 注意力、Karpathy、智能体" autocomplete="off">
+</form>
+<p id="study-count" class="note" aria-live="polite">显示 ${resources.length} 条</p>
+<nav class="eval-jump" aria-label="精进目录">${jump.join('')}</nav>
+<p id="study-empty" class="note" hidden>没有对上的材料。可以换一个词，或看页尾故意不收的范围。</p>
+<section data-study-section id="how">
+<h2><span class="sec">HOW TO CHOOSE</span>怎么使用这一页</h2>
+${principles}
+</section>
+<section data-study-section id="paths">
+<h2><span class="sec">PATHS</span>三条路径</h2>
+<p class="note">路径是阅读顺序。级别按钮会把另外两级的路径收起来。</p>
+${paths}
+</section>
+${groups}
+<section data-study-deferred>
+<h2><span class="sec">DEFERRED</span>故意不收进正文</h2>
+<ul class="deferred">${deferred}</ul>
+</section>`,
+  });
+}
+
 const years = readJsonDir('years');
 const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu', 'nvidia', 'huawei']);
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi']);
@@ -734,5 +892,8 @@ const evalCount = evals.groups.reduce((sum, group) => sum + group.items.length, 
 const papers = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'papers.json'), 'utf8'));
 writePage('papers/index.html', papersPage(papers));
 const paperCount = papers.groups.reduce((sum, group) => sum + group.items.length, 0);
+const study = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'study.json'), 'utf8'));
+writePage('study/index.html', studyPage(study));
+const studyCount = study.groups.reduce((sum, group) => sum + group.items.length, 0);
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇`);
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇、精进 ${studyCount} 条`);

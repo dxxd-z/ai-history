@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 8px;color
   <div class="brand"><span class="brandmark">AI</span><span>发展全景 <span style="font-weight:400;color:var(--tx3)">/ ATLAS</span></span></div>
   <span class="edition"><a href="index.html">档案首页</a> · 1943—2026</span>
 </header>
-<nav class="sitenav" aria-label="档案分区"><a href="ai-history.html" aria-current="page">发展全景</a><a href="year/index.html">年内发展</a><a href="companies/index.html">公司档案</a><a href="products/index.html">产品档案</a><a href="research/index.html">前沿研究</a><a href="people/index.html">人物志</a><a href="evals/index.html">评测</a><a href="papers/index.html">论文</a></nav>
+<nav class="sitenav" aria-label="档案分区"><a href="ai-history.html" aria-current="page">发展全景</a><a href="year/index.html">年内发展</a><a href="companies/index.html">公司档案</a><a href="products/index.html">产品档案</a><a href="research/index.html">前沿研究</a><a href="people/index.html">人物志</a><a href="evals/index.html">评测</a><a href="papers/index.html">论文</a><a href="study/index.html">精进</a></nav>
 <section class="hero" aria-label="AI 历史导读">
   <div>
     <p class="eyebrow">THE EVOLUTION OF ARTIFICIAL INTELLIGENCE</p>

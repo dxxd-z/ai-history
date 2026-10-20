@@ -1,0 +1,843 @@
+{
+  "principles": [
+    {
+      "id": "how-one-gap",
+      "title": "一条只补一个缺口",
+      "plain": "课程、书、教程、代码库、网站和账号分开收。同一条不兼做新闻、排名和框架广告。能学完的留下，星标清单不收。"
+    },
+    {
+      "id": "how-level",
+      "title": "分级看的是前置知识",
+      "plain": "入门假定会写 Python，微积分只需要直觉。中级假定能读论文的方法节，并改一个训练或工具调用脚本。高级假定要判断数据、并行、上下文和失败模式。级别不是荣誉。"
+    },
+    {
+      "id": "how-chinese",
+      "title": "中文不凑数",
+      "plain": "中文材料要能独立成立：自己推导，或者带着可运行的代码。转述和速递只放在账号里，并写明要回到原文。"
+    },
+    {
+      "id": "how-split",
+      "title": "机制去论文页，分数去评测页",
+      "plain": "这里不把一篇论文拆成课，也不抄榜。论文页写它建立了什么、不能推出什么。评测页写缩写和计分。",
+      "links": [
+        { "label": "论文页", "href": "../papers/index.html" },
+        { "label": "评测页", "href": "../evals/index.html" }
+      ]
+    },
+    {
+      "id": "how-accounts",
+      "title": "账号不是课程",
+      "plain": "只收长期公开讲机制、发代码或写评测的人，以及实验室的发布入口。短帖用来找到原文。职业、雇主和置顶都会变。"
+    },
+    {
+      "id": "how-stale",
+      "title": "接口会过时，机制优先",
+      "plain": "智能体的库和产品教程按月腐烂。留下的是循环、上下文、工具权限和评测这些还能对上的部分。命令以当页文档为准。"
+    }
+  ],
+  "levels": [
+    {
+      "id": "intro",
+      "label": "入门",
+      "plain": "会写 Python。目标是讲清损失、梯度、注意力和词表在做什么，并能改一段提示或一个小例子。"
+    },
+    {
+      "id": "mid",
+      "label": "中级",
+      "plain": "能读方法节。目标是自己写出一个小语言模型，或一个看得见控制流的工具调用循环，并知道该测什么。"
+    },
+    {
+      "id": "advanced",
+      "label": "高级",
+      "plain": "能对系统设计下判断。目标是数据、并行、上下文预算、失败模式和评测版本，而不是再收藏一个框架。"
+    }
+  ],
+  "paths": [
+    {
+      "id": "path-intro",
+      "level": "intro",
+      "title": "先看见，再动手",
+      "plain": "会写 Python 即可开始。梯度有了图像之后，用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。",
+      "reads": ["nn-visual", "d2l", "illustrated-transformer", "karpathy-llm-hour", "minbpe", "prompt-docs"]
+    },
+    {
+      "id": "path-mid",
+      "level": "mid",
+      "title": "写一个小模型，再写一个小循环",
+      "plain": "先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。",
+      "reads": ["zero-to-hero", "llm-from-scratch", "anthropic-effective-agents", "chip-agents", "smolagents", "willison"]
+    },
+    {
+      "id": "path-advanced",
+      "level": "advanced",
+      "title": "算账，并看住上下文",
+      "plain": "公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。科学空间用来核对公式，不代替这条路径。",
+      "reads": ["cs336", "nanochat", "context-engineering", "twelve-factor", "scaling-book", "gpu-puzzles"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "foundations",
+      "sec": "FOUNDATIONS",
+      "title": "人工智能与深度学习",
+      "question": "先有损失、梯度和泛化的图像，再谈模型规模。",
+      "items": [
+        {
+          "id": "nn-visual",
+          "title": "Neural Networks",
+          "kind": "视频",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Grant Sanderson（3Blue1Brown）",
+          "why": "用动画把层、梯度和反向传播讲成可以看见的过程。后面的代码课都默认你有这个图像。",
+          "use": "先看神经网络这一组，再打开任意一门编程课。",
+          "limit": "没有作业，也不讲 Transformer。",
+          "source": "https://www.3blue1brown.com/topics/neural-networks"
+        },
+        {
+          "id": "ml-spec",
+          "title": "Machine Learning Specialization",
+          "kind": "课程",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Andrew Ng 等，DeepLearning.AI",
+          "why": "监督学习和误差这组词，仍然是这门课讲得最整齐。",
+          "use": "优化、过拟合、训练偏差这些词不稳时再上。它不是深度学习的主课。",
+          "limit": "三门课停在经典机器学习。Transformer、大模型和智能体不在其中。",
+          "source": "https://www.coursera.org/specializations/machine-learning-introduction"
+        },
+        {
+          "id": "d2l",
+          "title": "动手学深度学习",
+          "kind": "书",
+          "level": "intro",
+          "lang": "双语",
+          "who": "阿斯顿·张、扎卡里·立顿、李沐、亚历山大·斯莫拉",
+          "why": "中文里能独立成立的主教材：公式、图和可运行代码在同一处，并有配套视频课。",
+          "use": "从预备知识和多层感知机做起。注意力和优化器几章可以留到中级再回头。",
+          "limit": "书的后半已经不是入门。它也不覆盖后训练和智能体工程。",
+          "source": "https://zh.d2l.ai/",
+          "links": [
+            { "label": "英文版", "href": "https://d2l.ai/" },
+            { "label": "中文视频课", "href": "https://courses.d2l.ai/zh-v2/" }
+          ]
+        },
+        {
+          "id": "fastai",
+          "title": "Practical Deep Learning for Coders",
+          "kind": "课程",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Jeremy Howard 与 fast.ai",
+          "why": "自上而下：先做出能用的模型，再补理论。适合已经会编程、不想从矩阵乘法开场的人。",
+          "use": "作为动手学深度学习的替换，不要两门同时当主课。公式断掉时回到 3Blue1Brown 或动手学。",
+          "limit": "库的接口会变。它教实践顺序，不教大模型训练系统。",
+          "source": "https://course.fast.ai/"
+        },
+        {
+          "id": "mml-book",
+          "title": "Mathematics for Machine Learning",
+          "kind": "书",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong",
+          "why": "线性代数、概率和优化三块，刚好够读论文里的符号。免费。",
+          "use": "哪一块符号读不懂，就读对应章。不要从头把它当主课。",
+          "limit": "它不教神经网络。",
+          "source": "https://mml-book.github.io/"
+        },
+        {
+          "id": "udl",
+          "title": "Understanding Deep Learning",
+          "kind": "书",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Simon J. D. Prince",
+          "why": "章节短，一个概念讲完，并且写到 Transformer 和扩散。免费网页版可以当现行理论教材。",
+          "use": "需要公式时按章读，练习用配套笔记本。",
+          "limit": "不是大模型工程手册，也不覆盖 2024 年以后的后训练。",
+          "source": "https://udlbook.github.io/udlbook/"
+        },
+        {
+          "id": "cs231n",
+          "title": "CS231n 课程笔记",
+          "kind": "课程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "斯坦福 CS231n",
+          "why": "这是视觉课，但反向传播、优化和归一化的笔记仍然是最清楚的一份工程讲解。",
+          "use": "读笔记的前半。视觉作业不必做完。",
+          "limit": "卷积网络不是本档案的主线。",
+          "source": "https://cs231n.github.io/",
+          "links": [
+            { "label": "课程主页", "href": "https://cs231n.stanford.edu/" }
+          ]
+        },
+        {
+          "id": "paper-reading",
+          "title": "论文精读",
+          "kind": "视频",
+          "level": "mid",
+          "lang": "中文",
+          "who": "李沐",
+          "why": "中文里少见的逐段精读。它教怎么读，不只给结论。目录页比单条视频稳定。",
+          "use": "先看「如何读论文」，再挑和论文页对得上的篇，例如 Transformer、BERT、GPT。",
+          "limit": "系列停在作者更新的地方。不要假定 2024 年以后的新论文这里都有。",
+          "source": "https://github.com/mli/paper-reading"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "sec": "MODELS",
+      "title": "大模型",
+      "question": "从注意力的形状，到一个能跑的小语言模型，再到训练系统。",
+      "items": [
+        {
+          "id": "illustrated-transformer",
+          "title": "The Illustrated Transformer",
+          "kind": "教程",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Jay Alammar",
+          "why": "把注意力画成矩阵乘。读论文前的一小时。",
+          "use": "看完再打开 Attention Is All You Need。机制和边界在论文页。",
+          "limit": "图是编码器—解码器时代的画法。今天的聊天模型主要是解码器，位置编码也多已换掉。",
+          "source": "https://jalammar.github.io/illustrated-transformer/",
+          "links": [
+            { "label": "论文页 · Attention Is All You Need", "href": "../papers/index.html#transformer" }
+          ]
+        },
+        {
+          "id": "karpathy-llm-hour",
+          "title": "Intro to Large Language Models",
+          "kind": "视频",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Andrej Karpathy",
+          "why": "一小时把预训练、采样、工具和安全风险放在同一张地图上。",
+          "use": "作为目录看，用来知道后面每一门课坐落在哪一块。",
+          "limit": "录制时还没有后来的推理模型产品和计算机使用。地图的训练部分仍然成立，产品部分不要当成现状。",
+          "source": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+        },
+        {
+          "id": "minbpe",
+          "title": "minbpe",
+          "kind": "代码库",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Andrej Karpathy",
+          "why": "模型看见的不是词，是词表里的编号。这个仓库把字节对编码收成能读完的代码。",
+          "use": "在写 Transformer 之前读完。练习是换一份小语料，看词表怎么变。",
+          "limit": "只讲编码算法，不讲训练。",
+          "source": "https://github.com/karpathy/minbpe"
+        },
+        {
+          "id": "prompt-docs",
+          "title": "Prompt engineering",
+          "kind": "手册",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Anthropic",
+          "why": "官方短文档：把任务写清、给例子、规定输出。比不成体系的提示词合集更适合入门。",
+          "use": "做一个你自己的小任务，对照文档改提示，并把失败例子留下。",
+          "limit": "这是一家的产品文档。换模型要重测。示例提示词不是可迁移的咒语。",
+          "source": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+        },
+        {
+          "id": "zero-to-hero",
+          "title": "Neural Networks: Zero to Hero",
+          "kind": "课程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Andrej Karpathy",
+          "why": "从反向传播写到一个小 GPT。语言建模被当作深度学习的练习场，而不是另一门专科。",
+          "use": "按讲座顺序做。第一讲只假定 Python 和导数的直觉，后面几讲才进入 Transformer。",
+          "limit": "它停在能训练的小模型。数据管线、分布式和后训练不在这套笔记本里。",
+          "source": "https://karpathy.ai/zero-to-hero.html",
+          "links": [
+            { "label": "笔记本仓库", "href": "https://github.com/karpathy/nn-zero-to-hero" },
+            { "label": "nanoGPT", "href": "https://github.com/karpathy/nanoGPT" }
+          ]
+        },
+        {
+          "id": "annotated-transformer",
+          "title": "The Annotated Transformer",
+          "kind": "教程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "v2022：Austin Huang、Suraj Subramanian、Jonathan Sum、Khalid Almubarak、Stella Biderman。原版：Sasha Rush",
+          "why": "论文的逐行实现。用来核对张量形状，而不是看另一张示意图。",
+          "use": "对照论文页的 Transformer 条目，一行行看缩放点积注意力。",
+          "limit": "实现的是 2017 年的编码器—解码器。聊天模型的因果解码器是后一步。",
+          "source": "https://nlp.seas.harvard.edu/annotated-transformer/",
+          "links": [
+            { "label": "论文页 · Attention Is All You Need", "href": "../papers/index.html#transformer" }
+          ]
+        },
+        {
+          "id": "llm-from-scratch",
+          "title": "Build a Large Language Model (From Scratch)",
+          "kind": "书",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Sebastian Raschka",
+          "why": "从注意力写到指令微调，每一步都有可运行的小实现。比直接读 Transformers 库更适合弄清形状。",
+          "use": "书负责解释，仓库是代码。先实现预训练的小模型，再看微调那一章。",
+          "limit": "目标是理解，不是复现前沿训练系统。规模、数据和分布式在高级路径。书是付费的，代码仓库公开。",
+          "source": "https://github.com/rasbt/LLMs-from-scratch",
+          "links": [
+            { "label": "Manning 书页", "href": "https://www.manning.com/books/build-a-large-language-model-from-scratch" }
+          ]
+        },
+        {
+          "id": "hf-llm-course",
+          "title": "LLM Course",
+          "kind": "课程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Hugging Face",
+          "why": "官方维护的实践课，用 Transformers 库做分词、微调和评测。",
+          "use": "自己的小模型已经写过一遍之后，再用它学现成库。",
+          "limit": "库的接口会改。课教的是调用，不是训练系统。",
+          "source": "https://huggingface.co/learn/llm-course/chapter1/1"
+        },
+        {
+          "id": "cs224n",
+          "title": "CS224N",
+          "kind": "课程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "斯坦福 CS224N",
+          "why": "自然语言处理主课。词向量、Transformer 和上下文学习按学期更新讲义。",
+          "use": "用当季或最近一季的讲义。作业按该季说明做。",
+          "limit": "学期之间的讲者和作业会换。旧笔记里的榜分不能当成现状。",
+          "source": "https://web.stanford.edu/class/cs224n/"
+        },
+        {
+          "id": "cs336",
+          "title": "CS336 Language Modeling from Scratch",
+          "kind": "课程",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Tatsunori Hashimoto、Percy Liang 等，斯坦福",
+          "why": "从零实现分词、模型、训练、数据、对齐和推理强化学习。课程主页在 2026 年春季仍列出开课，并链回 2025、2024 的归档。",
+          "use": "中级路径做完再看公开讲义。作业几乎没有脚手架，集群只对选课学生开放。",
+          "limit": "它假定 PyTorch、GPU 和机器学习主课。公开材料不是一张证书。",
+          "source": "https://cs336.stanford.edu/",
+          "links": [
+            { "label": "2025 春季归档", "href": "https://cs336.stanford.edu/spring2025/" }
+          ]
+        },
+        {
+          "id": "nanochat",
+          "title": "nanochat",
+          "kind": "代码库",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Andrej Karpathy",
+          "why": "单机可改的训练支架，把分词、预训练、微调、评测和推理接成一条流水线。",
+          "use": "先读 README，再看模型定义和训练入口。要不要租 GPU 是后一步。",
+          "limit": "实验支架，不是生产训练平台。费用和分数以仓库当页为准，早期介绍帖里的数字作者已标明过时。",
+          "source": "https://github.com/karpathy/nanochat"
+        },
+        {
+          "id": "kexue",
+          "title": "科学空间",
+          "kind": "网站",
+          "level": "advanced",
+          "lang": "中文",
+          "who": "苏剑林",
+          "why": "中文技术博客里少见地从公式推导注意力变体、旋转位置编码和优化器。",
+          "use": "已经读过相关论文之后，按标题找一篇对照推导。",
+          "limit": "单篇是推导，不是课程。新帖讨论的是作者当时的问题，不要把它当成模型发布的确认。",
+          "source": "https://kexue.fm/"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "sec": "AGENTS",
+      "title": "智能体",
+      "question": "先区分工作流和循环，再决定要不要把控制流交给模型。",
+      "items": [
+        {
+          "id": "openai-agents-guide",
+          "title": "A practical guide to building agents",
+          "kind": "手册",
+          "level": "intro",
+          "lang": "英文",
+          "who": "OpenAI",
+          "why": "面向第一次做的工程团队。页面把模型、工具、说明和人工接手写成清单，并标着 2026 年 1 月 15 日。",
+          "use": "用它列问题：哪一步必须人接手，哪一步只是一次模型调用。",
+          "limit": "示例使用他们的接口。换供应商时只保留问题清单。",
+          "source": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+        },
+        {
+          "id": "weng-agents",
+          "title": "LLM Powered Autonomous Agents",
+          "kind": "教程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Lilian Weng",
+          "why": "2023 年 6 月把规划、记忆、工具收成一张教学地图。后来的产品文大多还在用这套词。",
+          "use": "读分类。项目清单跳过，直接去论文页看 ReAct 和工具使用建立了什么。",
+          "limit": "文中很多项目已停更。不要按那份名单选框架。",
+          "source": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+          "links": [
+            { "label": "论文页 · ReAct", "href": "../papers/index.html#react" },
+            { "label": "论文页 · 智能体综述", "href": "../papers/index.html#agent-survey" }
+          ]
+        },
+        {
+          "id": "anthropic-effective-agents",
+          "title": "Building Effective Agents",
+          "kind": "手册",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Anthropic",
+          "why": "把工作流和智能体分开，主张先做能测的简单系统。工程文里先读这一篇。",
+          "use": "拿自己的任务对一下：固定步骤能做完，就不要先写一个自主循环。",
+          "limit": "例子围绕他们的接口。原则可以带走，代码片段要对照当季文档。文中的日期语境是 2024 年 12 月前后。",
+          "source": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "id": "chip-agents",
+          "title": "Agents",
+          "kind": "教程",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Chip Huyen",
+          "why": "2025 年 1 月 7 日的长文，改自《AI Engineering》的智能体一章。重点是工具、规划和失败模式。",
+          "use": "和 Anthropic 那篇对照着读。一篇讲模式选择，一篇讲失败从哪来。",
+          "limit": "作者写明这一章比书的其他部分更试验性。产品和榜以原文日期之后的版本为准。",
+          "source": "https://huyenchip.com/2025/01/07/agents.html"
+        },
+        {
+          "id": "ai-engineering",
+          "title": "AI Engineering",
+          "kind": "书",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Chip Huyen",
+          "why": "用现成基础模型做应用的流程：评估、检索、微调、智能体、部署。2025 年出版。",
+          "use": "作为中级工程的主书。智能体一章可以先读她公开的删节版。",
+          "limit": "付费书。它不教预训练。书页在作者网站，不是开放全文。",
+          "source": "https://huyenchip.com/books/"
+        },
+        {
+          "id": "mcp",
+          "title": "Model Context Protocol",
+          "kind": "手册",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Model Context Protocol",
+          "why": "工具怎么发现、怎么调用，需要一份协议说明，而不是每家一种插件故事。",
+          "use": "先读协议站点。需要手做一遍时，用 Hugging Face 与 Anthropic 合作的 MCP 课程。",
+          "limit": "规范版本会更替。课程把协议讲成练习，不代替规范。论文页写了它在本档案里的位置。",
+          "source": "https://modelcontextprotocol.io/",
+          "links": [
+            { "label": "Hugging Face MCP 课程", "href": "https://huggingface.co/learn/mcp-course/unit0/introduction" },
+            { "label": "论文页 · MCP", "href": "../papers/index.html#mcp" }
+          ]
+        },
+        {
+          "id": "smolagents",
+          "title": "smolagents",
+          "kind": "代码库",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Hugging Face",
+          "why": "代码短，能看见工具调用循环本身。用来理解循环，而不是先学一个大框架。",
+          "use": "读代理循环和工具定义。用一个只有两个工具的任务跑通。",
+          "limit": "接口仍在改。生产系统要自己管状态、权限和停机条件。",
+          "source": "https://github.com/huggingface/smolagents"
+        },
+        {
+          "id": "owasp-llm",
+          "title": "OWASP Top 10 for LLM Applications",
+          "kind": "手册",
+          "level": "mid",
+          "lang": "英文",
+          "who": "OWASP GenAI Security Project",
+          "why": "智能体一旦能调工具，提示注入和越权就是事故分类，不再是聊天趣味。",
+          "use": "做工具之前，把清单里和「不可信文本进入指令」有关的条目对到自己的系统上。",
+          "limit": "这是风险分类，不是渗透步骤，也不是认证。条目版本以该项目当页为准。",
+          "source": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "id": "willison",
+          "title": "Simon Willison’s Weblog",
+          "kind": "网站",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Simon Willison",
+          "why": "提示注入、工具输出和数据外泄的公开实验日志。智能体安全的现行笔记大多要回到这里的原始记录。",
+          "use": "按标签读 prompt injection。把他复现的失败当成测试用例，而不是当成新闻。",
+          "limit": "单篇是实验记录。产品行为会变，引用时写明帖子日期。",
+          "source": "https://simonwillison.net/"
+        },
+        {
+          "id": "context-engineering",
+          "title": "Effective context engineering for AI agents",
+          "kind": "手册",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Anthropic",
+          "why": "2025 年 9 月 29 日的工程文。把上下文当成有限资源：系统提示、工具、历史和检索在抢同一扇窗口。",
+          "use": "画自己系统里每一类令牌的来源，再决定什么该留在窗口外。",
+          "limit": "工程备忘，不是实验结果论文。文中的产品能力会更新。",
+          "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        },
+        {
+          "id": "twelve-factor",
+          "title": "12-Factor Agents",
+          "kind": "手册",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Dex Horthy",
+          "why": "把生产里常见的选择写成十二条：自己掌握提示、上下文和控制流，工具只是结构化输出。",
+          "use": "用来对照自己的系统缺哪一条。不要把它背成规范。",
+          "limit": "个人工程笔记，不是标准，也不是论文。条目会增改。",
+          "source": "https://github.com/humanlayer/12-factor-agents"
+        },
+        {
+          "id": "dspy",
+          "title": "DSPy",
+          "kind": "代码库",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Omar Khattab 等，斯坦福",
+          "why": "把提示写成可优化的程序。适合已经有评测集、想少靠手调文案的人。",
+          "use": "先有一组能自动判分的例子，再让优化器改程序。没有度量就不要上。",
+          "limit": "它不替代产品里的控制流和权限。接口以仓库当页为准。",
+          "source": "https://github.com/stanfordnlp/dspy"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "sec": "SYSTEMS",
+      "title": "系统与强化学习",
+      "question": "模型怎么在硬件上跑完，以及强化学习和推理训练用的那些词从哪来。",
+      "items": [
+        {
+          "id": "llama-cpp",
+          "title": "llama.cpp",
+          "kind": "代码库",
+          "level": "mid",
+          "lang": "英文",
+          "who": "ggml / llama.cpp",
+          "why": "本地推理的公共实现。读它是为了看量化、缓存和采样怎么落在代码里。",
+          "use": "先让一个小模型在本机跑起来，再选一个量化格式看输出变了没有。",
+          "limit": "README 的硬件建议会变。本地跑通不等于和云端模型同能力。",
+          "source": "https://github.com/ggml-org/llama.cpp"
+        },
+        {
+          "id": "vllm",
+          "title": "vLLM",
+          "kind": "代码库",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "vLLM 项目",
+          "why": "连续批处理和服务调度是现在在线推理的默认思路。文档用来跑起来，代码用来看调度。",
+          "use": "先读文档把一个模型服务起来，再在代码里找缓存和批处理的入口。",
+          "limit": "版本之间的调度参数不能混着比吞吐。",
+          "source": "https://docs.vllm.ai/",
+          "links": [
+            { "label": "代码仓库", "href": "https://github.com/vllm-project/vllm" }
+          ]
+        },
+        {
+          "id": "scaling-book",
+          "title": "How to Scale Your Model",
+          "kind": "书",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Jacob Austin、Sholto Douglas 等",
+          "why": "用屋顶线和并行把训练时间、显存和通信算出来。2025 年 2 月 4 日发布的免费系统讲义。",
+          "use": "在看任何「训练要多少卡」的说法之前，先用这里的账核对数量级。",
+          "limit": "例子偏 TPU 和 JAX。原则可用于 GPU，命令不能照抄。",
+          "source": "https://jax-ml.github.io/scaling-book/"
+        },
+        {
+          "id": "gpu-puzzles",
+          "title": "GPU Puzzles 与 LLM Training Puzzles",
+          "kind": "教程",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Sasha Rush",
+          "why": "用小题逼你写出核函数和多卡流水线，而不是只背名词。",
+          "use": "先做 GPU Puzzles，再做训练谜题。按作者说明在 Colab 里开 GPU。",
+          "limit": "前一套走 Numba。和生产里的 CUDA 或 Triton 不是同一套接口。",
+          "source": "https://github.com/srush/GPU-Puzzles",
+          "links": [
+            { "label": "LLM Training Puzzles", "href": "https://github.com/srush/LLM-training-puzzles" }
+          ]
+        },
+        {
+          "id": "transformers-lib",
+          "title": "Transformers",
+          "kind": "代码库",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Hugging Face",
+          "why": "读工业实现时的共同代码。重点是一个解码器的前向，不是仓库全貌。",
+          "use": "把自己在 nanoGPT 或从零书里写过的前向，对照库里的一份建模文件。",
+          "limit": "抽象层厚。入门不要从这里开始。",
+          "source": "https://github.com/huggingface/transformers"
+        },
+        {
+          "id": "sutton-barto",
+          "title": "Reinforcement Learning: An Introduction",
+          "kind": "书",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Richard S. Sutton、Andrew G. Barto",
+          "why": "回报、策略和价值这些词的教科书定义在第二版里。推理训练的论文默认你认得它们。免费。",
+          "use": "读表格型和策略梯度的基础章。遇到语言模型论文里的缩写，再回到定义。",
+          "limit": "书是经典控制。它不证明给语言模型加强化学习就会得到可靠智能体。",
+          "source": "http://incompleteideas.net/book/the-book-2nd.html"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "sec": "WATCH",
+      "title": "网站与账号",
+      "question": "用来跟踪新的机制笔记和发布入口。不能代替上面的路径。",
+      "items": [
+        {
+          "id": "weng-blog",
+          "title": "Lilian Weng 的博客",
+          "kind": "网站",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Lilian Weng",
+          "why": "长文把一个机制写完，从注意力到智能体都有可引用的综述笔记。",
+          "use": "按标题找一篇当地图，再去读她链接的论文。智能体那篇在上面单列。",
+          "limit": "笔记里的项目和数字会过时。引用机制时打开原文。",
+          "source": "https://lilianweng.github.io/"
+        },
+        {
+          "id": "raschka-mag",
+          "title": "Ahead of AI",
+          "kind": "网站",
+          "level": "mid",
+          "lang": "英文",
+          "who": "Sebastian Raschka",
+          "why": "实现者写的模型笔记，密度高于发布稿，而且通常给出代码或公式入口。",
+          "use": "当季的架构改动，先在这里找有没有一篇把差异写清楚的说明。",
+          "limit": "通讯体。判断和新闻要分开，数字回到论文。",
+          "source": "https://magazine.sebastianraschka.com/"
+        },
+        {
+          "id": "interconnects",
+          "title": "Interconnects",
+          "kind": "网站",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "Nathan Lambert",
+          "why": "后训练、偏好优化和开放模型的技术评论，比新闻稿更靠近训练细节。",
+          "use": "读他解释某一次后训练在优化什么。不要把他的判断当成实验室的官方说明。",
+          "limit": "评论会下判断。雇主和合作关系会变，以当页作者说明为准。",
+          "source": "https://www.interconnects.ai/"
+        },
+        {
+          "id": "x-karpathy",
+          "title": "Andrej Karpathy",
+          "kind": "账号",
+          "level": "intro",
+          "lang": "英文",
+          "who": "@karpathy",
+          "why": "公开课和训练笔记的作者。账号用来看他新放的代码和修正。",
+          "use": "课程在 Zero to Hero 和 nanochat。账号只作为新帖入口。",
+          "limit": "短帖不是论文。费用和分数以仓库 README 为准。",
+          "source": "https://x.com/karpathy"
+        },
+        {
+          "id": "x-dotey",
+          "title": "宝玉",
+          "kind": "账号",
+          "level": "intro",
+          "lang": "中文",
+          "who": "@dotey",
+          "why": "中文读者用来看到英文长文的转述和产品变化。",
+          "use": "顺着他给出的链接读原文。转述只用来判断要不要读。",
+          "limit": "转述不是原文。机制和数字回到他链接的那一篇。",
+          "source": "https://x.com/dotey"
+        },
+        {
+          "id": "x-simon",
+          "title": "Simon Willison",
+          "kind": "账号",
+          "level": "mid",
+          "lang": "英文",
+          "who": "@simonw",
+          "why": "新的工具实验和提示注入记录经常先出现在这里。",
+          "use": "长文以他的网站为准。账号用来发现新帖。",
+          "limit": "帖子是实验记录，不是漏洞利用教程。",
+          "source": "https://x.com/simonw"
+        },
+        {
+          "id": "x-rasbt",
+          "title": "Sebastian Raschka",
+          "kind": "账号",
+          "level": "mid",
+          "lang": "英文",
+          "who": "@rasbt",
+          "why": "从零实现那本书的作者。账号讨论的是训练细节和论文差异。",
+          "use": "看到书或杂志没有覆盖的新架构时，先看他有没有写差异。",
+          "limit": "线程会简化。公式回到他的长文或论文。",
+          "source": "https://x.com/rasbt"
+        },
+        {
+          "id": "x-srush",
+          "title": "Sasha Rush",
+          "kind": "账号",
+          "level": "mid",
+          "lang": "英文",
+          "who": "@srush_nlp",
+          "why": "GPU 谜题和逐行注解的作者。新的教学笔记本通常从这里指出去。",
+          "use": "谜题以 GitHub 仓库为准。账号用来知道有没有新的一套。",
+          "limit": "教学玩具和生产内核不是同一份代码。",
+          "source": "https://x.com/srush_nlp"
+        },
+        {
+          "id": "x-jimfan",
+          "title": "Jim Fan",
+          "kind": "账号",
+          "level": "mid",
+          "lang": "英文",
+          "who": "@DrJimFan",
+          "why": "智能体和具身方向的研究者，会把一篇工作讲成可以跟的问题。",
+          "use": "用他的帖子找到论文和项目页，再决定要不要读。",
+          "limit": "所在机构的演示不等于普遍结果。",
+          "source": "https://x.com/DrJimFan"
+        },
+        {
+          "id": "x-jasonwei",
+          "title": "Jason Wei",
+          "kind": "账号",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "@_jasonwei",
+          "why": "思维链和推理方向的研究者。用来跟踪他指向的论文，而不是收集结论。",
+          "use": "帖子里出现能力判断时，打开他引用的文献，并对照评测页的版本。",
+          "limit": "雇主会变。短帖里的泛化说法不要单独引用。",
+          "source": "https://x.com/_jasonwei"
+        },
+        {
+          "id": "x-tridao",
+          "title": "Tri Dao",
+          "kind": "账号",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "@tri_dao",
+          "why": "注意力内核和推理系统的作者之一。硬件层的新工作经常从这里指向代码。",
+          "use": "和 GPU 谜题、vLLM 一起看。先找仓库，再看帖子里的速度说法。",
+          "limit": "速度数字依赖硬件和版本。",
+          "source": "https://x.com/tri_dao"
+        },
+        {
+          "id": "x-nathan",
+          "title": "Nathan Lambert",
+          "kind": "账号",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "@natolambert",
+          "why": "Interconnects 的作者。后训练讨论的短入口。",
+          "use": "长文以网站为准。",
+          "limit": "评论不是训练报告。",
+          "source": "https://x.com/natolambert"
+        },
+        {
+          "id": "x-chollet",
+          "title": "François Chollet",
+          "kind": "账号",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "@fchollet",
+          "why": "长期公开讨论抽象和泛化。ARC 是他的评测立场，不是又一个聊天榜。",
+          "use": "把「智能是什么」的定义和他报告的实验分开读。",
+          "limit": "观点性强。实验协议以他链接的评测说明为准。",
+          "source": "https://x.com/fchollet"
+        },
+        {
+          "id": "x-lecun",
+          "title": "Yann LeCun",
+          "kind": "账号",
+          "level": "advanced",
+          "lang": "英文",
+          "who": "@ylecun",
+          "why": "仍在公开争论自回归路线的限度。人物志里有他。账号用来看路线分歧。",
+          "use": "技术主张回到他的论文和演讲。不要把转发当成教程。",
+          "limit": "争论和转发很多。不当课程。",
+          "source": "https://x.com/ylecun",
+          "links": [
+            { "label": "人物志里的条目", "href": "../people/index.html#yann-lecun" }
+          ]
+        },
+        {
+          "id": "x-labs",
+          "title": "实验室发布账号",
+          "kind": "账号",
+          "level": "intro",
+          "lang": "英文",
+          "who": "OpenAI、Anthropic、Google DeepMind、Hugging Face",
+          "why": "模型何时上线，先看发布入口，再写进月志。这里不把公告当成教材。",
+          "use": "只在对上一条产品或论文时打开。机制去论文页。",
+          "limit": "官方帖是公告。能力数字以技术报告和评测版本为准。",
+          "source": "https://x.com/OpenAI",
+          "links": [
+            { "label": "@AnthropicAI", "href": "https://x.com/AnthropicAI" },
+            { "label": "@GoogleDeepMind", "href": "https://x.com/GoogleDeepMind" },
+            { "label": "@huggingface", "href": "https://x.com/huggingface" }
+          ]
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "id": "awesome-lists",
+      "title": "以星标排序的 awesome 清单",
+      "reason": "收录标准是仓库热度，不是能不能学完。本页按缺口收单条。"
+    },
+    {
+      "id": "framework-tours",
+      "title": "LangChain、CrewAI 一类的框架速成",
+      "reason": "接口变化快，教程通常把循环藏进抽象。先读 Building Effective Agents，再用 smolagents 看见循环。"
+    },
+    {
+      "id": "firehose",
+      "title": "论文速递账号",
+      "reason": "一天几十条链接是目录，不是讲解。没有逐条写清机制的账号不收。"
+    },
+    {
+      "id": "bootcamps",
+      "title": "未给出作业和边界的付费训练营",
+      "reason": "没有练习、没有失败案例、没有原文的「七天智能体」不进入正文。"
+    },
+    {
+      "id": "cookbook",
+      "title": "厂商食谱仓库整库",
+      "reason": "单条菜谱能用，但按接口版本腐烂。不把整库列为课程。官方的提示和智能体说明已单独收录。"
+    },
+    {
+      "id": "dl-book",
+      "title": "Deep Learning（Goodfellow、Bengio、Courville）",
+      "reason": "2016 年成书，没有 Transformer。查正则化和优化的经典定义时仍然有用，不列为现行课程。免费全文在 deeplearningbook.org。"
+    },
+    {
+      "id": "old-visuals",
+      "title": "Distill 与 colah 的旧图解",
+      "reason": "可视化质量高，但更新已经停止。注意力的现行图解用 Illustrated Transformer，不把停刊站点当入口。"
+    },
+    {
+      "id": "community-sites",
+      "title": "社区教程整站",
+      "reason": "中文社区里有好的单篇，也有未核的编译。核过一篇再加，不整站收入。"
+    }
+  ]
+}
