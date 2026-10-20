@@ -120,7 +120,66 @@ function validateAll() {
   validateEvals(errors, ids);
   validatePapers(errors, ids);
   validateStudy(errors);
+  validateModels(errors);
   return errors;
+}
+
+function validateModels(errors) {
+  const data = readJson('archive/models.json');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf || '')) errors.push('archive/models.json 缺少 asOf');
+  const sceneIds = new Set();
+  (data.scenes || []).forEach((scene, index) => {
+    if (!scene.id || !scene.label) errors.push(`archive/models.json scenes[${index}] 缺少 id 或 label`);
+    if (scene.id) sceneIds.add(scene.id);
+  });
+  const access = new Set(['closed', 'open-weights', 'unstated']);
+  const kinds = new Set(['io', 'cache', 'cny', 'approx', 'partial', 'unlisted']);
+  const seen = new Set();
+  if (!Array.isArray(data.models) || !data.models.length) errors.push('archive/models.json 没有模型');
+  (data.models || []).forEach((item, index) => {
+    const where = `archive/models.json models[${index}]`;
+    if (!item.id || !ID_RE.test(item.id)) errors.push(`${where} 缺少合法 id`);
+    else if (seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+    else seen.add(item.id);
+    for (const key of ['name', 'company', 'released', 'access', 'scene', 'bestFor', 'source']) {
+      if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+    }
+    if (item.released && !/^\d{4}-\d{2}-\d{2}$/.test(item.released)) errors.push(`${where} 的 released 不是日期`);
+    if (item.access && !access.has(item.access)) errors.push(`${where} 的 access 无法识别`);
+    if (item.license && item.access !== 'open-weights') errors.push(`${where} 只有开放权重才写 license`);
+    if (item.scene && !sceneIds.has(item.scene)) errors.push(`${where} 的 scene 不在场景列表里`);
+    if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${where} 的 pending 必须是布尔值`);
+    for (const key of ['companyHref', 'productHref']) {
+      if (!item[key]) continue;
+      if (!/^(companies|products)\/[a-z0-9-]+\.html$/.test(item[key])) errors.push(`${where} 的 ${key} 无法识别`);
+      else {
+        const jsonRel = item[key].replace(/\.html$/, '.json');
+        if (!fs.existsSync(path.join(ROOT, 'archive', jsonRel))) errors.push(`${where} 的 ${key} 没有对应档案`);
+      }
+    }
+    if (item.source && !/^https?:\/\//.test(item.source) && !fs.existsSync(path.join(ROOT, item.source))) {
+      errors.push(`${where} 的 source 找不到：${item.source}`);
+    }
+    const price = item.price;
+    if (!price || !price.kind || !price.display) errors.push(`${where} 缺少 price.kind 或 price.display`);
+    else if (!kinds.has(price.kind)) errors.push(`${where} 的 price.kind 无法识别`);
+    else if (price.kind === 'io') {
+      if (price.currency !== 'USD' || !Number.isFinite(price.input) || !Number.isFinite(price.output) || price.input <= 0 || price.output <= 0) {
+        errors.push(`${where} 的标准价需要正数的美元输入和输出`);
+      }
+    } else if (!price.note) errors.push(`${where} 的非标准价需要 price.note`);
+  });
+  (data.reading || []).forEach((item, index) => {
+    if (!item.id || !item.title || !item.plain) errors.push(`archive/models.json reading[${index}] 缺少 id、title 或 plain`);
+  });
+  if (!Array.isArray(data.deferred) || !data.deferred.length) errors.push('archive/models.json 缺少 deferred');
+  const deferredIds = new Set();
+  for (const item of data.deferred || []) {
+    if (!item.id || !item.title || !item.reason) errors.push('models deferred 有条目缺少 id、title 或 reason');
+    if (item.id && seen.has(item.id)) errors.push(`models deferred id 与型号重复：${item.id}`);
+    if (item.id && deferredIds.has(item.id)) errors.push(`models deferred id 重复：${item.id}`);
+    if (item.id) deferredIds.add(item.id);
+  }
 }
 
 function studyHrefOk(href) {

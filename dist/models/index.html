@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:18px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.model-list{margin-top:8px}
+.model{display:grid;grid-template-columns:minmax(16rem,1.15fr) minmax(0,1.45fr) 12.5rem;gap:6px 28px;border-top:1px solid var(--ink);padding:18px 0 14px}
+.model[hidden]{display:none}
+.model h3{font-family:var(--serif);font-size:1.28rem;font-weight:650;line-height:1.35}
+.model .who{color:var(--tx2)}
+.model .price{font-family:var(--display);font-size:1.35rem;line-height:1.2;white-space:nowrap}
+.model .price-col{text-align:right}
+.model .extra{grid-column:1 / -1}
+.field{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
+@media(max-width:800px){
+  .model{grid-template-columns:1fr;gap:10px}
+  .model .price-col{text-align:left}
+}
+@media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../products/index.html">产品</a><a href="../models/index.html" aria-current="page">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">MODELS · 截至 2026-10-16</p>
+    <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
+    <p class="sub">这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及百万 token 的价格。它不是排行榜。评测分数怎么读，仍去评测页。</p>
+  </div>
+  <p class="hero-year" aria-hidden="true">20</p>
+</section>
+<p class="note">对照停在 2026-10-16。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
+<div class="grid-3"><article class="card" id="price"><p class="qmark">01</p><h3>先看这是哪一种价</h3><p>写成 $10 / $50 的，是标准输入价 / 标准输出价，单位是美元每百万 token。离峰缓存输入、缓存读取、人民币峰谷价，以及只写了「约」的单价，都不和标准输入价排在同一张图里。</p></article><article class="card" id="access"><p class="qmark">02</p><h3>开放方式只写档案里的原话</h3><p>权重可以下载，写成开放权重。月志点名 MIT 或修改版 MIT 的，标在后面。闭源是没有写下权重发布的 API 或订阅型号。月志没写许可的，写成未写明，不补成开源或闭源。</p></article><article class="card" id="scene"><p class="qmark">03</p><h3>场景只收已经点名的用途</h3><p>最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。</p></article></div>
+<figure class="price-chart"><svg viewBox="0 0 680 308" role="img" aria-label="可比较的标准输入价">
+  <title>可比较的标准输入价</title>
+  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra</text><rect x="250" y="8" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="21" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Fable 5.1</text><rect x="250" y="44" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="57" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="94" fill="#1c1914" font-size="13">Claude Opus 5.5</text><rect x="250" y="80" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="93" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="130" fill="#1c1914" font-size="13">GPT-6 Sol</text><rect x="250" y="116" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="129" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="166" fill="#1c1914" font-size="13">Grok 4.6</text><rect x="250" y="152" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="165" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="202" fill="#1c1914" font-size="13">Qwen3.8-Max</text><rect x="250" y="188" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="201" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="238" fill="#1c1914" font-size="13">Step 5 Preview</text><rect x="250" y="224" width="138.0" height="18" fill="#9d341f"></rect><text x="396.0" y="237" fill="#1c1914" font-size="12">$1 / $2.70</text><text x="0" y="274" fill="#1c1914" font-size="13">GPT-6 Luna</text><rect x="250" y="260" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="273" fill="#1c1914" font-size="12">$0.10 / $0.50</text>
+</svg><figcaption>只画档案写明的标准输入价，单位是美元 / 百万 token。柱长取输入价的对数。缓存价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>
+<div class="filters" role="toolbar" aria-label="按开放方式筛选"><button type="button" data-access-filter="all" aria-pressed="true">全部</button><button type="button" data-access-filter="closed" aria-pressed="false">闭源</button><button type="button" data-access-filter="open-weights" aria-pressed="false">开放权重</button><button type="button" data-access-filter="unstated" aria-pressed="false">未写明</button></div>
+<div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-scene-filter="all" aria-pressed="true">全部场景</button><button type="button" data-scene-filter="frontier" aria-pressed="false">长上下文旗舰</button><button type="button" data-scene-filter="agent" aria-pressed="false">编码与长程任务</button><button type="button" data-scene-filter="volume" aria-pressed="false">低价与高通量</button><button type="button" data-scene-filter="unspecified" aria-pressed="false">未单列场景</button></div>
+<form class="eval-find" role="search">
+  <label for="model-q">查模型</label>
+  <input id="model-q" type="search" placeholder="例如 Astra、DeepSeek、开放权重" autocomplete="off">
+</form>
+<div class="filters" role="toolbar" aria-label="排序"><button type="button" data-sort="date" aria-pressed="true">按发布时间</button><button type="button" data-sort="price" aria-pressed="false">按标准输入价</button></div>
+<p id="model-count" class="note" aria-live="polite">显示 20 个</p>
+<p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
+<div class="model-list"><article class="model" id="gemini-4-argon" data-access="closed" data-scene="agent" data-date="2026-10-14" data-price="">
+  <div>
+    <h3><a href="#gemini-4-argon">Gemini 4 Argon</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-10-14</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>高难度编码、高等数学与多步骤 Agent。上下文记为 100 万 token。</p>
+    <a class="src" href="https://blog.google/technology/ai/gemini-4-argon">https://blog.google/technology/ai/gemini-4-argon</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">API 的每百万 token 价格没有写入档案。11 月起 Pro 与 Argon 只对每月 $19.99 及以上的订阅开放，那是订阅门槛，不是 token 单价。</p>
+  </div>
+  
+</article><article class="model" id="claude-haiku-5-5" data-access="closed" data-scene="volume" data-date="2026-10-07" data-price="">
+  <div>
+    <h3><a href="#claude-haiku-5-5">Claude Haiku 5.5</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-10-07</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>高通量、成本敏感的任务，并适合充当 Opus 5.5 与 Sonnet 5.5 的子代理。</p>
+    <a class="src" href="https://www.anthropic.com/claude-haiku-5-5">https://www.anthropic.com/claude-haiku-5-5</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">官方称它是迄今最便宜、最快的小模型，但没有写下它自己的输入和输出单价。同日 Sonnet 5.5 的缓存读取降到 $0.10。</p>
+  </div>
+  
+</article><article class="model" id="claude-sonnet-5-5" data-access="closed" data-scene="unspecified" data-date="2026-09-28" data-price="">
+  <div>
+    <h3><a href="#claude-sonnet-5-5">Claude Sonnet 5.5</a><span class="pending">待核</span></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-28</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>档案未单列专门场景。公司档案只记下新闻室把日期标在 9 月 28 日，Claude Code 档案把它和 Opus 5.5 写成默认主力。</p>
+    <a class="src" href="../archive/companies/anthropic.json">archive/companies/anthropic.json</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">缓存读取 $0.10</p>
+    <p class="note">10 月 7 日从每百万 token $0.20 下调。标准输入和输出价没有写进月志。</p>
+  </div>
+  <p class="extra note">9 月月志没有给它单独一条。</p>
+</article><article class="model" id="claude-opus-5-5" data-access="closed" data-scene="frontier" data-date="2026-09-22" data-price="4">
+  <div>
+    <h3><a href="#claude-opus-5-5">Claude Opus 5.5</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-22</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>100 万 token 上下文的降价前沿档。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$4 / $20</p>
+    <p class="note">月志写缓存读取再降，但没有写下新的缓存读取数字。Terminal-Bench 4.0 记为 66.4%。</p>
+  </div>
+  
+</article><article class="model" id="gpt-6-sol" data-access="closed" data-scene="unspecified" data-date="2026-09-22" data-price="2">
+  <div>
+    <h3><a href="#gpt-6-sol">GPT-6 Sol</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-22</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>档案未单列专门场景。月志只把它写成长期降价后的一档，不是限时折扣。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$2 / $10</p>
+    <p class="note">较 GPT-5.6 Sol 的促销价再降 50%。原因被记成缓存与推理效率。</p>
+  </div>
+  
+</article><article class="model" id="gpt-6-luna" data-access="closed" data-scene="volume" data-date="2026-09-22" data-price="0.1">
+  <div>
+    <h3><a href="#gpt-6-luna">GPT-6 Luna</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-22</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>要反复调用的多轮 Agent、批量处理和前台服务。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$0.10 / $0.50</p>
+    <p class="note">长期定价，不是限时折扣。输入价较 GPT-5.6 Luna 再降 50%。</p>
+  </div>
+  
+</article><article class="model" id="step-5-preview" data-access="unstated" data-scene="unspecified" data-date="2026-09-20" data-price="1">
+  <div>
+    <h3><a href="#step-5-preview">Step 5 Preview</a></h3>
+    <p class="who"><span class="field">公司</span>阶跃星辰</p>
+    <p class="who"><span class="field">发布</span>2026-09-20</p>
+    <p class="who"><span class="field">开放方式</span>未写明</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>100 万 token 上下文和视觉输入的预览档。月志没有点名单一行业。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$1 / $2.70</p>
+    <p class="note">月志写输出速度约 100 tokens/s。开放方式没有写。</p>
+  </div>
+  <p class="extra note">稀疏 MoE，总参数 600B、激活 27B。Artificial Analysis 总分 44，Terminal-Bench 4.0 记为 33.3%。</p>
+</article><article class="model" id="atria-dawn-preview" data-access="open-weights" data-scene="agent" data-date="2026-09-11" data-price="">
+  <div>
+    <h3><a href="#atria-dawn-preview">Atria Dawn Preview</a></h3>
+    <p class="who"><span class="field">公司</span>上海人工智能实验室</p>
+    <p class="who"><span class="field">发布</span>2026-09-11</p>
+    <p class="who"><span class="field">开放方式</span>开放权重 · MIT</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>检索、工具调用和安全向任务。月志同时写普通编码弱：SWE-bench Pro 59.6%，低于同条里的 Claude Opus 5。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">先放了权重，没有 API 标价。上下文记为 25.6 万 token，底座是 GLM-5.2。</p>
+  </div>
+  
+</article><article class="model" id="deepseek-v4-1-flash" data-access="open-weights" data-scene="volume" data-date="2026-09-10" data-price="">
+  <div>
+    <h3><a href="#deepseek-v4-1-flash">DeepSeek V4.1-Flash</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/deepseek.html">深度求索 (DeepSeek)</a><a class="src" href="../products/deepseek.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-10</p>
+    <p class="who"><span class="field">开放方式</span>开放权重 · MIT</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>把高频调用的缓存输入压到极低，并带原生视觉理解。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">离峰缓存输入 $0.003</p>
+    <p class="note">这不是标准输入价。552B MoE，prefill 激活 8B、decode 激活 16B，上下文 100 万 token。官方称 Terminal-Bench 2.1 为 90.6。</p>
+  </div>
+  
+</article><article class="model" id="gpt-6-astra" data-access="closed" data-scene="frontier" data-date="2026-09-03" data-price="10">
+  <div>
+    <h3><a href="#gpt-6-astra">GPT-6 Astra</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-03</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>105 万 token 上下文的旗舰调用。敏感网络能力不在公开版里，走可信访问；公开版会拒绝部分高风险提示。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$10 / $50</p>
+    
+  </div>
+  <p class="extra note">9 月 3 日先给 Daybreak Access，次日进入付费 ChatGPT、API 与 AWS。月志记它是第一个达到网络安全 Critical 的型号。</p>
+</article><article class="model" id="muse-spark-1-3" data-access="closed" data-scene="volume" data-date="2026-09-02" data-price="">
+  <div>
+    <h3><a href="#muse-spark-1-3">Muse Spark 1.3</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/meta.html">Meta (Meta AI)</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-02</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>档案未单列专门场景。月志只把它记成当时最便宜的公开模型之一。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">约 $0.10</p>
+    <p class="note">没有拆成输入和输出，也没有写是不是缓存价。开放方式沿用 8 月对 Muse Spark 的闭源写法，9 月没有另写许可。</p>
+  </div>
+  
+</article><article class="model" id="gemini-3-8-flash" data-access="closed" data-scene="volume" data-date="2026-09-02" data-price="">
+  <div>
+    <h3><a href="#gemini-3-8-flash">Gemini 3.8 Flash</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-02</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>长上下文推理与编码的快模型。同日另有受限访问的网络安全版 Gemini 3.8 Flash Cyber。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">产品档案写明规格没有在这一条里展开。上一代 Gemini 3.7 Flash 的 $0.75 / $3.75 不是这一代的价格。</p>
+  </div>
+  
+</article><article class="model" id="claude-fable-5-1" data-access="closed" data-scene="frontier" data-date="2026-09-01" data-price="10">
+  <div>
+    <h3><a href="#claude-fable-5-1">Claude Fable 5.1</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-01</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>100 万 token 上下文、最大 128K 输出的旗舰档。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$10 / $50</p>
+    <p class="note">与 Fable 5 的输入输出价持平。缓存读取从 $1.00 降到 $0.25。</p>
+  </div>
+  
+</article><article class="model" id="claude-mythos-5-1" data-access="closed" data-scene="unspecified" data-date="2026-09-01" data-price="">
+  <div>
+    <h3><a href="#claude-mythos-5-1">Claude Mythos 5.1</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-01</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>与 Fable 5.1 共享底层，访问是限量的。专门场景没有另写。</p>
+    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">月志把 $10 / $50 写在 Fable 5.1 上，没有给 Mythos 5.1 单独标价。</p>
+  </div>
+  
+</article><article class="model" id="glm-5-3-flash" data-access="open-weights" data-scene="volume" data-date="2026-08-26" data-price="">
+  <div>
+    <h3><a href="#glm-5-3-flash">GLM-5.3-Flash</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/zhipu.html">智谱 AI (Zhipu AI)</a><a class="src" href="../products/glm.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-08-26</p>
+    <p class="who"><span class="field">开放方式</span>开放权重 · MIT</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>可私有部署的多模态快档。月志写测试推理跑在国产 AI 芯片上。</p>
+    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">320B 总参 / 18B 激活，100 万 token 上下文。没有写下输入和输出单价。</p>
+  </div>
+  
+</article><article class="model" id="glm-5-3" data-access="unstated" data-scene="agent" data-date="2026-08-14" data-price="">
+  <div>
+    <h3><a href="#glm-5-3">GLM-5.3</a><span class="pending">待核</span></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/zhipu.html">智谱 AI (Zhipu AI)</a><a class="src" href="../products/glm.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-08-14</p>
+    <p class="who"><span class="field">开放方式</span>未写明</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>基座与 GLM-5.2 相同，靠后训练拉开的长程任务和代码。</p>
+    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">没有写下这一档的输入和输出单价。</p>
+  </div>
+  <p class="extra note">8 月月志写旗舰权重因安全评估延期，8 月 26 日先放出的是 Flash。9 月月志末尾又写旗舰权重已开源。两处没有对上，开放方式不改写成已确认。</p>
+</article><article class="model" id="grok-4-6" data-access="closed" data-scene="agent" data-date="2026-08-12" data-price="2">
+  <div>
+    <h3><a href="#grok-4-6">Grok 4.6</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/xai.html">xAI / SpaceXAI</a><a class="src" href="../products/grok.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-08-12</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>长时运行的 Agent，以及复杂的交互式视觉工作。</p>
+    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$2 / $6</p>
+    <p class="note">这个单价写的是 20 万 token 提示以内。上下文 50 万 token，同一 1.5T 基座上的后训练升级。</p>
+  </div>
+  
+</article><article class="model" id="qwen3-8-max" data-access="open-weights" data-scene="agent" data-date="2026-08-03" data-price="2">
+  <div>
+    <h3><a href="#qwen3-8-max">Qwen3.8-Max</a></h3>
+    <p class="who"><span class="field">公司</span>阿里云 / 阿里巴巴<a class="src" href="../products/qwen.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-08-03</p>
+    <p class="who"><span class="field">开放方式</span>开放权重</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>工程级复杂项目和长周期自主开发。9 月 2 日快照 Qwen3.8-Max-0902 沿用这个用途，价格没有另记。</p>
+    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$2 / $6</p>
+    <p class="note">缓存命中另计 $0.25。权重于 8 月 12–13 日上线。2.4T 总参 / 95B 激活，上下文最高 100 万 token。</p>
+  </div>
+  
+</article><article class="model" id="deepseek-v4-pro" data-access="open-weights" data-scene="agent" data-date="2026-04-24" data-price="">
+  <div>
+    <h3><a href="#deepseek-v4-pro">DeepSeek V4-Pro</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/deepseek.html">深度求索 (DeepSeek)</a><a class="src" href="../products/deepseek.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-04-24</p>
+    <p class="who"><span class="field">开放方式</span>开放权重</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>月志写的是 Agent 能力跃升后的大档。1.6T MoE / 49B 激活，100 万 token 上下文。</p>
+    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">高峰未命中输入 ¥9 / 输出 ¥27</p>
+    <p class="note">2026-08-17 起的人民币峰谷价，不是 4 月的 $1.74 / $3.48，也不能和美元标准价比。缓存命中高峰 ¥0.30、低谷 ¥0.15。低谷的未命中价月志只说约为高峰的一半，这里不换算。</p>
+  </div>
+  
+</article><article class="model" id="kimi-k3" data-access="open-weights" data-scene="frontier" data-date="2026-07-16" data-price="">
+  <div>
+    <h3><a href="#kimi-k3">Kimi K3</a></h3>
+    <p class="who"><span class="field">公司</span>月之暗面 Moonshot AI<a class="src" href="../products/kimi.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-07-16</p>
+    <p class="who"><span class="field">开放方式</span>开放权重 · 修改版 MIT</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>约 104 万 token 的长上下文，以及文本、图像、视频。完整权重 7 月 27 日上线。</p>
+    <a class="src" href="../events/2026-07.md">events/2026-07.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">未记</p>
+    <p class="note">月志没有写下 API 的输入和输出单价。</p>
+  </div>
+  <p class="extra note">修改版 MIT：年服务收入超过 2000 万美元的分发方需要另签商业协议。月志写 MXFP4 仍约需 1.4TB 内存。参数量以月志为准，产品档案没有另核。</p>
+</article></div>
+<h2><span class="sec">DEFERRED</span>先不放进当前表</h2>
+<ul class="deferred"><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4 preview</b> 8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+<script>
+(function () {
+  var input = document.getElementById('model-q');
+  var empty = document.getElementById('model-empty');
+  var count = document.getElementById('model-count');
+  var body = document.querySelector('.model-list');
+  var accessButtons = document.querySelectorAll('[data-access-filter]');
+  var sceneButtons = document.querySelectorAll('[data-scene-filter]');
+  var sortButtons = document.querySelectorAll('[data-sort]');
+  var access = 'all';
+  var scene = 'all';
+  var sort = 'date';
+  if (!body) return;
+  function apply() {
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var rows = Array.prototype.slice.call(body.querySelectorAll('article.model'));
+    var n = 0;
+    rows.forEach(function (row) {
+      var accessOk = access === 'all' || row.getAttribute('data-access') === access;
+      var sceneOk = scene === 'all' || row.getAttribute('data-scene') === scene;
+      var textOk = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+      row.hidden = !(accessOk && sceneOk && textOk);
+      if (!row.hidden) n += 1;
+    });
+    var visible = rows.filter(function (row) { return !row.hidden; });
+    var hidden = rows.filter(function (row) { return row.hidden; });
+    visible.sort(function (a, b) {
+      if (sort === 'price') {
+        var pa = a.getAttribute('data-price') || '';
+        var pb = b.getAttribute('data-price') || '';
+        if (!pa !== !pb) return pa ? -1 : 1;
+        if (pa && pb && Number(pa) !== Number(pb)) return Number(pa) - Number(pb);
+      }
+      var byDate = b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+      if (byDate) return byDate;
+      return (a.querySelector('h3') ? a.querySelector('h3').textContent : '').localeCompare(b.querySelector('h3') ? b.querySelector('h3').textContent : '', 'zh');
+    });
+    visible.concat(hidden).forEach(function (row) { body.appendChild(row); });
+    if (count) count.textContent = '显示 ' + n + ' 个';
+    if (empty) empty.hidden = n !== 0;
+  }
+  function press(buttons, attr, value) {
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute(attr) === value ? 'true' : 'false');
+    });
+  }
+  accessButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      access = button.getAttribute('data-access-filter');
+      press(accessButtons, 'data-access-filter', access);
+      apply();
+    });
+  });
+  sceneButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      scene = button.getAttribute('data-scene-filter');
+      press(sceneButtons, 'data-scene-filter', scene);
+      apply();
+    });
+  });
+  sortButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      sort = button.getAttribute('data-sort');
+      press(sortButtons, 'data-sort', sort);
+      apply();
+    });
+  });
+  if (input) {
+    if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+    input.addEventListener('input', apply);
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
