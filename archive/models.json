@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-10-16",
+  "asOf": "2026-10-20",
   "unit": "美元 / 百万 token",
   "reading": [
     {
       "id": "price",
       "title": "先看这是哪一种价",
-      "plain": "写成 $10 / $50 的，是标准输入价 / 标准输出价，单位是美元每百万 token。离峰缓存输入、缓存读取、人民币峰谷价，以及只写了「约」的单价，都不和标准输入价排在同一张图里。"
+      "plain": "写成 $10 / $50 的，是输入价 / 输出价，单位是美元每百万 token。有峰谷的型号，表上和对照图用的是离峰未命中输入。缓存命中价、超过某一长度才变的加价，以及只写了「约」的单价，都不拿来和这一档比长短。"
     },
     {
       "id": "access",
@@ -25,6 +25,24 @@
     { "id": "unspecified", "label": "未单列场景" }
   ],
   "models": [
+    {
+      "id": "minimax-m3-1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "company": "MiniMax（稀宇科技）",
+      "released": "2026-10-19",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "复杂的智能体流程、编程、Computer Use 和网络安全。官方把它写成这些场景上更快、更便宜的 Flash 档。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 0.15,
+        "output": 0.6,
+        "display": "$0.15 / $0.60",
+        "note": "统一定价，没有峰谷。缓存读取 $0.015。博客称智能体任务的整体使用成本比上一代低 70%，这是厂商说法。权重写的是稍后放出，截至 2026-10-20 还不能记成开放权重。参数量和上下文长度博客没有写。"
+      },
+      "source": "https://www.minimax.io/blog/minimax-m31f"
+    },
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
@@ -174,22 +192,26 @@
       "source": "events/2026-09.md"
     },
     {
-      "id": "deepseek-v4-1-flash",
-      "name": "DeepSeek V4.1-Flash",
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek V4.1-Flash-1017",
       "company": "深度求索 (DeepSeek)",
       "companyHref": "companies/deepseek.html",
       "productHref": "products/deepseek.html",
-      "released": "2026-09-10",
+      "released": "2026-10-17",
       "access": "open-weights",
       "license": "MIT",
-      "scene": "volume",
-      "bestFor": "把高频调用的缓存输入压到极低，并带原生视觉理解。",
+      "scene": "agent",
+      "bestFor": "编程、智能体和视觉任务上的当前 Flash 档。官方写它适配 DeepSeek Harness、腾讯 CodeBuddy 与 WorkBuddy。",
       "price": {
-        "kind": "cache",
-        "display": "离峰缓存输入 $0.003",
-        "note": "这不是标准输入价。552B MoE，prefill 激活 8B、decode 激活 16B，上下文 100 万 token。官方称 Terminal-Bench 2.1 为 90.6。"
+        "kind": "io",
+        "currency": "USD",
+        "input": 0.15,
+        "output": 0.6,
+        "display": "$0.15 / $0.60",
+        "note": "表上是离峰未命中输入和离峰输出。高峰是这两档的两倍：未命中输入 $0.30，输出 $1.20。离峰缓存命中 $0.003，高峰缓存命中 $0.006。高峰时段为周一到周五 UTC 01:00–04:00 与 06:00–10:00。API 名仍是 deepseek-flash。9 月 10 日首发记为 552B，prefill 激活 8B；1017 的模型卡把总参数写成约 763B，没有沿用 8B。上下文 100 万 token，定价页最大输出 384K。价格见 https://api-docs.deepseek.com/quick_start/pricing/ 。"
       },
-      "source": "events/2026-09.md"
+      "note": "官方新闻称这是 9 月 10 日 V4.1-Flash 的小更新，调用方式不变。权重在 Hugging Face 与 ModelScope。",
+      "source": "https://api-docs.deepseek.com/news/news261017/"
     },
     {
       "id": "gpt-6-astra",
@@ -368,11 +390,33 @@
       "scene": "agent",
       "bestFor": "月志写的是 Agent 能力跃升后的大档。1.6T MoE / 49B 激活，100 万 token 上下文。",
       "price": {
-        "kind": "cny",
-        "display": "高峰未命中输入 ¥9 / 输出 ¥27",
-        "note": "2026-08-17 起的人民币峰谷价，不是 4 月的 $1.74 / $3.48，也不能和美元标准价比。缓存命中高峰 ¥0.30、低谷 ¥0.15。低谷的未命中价月志只说约为高峰的一半，这里不换算。"
+        "kind": "io",
+        "currency": "USD",
+        "input": 0.66,
+        "output": 1.98,
+        "display": "$0.66 / $1.98",
+        "note": "表上是离峰未命中输入和离峰输出。高峰未命中 $1.32 / $3.96。离峰缓存命中 $0.022，高峰 $0.044。高峰时段与 Flash 相同。8 月月志把高峰未命中写成 9 元、输出 27 元。定价页当前版本号仍是 DeepSeek-V4-Pro-0813，不支持视觉。9 月 10 日新闻曾写 9 月 14 日起把该请求转到 Flash；2026-10-20 的定价页仍单列这一档。价格见 https://api-docs.deepseek.com/quick_start/pricing/ 。"
       },
-      "source": "events/2026-08.md"
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "company": "MiniMax（稀宇科技）",
+      "released": "2026-06-01",
+      "access": "open-weights",
+      "scene": "agent",
+      "bestFor": "月志把它写成面向编程和长上下文的旗舰：100 万 token、原生多模态。428B MoE，激活约 23B。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 0.3,
+        "output": 1.2,
+        "display": "$0.30 / $1.20",
+        "note": "这是标准档、输入不超过 512K token 的价格。超过 512K 时定价页写成 $0.60 / $2.40。缓存读取 $0.06。Priority 档是标准价的 1.5 倍。M3.1 Flash 是更新的低价档，这一条留着是因为定价页还在卖 M3。见 https://platform.minimax.io/docs/pricing/overview 。"
+      },
+      "note": "6 月 12 日权重上线。月志把许可写成「MIT 式」，没有点名许可证全文，所以这里不标 MIT。发布记录在 events/2026-06.md。",
+      "source": "events/2026-06.md"
     },
     {
       "id": "kimi-k3",
