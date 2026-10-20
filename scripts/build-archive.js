@@ -670,6 +670,8 @@ const STUDY_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-to
 .eval{border-top:1px solid var(--ink);padding:18px 0 8px}
 .role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
 .level-grid{margin-top:28px}
+.needs{margin:10px 0 0;padding-left:1.15rem;color:var(--tx2)}
+.needs li{margin:4px 0}
 @media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
 
 const STUDY_SCRIPT = `<script>
@@ -746,7 +748,10 @@ function studyPage(data) {
     jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
     group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
   });
-  const levelCards = data.levels.map((level, index) => `<article class="card"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(level.label)}</h3><p>${esc(level.plain)}</p></article>`).join('');
+  const levelCards = data.levels.map((level, index) => {
+    const needs = (level.needs || []).map(line => `<li>${esc(line)}</li>`).join('');
+    return `<article class="card"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(level.label)}</h3><p>${esc(level.plain)}</p>${needs ? `<ul class="needs">${needs}</ul>` : ''}</article>`;
+  }).join('');
   const filters = [['all', '全部'], ...data.levels.map(level => [level.id, level.label])].map(([key, label], index) => {
     const pressed = index === 0 ? 'true' : 'false';
     return `<button type="button" data-level-filter="${esc(key)}" aria-pressed="${pressed}">${esc(label)}</button>`;
@@ -780,7 +785,7 @@ ${group.items.map(item => studyArticle(item, true)).join('\n')}
     current: 'study/index.html',
     kicker: 'STUDY',
     heading: '少收，收到能学完',
-    lede: '人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。',
+    lede: '人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。进入每一级之前，先看卡片上要会什么。',
     mark: String(resources.length).padStart(2, '0'),
     extraStyle: STUDY_STYLE,
     extraScript: STUDY_SCRIPT,

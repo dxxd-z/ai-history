@@ -90,6 +90,8 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 .eval{border-top:1px solid var(--ink);padding:18px 0 8px}
 .role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
 .level-grid{margin-top:28px}
+.needs{margin:10px 0 0;padding-left:1.15rem;color:var(--tx2)}
+.needs li{margin:4px 0}
 @media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}
 </style>
 </head>
@@ -103,18 +105,18 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <p class="eyebrow">STUDY</p>
     <div class="title-row"><h1>少收，收到能学完</h1></div>
-    <p class="sub">人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。</p>
+    <p class="sub">人工智能、大模型和智能体的材料很多。这一页只留还能对上机制的课程、书、教程、代码、网站和账号，并按入门、中级、高级分开。进入每一级之前，先看卡片上要会什么。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">53</p>
+  <p class="hero-year" aria-hidden="true">59</p>
 </section>
-<div class="grid-3 level-grid"><article class="card"><p class="qmark">01</p><h3>入门</h3><p>会写 Python。目标是讲清损失、梯度、注意力和词表在做什么，并能改一段提示或一个小例子。</p></article><article class="card"><p class="qmark">02</p><h3>中级</h3><p>能读方法节。目标是自己写出一个小语言模型，或一个看得见控制流的工具调用循环，并知道该测什么。</p></article><article class="card"><p class="qmark">03</p><h3>高级</h3><p>能对系统设计下判断。目标是数据、并行、上下文预算、失败模式和评测版本，而不是再收藏一个框架。</p></article></div>
+<div class="grid-3 level-grid"><article class="card"><p class="qmark">01</p><h3>入门</h3><p>目标是讲清损失、梯度、注意力和词表，并能改一段提示或一个小例子。</p><ul class="needs"><li>Python：能写函数，用列表和字典，读写一个文本文件，看懂报错里的行号。</li><li>线性代数要知道向量和矩阵乘法在做什么。微积分要有导数和链式法则的图像。</li><li>概率先认得随机、期望和条件概率。能读英文页面，不要求写英文。</li></ul></article><article class="card"><p class="qmark">02</p><h3>中级</h3><p>目标是自己写出一个小语言模型，或一个看得见控制流的工具调用循环，并知道该测什么。</p><ul class="needs"><li>能改一个 PyTorch 脚本，说清一批输入的张量形状。</li><li>能用命令行克隆仓库、运行脚本，并把报错读完。</li><li>能读英文论文的方法节，分得清模型、损失和实验设置。</li></ul></article><article class="card"><p class="qmark">03</p><h3>高级</h3><p>目标是判断数据、并行、上下文预算、失败模式和评测版本。</p><ul class="needs"><li>能跟着系统讲义估算显存、通信和耗时的数量级。</li><li>能在远程机器上跑作业，并读懂日志里的一步失败。</li><li>认得期望、条件概率，以及策略和回报这两个词的定义。</li></ul></article></div>
 <div class="filters" role="toolbar" aria-label="按级别筛选"><button type="button" data-level-filter="all" aria-pressed="true">全部</button><button type="button" data-level-filter="intro" aria-pressed="false">入门</button><button type="button" data-level-filter="mid" aria-pressed="false">中级</button><button type="button" data-level-filter="advanced" aria-pressed="false">高级</button></div>
 <form class="eval-find" role="search">
   <label for="study-q">查材料</label>
   <input id="study-q" type="search" placeholder="例如 注意力、Karpathy、智能体" autocomplete="off">
 </form>
-<p id="study-count" class="note" aria-live="polite">显示 53 条</p>
-<nav class="eval-jump" aria-label="精进目录"><a class="jump-sec" href="#how">怎么选</a><a href="#how-one-gap">一条只补一个缺口</a><a href="#how-level">分级看的是前置知识</a><a href="#how-chinese">中文不凑数</a><a href="#how-split">机制去论文页，分数去评测页</a><a href="#how-accounts">账号不是课程</a><a href="#how-stale">接口会过时，机制优先</a><a class="jump-sec" href="#paths">路径</a><a href="#path-intro">先看见，再动手</a><a href="#path-mid">写一个小模型，再写一个小循环</a><a href="#path-advanced">算账，并看住上下文</a><a class="jump-sec" href="#foundations">人工智能与深度学习</a><a href="#nn-visual">Neural Networks</a><a href="#ml-spec">Machine Learning Specialization</a><a href="#d2l">动手学深度学习</a><a href="#fastai">Practical Deep Learning for Coders</a><a href="#mml-book">Mathematics for Machine Learning</a><a href="#udl">Understanding Deep Learning</a><a href="#cs231n">CS231n 课程笔记</a><a href="#paper-reading">论文精读</a><a class="jump-sec" href="#models">大模型</a><a href="#illustrated-transformer">The Illustrated Transformer</a><a href="#karpathy-llm-hour">Intro to Large Language Models</a><a href="#minbpe">minbpe</a><a href="#prompt-docs">Prompt engineering</a><a href="#zero-to-hero">Neural Networks: Zero to Hero</a><a href="#annotated-transformer">The Annotated Transformer</a><a href="#llm-from-scratch">Build a Large Language Model (From Scratch)</a><a href="#hf-llm-course">LLM Course</a><a href="#cs224n">CS224N</a><a href="#cs336">CS336 Language Modeling from Scratch</a><a href="#nanochat">nanochat</a><a href="#kexue">科学空间</a><a class="jump-sec" href="#agents">智能体</a><a href="#openai-agents-guide">A practical guide to building agents</a><a href="#weng-agents">LLM Powered Autonomous Agents</a><a href="#anthropic-effective-agents">Building Effective Agents</a><a href="#chip-agents">Agents</a><a href="#ai-engineering">AI Engineering</a><a href="#mcp">Model Context Protocol</a><a href="#smolagents">smolagents</a><a href="#owasp-llm">OWASP Top 10 for LLM Applications</a><a href="#willison">Simon Willison’s Weblog</a><a href="#context-engineering">Effective context engineering for AI agents</a><a href="#twelve-factor">12-Factor Agents</a><a href="#dspy">DSPy</a><a class="jump-sec" href="#systems">系统与强化学习</a><a href="#llama-cpp">llama.cpp</a><a href="#vllm">vLLM</a><a href="#scaling-book">How to Scale Your Model</a><a href="#gpu-puzzles">GPU Puzzles 与 LLM Training Puzzles</a><a href="#transformers-lib">Transformers</a><a href="#sutton-barto">Reinforcement Learning: An Introduction</a><a class="jump-sec" href="#watch">网站与账号</a><a href="#weng-blog">Lilian Weng 的博客</a><a href="#raschka-mag">Ahead of AI</a><a href="#interconnects">Interconnects</a><a href="#x-karpathy">Andrej Karpathy</a><a href="#x-dotey">宝玉</a><a href="#x-simon">Simon Willison</a><a href="#x-rasbt">Sebastian Raschka</a><a href="#x-srush">Sasha Rush</a><a href="#x-jimfan">Jim Fan</a><a href="#x-jasonwei">Jason Wei</a><a href="#x-tridao">Tri Dao</a><a href="#x-nathan">Nathan Lambert</a><a href="#x-chollet">François Chollet</a><a href="#x-lecun">Yann LeCun</a><a href="#x-labs">实验室发布账号</a></nav>
+<p id="study-count" class="note" aria-live="polite">显示 59 条</p>
+<nav class="eval-jump" aria-label="精进目录"><a class="jump-sec" href="#how">怎么选</a><a href="#how-one-gap">一条只补一个缺口</a><a href="#how-level">分级看的是前置知识</a><a href="#how-chinese">中文不凑数</a><a href="#how-split">机制去论文页，分数去评测页</a><a href="#how-accounts">账号不是课程</a><a href="#how-stale">接口会过时，机制优先</a><a class="jump-sec" href="#paths">路径</a><a href="#path-intro">先看见，再动手</a><a href="#path-mid">写一个小模型，再写一个小循环</a><a href="#path-advanced">算账，并看住上下文</a><a class="jump-sec" href="#prep">前置知识</a><a href="#python-tutorial">Python 教程</a><a href="#linalg-visual">Essence of Linear Algebra</a><a href="#calc-visual">Essence of Calculus</a><a href="#mml-book">Mathematics for Machine Learning</a><a href="#matrix-calculus">The Matrix Calculus You Need for Deep Learning</a><a href="#pytorch-tensors">Tensors</a><a href="#missing-semester">The Missing Semester of Your CS Education</a><a class="jump-sec" href="#foundations">人工智能与深度学习</a><a href="#nn-visual">Neural Networks</a><a href="#ml-spec">Machine Learning Specialization</a><a href="#d2l">动手学深度学习</a><a href="#fastai">Practical Deep Learning for Coders</a><a href="#udl">Understanding Deep Learning</a><a href="#cs231n">CS231n 课程笔记</a><a href="#paper-reading">论文精读</a><a class="jump-sec" href="#models">大模型</a><a href="#illustrated-transformer">The Illustrated Transformer</a><a href="#karpathy-llm-hour">Intro to Large Language Models</a><a href="#minbpe">minbpe</a><a href="#prompt-docs">Prompt engineering</a><a href="#zero-to-hero">Neural Networks: Zero to Hero</a><a href="#annotated-transformer">The Annotated Transformer</a><a href="#llm-from-scratch">Build a Large Language Model (From Scratch)</a><a href="#hf-llm-course">LLM Course</a><a href="#cs224n">CS224N</a><a href="#cs336">CS336 Language Modeling from Scratch</a><a href="#nanochat">nanochat</a><a href="#kexue">科学空间</a><a class="jump-sec" href="#agents">智能体</a><a href="#openai-agents-guide">A practical guide to building agents</a><a href="#weng-agents">LLM Powered Autonomous Agents</a><a href="#anthropic-effective-agents">Building Effective Agents</a><a href="#chip-agents">Agents</a><a href="#ai-engineering">AI Engineering</a><a href="#mcp">Model Context Protocol</a><a href="#smolagents">smolagents</a><a href="#owasp-llm">OWASP Top 10 for LLM Applications</a><a href="#willison">Simon Willison’s Weblog</a><a href="#context-engineering">Effective context engineering for AI agents</a><a href="#twelve-factor">12-Factor Agents</a><a href="#dspy">DSPy</a><a class="jump-sec" href="#systems">系统与强化学习</a><a href="#llama-cpp">llama.cpp</a><a href="#vllm">vLLM</a><a href="#scaling-book">How to Scale Your Model</a><a href="#gpu-puzzles">GPU Puzzles 与 LLM Training Puzzles</a><a href="#transformers-lib">Transformers</a><a href="#sutton-barto">Reinforcement Learning: An Introduction</a><a class="jump-sec" href="#watch">网站与账号</a><a href="#weng-blog">Lilian Weng 的博客</a><a href="#raschka-mag">Ahead of AI</a><a href="#interconnects">Interconnects</a><a href="#x-karpathy">Andrej Karpathy</a><a href="#x-dotey">宝玉</a><a href="#x-simon">Simon Willison</a><a href="#x-rasbt">Sebastian Raschka</a><a href="#x-srush">Sasha Rush</a><a href="#x-jimfan">Jim Fan</a><a href="#x-jasonwei">Jason Wei</a><a href="#x-tridao">Tri Dao</a><a href="#x-nathan">Nathan Lambert</a><a href="#x-chollet">François Chollet</a><a href="#x-lecun">Yann LeCun</a><a href="#x-labs">实验室发布账号</a></nav>
 <p id="study-empty" class="note" hidden>没有对上的材料。可以换一个词，或看页尾故意不收的范围。</p>
 <section data-study-section id="how">
 <h2><span class="sec">HOW TO CHOOSE</span>怎么使用这一页</h2>
@@ -125,7 +127,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </article>
 <article class="eval" id="how-level">
   <h3>分级看的是前置知识</h3>
-  <p>入门假定会写 Python，微积分只需要直觉。中级假定能读论文的方法节，并改一个训练或工具调用脚本。高级假定要判断数据、并行、上下文和失败模式。级别不是荣誉。</p>
+  <p>每一级卡片写着进入之前要会什么。前置知识一节只补缺口：Python、矩阵、导数、张量形状和命令行。已经会的跳过。级别不是荣誉。</p>
   
 </article>
 <article class="eval" id="how-chinese">
@@ -156,20 +158,90 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <article class="eval" id="path-intro" data-level="intro">
   <p class="meta">入门</p>
   <h3>先看见，再动手</h3>
-  <p>会写 Python 即可开始。梯度有了图像之后，用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。</p>
+  <p>Python、矩阵乘法和链式法则已经有了，就可以开始。缺任何一项，先做前置知识里对应的一条。然后用一门带代码的课把模型训起来，再看懂注意力和词表。fast.ai 可以替换动手学深度学习，二选一。经典机器学习的词不稳时，再插吴恩达的专项课。</p>
   <p class="note">顺着做：<a href="#nn-visual">Neural Networks</a>、<a href="#d2l">动手学深度学习</a>、<a href="#illustrated-transformer">The Illustrated Transformer</a>、<a href="#karpathy-llm-hour">Intro to Large Language Models</a>、<a href="#minbpe">minbpe</a>、<a href="#prompt-docs">Prompt engineering</a></p>
 </article>
 <article class="eval" id="path-mid" data-level="mid">
   <p class="meta">中级</p>
   <h3>写一个小模型，再写一个小循环</h3>
-  <p>先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。</p>
+  <p>先把解码器语言模型从张量写出来，再读工程文里对工作流和智能体的区分。张量形状或命令行不稳时，先补前置里的 PyTorch 张量页和 Missing Semester。框架晚一点碰。需要现成库时，用 Hugging Face 的 LLM 课程或当季 CS224N，不把它们当成另一条主线。</p>
   <p class="note">顺着做：<a href="#zero-to-hero">Neural Networks: Zero to Hero</a>、<a href="#llm-from-scratch">Build a Large Language Model (From Scratch)</a>、<a href="#anthropic-effective-agents">Building Effective Agents</a>、<a href="#chip-agents">Agents</a>、<a href="#smolagents">smolagents</a>、<a href="#willison">Simon Willison’s Weblog</a></p>
 </article>
 <article class="eval" id="path-advanced" data-level="advanced">
   <p class="meta">高级</p>
   <h3>算账，并看住上下文</h3>
-  <p>公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。科学空间用来核对公式，不代替这条路径。</p>
+  <p>公开讲义能看到训练系统的全流程。接着看单机支架、上下文预算、自己掌握的控制流，以及硬件上的并行。期望或远程机器不稳时，回到前置里的数学书和 Missing Semester。科学空间用来核对公式，不代替这条路径。</p>
   <p class="note">顺着做：<a href="#cs336">CS336 Language Modeling from Scratch</a>、<a href="#nanochat">nanochat</a>、<a href="#context-engineering">Effective context engineering for AI agents</a>、<a href="#twelve-factor">12-Factor Agents</a>、<a href="#scaling-book">How to Scale Your Model</a>、<a href="#gpu-puzzles">GPU Puzzles 与 LLM Training Puzzles</a></p>
+</article>
+</section>
+<section data-study-section id="prep">
+<h2><span class="sec">PREREQUISITES</span>前置知识</h2>
+<p class="note">缺哪一项就补哪一项。已经会的跳过，不必按顺序学完。</p>
+<article class="eval" id="python-tutorial" data-level="intro" data-resource="true">
+  <p class="meta">教程 · 入门 · 中文</p>
+  <h3>Python 教程</h3>
+  <p class="role">Python 软件基金会</p>
+  <p>入门路径里的笔记本都假定你能读 Python。官方中文教程是稳定入口。</p>
+  <p class="note">怎么用：读到数据结构、模块、错误和异常。能写一个函数，读一个文本文件，看懂报错行号，就可以停。</p>
+  <p class="note">边界：类、装饰器和标准库全貌先跳过。它不教数组运算。</p>
+  <a class="src" href="https://docs.python.org/zh-cn/3/tutorial/">https://docs.python.org/zh-cn/3/tutorial/</a>
+  <a class="src" href="https://liaoxuefeng.com/books/python/introduction/index.html">廖雪峰 Python 教程</a>
+</article>
+<article class="eval" id="linalg-visual" data-level="intro" data-resource="true">
+  <p class="meta">视频 · 入门 · 英文</p>
+  <h3>Essence of Linear Algebra</h3>
+  <p class="role">Grant Sanderson（3Blue1Brown）</p>
+  <p>神经网络里的一层，大多是矩阵乘法。这组动画讲清向量、线性组合和矩阵乘法在做什么。</p>
+  <p class="note">怎么用：看到矩阵乘法为止。行列式、特征值和抽象向量空间后补。</p>
+  <p class="note">边界：没有习题。符号不稳时打开 Mathematics for Machine Learning 的线性代数部分。</p>
+  <a class="src" href="https://www.3blue1brown.com/?topic=linear-algebra">https://www.3blue1brown.com/?topic=linear-algebra</a>
+  <a class="src" href="#mml-book">Mathematics for Machine Learning</a>
+</article>
+<article class="eval" id="calc-visual" data-level="intro" data-resource="true">
+  <p class="meta">视频 · 入门 · 英文</p>
+  <h3>Essence of Calculus</h3>
+  <p class="role">Grant Sanderson（3Blue1Brown）</p>
+  <p>反向传播用的是链式法则。这组视频把导数讲成一小段上的线性近似。</p>
+  <p class="note">怎么用：看到链式法则就可以去看神经网络动画。积分和泰勒展开不是这条路径的前置。</p>
+  <p class="note">边界：没有习题，也不出现损失函数。</p>
+  <a class="src" href="https://www.3blue1brown.com/?topic=calculus">https://www.3blue1brown.com/?topic=calculus</a>
+</article>
+<article class="eval" id="mml-book" data-level="intro" data-resource="true">
+  <p class="meta">书 · 入门 · 英文</p>
+  <h3>Mathematics for Machine Learning</h3>
+  <p class="role">Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong</p>
+  <p>视频只有图像。这本书把线性代数、概率和连续优化收成可以按章查阅的符号。免费。</p>
+  <p class="note">怎么用：哪一块符号读不懂，就读对应章。概率部分至少要能认出期望和条件概率。不要从头当主课。</p>
+  <p class="note">边界：它不教神经网络，也没有编程作业。</p>
+  <a class="src" href="https://mml-book.github.io/">https://mml-book.github.io/</a>
+</article>
+<article class="eval" id="matrix-calculus" data-level="mid" data-resource="true">
+  <p class="meta">教程 · 中级 · 英文</p>
+  <h3>The Matrix Calculus You Need for Deep Learning</h3>
+  <p class="role">Terence Parr、Jeremy Howard</p>
+  <p>论文里的梯度是对矩阵求导，不是对一个数求导。这篇把链式法则收成深度学习里实际出现的形状。</p>
+  <p class="note">怎么用：导数的图像已经有了，准备读方法节或改损失函数时再读。</p>
+  <p class="note">边界：它是讲解，不是课。优化器的收敛证明不在这里。</p>
+  <a class="src" href="https://explained.ai/matrix-calculus/">https://explained.ai/matrix-calculus/</a>
+</article>
+<article class="eval" id="pytorch-tensors" data-level="mid" data-resource="true">
+  <p class="meta">教程 · 中级 · 英文</p>
+  <h3>Tensors</h3>
+  <p class="role">PyTorch</p>
+  <p>中级要改训练脚本时，卡住的通常是形状和广播，不是优化理论。</p>
+  <p class="note">怎么用：做完这一页，能说出一个批次输入的形状，并让两个张量按批次相加。</p>
+  <p class="note">边界：这是接口说明。自动求导的机制在 Zero to Hero 第一讲。版本更新时以当页为准。</p>
+  <a class="src" href="https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html">https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html</a>
+</article>
+<article class="eval" id="missing-semester" data-level="mid" data-resource="true">
+  <p class="meta">课程 · 中级 · 双语</p>
+  <h3>The Missing Semester of Your CS Education</h3>
+  <p class="role">MIT</p>
+  <p>克隆仓库、看日志、在远程机器上跑命令。这些不是模型知识，但中级以后的代码路径都用得到。</p>
+  <p class="note">怎么用：先看 shell 和版本控制。要登录 GPU 机器时再看命令行环境那几讲。</p>
+  <p class="note">边界：它不教机器学习。密码学和网站部署的讲次与本页无关。中文镜像是译本，命令以英文原站为准。</p>
+  <a class="src" href="https://missing.csail.mit.edu/">https://missing.csail.mit.edu/</a>
+  <a class="src" href="https://missing-semester-cn.github.io/">中文镜像</a>
 </article>
 </section>
 <section data-study-section id="foundations">
@@ -212,15 +284,6 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <p class="note">怎么用：作为动手学深度学习的替换，不要两门同时当主课。公式断掉时回到 3Blue1Brown 或动手学。</p>
   <p class="note">边界：库的接口会变。它教实践顺序，不教大模型训练系统。</p>
   <a class="src" href="https://course.fast.ai/">https://course.fast.ai/</a>
-</article>
-<article class="eval" id="mml-book" data-level="intro" data-resource="true">
-  <p class="meta">书 · 入门 · 英文</p>
-  <h3>Mathematics for Machine Learning</h3>
-  <p class="role">Marc Peter Deisenroth、A. Aldo Faisal、Cheng Soon Ong</p>
-  <p>线性代数、概率和优化三块，刚好够读论文里的符号。免费。</p>
-  <p class="note">怎么用：哪一块符号读不懂，就读对应章。不要从头把它当主课。</p>
-  <p class="note">边界：它不教神经网络。</p>
-  <a class="src" href="https://mml-book.github.io/">https://mml-book.github.io/</a>
 </article>
 <article class="eval" id="udl" data-level="mid" data-resource="true">
   <p class="meta">书 · 中级 · 英文</p>
@@ -690,7 +753,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </section>
 <section data-study-deferred>
 <h2><span class="sec">DEFERRED</span>故意不收进正文</h2>
-<ul class="deferred"><li id="awesome-lists"><b>以星标排序的 awesome 清单</b> 收录标准是仓库热度，不是能不能学完。本页按缺口收单条。</li><li id="framework-tours"><b>LangChain、CrewAI 一类的框架速成</b> 接口变化快，教程通常把循环藏进抽象。先读 Building Effective Agents，再用 smolagents 看见循环。</li><li id="firehose"><b>论文速递账号</b> 一天几十条链接是目录，不是讲解。没有逐条写清机制的账号不收。</li><li id="bootcamps"><b>未给出作业和边界的付费训练营</b> 没有练习、没有失败案例、没有原文的「七天智能体」不进入正文。</li><li id="cookbook"><b>厂商食谱仓库整库</b> 单条菜谱能用，但按接口版本腐烂。不把整库列为课程。官方的提示和智能体说明已单独收录。</li><li id="dl-book"><b>Deep Learning（Goodfellow、Bengio、Courville）</b> 2016 年成书，没有 Transformer。查正则化和优化的经典定义时仍然有用，不列为现行课程。免费全文在 deeplearningbook.org。</li><li id="old-visuals"><b>Distill 与 colah 的旧图解</b> 可视化质量高，但更新已经停止。注意力的现行图解用 Illustrated Transformer，不把停刊站点当入口。</li><li id="community-sites"><b>社区教程整站</b> 中文社区里有好的单篇，也有未核的编译。核过一篇再加，不整站收入。</li></ul>
+<ul class="deferred"><li id="awesome-lists"><b>以星标排序的 awesome 清单</b> 收录标准是仓库热度，不是能不能学完。本页按缺口收单条。</li><li id="framework-tours"><b>LangChain、CrewAI 一类的框架速成</b> 接口变化快，教程通常把循环藏进抽象。先读 Building Effective Agents，再用 smolagents 看见循环。</li><li id="firehose"><b>论文速递账号</b> 一天几十条链接是目录，不是讲解。没有逐条写清机制的账号不收。</li><li id="bootcamps"><b>未给出作业和边界的付费训练营</b> 没有练习、没有失败案例、没有原文的「七天智能体」不进入正文。</li><li id="cookbook"><b>厂商食谱仓库整库</b> 单条菜谱能用，但按接口版本腐烂。不把整库列为课程。官方的提示和智能体说明已单独收录。</li><li id="dl-book"><b>Deep Learning（Goodfellow、Bengio、Courville）</b> 2016 年成书，没有 Transformer。查正则化和优化的经典定义时仍然有用，不列为现行课程。免费全文在 deeplearningbook.org。</li><li id="old-visuals"><b>Distill 与 colah 的旧图解</b> 可视化质量高，但更新已经停止。注意力的现行图解用 Illustrated Transformer，不把停刊站点当入口。</li><li id="calc-textbooks"><b>整本高等数学或概率论教材</b> 前置只用导数、矩阵乘法和期望。积分技巧和整本概率论不进入这一节。</li><li id="community-sites"><b>社区教程整站</b> 中文社区里有好的单篇，也有未核的编译。核过一篇再加，不整站收入。</li></ul>
 </section>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
