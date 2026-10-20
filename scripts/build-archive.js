@@ -960,7 +960,7 @@ function modelPriceChart(models) {
   return `<figure class="price-chart"><svg viewBox="0 0 680 ${height}" role="img" aria-label="可比较的标准输入价">
   <title>可比较的标准输入价</title>
   ${bars}
-</svg><figcaption>只画档案写明的标准输入价，单位是美元 / 百万 token。柱长取输入价的对数。缓存价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>`;
+</svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存命中价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>`;
 }
 
 function modelRow(model) {

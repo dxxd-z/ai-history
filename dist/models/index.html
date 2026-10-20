@@ -106,18 +106,18 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../products/index.html">产品</a><a href="../models/index.html" aria-current="page">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a></nav>
 <section class="hero">
   <div>
-    <p class="eyebrow">MODELS · 截至 2026-10-16</p>
+    <p class="eyebrow">MODELS · 截至 2026-10-20</p>
     <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
     <p class="sub">这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及百万 token 的价格。它不是排行榜。评测分数怎么读，仍去评测页。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">20</p>
+  <p class="hero-year" aria-hidden="true">22</p>
 </section>
-<p class="note">对照停在 2026-10-16。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
-<div class="grid-3"><article class="card" id="price"><p class="qmark">01</p><h3>先看这是哪一种价</h3><p>写成 $10 / $50 的，是标准输入价 / 标准输出价，单位是美元每百万 token。离峰缓存输入、缓存读取、人民币峰谷价，以及只写了「约」的单价，都不和标准输入价排在同一张图里。</p></article><article class="card" id="access"><p class="qmark">02</p><h3>开放方式只写档案里的原话</h3><p>权重可以下载，写成开放权重。月志点名 MIT 或修改版 MIT 的，标在后面。闭源是没有写下权重发布的 API 或订阅型号。月志没写许可的，写成未写明，不补成开源或闭源。</p></article><article class="card" id="scene"><p class="qmark">03</p><h3>场景只收已经点名的用途</h3><p>最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。</p></article></div>
-<figure class="price-chart"><svg viewBox="0 0 680 308" role="img" aria-label="可比较的标准输入价">
+<p class="note">对照停在 2026-10-20。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
+<div class="grid-3"><article class="card" id="price"><p class="qmark">01</p><h3>先看这是哪一种价</h3><p>写成 $10 / $50 的，是输入价 / 输出价，单位是美元每百万 token。有峰谷的型号，表上和对照图用的是离峰未命中输入。缓存命中价、超过某一长度才变的加价，以及只写了「约」的单价，都不拿来和这一档比长短。</p></article><article class="card" id="access"><p class="qmark">02</p><h3>开放方式只写档案里的原话</h3><p>权重可以下载，写成开放权重。月志点名 MIT 或修改版 MIT 的，标在后面。闭源是没有写下权重发布的 API 或订阅型号。月志没写许可的，写成未写明，不补成开源或闭源。</p></article><article class="card" id="scene"><p class="qmark">03</p><h3>场景只收已经点名的用途</h3><p>最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。</p></article></div>
+<figure class="price-chart"><svg viewBox="0 0 680 452" role="img" aria-label="可比较的标准输入价">
   <title>可比较的标准输入价</title>
-  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra</text><rect x="250" y="8" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="21" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Fable 5.1</text><rect x="250" y="44" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="57" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="94" fill="#1c1914" font-size="13">Claude Opus 5.5</text><rect x="250" y="80" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="93" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="130" fill="#1c1914" font-size="13">GPT-6 Sol</text><rect x="250" y="116" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="129" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="166" fill="#1c1914" font-size="13">Grok 4.6</text><rect x="250" y="152" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="165" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="202" fill="#1c1914" font-size="13">Qwen3.8-Max</text><rect x="250" y="188" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="201" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="238" fill="#1c1914" font-size="13">Step 5 Preview</text><rect x="250" y="224" width="138.0" height="18" fill="#9d341f"></rect><text x="396.0" y="237" fill="#1c1914" font-size="12">$1 / $2.70</text><text x="0" y="274" fill="#1c1914" font-size="13">GPT-6 Luna</text><rect x="250" y="260" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="273" fill="#1c1914" font-size="12">$0.10 / $0.50</text>
-</svg><figcaption>只画档案写明的标准输入价，单位是美元 / 百万 token。柱长取输入价的对数。缓存价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>
+  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra</text><rect x="250" y="8" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="21" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Fable 5.1</text><rect x="250" y="44" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="57" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="94" fill="#1c1914" font-size="13">Claude Opus 5.5</text><rect x="250" y="80" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="93" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="130" fill="#1c1914" font-size="13">GPT-6 Sol</text><rect x="250" y="116" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="129" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="166" fill="#1c1914" font-size="13">Grok 4.6</text><rect x="250" y="152" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="165" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="202" fill="#1c1914" font-size="13">Qwen3.8-Max</text><rect x="250" y="188" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="201" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="238" fill="#1c1914" font-size="13">Step 5 Preview</text><rect x="250" y="224" width="138.0" height="18" fill="#9d341f"></rect><text x="396.0" y="237" fill="#1c1914" font-size="12">$1 / $2.70</text><text x="0" y="274" fill="#1c1914" font-size="13">DeepSeek V4-Pro</text><rect x="250" y="260" width="118.1" height="18" fill="#9d341f"></rect><text x="376.1" y="273" fill="#1c1914" font-size="12">$0.66 / $1.98</text><text x="0" y="310" fill="#1c1914" font-size="13">MiniMax M3</text><rect x="250" y="296" width="80.5" height="18" fill="#9d341f"></rect><text x="338.5" y="309" fill="#1c1914" font-size="12">$0.30 / $1.20</text><text x="0" y="346" fill="#1c1914" font-size="13">MiniMax M3.1 Flash</text><rect x="250" y="332" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="345" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="382" fill="#1c1914" font-size="13">DeepSeek V4.1-Flash-1017</text><rect x="250" y="368" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="381" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="418" fill="#1c1914" font-size="13">GPT-6 Luna</text><rect x="250" y="404" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="417" fill="#1c1914" font-size="12">$0.10 / $0.50</text>
+</svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存命中价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>
 <div class="filters" role="toolbar" aria-label="按开放方式筛选"><button type="button" data-access-filter="all" aria-pressed="true">全部</button><button type="button" data-access-filter="closed" aria-pressed="false">闭源</button><button type="button" data-access-filter="open-weights" aria-pressed="false">开放权重</button><button type="button" data-access-filter="unstated" aria-pressed="false">未写明</button></div>
 <div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-scene-filter="all" aria-pressed="true">全部场景</button><button type="button" data-scene-filter="frontier" aria-pressed="false">长上下文旗舰</button><button type="button" data-scene-filter="agent" aria-pressed="false">编码与长程任务</button><button type="button" data-scene-filter="volume" aria-pressed="false">低价与高通量</button><button type="button" data-scene-filter="unspecified" aria-pressed="false">未单列场景</button></div>
 <form class="eval-find" role="search">
@@ -125,9 +125,26 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <input id="model-q" type="search" placeholder="例如 Astra、DeepSeek、开放权重" autocomplete="off">
 </form>
 <div class="filters" role="toolbar" aria-label="排序"><button type="button" data-sort="date" aria-pressed="true">按发布时间</button><button type="button" data-sort="price" aria-pressed="false">按标准输入价</button></div>
-<p id="model-count" class="note" aria-live="polite">显示 20 个</p>
+<p id="model-count" class="note" aria-live="polite">显示 22 个</p>
 <p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
-<div class="model-list"><article class="model" id="gemini-4-argon" data-access="closed" data-scene="agent" data-date="2026-10-14" data-price="">
+<div class="model-list"><article class="model" id="minimax-m3-1-flash" data-access="closed" data-scene="agent" data-date="2026-10-19" data-price="0.15">
+  <div>
+    <h3><a href="#minimax-m3-1-flash">MiniMax M3.1 Flash</a></h3>
+    <p class="who"><span class="field">公司</span>MiniMax（稀宇科技）</p>
+    <p class="who"><span class="field">发布</span>2026-10-19</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>复杂的智能体流程、编程、Computer Use 和网络安全。官方把它写成这些场景上更快、更便宜的 Flash 档。</p>
+    <a class="src" href="https://www.minimax.io/blog/minimax-m31f">https://www.minimax.io/blog/minimax-m31f</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$0.15 / $0.60</p>
+    <p class="note">统一定价，没有峰谷。缓存读取 $0.015。博客称智能体任务的整体使用成本比上一代低 70%，这是厂商说法。权重写的是稍后放出，截至 2026-10-20 还不能记成开放权重。参数量和上下文长度博客没有写。</p>
+  </div>
+  
+</article><article class="model" id="gemini-4-argon" data-access="closed" data-scene="agent" data-date="2026-10-14" data-price="">
   <div>
     <h3><a href="#gemini-4-argon">Gemini 4 Argon</a></h3>
     <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
@@ -263,23 +280,23 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">先放了权重，没有 API 标价。上下文记为 25.6 万 token，底座是 GLM-5.2。</p>
   </div>
   
-</article><article class="model" id="deepseek-v4-1-flash" data-access="open-weights" data-scene="volume" data-date="2026-09-10" data-price="">
+</article><article class="model" id="deepseek-v4-1-flash-1017" data-access="open-weights" data-scene="agent" data-date="2026-10-17" data-price="0.15">
   <div>
-    <h3><a href="#deepseek-v4-1-flash">DeepSeek V4.1-Flash</a></h3>
+    <h3><a href="#deepseek-v4-1-flash-1017">DeepSeek V4.1-Flash-1017</a></h3>
     <p class="who"><span class="field">公司</span><a href="../companies/deepseek.html">深度求索 (DeepSeek)</a><a class="src" href="../products/deepseek.html">产品档案</a></p>
-    <p class="who"><span class="field">发布</span>2026-09-10</p>
+    <p class="who"><span class="field">发布</span>2026-10-17</p>
     <p class="who"><span class="field">开放方式</span>开放权重 · MIT</p>
   </div>
   <div>
-    <p><span class="field">最佳场景</span>把高频调用的缓存输入压到极低，并带原生视觉理解。</p>
-    <a class="src" href="../events/2026-09.md">events/2026-09.md</a>
+    <p><span class="field">最佳场景</span>编程、智能体和视觉任务上的当前 Flash 档。官方写它适配 DeepSeek Harness、腾讯 CodeBuddy 与 WorkBuddy。</p>
+    <a class="src" href="https://api-docs.deepseek.com/news/news261017/">https://api-docs.deepseek.com/news/news261017/</a>
   </div>
   <div class="price-col">
     <span class="field">每百万 token</span>
-    <p class="price">离峰缓存输入 $0.003</p>
-    <p class="note">这不是标准输入价。552B MoE，prefill 激活 8B、decode 激活 16B，上下文 100 万 token。官方称 Terminal-Bench 2.1 为 90.6。</p>
+    <p class="price">$0.15 / $0.60</p>
+    <p class="note">表上是离峰未命中输入和离峰输出。高峰是这两档的两倍：未命中输入 $0.30，输出 $1.20。离峰缓存命中 $0.003，高峰缓存命中 $0.006。高峰时段为周一到周五 UTC 01:00–04:00 与 06:00–10:00。API 名仍是 deepseek-flash。9 月 10 日首发记为 552B，prefill 激活 8B；1017 的模型卡把总参数写成约 763B，没有沿用 8B。上下文 100 万 token，定价页最大输出 384K。价格见 https://api-docs.deepseek.com/quick_start/pricing/ 。</p>
   </div>
-  
+  <p class="extra note">官方新闻称这是 9 月 10 日 V4.1-Flash 的小更新，调用方式不变。权重在 Hugging Face 与 ModelScope。</p>
 </article><article class="model" id="gpt-6-astra" data-access="closed" data-scene="frontier" data-date="2026-09-03" data-price="10">
   <div>
     <h3><a href="#gpt-6-astra">GPT-6 Astra</a></h3>
@@ -433,7 +450,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">缓存命中另计 $0.25。权重于 8 月 12–13 日上线。2.4T 总参 / 95B 激活，上下文最高 100 万 token。</p>
   </div>
   
-</article><article class="model" id="deepseek-v4-pro" data-access="open-weights" data-scene="agent" data-date="2026-04-24" data-price="">
+</article><article class="model" id="deepseek-v4-pro" data-access="open-weights" data-scene="agent" data-date="2026-04-24" data-price="0.66">
   <div>
     <h3><a href="#deepseek-v4-pro">DeepSeek V4-Pro</a></h3>
     <p class="who"><span class="field">公司</span><a href="../companies/deepseek.html">深度求索 (DeepSeek)</a><a class="src" href="../products/deepseek.html">产品档案</a></p>
@@ -442,14 +459,31 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   </div>
   <div>
     <p><span class="field">最佳场景</span>月志写的是 Agent 能力跃升后的大档。1.6T MoE / 49B 激活，100 万 token 上下文。</p>
-    <a class="src" href="../events/2026-08.md">events/2026-08.md</a>
+    <a class="src" href="https://api-docs.deepseek.com/quick_start/pricing/">https://api-docs.deepseek.com/quick_start/pricing/</a>
   </div>
   <div class="price-col">
     <span class="field">每百万 token</span>
-    <p class="price">高峰未命中输入 ¥9 / 输出 ¥27</p>
-    <p class="note">2026-08-17 起的人民币峰谷价，不是 4 月的 $1.74 / $3.48，也不能和美元标准价比。缓存命中高峰 ¥0.30、低谷 ¥0.15。低谷的未命中价月志只说约为高峰的一半，这里不换算。</p>
+    <p class="price">$0.66 / $1.98</p>
+    <p class="note">表上是离峰未命中输入和离峰输出。高峰未命中 $1.32 / $3.96。离峰缓存命中 $0.022，高峰 $0.044。高峰时段与 Flash 相同。8 月月志把高峰未命中写成 9 元、输出 27 元。定价页当前版本号仍是 DeepSeek-V4-Pro-0813，不支持视觉。9 月 10 日新闻曾写 9 月 14 日起把该请求转到 Flash；2026-10-20 的定价页仍单列这一档。价格见 https://api-docs.deepseek.com/quick_start/pricing/ 。</p>
   </div>
   
+</article><article class="model" id="minimax-m3" data-access="open-weights" data-scene="agent" data-date="2026-06-01" data-price="0.3">
+  <div>
+    <h3><a href="#minimax-m3">MiniMax M3</a></h3>
+    <p class="who"><span class="field">公司</span>MiniMax（稀宇科技）</p>
+    <p class="who"><span class="field">发布</span>2026-06-01</p>
+    <p class="who"><span class="field">开放方式</span>开放权重</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>月志把它写成面向编程和长上下文的旗舰：100 万 token、原生多模态。428B MoE，激活约 23B。</p>
+    <a class="src" href="../events/2026-06.md">events/2026-06.md</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price">$0.30 / $1.20</p>
+    <p class="note">这是标准档、输入不超过 512K token 的价格。超过 512K 时定价页写成 $0.60 / $2.40。缓存读取 $0.06。Priority 档是标准价的 1.5 倍。M3.1 Flash 是更新的低价档，这一条留着是因为定价页还在卖 M3。见 https://platform.minimax.io/docs/pricing/overview 。</p>
+  </div>
+  <p class="extra note">6 月 12 日权重上线。月志把许可写成「MIT 式」，没有点名许可证全文，所以这里不标 MIT。发布记录在 events/2026-06.md。</p>
 </article><article class="model" id="kimi-k3" data-access="open-weights" data-scene="frontier" data-date="2026-07-16" data-price="">
   <div>
     <h3><a href="#kimi-k3">Kimi K3</a></h3>
