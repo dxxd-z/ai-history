@@ -830,13 +830,16 @@ const MODEL_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-to
 .model[hidden]{display:none}
 .model h3{font-family:var(--serif);font-size:1.28rem;font-weight:650;line-height:1.35}
 .model .who{color:var(--tx2)}
-.model .price{font-family:var(--display);font-size:1.35rem;line-height:1.2;white-space:nowrap}
+.model .price-line{display:flex;justify-content:flex-end;gap:12px;font-family:var(--display);font-size:1.2rem;line-height:1.4}
+.model .price-line .k{font-family:var(--sans);font-size:.78rem;color:var(--tx3);min-width:2.2rem;text-align:left}
+.model .links{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:8px}
 .model .price-col{text-align:right}
 .model .extra{grid-column:1 / -1}
 .field{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
 @media(max-width:800px){
   .model{grid-template-columns:1fr;gap:10px}
   .model .price-col{text-align:left}
+  .model .price-line{justify-content:flex-start}
 }
 @media(max-width:640px){.eval-find{align-items:stretch;flex-direction:column;gap:6px}}`;
 
@@ -960,7 +963,20 @@ function modelPriceChart(models) {
   return `<figure class="price-chart"><svg viewBox="0 0 680 ${height}" role="img" aria-label="可比较的标准输入价">
   <title>可比较的标准输入价</title>
   ${bars}
-</svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存命中价、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>`;
+</svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存读取、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>`;
+}
+
+function modelPriceLines(price) {
+  return (price.rows || []).map(row => `<p class="price-line"><span class="k">${esc(row.label)}</span><span>${esc(row.text)}</span></p>`).join('');
+}
+
+function modelLinks(model) {
+  if (!Array.isArray(model.links) || !model.links.length) return '';
+  const anchors = model.links.map(link => {
+    const href = /^https?:\/\//.test(link.href) ? link.href : `../${link.href}`;
+    return `<a href="${esc(href)}">${esc(link.label)}</a>`;
+  }).join('');
+  return `<p class="links"><span class="field">链接</span>${anchors}</p>`;
 }
 
 function modelRow(model) {
@@ -976,11 +992,12 @@ function modelRow(model) {
   </div>
   <div>
     <p><span class="field">最佳场景</span>${esc(model.bestFor)}</p>
+    ${modelLinks(model)}
     ${modelSourceLink(model.source)}
   </div>
   <div class="price-col">
     <span class="field">每百万 token</span>
-    <p class="price">${esc(model.price.display)}</p>
+    ${modelPriceLines(model.price)}
     ${priceNote}
   </div>
   ${extra}
@@ -1011,7 +1028,7 @@ function modelsPage(data) {
     current: 'models/index.html',
     kicker: `MODELS · 截至 ${data.asOf}`,
     heading: '跟当前还在对照的型号',
-    lede: '这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及百万 token 的价格。它不是排行榜。评测分数怎么读，仍去评测页。',
+    lede: '这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及每百万 token 的输入、缓存和输出价。链接指到 Arena、Artificial Analysis 和本档案的评测页。它不是排行榜，不抄榜上的名次。',
     mark: String(data.models.length).padStart(2, '0'),
     extraStyle: MODEL_STYLE,
     extraScript: MODEL_SCRIPT,

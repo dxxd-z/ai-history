@@ -126,6 +126,11 @@ function validateAll() {
 
 function validateModels(errors) {
   const data = readJson('archive/models.json');
+  const evalIds = new Set();
+  const evals = readJson('archive/evals.json');
+  for (const group of evals.groups || []) {
+    for (const item of group.items || []) if (item.id) evalIds.add(item.id);
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf || '')) errors.push('archive/models.json 缺少 asOf');
   const sceneIds = new Set();
   (data.scenes || []).forEach((scene, index) => {
@@ -168,6 +173,20 @@ function validateModels(errors) {
         errors.push(`${where} 的标准价需要正数的美元输入和输出`);
       }
     } else if (!price.note) errors.push(`${where} 的非标准价需要 price.note`);
+    const rowLabels = (price && price.rows || []).map(row => row && row.label).join(',');
+    if (!price || rowLabels !== '输入,缓存,输出' || price.rows.some(row => !row.text)) {
+      errors.push(`${where} 的价格需要输入、缓存、输出三行`);
+    }
+    if (price && price.cache != null && (!Number.isFinite(price.cache) || price.cache < 0)) {
+      errors.push(`${where} 的 cache 必须是非负数字`);
+    }
+    if (!Array.isArray(item.links) || !item.links.length) errors.push(`${where} 缺少评测或定价链接`);
+    (item.links || []).forEach((link, linkIndex) => {
+      if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
+      else if (/^https?:\/\//.test(link.href)) return;
+      else if (!/^evals\/index\.html#[a-z0-9-]+$/.test(link.href)) errors.push(`${where} 的链接无法识别：${link.href}`);
+      else if (!evalIds.has(link.href.slice('evals/index.html#'.length))) errors.push(`${where} 的评测锚点不存在：${link.href}`);
+    });
   });
   (data.reading || []).forEach((item, index) => {
     if (!item.id || !item.title || !item.plain) errors.push(`archive/models.json reading[${index}] 缺少 id、title 或 plain`);
