@@ -113,13 +113,13 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
     <p class="sub">这一页记模型名称、开发公司、发布时间、开放方式、最佳场景，以及每百万 token 的输入、缓存和输出价。链接指到 Arena、Artificial Analysis 和本档案的评测页。它不是排行榜，不抄榜上的名次。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">22</p>
+  <p class="hero-year" aria-hidden="true">26</p>
 </section>
 <p class="note">对照停在 2026-10-20。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
 <div class="grid-3"><article class="card" id="price"><p class="qmark">01</p><h3>先看这是哪一种价</h3><p>每一条都写三档：输入、缓存、输出，单位是每百万 token。表上的缓存是读取或命中价。有峰谷的型号，输入和输出用离峰未命中。对照图只取美元标准输入。写入价、超过某一长度才变的加价，以及来源对不上的约数，写在备注里。</p></article><article class="card" id="access"><p class="qmark">02</p><h3>开放方式只写档案里的原话</h3><p>权重可以下载，写成开放权重。月志点名 MIT 或修改版 MIT 的，标在后面。闭源是没有写下权重发布的 API 或订阅型号。月志没写许可的，写成未写明，不补成开源或闭源。</p></article><article class="card" id="scene"><p class="qmark">03</p><h3>场景只收已经点名的用途</h3><p>最佳场景来自月志、公司档案或产品档案里已经点名的用途。没有点名的，写成档案未单列场景。榜单分数留在备注里，不换成「最适合」。</p></article></div>
-<figure class="price-chart"><svg viewBox="0 0 680 704" role="img" aria-label="可比较的标准输入价">
+<figure class="price-chart"><svg viewBox="0 0 680 812" role="img" aria-label="可比较的标准输入价">
   <title>可比较的标准输入价</title>
-  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra</text><rect x="250" y="8" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="21" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Fable 5.1</text><rect x="250" y="44" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="57" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="94" fill="#1c1914" font-size="13">Claude Mythos 5.1</text><rect x="250" y="80" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="93" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="130" fill="#1c1914" font-size="13">Claude Opus 5.5</text><rect x="250" y="116" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="129" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="166" fill="#1c1914" font-size="13">Kimi K3</text><rect x="250" y="152" width="190.5" height="18" fill="#9d341f"></rect><text x="448.5" y="165" fill="#1c1914" font-size="12">$3 / $15</text><text x="0" y="202" fill="#1c1914" font-size="13">Gemini 4 Argon</text><rect x="250" y="188" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="201" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="238" fill="#1c1914" font-size="13">Claude Sonnet 5.5</text><rect x="250" y="224" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="237" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="274" fill="#1c1914" font-size="13">GPT-6 Sol</text><rect x="250" y="260" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="273" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="310" fill="#1c1914" font-size="13">Grok 4.6</text><rect x="250" y="296" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="309" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="346" fill="#1c1914" font-size="13">Qwen3.8-Max</text><rect x="250" y="332" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="345" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="382" fill="#1c1914" font-size="13">GLM-5.3</text><rect x="250" y="368" width="154.1" height="18" fill="#9d341f"></rect><text x="412.1" y="381" fill="#1c1914" font-size="12">$1.40 / $4.40</text><text x="0" y="418" fill="#1c1914" font-size="13">Gemini 3.8 Flash</text><rect x="250" y="404" width="124.3" height="18" fill="#9d341f"></rect><text x="382.3" y="417" fill="#1c1914" font-size="12">$0.75 / $3.75</text><text x="0" y="454" fill="#1c1914" font-size="13">DeepSeek V4-Pro</text><rect x="250" y="440" width="118.1" height="18" fill="#9d341f"></rect><text x="376.1" y="453" fill="#1c1914" font-size="12">$0.66 / $1.98</text><text x="0" y="490" fill="#1c1914" font-size="13">MiniMax M3</text><rect x="250" y="476" width="80.5" height="18" fill="#9d341f"></rect><text x="338.5" y="489" fill="#1c1914" font-size="12">$0.30 / $1.20</text><text x="0" y="526" fill="#1c1914" font-size="13">MiniMax M3.1 Flash</text><rect x="250" y="512" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="525" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="562" fill="#1c1914" font-size="13">DeepSeek V4.1-Flash-1017</text><rect x="250" y="548" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="561" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="598" fill="#1c1914" font-size="13">GLM-5.3-Flash</text><rect x="250" y="584" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="597" fill="#1c1914" font-size="12">$0.15 / $0.50</text><text x="0" y="634" fill="#1c1914" font-size="13">Claude Haiku 5.5</text><rect x="250" y="620" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="633" fill="#1c1914" font-size="12">$0.10 / $0.50</text><text x="0" y="670" fill="#1c1914" font-size="13">GPT-6 Luna</text><rect x="250" y="656" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="669" fill="#1c1914" font-size="12">$0.10 / $0.50</text>
+  <text x="0" y="22" fill="#1c1914" font-size="13">GPT-6 Astra</text><rect x="250" y="8" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="21" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="58" fill="#1c1914" font-size="13">Claude Fable 5.1</text><rect x="250" y="44" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="57" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="94" fill="#1c1914" font-size="13">Claude Mythos 5.1</text><rect x="250" y="80" width="248.0" height="18" fill="#9d341f"></rect><text x="506.0" y="93" fill="#1c1914" font-size="12">$10 / $50</text><text x="0" y="130" fill="#1c1914" font-size="13">Muse Wonder</text><rect x="250" y="116" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="129" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="166" fill="#1c1914" font-size="13">Claude Opus 5.5</text><rect x="250" y="152" width="204.2" height="18" fill="#9d341f"></rect><text x="462.2" y="165" fill="#1c1914" font-size="12">$4 / $20</text><text x="0" y="202" fill="#1c1914" font-size="13">Kimi K3</text><rect x="250" y="188" width="190.5" height="18" fill="#9d341f"></rect><text x="448.5" y="201" fill="#1c1914" font-size="12">$3 / $15</text><text x="0" y="238" fill="#1c1914" font-size="13">Gemini 4 Argon</text><rect x="250" y="224" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="237" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="274" fill="#1c1914" font-size="13">GPT-6.1 Sol</text><rect x="250" y="260" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="273" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="310" fill="#1c1914" font-size="13">Claude Sonnet 5.5</text><rect x="250" y="296" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="309" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="346" fill="#1c1914" font-size="13">GPT-6 Sol</text><rect x="250" y="332" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="345" fill="#1c1914" font-size="12">$2 / $10</text><text x="0" y="382" fill="#1c1914" font-size="13">Grok 4.7</text><rect x="250" y="368" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="381" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="418" fill="#1c1914" font-size="13">Grok 4.6</text><rect x="250" y="404" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="417" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="454" fill="#1c1914" font-size="13">Qwen3.8-Max</text><rect x="250" y="440" width="171.1" height="18" fill="#9d341f"></rect><text x="429.1" y="453" fill="#1c1914" font-size="12">$2 / $6</text><text x="0" y="490" fill="#1c1914" font-size="13">GLM-5.3</text><rect x="250" y="476" width="154.1" height="18" fill="#9d341f"></rect><text x="412.1" y="489" fill="#1c1914" font-size="12">$1.40 / $4.40</text><text x="0" y="526" fill="#1c1914" font-size="13">Gemini 3.8 Flash</text><rect x="250" y="512" width="124.3" height="18" fill="#9d341f"></rect><text x="382.3" y="525" fill="#1c1914" font-size="12">$0.75 / $3.75</text><text x="0" y="562" fill="#1c1914" font-size="13">DeepSeek V4-Pro</text><rect x="250" y="548" width="118.1" height="18" fill="#9d341f"></rect><text x="376.1" y="561" fill="#1c1914" font-size="12">$0.66 / $1.98</text><text x="0" y="598" fill="#1c1914" font-size="13">MiniMax M3</text><rect x="250" y="584" width="80.5" height="18" fill="#9d341f"></rect><text x="338.5" y="597" fill="#1c1914" font-size="12">$0.30 / $1.20</text><text x="0" y="634" fill="#1c1914" font-size="13">MiniMax M3.1 Flash</text><rect x="250" y="620" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="633" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="670" fill="#1c1914" font-size="13">DeepSeek V4.1-Flash-1017</text><rect x="250" y="656" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="669" fill="#1c1914" font-size="12">$0.15 / $0.60</text><text x="0" y="706" fill="#1c1914" font-size="13">GLM-5.3-Flash</text><rect x="250" y="692" width="47.4" height="18" fill="#9d341f"></rect><text x="305.4" y="705" fill="#1c1914" font-size="12">$0.15 / $0.50</text><text x="0" y="742" fill="#1c1914" font-size="13">Claude Haiku 5.5</text><rect x="250" y="728" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="741" fill="#1c1914" font-size="12">$0.10 / $0.50</text><text x="0" y="778" fill="#1c1914" font-size="13">GPT-6 Luna</text><rect x="250" y="764" width="28.0" height="18" fill="#9d341f"></rect><text x="286.0" y="777" fill="#1c1914" font-size="12">$0.10 / $0.50</text>
 </svg><figcaption>柱长取输入价的对数，单位是美元 / 百万 token。有峰谷的型号用离峰未命中输入。缓存读取、人民币价、约数和未记的单价不在这张图里。</figcaption></figure>
 <div class="filters" role="toolbar" aria-label="按开放方式筛选"><button type="button" data-access-filter="all" aria-pressed="true">全部</button><button type="button" data-access-filter="closed" aria-pressed="false">闭源</button><button type="button" data-access-filter="open-weights" aria-pressed="false">开放权重</button><button type="button" data-access-filter="unstated" aria-pressed="false">未写明</button></div>
 <div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-scene-filter="all" aria-pressed="true">全部场景</button><button type="button" data-scene-filter="frontier" aria-pressed="false">长上下文旗舰</button><button type="button" data-scene-filter="agent" aria-pressed="false">编码与长程任务</button><button type="button" data-scene-filter="volume" aria-pressed="false">低价与高通量</button><button type="button" data-scene-filter="unspecified" aria-pressed="false">未单列场景</button></div>
@@ -128,7 +128,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <input id="model-q" type="search" placeholder="例如 Astra、DeepSeek、开放权重" autocomplete="off">
 </form>
 <div class="filters" role="toolbar" aria-label="排序"><button type="button" data-sort="date" aria-pressed="true">按发布时间</button><button type="button" data-sort="price" aria-pressed="false">按标准输入价</button></div>
-<p id="model-count" class="note" aria-live="polite">显示 22 个</p>
+<p id="model-count" class="note" aria-live="polite">显示 26 个</p>
 <p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
 <div class="model-list"><article class="model" id="minimax-m3-1-flash" data-access="closed" data-scene="agent" data-date="2026-10-19" data-price="0.15">
   <div>
@@ -220,6 +220,24 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">标准价。5 分钟缓存写入 $5，1 小时写入 $8。月志只写缓存读取再降，定价页现在是 $0.20。Terminal-Bench 4.0 记为 66.4%。</p>
   </div>
   
+</article><article class="model" id="gpt-6-1-sol" data-access="closed" data-scene="agent" data-date="2026-09-29" data-price="2">
+  <div>
+    <h3><a href="#gpt-6-1-sol">GPT-6.1 Sol</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-29</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>复杂编程、计算机使用和专业工作。官方把它写成 GPT-6 Sol 的升级，在这些任务上接近 Astra，标准输入和输出价约为一五分之一。</p>
+    <p class="links"><span class="field">链接</span><a href="https://developers.openai.com/api/docs/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gpt-6-1-sol">Artificial Analysis</a><a href="../evals/index.html#deepswe">评测说明</a></p>
+    <a class="src" href="https://openai.com/index/introducing-gpt-6-1-sol/">https://openai.com/index/introducing-gpt-6-1-sol/</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price-line"><span class="k">输入</span><span>$2</span></p><p class="price-line"><span class="k">缓存</span><span>$0.10</span></p><p class="price-line"><span class="k">输出</span><span>$10</span></p>
+    <p class="note">2026-09-29 进入 API，模型名 gpt-6.1-sol。先给 ChatGPT Work 与 Codex 的 Plus、Pro、Business、Enterprise、Edu，还没有进入 Chat。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入 $4、缓存 $0.20、输出 $15。缓存写入 $2.50。10 月 8 日上了 Ultrafast，定价页写它是标准价的 6 倍。上下文 105 万 token。GPT-6 Sol 仍在定价页上。</p>
+  </div>
+  
 </article><article class="model" id="gpt-6-sol" data-access="closed" data-scene="unspecified" data-date="2026-09-22" data-price="2">
   <div>
     <h3><a href="#gpt-6-sol">GPT-6 Sol</a></h3>
@@ -235,7 +253,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div class="price-col">
     <span class="field">每百万 token</span>
     <p class="price-line"><span class="k">输入</span><span>$2</span></p><p class="price-line"><span class="k">缓存</span><span>$0.20</span></p><p class="price-line"><span class="k">输出</span><span>$10</span></p>
-    <p class="note">不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。</p>
+    <p class="note">不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。 9 月 29 日的 GPT-6.1 Sol 是更新的一档，缓存命中 $0.10，这一条仍留在定价页上。</p>
   </div>
   
 </article><article class="model" id="gpt-6-luna" data-access="closed" data-scene="volume" data-date="2026-09-22" data-price="0.1">
@@ -328,6 +346,42 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">不超过 272K 输入的标准价。超过 272K 时输入 $20、缓存 $2、输出 $75。缓存写入 $12.50。</p>
   </div>
   <p class="extra note">9 月 3 日先给 Daybreak Access，次日进入付费 ChatGPT、API 与 AWS。月志记它是第一个达到网络安全 Critical 的型号。</p>
+</article><article class="model" id="muse-wonder" data-access="closed" data-scene="agent" data-date="2026-10-12" data-price="4">
+  <div>
+    <h3><a href="#muse-wonder">Muse Wonder</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/meta.html">Meta (Meta AI)</a></p>
+    <p class="who"><span class="field">发布</span>2026-10-12</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>前沿编程、长时间运行的智能体和计算机使用。官方写它会规划长任务、交给子代理，并从错误里恢复。</p>
+    <p class="links"><span class="field">链接</span><a href="https://dev.meta.ai/models/muse-wonder">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/muse-wonder">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://research.meta.ai/blog/muse-wonder">https://research.meta.ai/blog/muse-wonder</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price-line"><span class="k">输入</span><span>$4</span></p><p class="price-line"><span class="k">缓存</span><span>$0.20</span></p><p class="price-line"><span class="k">输出</span><span>$20</span></p>
+    <p class="note">2026-10-12 发布，API 名 muse-wonder-1.0，同时进入 Meta Model API 与 Muse Code。上下文 100 万 token。闭源。Muse Wonder Full 是另一条，没有百万 token 单价。</p>
+  </div>
+  
+</article><article class="model" id="muse-wonder-full" data-access="closed" data-scene="agent" data-date="2026-10-12" data-price="">
+  <div>
+    <h3><a href="#muse-wonder-full">Muse Wonder Full</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/meta.html">Meta (Meta AI)</a></p>
+    <p class="who"><span class="field">发布</span>2026-10-12</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>官方把它写成这一系列里最强的一档，面向关键开发流程。没有单独的 API 百万 token 单价。</p>
+    <p class="links"><span class="field">链接</span><a href="https://dev.meta.ai/models/muse-wonder">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/muse-wonder-full">Artificial Analysis</a><a href="../evals/index.html#deepswe">评测说明</a></p>
+    <a class="src" href="https://dev.meta.ai/models/muse-wonder">https://dev.meta.ai/models/muse-wonder</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price-line"><span class="k">输入</span><span>未记</span></p><p class="price-line"><span class="k">缓存</span><span>未记</span></p><p class="price-line"><span class="k">输出</span><span>未记</span></p>
+    <p class="note">只随 Muse Code 的 Power Usage（每月 $50）和 Maximum Usage（每月 $200）提供。那是订阅价，不是每百万 token 的单价。型号页称它在第三方的 DeepSWE 与 SWE-Marathon 上领先，这是厂商转述。上下文 100 万 token。</p>
+  </div>
+  
 </article><article class="model" id="muse-spark-1-3" data-access="closed" data-scene="volume" data-date="2026-09-02" data-price="">
   <div>
     <h3><a href="#muse-spark-1-3">Muse Spark 1.3</a><span class="pending">待核</span></h3>
@@ -436,6 +490,24 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">定价页的标准价。缓存存储限时免费。开放方式仍待核，价格不改变那一条。</p>
   </div>
   <p class="extra note">8 月月志写旗舰权重因安全评估延期，8 月 26 日先放出的是 Flash。9 月月志末尾又写旗舰权重已开源。两处没有对上，开放方式不改写成已确认。</p>
+</article><article class="model" id="grok-4-7" data-access="closed" data-scene="agent" data-date="2026-09-21" data-price="2">
+  <div>
+    <h3><a href="#grok-4-7">Grok 4.7</a></h3>
+    <p class="who"><span class="field">公司</span><a href="../companies/xai.html">xAI / SpaceXAI</a><a class="src" href="../products/grok.html">产品档案</a></p>
+    <p class="who"><span class="field">发布</span>2026-09-21</p>
+    <p class="who"><span class="field">开放方式</span>闭源</p>
+  </div>
+  <div>
+    <p><span class="field">最佳场景</span>编码和知识工作。官方写成能把困难任务做更久，标价和速度与 Grok 4.6 相同。</p>
+    <p class="links"><span class="field">链接</span><a href="https://docs.x.ai/developers/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/grok-4-7">Artificial Analysis</a><a href="../evals/index.html#terminal-bench">评测说明</a></p>
+    <a class="src" href="https://x.ai/news/grok-4-7">https://x.ai/news/grok-4-7</a>
+  </div>
+  <div class="price-col">
+    <span class="field">每百万 token</span>
+    <p class="price-line"><span class="k">输入</span><span>$2</span></p><p class="price-line"><span class="k">缓存</span><span>$0.50</span></p><p class="price-line"><span class="k">输出</span><span>$6</span></p>
+    <p class="note">2026-09-21 发布。新的、更大的基座，不是 4.6 的同基座后训练。表上是 20 万 token 提示以内的价。达到 20 万后整次请求按输入 $4、缓存 $1、输出 $12。Fast 变体的输出速度和价格都是两倍，只在 Cursor 与 Grok Build，不在公开 API。上下文 50 万 token。</p>
+  </div>
+  
 </article><article class="model" id="grok-4-6" data-access="closed" data-scene="agent" data-date="2026-08-12" data-price="2">
   <div>
     <h3><a href="#grok-4-6">Grok 4.6</a></h3>
@@ -451,7 +523,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div class="price-col">
     <span class="field">每百万 token</span>
     <p class="price-line"><span class="k">输入</span><span>$2</span></p><p class="price-line"><span class="k">缓存</span><span>$0.50</span></p><p class="price-line"><span class="k">输出</span><span>$6</span></p>
-    <p class="note">20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。</p>
+    <p class="note">20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。 9 月 21 日已有 Grok 4.7，价格结构相同，基座不同。</p>
   </div>
   
 </article><article class="model" id="qwen3-8-max" data-access="open-weights" data-scene="agent" data-date="2026-08-03" data-price="2">
@@ -528,7 +600,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <p class="extra note">修改版 MIT：年服务收入超过 2000 万美元的分发方需要另签商业协议。月志写 MXFP4 仍约需 1.4TB 内存。参数量以月志为准，产品档案没有另核。</p>
 </article></div>
 <h2><span class="sec">DEFERRED</span>先不放进当前表</h2>
-<ul class="deferred"><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4 preview</b> 8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
+<ul class="deferred"><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-6-1-astra"><b>GPT-6.1 Astra</b> 9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4 preview</b> 8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
 <script>

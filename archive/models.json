@@ -323,6 +323,63 @@
       ]
     },
     {
+      "id": "gpt-6-1-sol",
+      "name": "GPT-6.1 Sol",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-09-29",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "复杂编程、计算机使用和专业工作。官方把它写成 GPT-6 Sol 的升级，在这些任务上接近 Astra，标准输入和输出价约为一五分之一。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "cache": 0.1,
+        "output": 10,
+        "display": "$2 / $10",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$2"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.10"
+          },
+          {
+            "label": "输出",
+            "text": "$10"
+          }
+        ],
+        "note": "2026-09-29 进入 API，模型名 gpt-6.1-sol。先给 ChatGPT Work 与 Codex 的 Plus、Pro、Business、Enterprise、Edu，还没有进入 Chat。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入 $4、缓存 $0.20、输出 $15。缓存写入 $2.50。10 月 8 日上了 Ultrafast，定价页写它是标准价的 6 倍。上下文 105 万 token。GPT-6 Sol 仍在定价页上。"
+      },
+      "source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://developers.openai.com/api/docs/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gpt-6-1-sol"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#deepswe"
+        }
+      ]
+    },
+    {
       "id": "gpt-6-sol",
       "name": "GPT-6 Sol",
       "company": "OpenAI",
@@ -353,7 +410,7 @@
             "text": "$10"
           }
         ],
-        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。"
+        "note": "不超过 272K 输入的标准价。超过 272K 时输入 $4、缓存 $0.40、输出 $15。缓存写入 $2.50。较 GPT-5.6 Sol 的促销价再降 50%。 9 月 29 日的 GPT-6.1 Sol 是更新的一档，缓存命中 $0.10，这一条仍留在定价页上。"
       },
       "source": "events/2026-09.md",
       "links": [
@@ -654,6 +711,114 @@
         {
           "label": "评测说明",
           "href": "evals/index.html#terminal-bench"
+        }
+      ]
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "company": "Meta (Meta AI)",
+      "companyHref": "companies/meta.html",
+      "released": "2026-10-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "前沿编程、长时间运行的智能体和计算机使用。官方写它会规划长任务、交给子代理，并从错误里恢复。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 4,
+        "cache": 0.2,
+        "output": 20,
+        "display": "$4 / $20",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$4"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.20"
+          },
+          {
+            "label": "输出",
+            "text": "$20"
+          }
+        ],
+        "note": "2026-10-12 发布，API 名 muse-wonder-1.0，同时进入 Meta Model API 与 Muse Code。上下文 100 万 token。闭源。Muse Wonder Full 是另一条，没有百万 token 单价。"
+      },
+      "source": "https://research.meta.ai/blog/muse-wonder",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://dev.meta.ai/models/muse-wonder"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/muse-wonder"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "muse-wonder-full",
+      "name": "Muse Wonder Full",
+      "company": "Meta (Meta AI)",
+      "companyHref": "companies/meta.html",
+      "released": "2026-10-12",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "官方把它写成这一系列里最强的一档，面向关键开发流程。没有单独的 API 百万 token 单价。",
+      "price": {
+        "kind": "unlisted",
+        "display": "未记",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "未记"
+          },
+          {
+            "label": "缓存",
+            "text": "未记"
+          },
+          {
+            "label": "输出",
+            "text": "未记"
+          }
+        ],
+        "note": "只随 Muse Code 的 Power Usage（每月 $50）和 Maximum Usage（每月 $200）提供。那是订阅价，不是每百万 token 的单价。型号页称它在第三方的 DeepSWE 与 SWE-Marathon 上领先，这是厂商转述。上下文 100 万 token。"
+      },
+      "source": "https://dev.meta.ai/models/muse-wonder",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://dev.meta.ai/models/muse-wonder"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/muse-wonder-full"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#deepswe"
         }
       ]
     },
@@ -995,6 +1160,63 @@
       ]
     },
     {
+      "id": "grok-4-7",
+      "name": "Grok 4.7",
+      "company": "xAI / SpaceXAI",
+      "companyHref": "companies/xai.html",
+      "productHref": "products/grok.html",
+      "released": "2026-09-21",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "编码和知识工作。官方写成能把困难任务做更久，标价和速度与 Grok 4.6 相同。",
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "cache": 0.5,
+        "output": 6,
+        "display": "$2 / $6",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$2"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.50"
+          },
+          {
+            "label": "输出",
+            "text": "$6"
+          }
+        ],
+        "note": "2026-09-21 发布。新的、更大的基座，不是 4.6 的同基座后训练。表上是 20 万 token 提示以内的价。达到 20 万后整次请求按输入 $4、缓存 $1、输出 $12。Fast 变体的输出速度和价格都是两倍，只在 Cursor 与 Grok Build，不在公开 API。上下文 50 万 token。"
+      },
+      "source": "https://x.ai/news/grok-4-7",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://docs.x.ai/developers/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/grok-4-7"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#terminal-bench"
+        }
+      ]
+    },
+    {
       "id": "grok-4-6",
       "name": "Grok 4.6",
       "company": "xAI / SpaceXAI",
@@ -1025,7 +1247,7 @@
             "text": "$6"
           }
         ],
-        "note": "20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。"
+        "note": "20 万 token 提示以内的全球价。达到 20 万后，整次请求按输入 $4、缓存 $1、输出 $12。美国区域端点再加 10%。上下文 50 万 token。 9 月 21 日已有 Grok 4.7，价格结构相同，基座不同。"
       },
       "source": "events/2026-08.md",
       "links": [
@@ -1284,6 +1506,11 @@
       "id": "fable-5",
       "title": "Claude Fable 5 与 Mythos 5",
       "reason": "2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。"
+    },
+    {
+      "id": "gpt-6-1-astra",
+      "title": "GPT-6.1 Astra",
+      "reason": "9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。"
     },
     {
       "id": "gpt-5-6",
