@@ -172,6 +172,7 @@ function validateNv(errors, ids) {
   validateDated(data.history, 'history', 3);
   validateDated(data.gtc, 'gtc', 8);
   validateDated(data.roadmap, 'roadmap', 3);
+  validateGpuRoadmap(errors, rel, data.gpuRoadmap, takeId);
   if (!Array.isArray(data.open) || !data.open.length) errors.push(`${rel} 缺少 open`);
   (data.open || []).forEach((item, index) => {
     const where = `${rel} open[${index}]`;
@@ -180,6 +181,61 @@ function validateNv(errors, ids) {
     if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
     if (item.also && !validateUrl(item.also)) errors.push(`${where} 的 also 需要是 URL`);
   });
+}
+
+function validateGpuRoadmap(errors, rel, spec, takeId) {
+  const where = `${rel} gpuRoadmap`;
+  if (!spec || typeof spec !== 'object') {
+    errors.push(`${where} 缺少`);
+    return;
+  }
+  takeId('gpu-roadmap', where);
+  for (const key of ['title', 'note', 'scaleNote']) {
+    if (!spec[key] || typeof spec[key] !== 'string') errors.push(`${where} 缺少 ${key}`);
+  }
+  if (typeof spec.scaleWatts !== 'number' || spec.scaleWatts <= 0) errors.push(`${where} 的 scaleWatts 需要是正数`);
+  if (!Array.isArray(spec.bands) || spec.bands.length < 3) errors.push(`${where} 至少要有三档`);
+  const bandIds = new Set();
+  (spec.bands || []).forEach((band, index) => {
+    const bandWhere = `${where} bands[${index}]`;
+    if (!band.id || !ID_RE.test(band.id)) errors.push(`${bandWhere} 缺少合法 id`);
+    else if (bandIds.has(band.id)) errors.push(`${bandWhere} 的 id 重复：${band.id}`);
+    else bandIds.add(band.id);
+    if (!band.label || !band.note) errors.push(`${bandWhere} 缺少 label 或 note`);
+  });
+  if (!Array.isArray(spec.rows) || spec.rows.length < 4) errors.push(`${where} 缺少 rows`);
+  (spec.rows || []).forEach((row, index) => {
+    const rowWhere = `${where} rows[${index}]`;
+    takeId(row.id, rowWhere);
+    if (!bandIds.has(row.band)) errors.push(`${rowWhere} 的 band 不在档位里`);
+    for (const key of ['name', 'form', 'status', 'memory', 'compute', 'power']) {
+      if (!row[key] || typeof row[key] !== 'string') errors.push(`${rowWhere} 缺少 ${key}`);
+    }
+    if (row.memory && !/(GB|未写)/.test(row.memory)) errors.push(`${rowWhere} 的显存缺少单位`);
+    if (row.compute && !/(PFLOPS|TFLOPS|未写)/.test(row.compute)) errors.push(`${rowWhere} 的算力缺少单位`);
+    if (row.compute && /PFLOPS|TFLOPS/.test(row.compute) && !/(稠密|稀疏|Transformer)/.test(row.compute)) {
+      errors.push(`${rowWhere} 的算力没有标精度`);
+    }
+    if (row.power && !/(W|未写)/.test(row.power)) errors.push(`${rowWhere} 的功耗缺少单位`);
+    if (row.power && row.power.includes('未写') && row.powerMarks) errors.push(`${rowWhere} 未写功耗时不能画刻度`);
+    if (row.now != null && typeof row.now !== 'boolean') errors.push(`${rowWhere} 的 now 必须是布尔值`);
+    if (row.pending != null && typeof row.pending !== 'boolean') errors.push(`${rowWhere} 的 pending 必须是布尔值`);
+    if (!Array.isArray(row.sources) || row.sources.length < 1 || row.sources.length > 4) {
+      errors.push(`${rowWhere} 的 sources 需要 1 到 4 个 URL`);
+    }
+    (row.sources || []).forEach((source, sourceIndex) => {
+      if (!validateUrl(source)) errors.push(`${rowWhere} sources[${sourceIndex}] 需要是 URL`);
+    });
+    (row.powerMarks || []).forEach((mark, markIndex) => {
+      const markWhere = `${rowWhere} powerMarks[${markIndex}]`;
+      if (typeof mark.watts !== 'number' || mark.watts <= 0 || mark.watts > spec.scaleWatts) {
+        errors.push(`${markWhere} 的 watts 超出刻度`);
+      }
+      if (!mark.label || !/W/.test(mark.label)) errors.push(`${markWhere} 的 label 需要带 W`);
+    });
+  });
+  const nowRows = (spec.rows || []).filter(row => row.now);
+  if (nowRows.length !== 1) errors.push(`${where} 只能有一行标记为当前正在发货`);
 }
 
 function validateCompanyLinks(errors) {
