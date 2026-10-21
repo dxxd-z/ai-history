@@ -4,13 +4,18 @@
   "kicker": "NVIDIA DATA CENTER",
   "name": "NV",
   "title": "英伟达数据中心",
-  "summary": "这一页研究英伟达数据中心加速计算：从 CUDA 和 DGX-1 到现在的 GPU、配套 CPU、机架、POD、参考设计、800 VDC 供电、InfiniBand 与 GPU 网卡，以及 GTC 主会和各地分会的产品发布。公司档案仍只保留能对上全景的决策。",
+  "summary": "这一页研究英伟达数据中心加速计算：GPU 和超级芯片怎么配对，NVLink 域怎么从 8 卡长到整机架，以及机架、POD、800 VDC、网络和 GTC 上的发布。公司档案仍只保留能对上全景的决策。",
   "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。大会一节只收新闻稿或博文写明会场的数据中心发布，没有对上的年份不补。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
   "layers": [
     {
       "id": "chip",
       "title": "芯片",
       "body": "GPU、CPU、NVLink 交换芯片、ConnectX 网卡、BlueField DPU、Quantum InfiniBand 交换机和 Spectrum 以太网交换机是不同的芯片。网卡不是 GPU，交换机也不是机架。"
+    },
+    {
+      "id": "names",
+      "title": "一对名字",
+      "body": "同一代先拆四件事：哪颗是 GPU，哪颗是 CPU 加 GPU 的超级芯片，主机是 Grace 还是 x86，卡在不在 NVLink 域里。B200、GB200、DGX B200、H200 和 L40S 按这四件事分开，不并成一个型号。"
     },
     {
       "id": "board",
@@ -43,8 +48,32 @@
       "id": "gpu",
       "sec": "GPU",
       "name": "GPU 与配套 CPU",
-      "summary": "数据中心这条线从 Hopper 的 8 卡服务器，收到 Blackwell 的整机架，再收到 Vera Rubin。下面只写本页用到的芯片，不补没有来源的核心数。",
+      "summary": "数据中心同时有两条线。一条用 NVLink 把 GPU 收成域，从 8 卡服务器收到整机架。另一条是不进这个域的通用卡，用来做推理、图形和较小的模型。H200 仍是 Hopper，换的是显存，不是下一代架构。",
       "items": [
+        {
+          "id": "h200",
+          "name": "H200",
+          "role": "Hopper 的 HBM3e 版本",
+          "what": "2023 年 11 月 13 日在 SC23 发布。新闻稿写它是第一款使用 HBM3e 的 GPU，141 GB、4.8 TB/s，并拿这些数字和 A100 比。HGX H200 有四路和八路，和 HGX H100 的硬件与软件兼容，出货写成 2024 年第二季度。产品页写的也是 141 GB、4.8 TB/s，但把容量说成将近 H100 的两倍。比较对象见待核，本页只采用绝对数字。",
+          "pending": true,
+          "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+          "also": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        {
+          "id": "b200",
+          "name": "B200 与 GB200",
+          "role": "GPU，以及 Grace 加两颗 GPU",
+          "what": "2024 年 3 月 18 日的新闻稿把 B200 写成 Blackwell GPU。GB200 超级芯片是两颗 B200 加一颗 Grace，中间用 900 GB/s 的 NVLink-C2C 相连。同一天的 DGX 新闻稿另写风冷 DGX B200：8 颗 Blackwell GPU 加两颗第五代 Intel Xeon，主机不是 Grace。三个名字不能互换。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+        },
+        {
+          "id": "l40s",
+          "name": "L40S",
+          "role": "Ada 上的通用数据中心卡",
+          "what": "2023 年 8 月 8 日在 SIGGRAPH 发布，基于 Ada Lovelace，每卡 48 GB。新闻稿把它放进 OVX 服务器，一机最多 8 卡，用途写成 AI 训练和推理，以及三维、视频和 Omniverse。它没有被写成 NVLink 机架里的一员。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-global-data-center-system-manufacturers-to-supercharge-generative-ai-and-industrial-digitalization"
+        },
         {
           "id": "b300",
           "name": "B300",
@@ -92,8 +121,9 @@
           "id": "gb200-nvl72",
           "name": "GB200 NVL72",
           "role": "2024 年发布的第一代 NVL72",
-          "what": "2024 年 3 月 18 日的新闻稿把它写成 36 个 Grace Blackwell 超级芯片：72 个 Blackwell GPU 和 36 个 Grace CPU，用第五代 NVLink 连成一台机器，并配备 BlueField-3。同日宣布的横向扩展是 Quantum-X800 InfiniBand 和 Spectrum-X800 以太网，速率最高 800 Gb/s。出货年写在路标，不写在这条发布稿里。",
-          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+          "what": "2024 年 3 月 18 日的新闻稿把它写成 36 个 Grace Blackwell 超级芯片。每颗超级芯片是两颗 B200 加一颗 Grace。整柜因此是 72 个 Blackwell GPU 和 36 个 Grace CPU，用第五代 NVLink 相连，并配备 BlueField-3。技术博文再写 NVL36：一柜 36 个 GPU、9 个双路计算节点。NVL72 可以是一柜 72 个 GPU、18 个双路节点，也可以是两柜、18 个单路节点。同日宣布的横向扩展是 Quantum-X800 InfiniBand 和 Spectrum-X800 以太网，速率最高 800 Gb/s。出货年写在路标。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+          "also": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/"
         },
         {
           "id": "gb300-nvl72",
@@ -180,6 +210,13 @@
           "also": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/"
         },
         {
+          "id": "dgx-b200",
+          "name": "DGX B200",
+          "role": "风冷的 8 卡 Blackwell",
+          "what": "2024 年 3 月 18 日的 DGX 新闻稿把它写成传统机架里的风冷机器：8 颗 Blackwell GPU，加两颗第五代 Intel Xeon。它也可以收成 SuperPOD。主机是 x86，不是 GB200 里的 Grace，也不是后来的 B300 NVL16。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+        },
+        {
           "id": "dgx",
           "name": "DGX 与 DGX SuperPOD",
           "role": "英伟达自有整机和集群",
@@ -254,8 +291,16 @@
       "id": "fabric",
       "sec": "FABRIC",
       "name": "InfiniBand、以太网与 GPU 网卡",
-      "summary": "机架内部的 scale-up 走 NVLink。机架之间的 scale-out 才是 InfiniBand 或以太网。ConnectX 是插在 GPU 一侧的网卡，Quantum 是 InfiniBand 交换机，Spectrum 是以太网交换机，BlueField 是卸基础设施的 DPU。",
+      "summary": "机架内部的 scale-up 走 NVLink，域有多大由 NVSwitch 决定。机架之间的 scale-out 才是 InfiniBand 或以太网。ConnectX 是插在 GPU 一侧的网卡，Quantum 是 InfiniBand 交换机，Spectrum 是以太网交换机，BlueField 是卸基础设施的 DPU。",
       "items": [
+        {
+          "id": "nvswitch",
+          "name": "NVSwitch",
+          "role": "把一个 NVLink 域连起来的交换芯片",
+          "what": "2018 年 3 月 27 日的新闻稿写，NVSwitch 让最多 16 颗 Tesla V100 同时互联，DGX-2 是第一台使用它的系统。2024 年 3 月 18 日的新闻稿把第五代 NVLink 写成连接 GB200 NVL72 里的 72 个 GPU。域变大时换的是交换和机架，不是把网卡当成 NVLink。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-boosts-worlds-leading-deep-learning-computing-platform-bringing-10x-performance-gain-in-six-months",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+        },
         {
           "id": "quantum-2",
           "name": "Quantum-2",
@@ -425,9 +470,10 @@
     {
       "date": "2024-03-18",
       "title": "GTC：Blackwell、GB200 NVL72 与 Quantum-X800",
-      "what": "新闻稿抬头写 GTC。发布 Blackwell 平台、72 GPU 液冷机架，以及 Quantum-X800。机架规格在路标里。",
-      "why": "整柜 NVL72 的发布场是这场主会。",
-      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+      "what": "新闻稿抬头写 GTC。发布 Blackwell 平台、72 GPU 液冷机架，以及 Quantum-X800。同一天的 DGX 新闻稿还发布风冷 DGX B200：8 颗 Blackwell 加两颗第五代 Xeon。机架规格在路标里。",
+      "why": "整柜 NVL72 和风冷 8 卡机是这场主会的两台机器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
     },
     {
       "date": "2025-03-18",
@@ -476,11 +522,26 @@
       "eventId": "h100-2022"
     },
     {
+      "date": "2023-08-08",
+      "title": "发布 L40S",
+      "what": "SIGGRAPH 上把 L40S 放进 OVX 服务器：Ada Lovelace，每卡 48 GB，一机最多 8 卡，同时覆盖生成式 AI 和图形。",
+      "why": "数据中心不只有 NVLink 机架。这张卡走的是通用服务器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-global-data-center-system-manufacturers-to-supercharge-generative-ai-and-industrial-digitalization"
+    },
+    {
+      "date": "2023-11-13",
+      "title": "发布 H200",
+      "what": "SC23 发布 HGX H200。H200 仍是 Hopper，新闻稿写 141 GB HBM3e、4.8 TB/s，四路和八路板，并与 HGX H100 兼容。出货写成 2024 年第二季度。",
+      "why": "同架构换显存会得到一个新型号。把它写成 H100 的下一代架构，会把 Hopper 和 Blackwell 并错。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform"
+    },
+    {
       "date": "2024-03-18",
       "title": "发布 Blackwell、GB200 NVL72 和 Quantum-X800",
-      "what": "新闻稿宣布 72 个 Blackwell GPU 加 36 个 Grace CPU 的液冷机架，以及最高 800 Gb/s 的 Quantum-X800 和 Spectrum-X800。DGX SuperPOD 可以用八台 DGX GB200 把 576 个 GPU 经 NVLink 连在一起。",
+      "what": "新闻稿宣布 72 个 Blackwell GPU 加 36 个 Grace CPU 的液冷机架，以及最高 800 Gb/s 的 Quantum-X800 和 Spectrum-X800。DGX SuperPOD 可以用八台 DGX GB200 把 576 个 GPU 经 NVLink 连在一起。同一天另有风冷 DGX B200：8 颗 Blackwell 加两颗第五代 Xeon。",
       "why": "数据中心的售卖单位从 8 卡服务器抬到整柜。这一天是发布，不是出货。",
-      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
     },
     {
       "date": "2024",
@@ -550,6 +611,13 @@
     }
   ],
   "open": [
+    {
+      "id": "h200-baseline",
+      "title": "H200 的显存倍数相对谁",
+      "reason": "2023 年 11 月 13 日的新闻稿写 141 GB、4.8 TB/s，并和 A100 比成将近两倍容量、2.4 倍带宽。产品页写同样的 141 GB、4.8 TB/s，但把容量说成将近 H100 的两倍、带宽 1.4 倍。绝对数字相同，比较对象不同，本页不选一个倍数。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+      "also": "https://www.nvidia.com/en-us/data-center/h200/"
+    },
     {
       "id": "kyber-size",
       "title": "Kyber 单柜到底是 144 卡还是 576 卡",
