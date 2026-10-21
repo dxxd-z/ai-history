@@ -153,19 +153,23 @@ function validateNv(errors, ids) {
       if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${itemWhere} 的 pending 必须是布尔值`);
     });
   });
-  if (!Array.isArray(data.roadmap) || data.roadmap.length < 3) errors.push(`${rel} 缺少 roadmap`);
-  (data.roadmap || []).forEach((item, index) => {
-    const where = `${rel} roadmap[${index}]`;
-    if (!item.date || !/^\d{4}(-\d{2}-\d{2})?$/.test(item.date)) errors.push(`${where} 的 date 无法识别`);
-    for (const key of ['title', 'what', 'why']) {
-      if (!item[key]) errors.push(`${where} 缺少 ${key}`);
-    }
-    if (!item.source && !item.eventId) errors.push(`${where} 缺少 source 或 eventId`);
-    if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
-    if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
-    if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${where} 的 pending 必须是布尔值`);
-    if (item.dispute != null && !String(item.dispute).trim()) errors.push(`${where} 的 dispute 是空的`);
-  });
+  function validateDated(list, name, minimum) {
+    if (!Array.isArray(list) || list.length < minimum) errors.push(`${rel} 缺少 ${name}`);
+    (list || []).forEach((item, index) => {
+      const where = `${rel} ${name}[${index}]`;
+      if (!item.date || !/^\d{4}(-\d{2}-\d{2})?$/.test(item.date)) errors.push(`${where} 的 date 无法识别`);
+      for (const key of ['title', 'what', 'why']) {
+        if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+      }
+      if (!item.source && !item.eventId) errors.push(`${where} 缺少 source 或 eventId`);
+      if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+      if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
+      if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${where} 的 pending 必须是布尔值`);
+      if (item.dispute != null && !String(item.dispute).trim()) errors.push(`${where} 的 dispute 是空的`);
+    });
+  }
+  validateDated(data.history, 'history', 3);
+  validateDated(data.roadmap, 'roadmap', 3);
   if (!Array.isArray(data.open) || !data.open.length) errors.push(`${rel} 缺少 open`);
   (data.open || []).forEach((item, index) => {
     const where = `${rel} open[${index}]`;

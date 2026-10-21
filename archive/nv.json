@@ -4,8 +4,8 @@
   "kicker": "NVIDIA DATA CENTER",
   "name": "NV",
   "title": "英伟达数据中心",
-  "summary": "这一页只研究英伟达数据中心加速计算：GPU、配套 CPU、机架、POD、参考设计，以及 InfiniBand、以太网和 GPU 网卡。公司档案仍只保留能对上全景的决策。",
-  "scope": "游戏卡、汽车、机器人和 CUDA 软件不在这里展开。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数和「最高」带宽是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
+  "summary": "这一页研究英伟达数据中心加速计算：从 CUDA 和 DGX-1 到现在的 GPU、配套 CPU、机架、POD、参考设计、800 VDC 供电，以及 InfiniBand、以太网和 GPU 网卡。公司档案仍只保留能对上全景的决策。",
+  "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
   "layers": [
     {
       "id": "chip",
@@ -35,7 +35,7 @@
     {
       "id": "factory",
       "title": "工厂",
-      "body": "MGX 是给合作伙伴的机架参考设计。DGX 是英伟达自己的整机，SuperPOD 是多机架集群参考。DSX 是数据中心那一层的设计框架，DSX POD 是其中工厂预制的集装箱实现，不是另一种 GPU。"
+      "body": "MGX 是给合作伙伴的机架参考设计。DGX 是英伟达自己的整机，SuperPOD 是多机架集群参考。DSX 是数据中心那一层的设计框架，DSX POD 是其中工厂预制的集装箱实现，不是另一种 GPU。AI Factory 是这层设施的用途说法，供电柜写在后面的 POWER，不另造一个产品名。"
     }
   ],
   "families": [
@@ -211,6 +211,45 @@
       ]
     },
     {
+      "id": "power",
+      "sec": "POWER",
+      "name": "AI Factory 与 800 VDC",
+      "summary": "AI Factory 是英伟达描述数据中心用途的说法，不是一款 GPU。800 VDC 是机架直流从 54 V 往上走的设计。sidecar、side power rack 和 800 VDC power rack 在公开文本里指同一类过渡供电柜，本页不把三个名字写成三款 SKU。",
+      "items": [
+        {
+          "id": "ai-factory",
+          "name": "AI Factory",
+          "role": "把数据中心说成工厂",
+          "what": "TechCrunch 在 2024 年 3 月 19 日记录 GTC 之后的访谈。黄仁勋说，这些机房可以叫做 AI factories：进去的原料是数据和电，出来的是 data tokens；数据中心过去记在成本里，工厂则是会赚钱的东西。这是访谈里的用途比喻，不是规格。2026 年 10 月 21 日的博文把 DSX POD 写成 NVIDIA DSX AI Factory Platform 支持的多种实现之一。",
+          "source": "https://techcrunch.com/2024/03/19/nvidia-ai-factory-gtc-2024/",
+          "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+        },
+        {
+          "id": "hvdc-800",
+          "name": "800 VDC",
+          "role": "机架直流从 54 V 往上走",
+          "what": "2025 年 5 月 20 日的技术博文写，当时机架用 54 V 直流，GB200 和 GB300 NVL72 最多八个电源架。同一电压放到 Kyber 的兆瓦级，电源架会占到最高 64 U，计算托盘放不下。博文写，一台 1 MW 机架若仍用 54 V，铜母排最高 200 kg；一座 1 GW 数据中心仅机架母排就最高 200,000 kg。正文把园区边界的变换写成 13.8 kV 交流经工业整流直接变成 800 V 直流。行内母线从 415 VAC 改成 800 VDC 后，同导体可多送 85% 电力，铜用量减少 45%。计算柜接受两根 800 V 导体，再在柜内 DC/DC 降到 GPU 的 12 V。同一篇写，全规模 800 VDC 数据中心生产与 Kyber 机架同在 2027 年，并从 2027 年起支持 1 MW 及以上的 IT 机架。2026 年 8 月另有一套分步日程，两套年份都留着。",
+          "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"
+        },
+        {
+          "id": "sidecar",
+          "name": "sidecar 与 side power rack",
+          "role": "过渡用的独立供电柜",
+          "what": "2025 年 5 月的博文把 GTC 展出的装置写成 an 800 V sidecar，用来给单个 Kyber 机架里的 576 个 Rubin Ultra GPU 供电；另一种写法是每个计算柜配一台专用电源柜。576 卡和后来的 Kyber 文本冲突，单柜规模仍见待核。白皮书里的 800 VDC side power rack 是一台专用柜，内放整流器和 PDU，在每个机架旁把交流变成直流，面向已有机房的白区改造。它多一次变换，白皮书写明这不是端到端最优，等上游更高密度的整流到位后可以换掉。同一篇写，IT 柜支持多种接地，以便沿用 ±400 V 设备。sidecar、side power rack 和 2026 年 8 月的 800 VDC power rack，本页按同一类过渡供电柜来读；三篇没有写成同一个产品名。",
+          "pending": true,
+          "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/",
+          "also": "https://dam-cdn.nvd.orangelogic.com/AssetLink/qq0vy0u48xfr0c81i2m1781pwea64n8v.pdf"
+        },
+        {
+          "id": "power-path",
+          "name": "已有机房的三步供电",
+          "role": "交流、混合、原生 800 VDC",
+          "what": "2026 年 8 月 11 日的博文写，DSX 参考设计把路径收成从今天的交流、到混合、再到原生 800 VDC。兼容 MGX 的 800 VDC power rack 写在 2026 年下半年：插入现有交流设施，在行内向计算柜送出 800 V 直流，不改建筑电气系统。行级电源中心预计 2027 年可用，用架空 800 VDC 母线，一行最高 2 MW。新建厂房再用 DC power block，把电网电力一步变成 800 V 直流，并写成中压直接变换。博文写英伟达与 Google、Microsoft 经 OCP 一起做这套架构，2026 年 3 月有联合白皮书，2026 年 7 月有 LVDC Solid-State Transformer Specification v0.3，并写超过 80 家设备厂商已在按规范做产品。这些日期只属于这篇。",
+          "source": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
+        }
+      ]
+    },
+    {
       "id": "fabric",
       "sec": "FABRIC",
       "name": "InfiniBand、以太网与 GPU 网卡",
@@ -272,6 +311,36 @@
       ]
     }
   ],
+  "history": [
+    {
+      "date": "2006",
+      "title": "CUDA，GPU 可以做通用计算",
+      "what": "全景记 NVIDIA 发布 CUDA。数据中心后来卖的是能跑 CUDA 的加速卡，不是另一套指令集。",
+      "why": "没有这层编程接口，后面的 DGX 和整机架就没有可写的软件。",
+      "eventId": "2006-nvidia-cuda-gpu"
+    },
+    {
+      "date": "2016-04-05",
+      "title": "DGX-1 与 Tesla P100",
+      "what": "新闻稿发布 DGX-1：8 颗 Tesla P100，每颗 16 GB，NVLink 用 Hybrid Cube Mesh，机箱 3U、3200 W。网络是四路 100 Gb InfiniBand，另有两路 10 GbE。美国一般供货写在当年 6 月，其他地区从第三季度开始。",
+      "why": "数据中心第一次按一台深度学习超算来卖。单位仍是 8 卡服务器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer"
+    },
+    {
+      "date": "2017-05-10",
+      "title": "Volta、Tesla V100 与 Tensor Core",
+      "what": "新闻稿发布 Volta 和 Tesla V100：640 个 Tensor Core，HBM2 带宽 900 GB/s。NVLink 写成连接 GPU、以及 GPU 与 CPU 时，吞吐最高是上一代的两倍。",
+          "why": "训练从通用 CUDA 核走到专用 Tensor Core。这一天写的是芯片，不是新的整机形态。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+    },
+    {
+      "date": "2020-05-14",
+      "title": "A100 全面生产并出货",
+      "what": "新闻稿写，基于 Ampere 的 A100 已全面生产，并向全球客户出货。标题称它是英伟达第一颗弹性、可多实例的 GPU。同一天宣布的 DGX A100 用 8 颗 A100，经 NVLink 互联，并写明可以向英伟达和获准的合作伙伴立即获得。",
+      "why": "Hopper 之前的默认训练单位仍是这台 8 卡 DGX。H100 及以后留在路标，不在历程里重复。",
+      "source": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
+    }
+  ],
   "roadmap": [
     {
       "date": "2022-03-22",
@@ -310,6 +379,13 @@
       "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
     },
     {
+      "date": "2025-05-20",
+      "title": "800 VDC 与 sidecar 写成下一座工厂的供电",
+      "what": "技术博文把当时的机架写成 54 V 直流，把目标写成园区侧 800 VDC，并记录 GTC 展出的 800 V sidecar。全规模生产写成与 Kyber 同在 2027 年。",
+      "why": "供电第一次单独成篇。单柜 576 卡只属于这篇和同年 10 月的 OCP 博文，后来的文本改过。",
+      "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"
+    },
+    {
       "date": "2025-10-13",
       "title": "OCP 上的 Kyber、800 VDC 和 Rubin CPX",
       "what": "博文把 Kyber 写成 Oberon 的后继，到 2027 年容纳 576 个 Rubin Ultra GPU，刀片竖放，并改用 800 VDC。同一篇把 Vera Rubin NVL144 改名为 Vera Rubin NVL72，并点名 Rubin CPX。",
@@ -331,6 +407,13 @@
       "pending": true,
       "dispute": "第三方写延期超过 12 个月，并说过渡方案 NVL72x2 被取消。英伟达没有逐项确认或否认。",
       "source": "https://www.tomshardware.com/pc-components/gpus/nvidias-kyber-rack-for-rubin-ultra-slips-to-2028"
+    },
+    {
+      "date": "2026-08-11",
+      "title": "已有机房分三步接到 800 VDC",
+      "what": "博文把路径写成交流、混合、原生 800 VDC。800 VDC power rack 按 2026 年下半年，行级电源中心按 2027 年、一行最高 2 MW，新建厂房再用直流电源块。",
+      "why": "这是另一套日程。不把它和 2025 年 5 月「全规模与 Kyber 同在 2027」合成一条。",
+      "source": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
     },
     {
       "date": "2026-10-21",
@@ -374,7 +457,14 @@
       "title": "Vera Rubin NVL72 是否已经交付给客户",
       "reason": "2026 年 3 月 16 日的博文写全面生产，并按 2026 年下半年出货推进。截到 2026 年 10 月 21 日，本页没有采用一条更晚的英伟达句子来确认客户出货已经完成。",
       "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "id": "power-dates",
+      "title": "800 VDC 全规模是 2027 年，还是 2026 年先有过渡柜",
+      "reason": "2025 年 5 月 20 日的博文写全规模 800 VDC 生产与 Kyber 同在 2027 年，并从 2027 年起支持 1 MW 机架。2026 年 8 月 11 日的博文写 800 VDC power rack 按 2026 年下半年进入现有交流机房，行级电源中心按 2027 年。两篇都保留，不合成一条供电路标。",
+      "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/",
+      "also": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
     }
   ],
-  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死三件事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货。DSX POD 目前是参考设计，不要补交付数量。"
+  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。DSX POD 目前是参考设计，不要补交付数量。"
 }

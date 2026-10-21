@@ -7,7 +7,7 @@
 - `ai-history.html`：发展全景。长期维护的行业长时段。
 - `year/index.html`：年内发展，指向尚未收束的年份。每一年另有 `year/<年份>.html`，收束后仍保留。数据在 `archive/years/`。
 - `companies/`：公司档案。数据在 `archive/companies/`。
-- `nv/index.html`：NV 专题。英伟达数据中心的 GPU、机架、POD、参考设计和网络。数据在 `archive/nv.json`。公司页不写芯片产品表。
+- `nv/index.html`：NV 专题。英伟达数据中心的发展历程、GPU、机架、POD、AI Factory、800 VDC 和网络。数据在 `archive/nv.json`。公司页不写芯片产品表。
 - `products/`：产品档案。数据在 `archive/products/`。
 - `models/index.html`：模型对照。跟到档案截止日期仍在对照的型号、开放方式、场景和百万 token 价格。数据在 `archive/models.json`。没有写下的单价不补。
 - `research/`：前沿研究。数据在 `archive/research/`。
