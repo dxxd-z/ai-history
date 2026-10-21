@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、模型对照、前沿研究、人物志、评测说明、论文精读、精进、实务。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、模型对照、前沿研究、NV 专题、人物志、评测说明、论文精读、精进、实务。
  *
- * 新增一年、一家公司、一个产品、一位人物，或改模型对照：改 JSON，再运行 npm run build。
+ * 新增一年、一家公司、一个产品、一位人物，或改模型对照、NV 专题：改 JSON，再运行 npm run build。
  */
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +14,7 @@ const NAV = [
   { href: 'ai-history.html', label: '全景' },
   { href: 'year/index.html', label: '年内' },
   { href: 'companies/index.html', label: '公司' },
+  { href: 'nv/index.html', label: 'NV' },
   { href: 'products/index.html', label: '产品' },
   { href: 'models/index.html', label: '模型' },
   { href: 'research/index.html', label: '前沿' },
@@ -244,6 +245,7 @@ function companyPage(company) {
   const decisions = company.decisions.map(eventCard).join('');
   const people = (company.people || []).map(personCard).join('');
   const chips = company.focus.map(item => `<span>${esc(item)}</span>`).join('');
+  const links = (company.links || []).map(link => `<a class="dossier" href="../${esc(link.href)}"><h2>${esc(link.label)}</h2><p>${esc(link.note)}</p></a>`).join('');
   return shell({
     title: `${company.name} · 公司档案`,
     base: '../',
@@ -253,6 +255,7 @@ function companyPage(company) {
     lede: esc(company.summary),
     logo: logoChip(company, '../'),
     body: `<div class="chips">${chips}</div>
+${links ? `<h2><span class="sec">TOPIC</span>相关专题</h2>${links}` : ''}
 <h2><span class="sec">DECISIONS</span>关键决策</h2><ol class="tl">${decisions}</ol>
 ${people ? `<h2><span class="sec">PEOPLE</span>档案里已经写明的人</h2>
 <p class="note">这里不是完整简历。只记录本档案写过的身份和场合，没写到的经历不补。</p>
@@ -296,6 +299,52 @@ function researchPage(topic) {
 <h2><span class="sec">PARADIGMS</span>核心突破与假说</h2><div class="grid-3">${directions}</div>
 <h2><span class="sec">MILESTONES</span>关键里程碑与最新进展</h2><ol class="tl">${milestones}</ol>
 ${institutions ? `<h2><span class="sec">INSTITUTIONS</span>代表性实验室与机构</h2><ol class="tl">${institutions}</ol>` : ''}
+${topic.watch ? `<h2><span class="sec">WATCH</span>继续看</h2><p>${esc(topic.watch)}</p>` : ''}`,
+  });
+}
+
+function sourceLines(item) {
+  return [item.source, item.also].filter(Boolean).map(source => sourceLine(source)).join('');
+}
+
+const NV_STYLE = `
+.jump{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:18px;font-family:var(--serif)}
+.jump a{color:var(--tx2);border-bottom:1px solid var(--acc);text-decoration:none}
+.jump a:hover{color:var(--acc)}
+`;
+
+function nvPage(topic) {
+  const jumps = [
+    ['layers', '怎么读'],
+    ...topic.families.map(family => [family.id, family.name]),
+    ['roadmap', '路标'],
+    ['open', '待核'],
+  ].map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join('');
+  const layers = topic.layers.map((item, index) => `<article class="card"><p class="qmark">${String(index + 1).padStart(2, '0')}</p><h3>${esc(item.title)}</h3><p>${esc(item.body)}</p></article>`).join('');
+  const families = topic.families.map(family => {
+    const cards = family.items.map(item => `<article class="card" id="${esc(item.id)}"><h3>${esc(item.name)}${pending(item)}</h3><p class="role">${esc(item.role)}</p><p>${esc(item.what)}</p>${sourceLines(item)}</article>`).join('');
+    return `<h2 id="${esc(family.id)}"><span class="sec">${esc(family.sec)}</span>${esc(family.name)}</h2><p class="note">${esc(family.summary)}</p><div class="grid-2">${cards}</div>`;
+  }).join('');
+  const open = topic.open.map(item => `<li id="${esc(item.id)}"><b>${esc(item.title)}</b> ${esc(item.reason)}${sourceLines(item)}</li>`).join('');
+  return shell({
+    title: `${topic.title} · NV 专题`,
+    base: '../',
+    current: 'nv/index.html',
+    kicker: `${topic.kicker} · 截至 ${topic.asOf}`,
+    heading: esc(topic.title),
+    lede: esc(topic.summary),
+    mark: topic.name,
+    extraStyle: NV_STYLE,
+    body: `<p class="note">${esc(topic.scope)}</p>
+<nav class="jump" aria-label="本页章节">${jumps}</nav>
+<h2 id="layers"><span class="sec">HOW TO READ</span>怎么读一个名字</h2>
+<div class="grid-3">${layers}</div>
+${families}
+<h2 id="roadmap"><span class="sec">ROADMAP</span>路标</h2>
+<p class="note">只记已经写进英伟达公开文本的节点。出货年如果只出现在后来的回顾句里，就按回顾句的年份写，不补成某一天。</p>
+<ol class="tl">${topic.roadmap.map(eventCard).join('')}</ol>
+<h2 id="open"><span class="sec">OPEN</span>先不写成定论</h2>
+<ul class="deferred">${open}</ul>
 ${topic.watch ? `<h2><span class="sec">WATCH</span>继续看</h2><p>${esc(topic.watch)}</p>` : ''}`,
   });
 }
@@ -1371,7 +1420,7 @@ writePage('companies/index.html', shell({
   current: 'companies/index.html',
   kicker: 'COMPANIES',
   heading: '先看公司怎么做决定',
-  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。',
+  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。数据中心的产品、机架和网络写在 NV 专题。',
   body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join('')
     + `<h2><span class="sec">DEFERRED</span>先不做公司全文的</h2><ul class="deferred">${JSON.parse(fs.readFileSync(path.join(ROOT, 'archive', 'coverage.json'), 'utf8')).deferred.map(item => `<li><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('')}</ul>`,
 }));
@@ -1398,6 +1447,9 @@ writePage('research/index.html', shell({
   body: research.map((topic, index) => `<a class="entry" href="${esc(topic.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span><span><h2>${esc(topic.name)}</h2><p>核心范式：${esc(topic.paradigm)}。${esc(topic.summary)}</p></span></a>`).join(''),
 }));
 research.forEach(topic => writePage(`research/${topic.id}.html`, researchPage(topic)));
+
+const nv = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'nv.json'), 'utf8'));
+writePage('nv/index.html', nvPage(nv));
 
 const filterButtons = [['all', '全部'], ...PERSON_TAGS.map(tag => [tag, tag])].map(([key, label], index) => {
   const pressed = index === 0 ? 'true' : 'false';
@@ -1434,4 +1486,4 @@ const practiceCount = practice.groups.reduce((sum, group) => sum + group.items.l
 const models = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'models.json'), 'utf8'));
 writePage('models/index.html', modelsPage(models));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、模型 ${models.models.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇、精进 ${studyCount} 条、实务 ${practiceCount} 条`);
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、模型 ${models.models.length} 个、前沿研究 ${research.length} 个、NV 专题 1 页、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇、精进 ${studyCount} 条、实务 ${practiceCount} 条`);
