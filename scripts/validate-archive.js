@@ -120,6 +120,7 @@ function validateAll() {
   validateEvals(errors, ids);
   validatePapers(errors, ids);
   validateStudy(errors);
+  validatePractice(errors);
   validateModels(errors);
   return errors;
 }
@@ -293,6 +294,51 @@ function validateStudy(errors) {
   for (const item of data.deferred || []) {
     if (!item.id || !item.title || !item.reason) errors.push('study deferred 有条目缺少 id、title 或 reason');
   }
+}
+
+function validatePractice(errors) {
+  const data = readJson('archive/practice.json');
+  const seen = new Set();
+  const requiredGroups = ['general', 'research', 'book', 'canvas', 'notebooklm'];
+  (data.principles || []).forEach((item, index) => {
+    const where = `archive/practice.json principles[${index}]`;
+    if (!item.id || !ID_RE.test(item.id) || !item.title || !item.plain) errors.push(`${where} 缺少合法 id、title 或 plain`);
+    if (item.id && seen.has(item.id)) errors.push(`${where} id 重复：${item.id}`);
+    if (item.id) seen.add(item.id);
+    (item.links || []).forEach((link, linkIndex) => {
+      if (!link.label || !link.href) errors.push(`${where} links[${linkIndex}] 缺少 label 或 href`);
+      else if (!/^https?:\/\//.test(link.href)) errors.push(`${where} links[${linkIndex}] 的 href 需要是 URL`);
+    });
+  });
+  const groupIds = new Set();
+  (data.groups || []).forEach((group, groupIndex) => {
+    const where = `archive/practice.json groups[${groupIndex}]`;
+    if (!group.id || !ID_RE.test(group.id) || !group.title || !group.short || !group.sec || !group.question) errors.push(`${where} 缺少合法 id、title、short、sec 或 question`);
+    if (group.id && groupIds.has(group.id)) errors.push(`${where} id 重复：${group.id}`);
+    if (group.id) groupIds.add(group.id);
+    (group.items || []).forEach((item, index) => {
+      const itemWhere = `${where}.items[${index}]`;
+      if (!item.id || !ID_RE.test(item.id)) errors.push(`${itemWhere} 缺少合法 id`);
+      else if (seen.has(item.id)) errors.push(`${itemWhere} id 重复：${item.id}`);
+      else seen.add(item.id);
+      for (const key of ['title', 'when', 'why', 'prompt']) {
+        if (!item[key] || !String(item[key]).trim()) errors.push(`${itemWhere} 缺少 ${key}`);
+      }
+      if (item.prompt && !item.prompt.includes('{{')) errors.push(`${itemWhere} 的提示词没有可替换的占位符`);
+      if (!Array.isArray(item.tags) || !item.tags.length) errors.push(`${itemWhere} 缺少 tags`);
+      (item.tags || []).forEach((tag, tagIndex) => {
+        if (typeof tag !== 'string' || !tag.trim()) errors.push(`${itemWhere} tags[${tagIndex}] 为空`);
+      });
+      if (!Array.isArray(item.sources) || !item.sources.length) errors.push(`${itemWhere} 缺少 sources`);
+      (item.sources || []).forEach((source, sourceIndex) => {
+        if (!source.label || !source.href) errors.push(`${itemWhere} sources[${sourceIndex}] 缺少 label 或 href`);
+        else if (!/^https?:\/\//.test(source.href)) errors.push(`${itemWhere} sources[${sourceIndex}] 的 href 需要是 URL`);
+      });
+    });
+  });
+  requiredGroups.forEach(id => {
+    if (!groupIds.has(id)) errors.push(`archive/practice.json 缺少场景 ${id}`);
+  });
 }
 
 function validatePapers(errors, ids) {

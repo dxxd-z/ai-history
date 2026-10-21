@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、模型对照、前沿研究、人物志、评测说明、论文精读、精进。
+ * build-archive.js — 由 archive/ 下的 JSON 生成年内发展、公司档案、产品档案、模型对照、前沿研究、人物志、评测说明、论文精读、精进、实务。
  *
  * 新增一年、一家公司、一个产品、一位人物，或改模型对照：改 JSON，再运行 npm run build。
  */
@@ -21,6 +21,7 @@ const NAV = [
   { href: 'evals/index.html', label: '评测' },
   { href: 'papers/index.html', label: '论文' },
   { href: 'study/index.html', label: '精进' },
+  { href: 'practice/index.html', label: '实务' },
 ];
 
 function readJsonDir(rel) {
@@ -816,6 +817,190 @@ ${groups}
   });
 }
 
+const PRACTICE_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:22px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-practice-section][hidden],article.prompt[hidden],#how[hidden]{display:none}
+.eval h3,.prompt h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval,.prompt{border-top:1px solid var(--ink);padding:18px 0 8px}
+.prompt-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.copy{flex:none;font:inherit;font-size:.82rem;background:var(--deep);color:#f3ecdf;border:0;padding:6px 12px;cursor:pointer}
+.copy:hover,.copy[data-state="copied"]{background:var(--acc)}
+.prompt pre{margin-top:12px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:.9rem;line-height:1.7;background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.prompt pre mark{background:transparent;color:var(--acc);font-weight:560}
+.tags{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:.75rem;color:var(--tx3);border-bottom:1px solid var(--line)}
+@media(max-width:640px){.eval-find,.prompt-top{align-items:stretch;flex-direction:column;gap:8px}.copy{align-self:flex-start}}`;
+
+const PRACTICE_SCRIPT = `<script>
+(function () {
+  var input = document.getElementById('practice-q');
+  var empty = document.getElementById('practice-empty');
+  var count = document.getElementById('practice-count');
+  var buttons = document.querySelectorAll('[data-practice-filter]');
+  var filter = 'all';
+  function apply() {
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var n = 0;
+    document.querySelectorAll('article.prompt').forEach(function (card) {
+      var cat = card.getAttribute('data-cat');
+      var catOk = filter === 'all' || cat === filter;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !(catOk && textOk);
+      if (!card.hidden) n += 1;
+    });
+    document.querySelectorAll('[data-practice-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.prompt:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    var how = document.getElementById('how');
+    var narrowed = !!(q || filter !== 'all');
+    if (jump) jump.hidden = narrowed;
+    if (how) how.hidden = narrowed;
+    if (empty) empty.hidden = n !== 0;
+    if (count) count.textContent = '显示 ' + n + ' 条';
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      filter = button.getAttribute('data-practice-filter');
+      buttons.forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  if (input) {
+    if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+    input.addEventListener('input', apply);
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var node = document.getElementById(button.getAttribute('data-copy'));
+      if (!node) return;
+      var text = node.textContent;
+      var label = button.getAttribute('data-label') || '复制';
+      function show(message, state) {
+        button.textContent = message;
+        if (state) button.setAttribute('data-state', state);
+        else button.removeAttribute('data-state');
+        window.setTimeout(function () {
+          button.textContent = label;
+          button.removeAttribute('data-state');
+        }, 1600);
+      }
+      function copied() { show('已复制', 'copied'); }
+      function failed() {
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        show('请手动复制');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied).catch(function () {
+          if (fallbackCopy(text)) copied();
+          else failed();
+        });
+      } else if (fallbackCopy(text)) copied();
+      else failed();
+    });
+  });
+})();
+</script>`;
+
+function promptBody(text) {
+  return esc(text).replace(/\{\{[^{}]+\}\}/g, match => `<mark>${match}</mark>`);
+}
+
+function practiceArticle(item, cat) {
+  const tags = (item.tags || []).map(tag => `<span>${esc(tag)}</span>`).join('');
+  const named = (item.sources || []).map(source => `<a class="src" href="${esc(source.href)}">${esc(source.label)}</a>`).join('\n  ');
+  const preId = `prompt-${item.id}`;
+  return `<article class="prompt" id="${esc(item.id)}" data-cat="${esc(cat)}">
+  <div class="prompt-top">
+    <h3>${esc(item.title)}</h3>
+    <button type="button" class="copy" data-copy="${esc(preId)}" data-label="复制" aria-label="复制：${esc(item.title)}">复制</button>
+  </div>
+  <p class="role">${esc(item.when)}</p>
+  <p>${esc(item.why)}</p>
+  <pre id="${esc(preId)}">${promptBody(item.prompt)}</pre>
+  ${tags ? `<p class="tags">${tags}</p>` : ''}
+  ${named}
+</article>`;
+}
+
+function practicePage(data) {
+  const prompts = data.groups.flatMap(group => group.items);
+  const jump = ['<a class="jump-sec" href="#how">用法</a>']
+    .concat(data.principles.map(item => `<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  data.groups.forEach(group => {
+    jump.push(`<a class="jump-sec" href="#${esc(group.id)}">${esc(group.title)}</a>`);
+    group.items.forEach(item => jump.push(`<a href="#${esc(item.id)}">${esc(item.title)}</a>`));
+  });
+  const filters = [['all', '全部'], ...data.groups.map(group => [group.id, group.short || group.title])].map(([key, label], index) => {
+    const pressed = index === 0 ? 'true' : 'false';
+    return `<button type="button" data-practice-filter="${esc(key)}" aria-pressed="${pressed}">${esc(label)}</button>`;
+  }).join('');
+  const principles = data.principles.map(item => `<article class="eval" id="${esc(item.id)}">
+  <h3>${esc(item.title)}</h3>
+  <p>${esc(item.plain)}</p>
+  ${(item.links || []).map(link => `<a class="src" href="${esc(link.href)}">${esc(link.label)}</a>`).join('\n  ')}
+</article>`).join('\n');
+  const groups = data.groups.map(group => `<section data-practice-section id="${esc(group.id)}">
+<h2><span class="sec">${esc(group.sec)}</span>${esc(group.title)}</h2>
+<p class="note">${esc(group.question)}</p>
+${group.items.map(item => practiceArticle(item, group.id)).join('\n')}
+</section>`).join('\n');
+  return shell({
+    title: '实务 · AI 发展学习档案',
+    base: '../',
+    current: 'practice/index.html',
+    kicker: 'PRACTICE',
+    heading: '先换场景，再复制提示词',
+    lede: '按通用、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、吸收了哪份公开说明，以及可以直接复制的模板。花括号里的字先换成你的内容。',
+    mark: String(prompts.length),
+    extraStyle: PRACTICE_STYLE,
+    extraScript: PRACTICE_SCRIPT,
+    body: `<div class="filters" role="toolbar" aria-label="按场景筛选">${filters}</div>
+<form class="eval-find" role="search">
+  <label for="practice-q">查提示词</label>
+  <input id="practice-q" type="search" placeholder="例如 九宫格、引用、NotebookLM、压缩" autocomplete="off">
+</form>
+<p id="practice-count" class="note" aria-live="polite">显示 ${prompts.length} 条</p>
+<nav class="eval-jump" aria-label="实务目录">${jump.join('')}</nav>
+<p id="practice-empty" class="note" hidden>没有匹配的提示词。可以换一个场景，或少打几个字。</p>
+<section id="how">
+<h2><span class="sec">HOW TO USE</span>怎么用这一页</h2>
+${principles}
+</section>
+${groups}`,
+  });
+}
+
 const MODEL_ACCESS = { closed: '闭源', 'open-weights': '开放权重', unstated: '未写明' };
 
 const MODEL_STYLE = `.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
@@ -1243,7 +1428,10 @@ const paperCount = papers.groups.reduce((sum, group) => sum + group.items.length
 const study = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'study.json'), 'utf8'));
 writePage('study/index.html', studyPage(study));
 const studyCount = study.groups.reduce((sum, group) => sum + group.items.length, 0);
+const practice = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'practice.json'), 'utf8'));
+writePage('practice/index.html', practicePage(practice));
+const practiceCount = practice.groups.reduce((sum, group) => sum + group.items.length, 0);
 const models = JSON.parse(fs.readFileSync(path.join(ARCHIVE, 'models.json'), 'utf8'));
 writePage('models/index.html', modelsPage(models));
 
-console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、模型 ${models.models.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇、精进 ${studyCount} 条`);
+console.log(`已生成年内发展 ${current.year}、公司 ${companies.length} 家、产品 ${products.length} 个、模型 ${models.models.length} 个、前沿研究 ${research.length} 个、人物 ${people.length} 位、评测 ${evalCount} 项、论文 ${paperCount} 篇、精进 ${studyCount} 条、实务 ${practiceCount} 条`);
