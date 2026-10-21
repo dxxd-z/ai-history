@@ -14,6 +14,7 @@
 - `evals/index.html`：评测说明。大模型和智能体常用测试的缩写、全称、计分方式和版本边界，数据在 `archive/evals.json`。核不到全称的名称留在页尾。
 - `papers/index.html`：论文精读。改变机制判断的论文与长文，含读法和边界，数据在 `archive/papers.json`。月志里的发布稿不自动收入。
 - `study/index.html`：精进。人工智能、大模型和智能体的课程、书、教程、代码库、网站和账号，按入门、中级、高级分开，并写清每一级的前置知识。数据在 `archive/study.json`。星标清单和未核的整站教程不收入。
+- `practice/index.html`：实务。按通用、研究、读书、商业模式九宫格和 NotebookLM 整理的提示词，可筛选、搜索并复制。数据在 `archive/practice.json`。模板按公开指南整理，不是厂商或个人发布的原提示词。
 - `history.html`：1943–2025 历史分期。
 - `claude-code-history.html`：Claude Code 完整研究与演进历史专档（含逐版本变更与核心功能官方手册直链）。
 - `events/ai-2026.html`、`events/ai-q3-2026.html`：2026 年事件全档。
@@ -32,7 +33,7 @@ node --check scripts/publish-site.js
 npm run build
 ```
 
-`npm run build` 会先检查事件编号、来源和引用，再重新生成发展全景、年内发展、公司档案、产品档案、模型对照、前沿研究、人物志、评测说明、论文精读和精进，然后把可浏览文件复制到 `dist/`。生成页面和 `dist/` 都纳入版本管理。事件资料保留原有来源与待核标记，引用前应核验。
+`npm run build` 会先检查事件编号、来源和引用，再重新生成发展全景、年内发展、公司档案、产品档案、模型对照、前沿研究、人物志、评测说明、论文精读、精进和实务，然后把可浏览文件复制到 `dist/`。生成页面和 `dist/` 都纳入版本管理。事件资料保留原有来源与待核标记，引用前应核验。
 
 年内判断写在 `archive/years/2026.json`，季度写到 Q4。1–9 月仍以月志为准。Q4 在出现完整月志之前，只把已经打开的官方发布写进该季和重点事件。这一年结束时，把 `status` 改成 `closed`，运行 `node scripts/close-year.js 2026`，再运行 `npm run build`。发展全景会收入「已收束的年度」，并链回 `year/2026.html`。进行中的年份不能收束。新的一年在 `archive/years/` 增加 JSON 后，年内发展首页改指新年，旧年页面保留。新公司、新产品和人物同样加 JSON 后重新构建。
 

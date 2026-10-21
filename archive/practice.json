@@ -1,0 +1,363 @@
+{
+  "principles": [
+    {
+      "id": "fill-slots",
+      "title": "先换掉占位符",
+      "plain": "花括号里的字是留给你填的，例如 {{主题}}。换完再发送。某一节没有内容，就把那一节整节删掉，不要留着空括号。",
+      "links": []
+    },
+    {
+      "id": "no-invention",
+      "title": "材料里没有的，让它标明缺口",
+      "plain": "需要事实的时候，把材料放进提示词，并写明缺了就回答「材料未写」或「来源未写」。不要用「请尽可能完整」换来一串补上的数字、论文和引语。",
+      "links": [
+        { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" },
+        { "label": "Gemini Notebook · 聊天只用已选来源", "href": "https://support.google.com/gemininotebook/answer/16179559?hl=en" }
+      ]
+    },
+    {
+      "id": "reasoning-plain",
+      "title": "推理模型写完成标准，不写「逐步思考」",
+      "plain": "OpenAI 对推理模型的说明是：指令直接，约束具体，目标可检查。要求它把思考过程写出来，通常没有帮助。普通模型如果判断容易跳步，再用单独一条让它先列问题、再给改稿。",
+      "links": [
+        { "label": "OpenAI · Reasoning best practices", "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices" }
+      ]
+    },
+    {
+      "id": "not-original",
+      "title": "这些是整理出的模板",
+      "plain": "每条按公开指南里的做法写成可复用的场景提示词，并在卡片上注明吸收了哪一份说明。它们不是 OpenAI、Anthropic、Google 发布的官方模板，也不是李继刚或 Karpathy 的原提示词。产品界面、来源上限和按钮名称会变，以你打开时的说明为准。",
+      "links": []
+    }
+  ],
+  "groups": [
+    {
+      "id": "general",
+      "sec": "EVERYDAY",
+      "title": "通用",
+      "short": "通用",
+      "question": "日常把一件事说清：任务、读者、完成标准、材料和输出形状。能一条做完的，不要叠很多角色。",
+      "items": [
+        {
+          "id": "clear-brief",
+          "title": "把一件事说清楚",
+          "when": "写作、整理、比较、起草，还没有更专门的场景时，先用这一条。",
+          "why": "OpenAI 要求写清指令、约束和输出；Gemini 建议把关键约束放在开头，并明确篇幅。重复的「务必」「一定」不增加新规则，就不要写。",
+          "tags": ["OpenAI", "Gemini", "格式", "通用"],
+          "sources": [
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" },
+            { "label": "Gemini · Prompt design strategies", "href": "https://ai.google.dev/gemini-api/docs/prompting-strategies" }
+          ],
+          "prompt": "你正在帮我完成一件具体的事。先读完全部要求，再给出可以直接使用的结果。\n\n任务：{{用一句话说完要交付什么}}\n读者：{{谁会看，他已经知道什么}}\n成功标准：\n- {{怎样算做完。写成可以检查的结果}}\n- {{还要满足的第二条}}\n使用边界：\n- 只使用我给出的材料。材料里没有的事实，写成「材料未写」，不要补。\n- {{不能做的事。没有就删掉这一行}}\n输出：\n- 格式：{{条目、表格或短文}}\n- 长度：{{例如不超过 400 字，或恰好 5 条}}\n- 语言：{{中文或英文}}\n\n材料：\n{{贴上要处理的文字。没有就删掉这一节}}"
+        },
+        {
+          "id": "tagged-context",
+          "title": "材料在前，问题在后",
+          "when": "一次要放进长文、多份文档或代码，又要让问题和材料分开。",
+          "why": "Anthropic 用 XML 标签分开指令、上下文和问题。Gemini 对长上下文的建议是先给全部材料，问题放在最后，并用一句话接上。",
+          "tags": ["Anthropic", "Gemini", "长文", "引用"],
+          "sources": [
+            { "label": "Claude · Prompting best practices", "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" },
+            { "label": "Gemini · Prompt design strategies", "href": "https://ai.google.dev/gemini-api/docs/prompting-strategies" }
+          ],
+          "prompt": "<role>{{角色。只写会改变判断的那一个身份；不会改变就写「编辑」}}</role>\n<instructions>\n- 只根据 <context> 回答 <question>。\n- 先给结论，再给依据。依据要能在材料里找到原句或位置。\n- 材料没写的，放进「材料未写」。\n- 输出使用这些小标题：结论、依据、材料未写、还需要我补充的一点。\n</instructions>\n<context>\n{{长材料放这里。多份时，每份用 <document title=\"名称\"> 包起来}}\n</context>\n基于上面的材料，回答下面的问题。\n<question>\n{{问题}}\n</question>"
+        },
+        {
+          "id": "few-shot",
+          "title": "照着例子做",
+          "when": "你在意格式、语气和取舍，而且能拿出一两个自己满意的例子。",
+          "why": "OpenAI、Anthropic、Gemini 都把少量示例当作规定输出的办法。李继刚把「给出示例」列进写提示词绕不开的三板斧。Gemini 还写明：例子要具体，而且彼此不要太像。例子和前面的规则冲突时，改例子，不以例子为准。",
+          "tags": ["OpenAI", "Anthropic", "Gemini", "李继刚", "示例"],
+          "sources": [
+            { "label": "Gemini · Prompt design strategies", "href": "https://ai.google.dev/gemini-api/docs/prompting-strategies" },
+            { "label": "李继刚谈提示词的公开整理", "href": "https://developer.volcengine.com/articles/7472971569728323611" }
+          ],
+          "prompt": "按示例的格式和取舍处理新的输入。示例里没有的栏目不要新增。示例没覆盖到的情况，按 <rules> 处理，不要模仿示例里的事实。\n\n<rules>\n{{一条必须遵守的规则，例如不新增事实、保留原文术语}}\n</rules>\n\n<example>\n输入：{{一个真实的短例子}}\n输出：{{你满意的对应结果}}\n</example>\n\n<example>\n输入：{{第二个例子，和第一个不要太像}}\n输出：{{对应结果}}\n</example>\n\n<input>\n{{这次要处理的内容}}\n</input>"
+        },
+        {
+          "id": "reasoning-goal",
+          "title": "只写完成标准",
+          "when": "用会在内部推理的模型做判断、方案或校验。不要再要求它把推理过程打印出来。",
+          "why": "OpenAI 写明：推理模型适合简短、直接的指令；「think step by step」不一定有帮助。较新的模型说明也建议先写用户能看到的结果、成功标准和停止条件，判断路径留给模型。真正不能违反的规则才写成硬约束。",
+          "tags": ["OpenAI", "推理模型", "完成标准"],
+          "sources": [
+            { "label": "OpenAI · Reasoning best practices", "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices" },
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+          ],
+          "prompt": "完成：{{要得到的决定或成品}}\n\n成功标准：\n- {{可以检查的结果}}\n- 缺证据时写出缺的是哪一项，不要用推测填上\n\n约束：\n- {{预算、篇幅、不能碰的范围}}\n- 需要外部事实而我没有提供时，停下来列出缺口\n\n输出只保留：{{例如决定、理由各一句、未决问题}}\n不要附上思考过程。"
+        },
+        {
+          "id": "compress-draft",
+          "title": "把草稿压成一条提示词",
+          "when": "你已经写了一段很长的要求，想先把重复和客套去掉，再发给模型。",
+          "why": "李继刚在公开分享里把早期的心得收成「清晰表达」，并把角色、示例、思维链当作入门的三板斧；后来他更强调压缩：一段话收成一句，一句再收成更准的词，删掉不改变结果的空洞。下面这条是按这个做法写的整理步骤，不是他的原提示词。",
+          "tags": ["李继刚", "压缩", "改写"],
+          "sources": [
+            { "label": "李继刚谈提示词的公开整理", "href": "https://developer.volcengine.com/articles/7472971569728323611" }
+          ],
+          "prompt": "下面是我打算发给模型的草稿。请把它压成一条还能完成同一件事的提示词。\n\n压缩时遵守：\n- 意思不变。删掉重复、客套，以及删掉后结果不会变的强调。\n- 先用一句话写出任务。还能更准就收成词；收不动的约束保留成短句。\n- 只留一个角色。这个角色必须改变输出。不改变输出的身份删掉。\n- 格式容易漂，才留一个最短示例。没有示例也写得清，就不要示例。\n- 分成四块：任务、成功标准、不能做的事、输出形状。\n\n草稿：\n{{贴上你现在的提示词}}\n\n先给压缩后的整段提示词。再用三行列出删掉了什么。不要解释压缩理论。"
+        },
+        {
+          "id": "one-change",
+          "title": "一次只推进一件事",
+          "when": "改代码、改稿或做方案。你希望先看做法，再要一版很小的草稿。",
+          "why": "Karpathy 在 2025-04-24 的公开帖里描述自己在意的代码节奏：先把相关材料放进上下文，一次只提一个具体改动，先要几种做法和代价，选定后再要初稿，然后自己核对不熟的部分。他把它说成看住一个跑得很快、但会编造、也缺少品味的助手。这条把那个节奏写成模板，不是他的原帖。",
+          "tags": ["Karpathy", "代码", "方案"],
+          "sources": [
+            { "label": "Karpathy · 2025-04-24", "href": "https://x.com/karpathy/status/1915581920022585597" }
+          ],
+          "prompt": "相关材料都在下面。这一步先不要写成品。\n\n只做这一件事：{{下一处具体改动}}\n\n请给两种做法。每种写三行：做法、代价、什么时候不该用。不要给第三种。\n等我回复选定哪一种之后，再按那种做法给一版最小草稿。\n草稿里如果用了我没提供的接口、数字或事实，单独标成「需要我核对」。\n不要顺手改无关的部分。\n\n材料：\n{{贴上相关原文、代码、报错或笔记}}"
+        },
+        {
+          "id": "cite-only",
+          "title": "只根据材料回答",
+          "when": "你要核对一份说明、纪要或文章，不希望模型用材料外面的知识把缺口补上。",
+          "why": "OpenAI 的做法里包括：让模型依据给出的参考文本回答，并在依据不足时说明。冲突的地方并列，比合成一个光滑的说法更有用。",
+          "tags": ["OpenAI", "引用", "核对"],
+          "sources": [
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+          ],
+          "prompt": "只使用 <sources> 里的文字回答。不要用材料外的知识补全事实。\n\n回答时：\n- 每个判断后面用括号注明来自哪一份材料的哪一处。\n- 材料互相冲突时并列写出来，不要选边。\n- 依据不够时写「来源不足」，并说明缺的是什么。\n\n问题：{{问题}}\n\n<sources>\n{{材料。多份时每份先写名称}}\n</sources>"
+        },
+        {
+          "id": "revise-check",
+          "title": "先列问题，再改一版",
+          "when": "已经有草稿，想让模型修改，但不希望它顺手重写整篇。",
+          "why": "把检查和改写分成两段，改动就只能对着列出的问题发生。这比一句「请润色」更容易看出它动了哪里。Anthropic 建议用明确的输出结构把步骤分开。",
+          "tags": ["Anthropic", "改稿", "检查"],
+          "sources": [
+            { "label": "Claude · Prompting best practices", "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" }
+          ],
+          "prompt": "你要改的是下面这份草稿。读者是{{谁}}，它要完成{{目的}}。\n\n第一段只列问题，最多 5 条。每条写：位置、问题、为什么会影响使用。没有阻塞问题就写「没有阻塞问题」。\n第二段给改后的全文。改动只针对第一段列出的问题，不要重写无关的句子。\n不要增加草稿里没有的事实。\n\n草稿：\n{{贴上草稿}}"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "sec": "RESEARCH",
+      "title": "深入研究一个主题",
+      "short": "研究",
+      "question": "先把问题和证据范围钉住，再对照材料，最后收成下次还能接着用的一页。不要把第一轮当成结论。",
+      "items": [
+        {
+          "id": "research-brief",
+          "title": "先写研究任务书",
+          "when": "主题还很大，你还没决定要读什么。这一轮不要结论。",
+          "why": "OpenAI 建议把复杂任务拆开，并写清成功标准。这里把「研究」收成一份可检查的任务书：问题、排除范围、证据种类。具体书名、链接和数字没有来源时不让它编。",
+          "tags": ["OpenAI", "研究", "范围"],
+          "sources": [
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+          ],
+          "prompt": "我要研究：{{主题}}\n我真正要做的决定：{{决定}}\n范围：{{时间、地域、对象}}\n这次不研究：{{明确排除的部分}}\n我已经知道、不要重复的：{{已有结论。没有就写「无」}}\n\n请交一份研究任务书，不要直接给结论。包含：\n1. 用一句话重写问题。有两种理解就都写上，并标出你采用哪一种。\n2. 最多 5 个子问题。每个写它为什么会影响上面的决定。\n3. 每个子问题需要什么样的证据，以及什么样的材料不能算证据。\n4. 最可能被忽略的一个反方观点。\n5. 我下一步应该去找的材料类型。不要编造论文标题、网址或数据。不确定就写「需检索」。"
+        },
+        {
+          "id": "source-matrix",
+          "title": "把材料做成对照表",
+          "when": "已经有几份来源，要看它们哪里一致、哪里冲突。",
+          "why": "长文容易把冲突抹平。Gemini 建议用明确的输出格式把任务钉住；OpenAI 建议答案回到参考文本。表格迫使每一行都对上来源。",
+          "tags": ["Gemini", "OpenAI", "对照", "证据"],
+          "sources": [
+            { "label": "Gemini · Prompt design strategies", "href": "https://ai.google.dev/gemini-api/docs/prompting-strategies" },
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+          ],
+          "prompt": "下面是关于「{{主题}}」的材料。请做成对照，不要写成综述散文。\n\n每一行一个主张。每一行包含：\n- 主张，一句话\n- 支持它的材料名称，以及材料里的原意。不要加材料没有的因果\n- 反对或削弱它的材料。没有就写「这批材料里没有」\n- 材料没说、但做决定时还需要的事实\n\n最后用不超过 8 行写：一致的地方、真正的分歧、现在还不能下的结论。\n\n材料：\n{{每份用标题开头}}"
+        },
+        {
+          "id": "tutor-loop",
+          "title": "讲完就考，先不给答案",
+          "when": "你要自己学会一个机制，而不是收藏一篇解释。",
+          "why": "Karpathy 的公开视频 How I use LLMs 演示模型在日常学习和工作里怎么用。把解释、例子和测验拆开，是为了让你先作答再对照。这条问答顺序是按「能检验」整理的，不是那支视频里的原提示词。",
+          "tags": ["Karpathy", "学习", "测验"],
+          "sources": [
+            { "label": "Karpathy · How I use LLMs", "href": "https://www.youtube.com/watch?v=EWvNQjAaOHw" }
+          ],
+          "prompt": "我要弄懂：{{主题}}\n我目前的水平：{{例如知道基本概念，没读过原始材料}}\n请按这个顺序进行，不要一次把后面的内容给完：\n\n1. 用我能检验的语言解释核心机制，不超过 250 字。每个术语要么是我写过的，要么在句内定义。\n2. 给一个适用的具体例子，再给一个这个机制不适用的例子。\n3. 出 3 道题。不要附答案，不要给提示。等我回答后，再逐题说对在哪里、错在哪里。\n4. 我答完之前，不要往下讲新内容。\n\n如果第 1 步必须用到我没提供、你也不确定的事实，先停下来标明。"
+        },
+        {
+          "id": "research-memo",
+          "title": "收成下次能接着用的一页",
+          "when": "这一轮已经对过材料，要把确认过的内容和缺口留下来。",
+          "why": "研究如果停在对话里，下一轮会把猜测重新说成事实。一页备忘只保留已支持的判断、分歧和未查的问题。",
+          "tags": ["研究", "笔记", "复核"],
+          "sources": [
+            { "label": "OpenAI · Prompt engineering", "href": "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+          ],
+          "prompt": "把关于「{{主题}}」已经确认的内容收成一页备忘，供下次接着研究。\n\n只保留：\n- 已由材料支持的判断，每条注明材料名称\n- 仍有分歧的点\n- 还没查的问题，按对决定的影响排序，最多 5 个\n- 下次开场可以直接用的三行背景\n\n不要加入这轮笔记里没出现的新事实。没有材料支持的句子，移到「尚未核实」。\n\n已有笔记：\n{{贴上前几轮结论或你自己的笔记}}"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "sec": "BOOK",
+      "title": "读一本书",
+      "short": "读书",
+      "question": "先复述作者的观点和论证，再谈能不能用到你的情况。评价和应用都要跟原文对得上。",
+      "items": [
+        {
+          "id": "book-core",
+          "title": "抓住核心观点和论证",
+          "when": "你贴出了全书、若干章，或自己做的详细摘录，想先看作者在主张什么。",
+          "why": "长上下文先放原文、问题放后面，是 Gemini 的建议。输出被收成观点、论证步骤、概念和边界，避免一篇读后感。概念用作者在书里的用法，不用词典义。",
+          "tags": ["Gemini", "读书", "观点"],
+          "sources": [
+            { "label": "Gemini · Prompt design strategies", "href": "https://ai.google.dev/gemini-api/docs/prompting-strategies" }
+          ],
+          "prompt": "下面是《{{书名}}》的文字，作者是{{作者}}。请只根据这段文字整理这本书在讲什么。\n\n按这个结构写：\n1. 核心观点：作者希望读者接受的判断，最多 3 条。每条用作者的论证说完。\n2. 论证怎么走：前提、关键步骤、作者使用的主要例子。例子要能在原文里找到。\n3. 概念：最多 8 个。每个写作者在书里的用法，不写词典义。\n4. 作者明确不主张什么，或反复划出的边界。原文没写就写「原文未写」。\n5. 若只留一句话，是哪句。先用你的话复述，再给对应的原文短句。\n\n这一轮不要评价作者对不对。\n\n原文：\n{{粘贴全文或章节。很长时按章粘贴，每章前写章名}}"
+        },
+        {
+          "id": "book-apply",
+          "title": "把观点用到一个具体情况",
+          "when": "你已经有核心观点，想看它能不能用在自己的决定上。",
+          "why": "应用最容易把书里的条件丢掉。这里要求每一处用法都对上你的事实，对不上就放进「用不上」或「会误用」。结论保持为假设。",
+          "tags": ["读书", "应用", "边界"],
+          "sources": [
+            { "label": "Claude · Prompting best practices", "href": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" }
+          ],
+          "prompt": "我已经有这本书的核心观点，写在 <claims>。我要处理的情况写在 <case>。\n\n请分成三栏：\n- 用得上：哪一条观点对应情况里的哪一个事实。没有对应事实就不要用。\n- 用不上：哪一条缺少书中要求的条件。\n- 会误用：如果硬套，最可能歪在哪里。\n\n不要写「这本书证明了我应该怎么做」。最后只列一件我需要另行核实的事。\n\n<claims>\n{{核心观点，或你的摘录}}\n</claims>\n<case>\n{{谁、在什么约束下、要做什么决定}}\n</case>"
+        },
+        {
+          "id": "book-quiz",
+          "title": "用题目检查自己读懂没有",
+          "when": "你读完一章或一份笔记，想先自己答，再让模型对照原文批改。",
+          "why": "先出题、后批改，避免解释本身代替阅读。批改时，书里没有的发挥算未证实，不算答错。Karpathy 公开讲过自己怎么用模型学习；这条出题规则是为读书整理的。",
+          "tags": ["Karpathy", "读书", "测验"],
+          "sources": [
+            { "label": "Karpathy · How I use LLMs", "href": "https://www.youtube.com/watch?v=EWvNQjAaOHw" }
+          ],
+          "prompt": "文字在 <text>。请出一份检验，看我是否抓住了作者的观点。\n\n规则：\n- 这一次只出题，共 5 题。包含：用自己的话复述一个观点、指出一个例子在论证里的作用、举出一个这套框架不适用的情形。\n- 不要附答案、评分标准或提示。\n- 等我作答后，再对照 <text> 批改。书里没有的发挥算未证实，不算错。\n\n<text>\n{{章节或你的笔记}}\n</text>"
+        },
+        {
+          "id": "book-limits",
+          "title": "只看一个观点的边界",
+          "when": "你准备引用书里的一句话，想先看它依赖什么条件。",
+          "why": "李继刚强调先有一个清晰的内核，再把它说准。这里把内核收成一个观点，只追问条件和例外，不做摘要。外推到你的领域时必须标明那不是作者的话。",
+          "tags": ["李继刚", "读书", "边界"],
+          "sources": [
+            { "label": "李继刚谈提示词的公开整理", "href": "https://developer.volcengine.com/articles/7472971569728323611" }
+          ],
+          "prompt": "针对《{{书名}}》里的这个观点：{{用一句话写下}}\n\n请只写边界，不做摘要：\n- 这个观点依赖哪些条件。条件必须能从 <text> 里指出来。\n- 一个作者自己给出的例外。原文没有就写「原文未给例外」。\n- 一个原文没讨论、但拿到{{我的领域}}会失真的地方。这一条标明是外推，不是作者的话。\n\n<text>\n{{相关章节}}\n</text>"
+        }
+      ]
+    },
+    {
+      "id": "canvas",
+      "sec": "CANVAS",
+      "title": "商业模式九宫格",
+      "short": "九宫格",
+      "question": "用 Osterwalder 的商业模式画布看一家公司。九格是客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。格子里只写材料支撑得住的句子。",
+      "items": [
+        {
+          "id": "canvas-nine",
+          "title": "按九格填写，并分开已写明和未写明",
+          "when": "你有财报、产品页、访谈或新闻，想看这家公司怎么把价值和收入接起来。",
+          "why": "商业模式画布把一家公司收成九个固定格子，便于跨公司比较。固定格子来自 Strategyzer 公布的 Business Model Canvas。没有来源的格子留空，避免用行业常识写成该公司的事实。",
+          "tags": ["商业模式", "九宫格", "公司"],
+          "sources": [
+            { "label": "Strategyzer · Business Model Canvas", "href": "https://www.strategyzer.com/library/the-business-model-canvas" }
+          ],
+          "prompt": "请用商业模式画布的九个格子，描述{{公司或产品名}}在{{时间范围}}的商业模式。\n\n九格依次是：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。\n\n每一格都分成两列：\n- 已写明：只写 <sources> 里能对上的内容，并注明来源名称。\n- 未写明：这一格还缺什么才算证据。不要用行业常识填空。\n\n来源互相冲突时，在同一格里并列，不要合成一个故事。\n最后用 5 行写：哪几格彼此咬合，哪一格最弱。这里的弱是指来源没写，不是指公司做得差。\n\n<sources>\n{{财报、产品页、访谈或新闻。每份写标题和日期}}\n</sources>"
+        },
+        {
+          "id": "canvas-hypothesis",
+          "title": "材料很少时，把假设单独标出",
+          "when": "你只有几段公开信息，九格填不满，但仍想看出哪里只是猜测。",
+          "why": "画布上的句子一旦不标假设，就会被后面的分析当成事实。数字没有出处就留空。",
+          "tags": ["商业模式", "假设", "待核"],
+          "sources": [
+            { "label": "Strategyzer · Business Model Canvas", "href": "https://www.strategyzer.com/library/the-business-model-canvas" }
+          ],
+          "prompt": "我只有这些公开信息，不够填满商业模式画布的九格。请先标出哪些格能写，哪些格只能是假设。\n\n公司：{{名称}}\n时间：{{时间范围}}\n信息：\n{{粘贴}}\n\n输出：\n1. 能写的格子。句子后面用来源里的原意。九格名称使用：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。\n2. 假设。每一条以「假设：」开头，并写需要哪一类证据才能把它移进「能写」。\n3. 不要补收入数字、用户规模或毛利率。材料没有就留空。"
+        },
+        {
+          "id": "canvas-compare",
+          "title": "用同一套九格对照两家",
+          "when": "两家公司要放在一起看，而且你有各自的材料。",
+          "why": "对照时最容易写成高下判断。这里只允许写出材料直接支持的差别，并要指出价值主张的差别取决于哪一格的证据。",
+          "tags": ["商业模式", "对照", "九宫格"],
+          "sources": [
+            { "label": "Strategyzer · Business Model Canvas", "href": "https://www.strategyzer.com/library/the-business-model-canvas" }
+          ],
+          "prompt": "用同一套九格，对照{{公司A}}和{{公司B}}。时间都限定在{{时间范围}}。\n\n九格是：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。\n每一格一行，三列：A、B、这一格上的差别是否被材料直接支持。\n材料不支持的差别写「不能由现有材料推出」。\n不要写谁更优秀。最后只回答：两家价值主张的差异，取决于哪一格的证据。\n\n<sources>\n{{两家材料分开标题}}\n</sources>"
+        }
+      ]
+    },
+    {
+      "id": "notebooklm",
+      "sec": "NOTEBOOK",
+      "title": "用 NotebookLM 拆书或研究",
+      "short": "NotebookLM",
+      "question": "NotebookLM 的帮助页标题现为 Gemini Notebook。先上传来源，再把提示词贴进聊天；音频类提示贴进 Audio Overview 的提示框。聊天只用当前勾选的来源，并给出引用。来源种类、数量和 Studio 里的按钮名称以你打开时的说明为准。",
+      "items": [
+        {
+          "id": "nlm-ground",
+          "title": "上传之后，先定回答规则",
+          "when": "笔记本里已经有来源。把它作为第一次提问，用来确认覆盖范围。",
+          "why": "Google 说明聊天回答来自己选来源，并用引用标出原文；来源之外的创作类要求可能直接无法回答。先问覆盖了什么，比直接要结论更不容易越过材料。",
+          "tags": ["NotebookLM", "引用", "来源"],
+          "sources": [
+            { "label": "Gemini Notebook · 了解产品", "href": "https://support.google.com/notebooklm/answer/16164461?hl=en" },
+            { "label": "Gemini Notebook · 聊天", "href": "https://support.google.com/gemininotebook/answer/16179559?hl=en" }
+          ],
+          "prompt": "这份笔记本只讨论已经上传、并且当前勾选的来源。之后每次回答都遵守：\n\n- 只用这些来源。来源里没有的，回答「来源未写」。\n- 每个判断给出引用，让我能点回原文。\n- 来源互相冲突时并列，不要调和成一个说法。\n- 不要替作者增加结论，也不要续写来源里没有的内容。\n\n先用 8 行以内说明：这些来源各自是什么、覆盖到哪里、明显没覆盖什么。这一次不要回答具体问题。\n这次先看的范围：{{全部已勾选，或写出要核对的来源名称}}"
+        },
+        {
+          "id": "nlm-book",
+          "title": "拆一本书的观点和章节",
+          "when": "你把一本书的 PDF、分章文档或可靠摘录放进了同一个笔记本。",
+          "why": "拆书仍限制在来源和引用里。章节职责、例子和概念分开，避免一份无法核对的读后感。Google 的 Studio 也能生成学习指南或简报；那份成品仍要回到聊天里的引用核对。",
+          "tags": ["NotebookLM", "拆书", "观点"],
+          "sources": [
+            { "label": "Gemini Notebook · 新建笔记本", "href": "https://support.google.com/gemininotebook/answer/16206563?hl=en" },
+            { "label": "Gemini Notebook · 聊天", "href": "https://support.google.com/gemininotebook/answer/16179559?hl=en" }
+          ],
+          "prompt": "请拆《{{书名}}》。只用本笔记本里这本书的来源，并让每一步都能点回原文。\n\n按顺序回答：\n1. 全书要读者接受的判断，最多 3 条。\n2. 这些判断分别主要出现在哪些章节或来源。\n3. 作者用来支撑的例子。每个例子写它支撑的是哪一条，不要只复述情节。\n4. 反复出现的概念，最多 8 个，写作者的用法。\n5. 作者划出的边界，以及来源完全没写的问题。\n\n不要评价这本书值不值得读。"
+        },
+        {
+          "id": "nlm-apply",
+          "title": "只在来源允许的地方应用",
+          "when": "书已经在笔记本里，你想看某个观点能不能用到自己的情况。",
+          "why": "NotebookLM 的聊天被来源约束。应用题如果写成「作者会建议你」，就会越过引用。这里只区分直接说过、条件不符，以及来源没讨论。",
+          "tags": ["NotebookLM", "拆书", "应用"],
+          "sources": [
+            { "label": "Gemini Notebook · 聊天", "href": "https://support.google.com/gemininotebook/answer/16179559?hl=en" }
+          ],
+          "prompt": "基于这本笔记本里《{{书名}}》的来源，看它能不能用到我的情况。\n\n我的情况：{{谁、约束、要做的决定}}\n\n请分开写，并附上能点开的引用：\n- 来源里直接说过、而且条件相符的用法。\n- 条件不符、所以不能直接用的观点。\n- 来源没讨论、如果要用就必须另外查证的一点。\n\n不要写「作者会建议你」。"
+        },
+        {
+          "id": "nlm-topic",
+          "title": "用多份来源研究一个主题",
+          "when": "笔记本里放了论文、报道、官方说明或多位作者的材料，你要做一个决定。",
+          "why": "Google 说明每个笔记本彼此独立，聊天只用这个笔记本里勾选的来源。研究题因此要明确写出一致、分歧和没有来源回答的问题，并避免编造下一份该读的具体链接。",
+          "tags": ["NotebookLM", "研究", "多来源"],
+          "sources": [
+            { "label": "Gemini Notebook · 新建笔记本", "href": "https://support.google.com/gemininotebook/answer/16206563?hl=en" },
+            { "label": "Gemini Notebook · 了解产品", "href": "https://support.google.com/notebooklm/answer/16164461?hl=en" }
+          ],
+          "prompt": "我用这个笔记本研究：{{主题}}\n我要做的决定：{{决定}}\n\n请只根据当前勾选的来源回答：\n1. 来源之间一致的事实。每条给引用。\n2. 真正的分歧，写明来自哪几份来源。\n3. 没有一份来源回答、但会影响决定的问题，最多 5 个。\n4. 我下一步应该补进笔记本的来源类型。不要编造具体链接、书名或论文标题。\n\n如果现有来源不足以把事实和观点分开，直接说不足。"
+        },
+        {
+          "id": "nlm-audio",
+          "title": "给音频概览的聚焦提示",
+          "when": "在 Studio 里生成 Audio Overview 时，贴进那个提示框，而不是贴进聊天。",
+          "why": "Google 说明音频概览可以选择 Deep Dive、Brief、Critique 或 Debate，并可以用一段提示指定重点和听众。它同时写明音频由模型生成，可能有错误。听完要用聊天回到引用。",
+          "tags": ["NotebookLM", "音频", "Studio"],
+          "sources": [
+            { "label": "Gemini Notebook · Audio Overview", "href": "https://support.google.com/gemininotebook/answer/16212820?hl=en" }
+          ],
+          "prompt": "用{{Deep Dive、Brief、Critique 或 Debate}}讨论已上传的来源。\n听众是{{例如已经读过一遍、想核对论证的人}}。\n重点只放在：{{例如作者的核心论证和它依赖的条件}}。\n不要讲来源里没有的背景，不要给行动建议。\n提到概念时，说它在来源里的用法，而不是通用定义。"
+        },
+        {
+          "id": "nlm-save",
+          "title": "把核对过的内容收成可再用来源",
+          "when": "聊完一轮，准备把笔记保存下来，并再加入来源，供下一轮只引用这份笔记。",
+          "why": "新建笔记本的说明里，笔记可以留在 Studio。把笔记收成「支持、分歧、未写」三类后再存成来源，下一轮就不会把聊天里的发挥重新当成原文。",
+          "tags": ["NotebookLM", "笔记", "复核"],
+          "sources": [
+            { "label": "Gemini Notebook · 新建笔记本", "href": "https://support.google.com/gemininotebook/answer/16206563?hl=en" }
+          ],
+          "prompt": "把我们这一轮已经核对过的内容收成一份笔记。我会把它再存成来源。\n\n只写三类，并保留引用：\n- 来源支持的判断\n- 来源之间的分歧\n- 来源未写的问题\n\n不要加入新的解释。篇幅控制在我能复读的一页。主题是{{主题或书名}}。"
+        }
+      ]
+    }
+  ]
+}

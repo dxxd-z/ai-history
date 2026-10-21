@@ -431,6 +431,7 @@ const newHtml = `<!DOCTYPE html>
     <a href="evals/index.html">评测</a>
     <a href="papers/index.html">论文</a>
     <a href="study/index.html">精进</a>
+    <a href="practice/index.html">实务</a>
   </nav>
 
   <nav class="crumbs">

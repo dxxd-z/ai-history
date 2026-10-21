@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实务 · AI 发展学习档案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Noto+Sans+SC:wght@420;560&family=Noto+Serif+SC:wght@560;650&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e7dcc6;--card:#f7f1e4;--line:#d3c6ae;--ink:#1c1914;--tx:#1c1914;--tx2:#4a4338;--tx3:#74685a;--acc:#9d341f;--deep:#24352c;--serif:'Noto Serif SC','Songti SC',serif;--sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--display:'Fraunces','Noto Serif SC',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:420;line-height:1.75;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse at 8% -10%,rgba(157,52,31,.14),transparent 42%),linear-gradient(180deg,rgba(255,250,240,.55),transparent 220px)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");mix-blend-mode:multiply}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 40px 88px;position:relative}
+.masthead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding:0 0 14px;border-bottom:3px solid var(--ink);box-shadow:0 1px 0 var(--acc)}
+.brand{display:flex;align-items:baseline;gap:12px;color:var(--tx);text-decoration:none;font-family:var(--serif);font-weight:650;letter-spacing:.01em}
+.brandmark{font-family:var(--display);font-weight:640;font-size:1.35rem;letter-spacing:-.04em;border-bottom:2px solid var(--acc)}
+.sitenav{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--serif);font-size:.92rem}
+.sitenav a{color:var(--tx2);text-decoration:none}
+.sitenav a[aria-current="page"]{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:42px 0 8px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:560;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:650;letter-spacing:-.03em;line-height:1.18}
+.sub{color:var(--tx2);font-size:1.02rem;max-width:40rem;margin-top:16px}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 0 var(--ink)}
+.logo-chip img{display:block;width:100%;height:100%;object-fit:contain}
+.hero-year{font-family:var(--display);font-weight:560;font-size:clamp(4.2rem,8vw,6.4rem);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0;justify-self:end;align-self:center}
+h2{font-family:var(--serif);font-size:1.45rem;font-weight:650;margin:48px 0 8px;letter-spacing:-.02em}
+h2 .sec{display:block;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:560;margin-bottom:6px}
+.note{color:var(--tx2);font-size:.92rem;margin-top:10px}
+.grid-2,.grid-3{display:grid;gap:18px 28px;margin-top:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:transparent;border-top:1px solid var(--ink);padding:16px 0 4px}
+.card h3{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.45}
+.card p{margin-top:8px;color:var(--tx2)}
+.qmark{font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--acc);margin-bottom:8px}
+.tl{list-style:none;margin-top:8px;border-left:1px solid var(--acc)}
+.tl li{display:grid;grid-template-columns:13rem 1fr;gap:22px;padding:0 0 22px 20px;position:relative}
+.tl li>*{min-width:0}
+.tl li.person{grid-template-columns:1fr}
+.tl li::before{content:'';position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl h3{font-family:var(--serif);font-size:1.08rem;font-weight:650;line-height:1.45}
+.tl p{color:var(--tx2);margin-top:6px}
+.role{color:var(--ink)!important;font-family:var(--serif);margin-top:2px}
+.dossier{display:block;color:inherit;border-top:1px solid var(--ink);padding:18px 0;text-decoration:none}
+.dossier h2{margin:0 0 4px;font-size:1.35rem}
+.dossier p{color:var(--tx2)}
+.dossier:hover h2{color:var(--acc)}
+.meta{font-family:var(--display);font-size:.92rem;color:var(--ink);font-weight:560;line-height:1.35}
+.pending{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);padding:0 6px;vertical-align:2px;white-space:nowrap}
+.meta .pending{display:block;width:max-content;max-width:100%;margin:6px 0 0}
+.src{display:block;margin-top:8px;font-size:.75rem;color:var(--tx3);word-break:break-all}
+.price-chart{margin-top:28px}.price-chart svg{width:100%;height:auto;display:block}.price-chart figcaption{color:var(--tx3);font-size:.78rem;margin-top:8px}
+.deferred{margin-top:8px;padding-left:1.2rem;color:var(--tx2)}.deferred li{margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border-bottom:1px solid var(--acc);padding:2px 0;font-size:.82rem;color:var(--tx2)}
+.entry{display:grid;grid-template-columns:4.5rem auto 1fr;gap:12px;color:inherit;border-top:1px solid var(--ink);padding:22px 0;text-decoration:none}
+.entry:hover h2{color:var(--acc)}
+.entry .idx{font-family:var(--display);font-size:1.7rem;color:var(--acc);line-height:1}
+.entry h2{margin:0 0 6px;font-size:1.55rem}
+.entry p{color:var(--tx2);font-size:.92rem}
+.closing{margin-top:28px;padding:22px 22px 8px;background:var(--deep);color:#f3ecdf}
+.closing h3{font-family:var(--serif);font-size:1.25rem}
+.closing p,.closing .note{color:#e4d8c4}
+.closing code{font-family:var(--display);font-size:.92rem}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){.wrap{padding:24px 28px 72px}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-year{font-size:4.2rem;justify-self:start}.tl li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:640px){.wrap{padding:20px 20px 64px}.sitenav{gap:14px 16px}.entry{grid-template-columns:2.6rem auto 1fr}.logo-chip{width:40px;height:40px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.filters{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px;font-family:var(--serif)}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--tx2);font:inherit;cursor:pointer;padding:2px 0}
+.filters button[aria-pressed="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.filters button:focus-visible,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.eval-find{display:flex;align-items:center;gap:12px;margin-top:22px}
+.eval-find label{font-family:var(--serif)}
+.eval-find input{width:min(100%,28rem);font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.eval-jump{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px;align-items:baseline}
+.eval-jump a{font-family:var(--display);font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
+.eval-jump a.jump-sec{font-family:var(--serif);color:var(--acc);border-bottom-color:transparent;flex-basis:100%;margin-top:8px}
+.eval-jump[hidden],[data-practice-section][hidden],article.prompt[hidden],#how[hidden]{display:none}
+.eval h3,.prompt h3{font-family:var(--serif);font-size:1.22rem;font-weight:650;line-height:1.4}
+.eval,.prompt{border-top:1px solid var(--ink);padding:18px 0 8px}
+.prompt-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.copy{flex:none;font:inherit;font-size:.82rem;background:var(--deep);color:#f3ecdf;border:0;padding:6px 12px;cursor:pointer}
+.copy:hover,.copy[data-state="copied"]{background:var(--acc)}
+.prompt pre{margin-top:12px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:.9rem;line-height:1.7;background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.prompt pre mark{background:transparent;color:var(--acc);font-weight:560}
+.tags{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:.75rem;color:var(--tx3);border-bottom:1px solid var(--line)}
+@media(max-width:640px){.eval-find,.prompt-top{align-items:stretch;flex-direction:column;gap:8px}.copy{align-self:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="brand" href="../index.html"><span class="brandmark">AI</span><span>发展学习档案</span></a>
+</header>
+<nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../products/index.html">产品</a><a href="../models/index.html">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a><a href="../practice/index.html" aria-current="page">实务</a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">PRACTICE</p>
+    <div class="title-row"><h1>先换场景，再复制提示词</h1></div>
+    <p class="sub">按通用、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、吸收了哪份公开说明，以及可以直接复制的模板。花括号里的字先换成你的内容。</p>
+  </div>
+  <p class="hero-year" aria-hidden="true">25</p>
+</section>
+<div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-practice-filter="all" aria-pressed="true">全部</button><button type="button" data-practice-filter="general" aria-pressed="false">通用</button><button type="button" data-practice-filter="research" aria-pressed="false">研究</button><button type="button" data-practice-filter="book" aria-pressed="false">读书</button><button type="button" data-practice-filter="canvas" aria-pressed="false">九宫格</button><button type="button" data-practice-filter="notebooklm" aria-pressed="false">NotebookLM</button></div>
+<form class="eval-find" role="search">
+  <label for="practice-q">查提示词</label>
+  <input id="practice-q" type="search" placeholder="例如 九宫格、引用、NotebookLM、压缩" autocomplete="off">
+</form>
+<p id="practice-count" class="note" aria-live="polite">显示 25 条</p>
+<nav class="eval-jump" aria-label="实务目录"><a class="jump-sec" href="#how">用法</a><a href="#fill-slots">先换掉占位符</a><a href="#no-invention">材料里没有的，让它标明缺口</a><a href="#reasoning-plain">推理模型写完成标准，不写「逐步思考」</a><a href="#not-original">这些是整理出的模板</a><a class="jump-sec" href="#general">通用</a><a href="#clear-brief">把一件事说清楚</a><a href="#tagged-context">材料在前，问题在后</a><a href="#few-shot">照着例子做</a><a href="#reasoning-goal">只写完成标准</a><a href="#compress-draft">把草稿压成一条提示词</a><a href="#one-change">一次只推进一件事</a><a href="#cite-only">只根据材料回答</a><a href="#revise-check">先列问题，再改一版</a><a class="jump-sec" href="#research">深入研究一个主题</a><a href="#research-brief">先写研究任务书</a><a href="#source-matrix">把材料做成对照表</a><a href="#tutor-loop">讲完就考，先不给答案</a><a href="#research-memo">收成下次能接着用的一页</a><a class="jump-sec" href="#book">读一本书</a><a href="#book-core">抓住核心观点和论证</a><a href="#book-apply">把观点用到一个具体情况</a><a href="#book-quiz">用题目检查自己读懂没有</a><a href="#book-limits">只看一个观点的边界</a><a class="jump-sec" href="#canvas">商业模式九宫格</a><a href="#canvas-nine">按九格填写，并分开已写明和未写明</a><a href="#canvas-hypothesis">材料很少时，把假设单独标出</a><a href="#canvas-compare">用同一套九格对照两家</a><a class="jump-sec" href="#notebooklm">用 NotebookLM 拆书或研究</a><a href="#nlm-ground">上传之后，先定回答规则</a><a href="#nlm-book">拆一本书的观点和章节</a><a href="#nlm-apply">只在来源允许的地方应用</a><a href="#nlm-topic">用多份来源研究一个主题</a><a href="#nlm-audio">给音频概览的聚焦提示</a><a href="#nlm-save">把核对过的内容收成可再用来源</a></nav>
+<p id="practice-empty" class="note" hidden>没有匹配的提示词。可以换一个场景，或少打几个字。</p>
+<section id="how">
+<h2><span class="sec">HOW TO USE</span>怎么用这一页</h2>
+<article class="eval" id="fill-slots">
+  <h3>先换掉占位符</h3>
+  <p>花括号里的字是留给你填的，例如 {{主题}}。换完再发送。某一节没有内容，就把那一节整节删掉，不要留着空括号。</p>
+  
+</article>
+<article class="eval" id="no-invention">
+  <h3>材料里没有的，让它标明缺口</h3>
+  <p>需要事实的时候，把材料放进提示词，并写明缺了就回答「材料未写」或「来源未写」。不要用「请尽可能完整」换来一串补上的数字、论文和引语。</p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Gemini Notebook · 聊天只用已选来源</a>
+</article>
+<article class="eval" id="reasoning-plain">
+  <h3>推理模型写完成标准，不写「逐步思考」</h3>
+  <p>OpenAI 对推理模型的说明是：指令直接，约束具体，目标可检查。要求它把思考过程写出来，通常没有帮助。普通模型如果判断容易跳步，再用单独一条让它先列问题、再给改稿。</p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/reasoning-best-practices">OpenAI · Reasoning best practices</a>
+</article>
+<article class="eval" id="not-original">
+  <h3>这些是整理出的模板</h3>
+  <p>每条按公开指南里的做法写成可复用的场景提示词，并在卡片上注明吸收了哪一份说明。它们不是 OpenAI、Anthropic、Google 发布的官方模板，也不是李继刚或 Karpathy 的原提示词。产品界面、来源上限和按钮名称会变，以你打开时的说明为准。</p>
+  
+</article>
+</section>
+<section data-practice-section id="general">
+<h2><span class="sec">EVERYDAY</span>通用</h2>
+<p class="note">日常把一件事说清：任务、读者、完成标准、材料和输出形状。能一条做完的，不要叠很多角色。</p>
+<article class="prompt" id="clear-brief" data-cat="general">
+  <div class="prompt-top">
+    <h3>把一件事说清楚</h3>
+    <button type="button" class="copy" data-copy="prompt-clear-brief" data-label="复制" aria-label="复制：把一件事说清楚">复制</button>
+  </div>
+  <p class="role">写作、整理、比较、起草，还没有更专门的场景时，先用这一条。</p>
+  <p>OpenAI 要求写清指令、约束和输出；Gemini 建议把关键约束放在开头，并明确篇幅。重复的「务必」「一定」不增加新规则，就不要写。</p>
+  <pre id="prompt-clear-brief">你正在帮我完成一件具体的事。先读完全部要求，再给出可以直接使用的结果。
+
+任务：<mark>{{用一句话说完要交付什么}}</mark>
+读者：<mark>{{谁会看，他已经知道什么}}</mark>
+成功标准：
+- <mark>{{怎样算做完。写成可以检查的结果}}</mark>
+- <mark>{{还要满足的第二条}}</mark>
+使用边界：
+- 只使用我给出的材料。材料里没有的事实，写成「材料未写」，不要补。
+- <mark>{{不能做的事。没有就删掉这一行}}</mark>
+输出：
+- 格式：<mark>{{条目、表格或短文}}</mark>
+- 长度：<mark>{{例如不超过 400 字，或恰好 5 条}}</mark>
+- 语言：<mark>{{中文或英文}}</mark>
+
+材料：
+<mark>{{贴上要处理的文字。没有就删掉这一节}}</mark></pre>
+  <p class="tags"><span>OpenAI</span><span>Gemini</span><span>格式</span><span>通用</span></p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+  <a class="src" href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini · Prompt design strategies</a>
+</article>
+<article class="prompt" id="tagged-context" data-cat="general">
+  <div class="prompt-top">
+    <h3>材料在前，问题在后</h3>
+    <button type="button" class="copy" data-copy="prompt-tagged-context" data-label="复制" aria-label="复制：材料在前，问题在后">复制</button>
+  </div>
+  <p class="role">一次要放进长文、多份文档或代码，又要让问题和材料分开。</p>
+  <p>Anthropic 用 XML 标签分开指令、上下文和问题。Gemini 对长上下文的建议是先给全部材料，问题放在最后，并用一句话接上。</p>
+  <pre id="prompt-tagged-context">&lt;role&gt;<mark>{{角色。只写会改变判断的那一个身份；不会改变就写「编辑」}}</mark>&lt;/role&gt;
+&lt;instructions&gt;
+- 只根据 &lt;context&gt; 回答 &lt;question&gt;。
+- 先给结论，再给依据。依据要能在材料里找到原句或位置。
+- 材料没写的，放进「材料未写」。
+- 输出使用这些小标题：结论、依据、材料未写、还需要我补充的一点。
+&lt;/instructions&gt;
+&lt;context&gt;
+<mark>{{长材料放这里。多份时，每份用 &lt;document title=&quot;名称&quot;&gt; 包起来}}</mark>
+&lt;/context&gt;
+基于上面的材料，回答下面的问题。
+&lt;question&gt;
+<mark>{{问题}}</mark>
+&lt;/question&gt;</pre>
+  <p class="tags"><span>Anthropic</span><span>Gemini</span><span>长文</span><span>引用</span></p>
+  <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude · Prompting best practices</a>
+  <a class="src" href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini · Prompt design strategies</a>
+</article>
+<article class="prompt" id="few-shot" data-cat="general">
+  <div class="prompt-top">
+    <h3>照着例子做</h3>
+    <button type="button" class="copy" data-copy="prompt-few-shot" data-label="复制" aria-label="复制：照着例子做">复制</button>
+  </div>
+  <p class="role">你在意格式、语气和取舍，而且能拿出一两个自己满意的例子。</p>
+  <p>OpenAI、Anthropic、Gemini 都把少量示例当作规定输出的办法。李继刚把「给出示例」列进写提示词绕不开的三板斧。Gemini 还写明：例子要具体，而且彼此不要太像。例子和前面的规则冲突时，改例子，不以例子为准。</p>
+  <pre id="prompt-few-shot">按示例的格式和取舍处理新的输入。示例里没有的栏目不要新增。示例没覆盖到的情况，按 &lt;rules&gt; 处理，不要模仿示例里的事实。
+
+&lt;rules&gt;
+<mark>{{一条必须遵守的规则，例如不新增事实、保留原文术语}}</mark>
+&lt;/rules&gt;
+
+&lt;example&gt;
+输入：<mark>{{一个真实的短例子}}</mark>
+输出：<mark>{{你满意的对应结果}}</mark>
+&lt;/example&gt;
+
+&lt;example&gt;
+输入：<mark>{{第二个例子，和第一个不要太像}}</mark>
+输出：<mark>{{对应结果}}</mark>
+&lt;/example&gt;
+
+&lt;input&gt;
+<mark>{{这次要处理的内容}}</mark>
+&lt;/input&gt;</pre>
+  <p class="tags"><span>OpenAI</span><span>Anthropic</span><span>Gemini</span><span>李继刚</span><span>示例</span></p>
+  <a class="src" href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini · Prompt design strategies</a>
+  <a class="src" href="https://developer.volcengine.com/articles/7472971569728323611">李继刚谈提示词的公开整理</a>
+</article>
+<article class="prompt" id="reasoning-goal" data-cat="general">
+  <div class="prompt-top">
+    <h3>只写完成标准</h3>
+    <button type="button" class="copy" data-copy="prompt-reasoning-goal" data-label="复制" aria-label="复制：只写完成标准">复制</button>
+  </div>
+  <p class="role">用会在内部推理的模型做判断、方案或校验。不要再要求它把推理过程打印出来。</p>
+  <p>OpenAI 写明：推理模型适合简短、直接的指令；「think step by step」不一定有帮助。较新的模型说明也建议先写用户能看到的结果、成功标准和停止条件，判断路径留给模型。真正不能违反的规则才写成硬约束。</p>
+  <pre id="prompt-reasoning-goal">完成：<mark>{{要得到的决定或成品}}</mark>
+
+成功标准：
+- <mark>{{可以检查的结果}}</mark>
+- 缺证据时写出缺的是哪一项，不要用推测填上
+
+约束：
+- <mark>{{预算、篇幅、不能碰的范围}}</mark>
+- 需要外部事实而我没有提供时，停下来列出缺口
+
+输出只保留：<mark>{{例如决定、理由各一句、未决问题}}</mark>
+不要附上思考过程。</pre>
+  <p class="tags"><span>OpenAI</span><span>推理模型</span><span>完成标准</span></p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/reasoning-best-practices">OpenAI · Reasoning best practices</a>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+</article>
+<article class="prompt" id="compress-draft" data-cat="general">
+  <div class="prompt-top">
+    <h3>把草稿压成一条提示词</h3>
+    <button type="button" class="copy" data-copy="prompt-compress-draft" data-label="复制" aria-label="复制：把草稿压成一条提示词">复制</button>
+  </div>
+  <p class="role">你已经写了一段很长的要求，想先把重复和客套去掉，再发给模型。</p>
+  <p>李继刚在公开分享里把早期的心得收成「清晰表达」，并把角色、示例、思维链当作入门的三板斧；后来他更强调压缩：一段话收成一句，一句再收成更准的词，删掉不改变结果的空洞。下面这条是按这个做法写的整理步骤，不是他的原提示词。</p>
+  <pre id="prompt-compress-draft">下面是我打算发给模型的草稿。请把它压成一条还能完成同一件事的提示词。
+
+压缩时遵守：
+- 意思不变。删掉重复、客套，以及删掉后结果不会变的强调。
+- 先用一句话写出任务。还能更准就收成词；收不动的约束保留成短句。
+- 只留一个角色。这个角色必须改变输出。不改变输出的身份删掉。
+- 格式容易漂，才留一个最短示例。没有示例也写得清，就不要示例。
+- 分成四块：任务、成功标准、不能做的事、输出形状。
+
+草稿：
+<mark>{{贴上你现在的提示词}}</mark>
+
+先给压缩后的整段提示词。再用三行列出删掉了什么。不要解释压缩理论。</pre>
+  <p class="tags"><span>李继刚</span><span>压缩</span><span>改写</span></p>
+  <a class="src" href="https://developer.volcengine.com/articles/7472971569728323611">李继刚谈提示词的公开整理</a>
+</article>
+<article class="prompt" id="one-change" data-cat="general">
+  <div class="prompt-top">
+    <h3>一次只推进一件事</h3>
+    <button type="button" class="copy" data-copy="prompt-one-change" data-label="复制" aria-label="复制：一次只推进一件事">复制</button>
+  </div>
+  <p class="role">改代码、改稿或做方案。你希望先看做法，再要一版很小的草稿。</p>
+  <p>Karpathy 在 2025-04-24 的公开帖里描述自己在意的代码节奏：先把相关材料放进上下文，一次只提一个具体改动，先要几种做法和代价，选定后再要初稿，然后自己核对不熟的部分。他把它说成看住一个跑得很快、但会编造、也缺少品味的助手。这条把那个节奏写成模板，不是他的原帖。</p>
+  <pre id="prompt-one-change">相关材料都在下面。这一步先不要写成品。
+
+只做这一件事：<mark>{{下一处具体改动}}</mark>
+
+请给两种做法。每种写三行：做法、代价、什么时候不该用。不要给第三种。
+等我回复选定哪一种之后，再按那种做法给一版最小草稿。
+草稿里如果用了我没提供的接口、数字或事实，单独标成「需要我核对」。
+不要顺手改无关的部分。
+
+材料：
+<mark>{{贴上相关原文、代码、报错或笔记}}</mark></pre>
+  <p class="tags"><span>Karpathy</span><span>代码</span><span>方案</span></p>
+  <a class="src" href="https://x.com/karpathy/status/1915581920022585597">Karpathy · 2025-04-24</a>
+</article>
+<article class="prompt" id="cite-only" data-cat="general">
+  <div class="prompt-top">
+    <h3>只根据材料回答</h3>
+    <button type="button" class="copy" data-copy="prompt-cite-only" data-label="复制" aria-label="复制：只根据材料回答">复制</button>
+  </div>
+  <p class="role">你要核对一份说明、纪要或文章，不希望模型用材料外面的知识把缺口补上。</p>
+  <p>OpenAI 的做法里包括：让模型依据给出的参考文本回答，并在依据不足时说明。冲突的地方并列，比合成一个光滑的说法更有用。</p>
+  <pre id="prompt-cite-only">只使用 &lt;sources&gt; 里的文字回答。不要用材料外的知识补全事实。
+
+回答时：
+- 每个判断后面用括号注明来自哪一份材料的哪一处。
+- 材料互相冲突时并列写出来，不要选边。
+- 依据不够时写「来源不足」，并说明缺的是什么。
+
+问题：<mark>{{问题}}</mark>
+
+&lt;sources&gt;
+<mark>{{材料。多份时每份先写名称}}</mark>
+&lt;/sources&gt;</pre>
+  <p class="tags"><span>OpenAI</span><span>引用</span><span>核对</span></p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+</article>
+<article class="prompt" id="revise-check" data-cat="general">
+  <div class="prompt-top">
+    <h3>先列问题，再改一版</h3>
+    <button type="button" class="copy" data-copy="prompt-revise-check" data-label="复制" aria-label="复制：先列问题，再改一版">复制</button>
+  </div>
+  <p class="role">已经有草稿，想让模型修改，但不希望它顺手重写整篇。</p>
+  <p>把检查和改写分成两段，改动就只能对着列出的问题发生。这比一句「请润色」更容易看出它动了哪里。Anthropic 建议用明确的输出结构把步骤分开。</p>
+  <pre id="prompt-revise-check">你要改的是下面这份草稿。读者是<mark>{{谁}}</mark>，它要完成<mark>{{目的}}</mark>。
+
+第一段只列问题，最多 5 条。每条写：位置、问题、为什么会影响使用。没有阻塞问题就写「没有阻塞问题」。
+第二段给改后的全文。改动只针对第一段列出的问题，不要重写无关的句子。
+不要增加草稿里没有的事实。
+
+草稿：
+<mark>{{贴上草稿}}</mark></pre>
+  <p class="tags"><span>Anthropic</span><span>改稿</span><span>检查</span></p>
+  <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude · Prompting best practices</a>
+</article>
+</section>
+<section data-practice-section id="research">
+<h2><span class="sec">RESEARCH</span>深入研究一个主题</h2>
+<p class="note">先把问题和证据范围钉住，再对照材料，最后收成下次还能接着用的一页。不要把第一轮当成结论。</p>
+<article class="prompt" id="research-brief" data-cat="research">
+  <div class="prompt-top">
+    <h3>先写研究任务书</h3>
+    <button type="button" class="copy" data-copy="prompt-research-brief" data-label="复制" aria-label="复制：先写研究任务书">复制</button>
+  </div>
+  <p class="role">主题还很大，你还没决定要读什么。这一轮不要结论。</p>
+  <p>OpenAI 建议把复杂任务拆开，并写清成功标准。这里把「研究」收成一份可检查的任务书：问题、排除范围、证据种类。具体书名、链接和数字没有来源时不让它编。</p>
+  <pre id="prompt-research-brief">我要研究：<mark>{{主题}}</mark>
+我真正要做的决定：<mark>{{决定}}</mark>
+范围：<mark>{{时间、地域、对象}}</mark>
+这次不研究：<mark>{{明确排除的部分}}</mark>
+我已经知道、不要重复的：<mark>{{已有结论。没有就写「无」}}</mark>
+
+请交一份研究任务书，不要直接给结论。包含：
+1. 用一句话重写问题。有两种理解就都写上，并标出你采用哪一种。
+2. 最多 5 个子问题。每个写它为什么会影响上面的决定。
+3. 每个子问题需要什么样的证据，以及什么样的材料不能算证据。
+4. 最可能被忽略的一个反方观点。
+5. 我下一步应该去找的材料类型。不要编造论文标题、网址或数据。不确定就写「需检索」。</pre>
+  <p class="tags"><span>OpenAI</span><span>研究</span><span>范围</span></p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+</article>
+<article class="prompt" id="source-matrix" data-cat="research">
+  <div class="prompt-top">
+    <h3>把材料做成对照表</h3>
+    <button type="button" class="copy" data-copy="prompt-source-matrix" data-label="复制" aria-label="复制：把材料做成对照表">复制</button>
+  </div>
+  <p class="role">已经有几份来源，要看它们哪里一致、哪里冲突。</p>
+  <p>长文容易把冲突抹平。Gemini 建议用明确的输出格式把任务钉住；OpenAI 建议答案回到参考文本。表格迫使每一行都对上来源。</p>
+  <pre id="prompt-source-matrix">下面是关于「<mark>{{主题}}</mark>」的材料。请做成对照，不要写成综述散文。
+
+每一行一个主张。每一行包含：
+- 主张，一句话
+- 支持它的材料名称，以及材料里的原意。不要加材料没有的因果
+- 反对或削弱它的材料。没有就写「这批材料里没有」
+- 材料没说、但做决定时还需要的事实
+
+最后用不超过 8 行写：一致的地方、真正的分歧、现在还不能下的结论。
+
+材料：
+<mark>{{每份用标题开头}}</mark></pre>
+  <p class="tags"><span>Gemini</span><span>OpenAI</span><span>对照</span><span>证据</span></p>
+  <a class="src" href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini · Prompt design strategies</a>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+</article>
+<article class="prompt" id="tutor-loop" data-cat="research">
+  <div class="prompt-top">
+    <h3>讲完就考，先不给答案</h3>
+    <button type="button" class="copy" data-copy="prompt-tutor-loop" data-label="复制" aria-label="复制：讲完就考，先不给答案">复制</button>
+  </div>
+  <p class="role">你要自己学会一个机制，而不是收藏一篇解释。</p>
+  <p>Karpathy 的公开视频 How I use LLMs 演示模型在日常学习和工作里怎么用。把解释、例子和测验拆开，是为了让你先作答再对照。这条问答顺序是按「能检验」整理的，不是那支视频里的原提示词。</p>
+  <pre id="prompt-tutor-loop">我要弄懂：<mark>{{主题}}</mark>
+我目前的水平：<mark>{{例如知道基本概念，没读过原始材料}}</mark>
+请按这个顺序进行，不要一次把后面的内容给完：
+
+1. 用我能检验的语言解释核心机制，不超过 250 字。每个术语要么是我写过的，要么在句内定义。
+2. 给一个适用的具体例子，再给一个这个机制不适用的例子。
+3. 出 3 道题。不要附答案，不要给提示。等我回答后，再逐题说对在哪里、错在哪里。
+4. 我答完之前，不要往下讲新内容。
+
+如果第 1 步必须用到我没提供、你也不确定的事实，先停下来标明。</pre>
+  <p class="tags"><span>Karpathy</span><span>学习</span><span>测验</span></p>
+  <a class="src" href="https://www.youtube.com/watch?v=EWvNQjAaOHw">Karpathy · How I use LLMs</a>
+</article>
+<article class="prompt" id="research-memo" data-cat="research">
+  <div class="prompt-top">
+    <h3>收成下次能接着用的一页</h3>
+    <button type="button" class="copy" data-copy="prompt-research-memo" data-label="复制" aria-label="复制：收成下次能接着用的一页">复制</button>
+  </div>
+  <p class="role">这一轮已经对过材料，要把确认过的内容和缺口留下来。</p>
+  <p>研究如果停在对话里，下一轮会把猜测重新说成事实。一页备忘只保留已支持的判断、分歧和未查的问题。</p>
+  <pre id="prompt-research-memo">把关于「<mark>{{主题}}</mark>」已经确认的内容收成一页备忘，供下次接着研究。
+
+只保留：
+- 已由材料支持的判断，每条注明材料名称
+- 仍有分歧的点
+- 还没查的问题，按对决定的影响排序，最多 5 个
+- 下次开场可以直接用的三行背景
+
+不要加入这轮笔记里没出现的新事实。没有材料支持的句子，移到「尚未核实」。
+
+已有笔记：
+<mark>{{贴上前几轮结论或你自己的笔记}}</mark></pre>
+  <p class="tags"><span>研究</span><span>笔记</span><span>复核</span></p>
+  <a class="src" href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI · Prompt engineering</a>
+</article>
+</section>
+<section data-practice-section id="book">
+<h2><span class="sec">BOOK</span>读一本书</h2>
+<p class="note">先复述作者的观点和论证，再谈能不能用到你的情况。评价和应用都要跟原文对得上。</p>
+<article class="prompt" id="book-core" data-cat="book">
+  <div class="prompt-top">
+    <h3>抓住核心观点和论证</h3>
+    <button type="button" class="copy" data-copy="prompt-book-core" data-label="复制" aria-label="复制：抓住核心观点和论证">复制</button>
+  </div>
+  <p class="role">你贴出了全书、若干章，或自己做的详细摘录，想先看作者在主张什么。</p>
+  <p>长上下文先放原文、问题放后面，是 Gemini 的建议。输出被收成观点、论证步骤、概念和边界，避免一篇读后感。概念用作者在书里的用法，不用词典义。</p>
+  <pre id="prompt-book-core">下面是《<mark>{{书名}}</mark>》的文字，作者是<mark>{{作者}}</mark>。请只根据这段文字整理这本书在讲什么。
+
+按这个结构写：
+1. 核心观点：作者希望读者接受的判断，最多 3 条。每条用作者的论证说完。
+2. 论证怎么走：前提、关键步骤、作者使用的主要例子。例子要能在原文里找到。
+3. 概念：最多 8 个。每个写作者在书里的用法，不写词典义。
+4. 作者明确不主张什么，或反复划出的边界。原文没写就写「原文未写」。
+5. 若只留一句话，是哪句。先用你的话复述，再给对应的原文短句。
+
+这一轮不要评价作者对不对。
+
+原文：
+<mark>{{粘贴全文或章节。很长时按章粘贴，每章前写章名}}</mark></pre>
+  <p class="tags"><span>Gemini</span><span>读书</span><span>观点</span></p>
+  <a class="src" href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini · Prompt design strategies</a>
+</article>
+<article class="prompt" id="book-apply" data-cat="book">
+  <div class="prompt-top">
+    <h3>把观点用到一个具体情况</h3>
+    <button type="button" class="copy" data-copy="prompt-book-apply" data-label="复制" aria-label="复制：把观点用到一个具体情况">复制</button>
+  </div>
+  <p class="role">你已经有核心观点，想看它能不能用在自己的决定上。</p>
+  <p>应用最容易把书里的条件丢掉。这里要求每一处用法都对上你的事实，对不上就放进「用不上」或「会误用」。结论保持为假设。</p>
+  <pre id="prompt-book-apply">我已经有这本书的核心观点，写在 &lt;claims&gt;。我要处理的情况写在 &lt;case&gt;。
+
+请分成三栏：
+- 用得上：哪一条观点对应情况里的哪一个事实。没有对应事实就不要用。
+- 用不上：哪一条缺少书中要求的条件。
+- 会误用：如果硬套，最可能歪在哪里。
+
+不要写「这本书证明了我应该怎么做」。最后只列一件我需要另行核实的事。
+
+&lt;claims&gt;
+<mark>{{核心观点，或你的摘录}}</mark>
+&lt;/claims&gt;
+&lt;case&gt;
+<mark>{{谁、在什么约束下、要做什么决定}}</mark>
+&lt;/case&gt;</pre>
+  <p class="tags"><span>读书</span><span>应用</span><span>边界</span></p>
+  <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude · Prompting best practices</a>
+</article>
+<article class="prompt" id="book-quiz" data-cat="book">
+  <div class="prompt-top">
+    <h3>用题目检查自己读懂没有</h3>
+    <button type="button" class="copy" data-copy="prompt-book-quiz" data-label="复制" aria-label="复制：用题目检查自己读懂没有">复制</button>
+  </div>
+  <p class="role">你读完一章或一份笔记，想先自己答，再让模型对照原文批改。</p>
+  <p>先出题、后批改，避免解释本身代替阅读。批改时，书里没有的发挥算未证实，不算答错。Karpathy 公开讲过自己怎么用模型学习；这条出题规则是为读书整理的。</p>
+  <pre id="prompt-book-quiz">文字在 &lt;text&gt;。请出一份检验，看我是否抓住了作者的观点。
+
+规则：
+- 这一次只出题，共 5 题。包含：用自己的话复述一个观点、指出一个例子在论证里的作用、举出一个这套框架不适用的情形。
+- 不要附答案、评分标准或提示。
+- 等我作答后，再对照 &lt;text&gt; 批改。书里没有的发挥算未证实，不算错。
+
+&lt;text&gt;
+<mark>{{章节或你的笔记}}</mark>
+&lt;/text&gt;</pre>
+  <p class="tags"><span>Karpathy</span><span>读书</span><span>测验</span></p>
+  <a class="src" href="https://www.youtube.com/watch?v=EWvNQjAaOHw">Karpathy · How I use LLMs</a>
+</article>
+<article class="prompt" id="book-limits" data-cat="book">
+  <div class="prompt-top">
+    <h3>只看一个观点的边界</h3>
+    <button type="button" class="copy" data-copy="prompt-book-limits" data-label="复制" aria-label="复制：只看一个观点的边界">复制</button>
+  </div>
+  <p class="role">你准备引用书里的一句话，想先看它依赖什么条件。</p>
+  <p>李继刚强调先有一个清晰的内核，再把它说准。这里把内核收成一个观点，只追问条件和例外，不做摘要。外推到你的领域时必须标明那不是作者的话。</p>
+  <pre id="prompt-book-limits">针对《<mark>{{书名}}</mark>》里的这个观点：<mark>{{用一句话写下}}</mark>
+
+请只写边界，不做摘要：
+- 这个观点依赖哪些条件。条件必须能从 &lt;text&gt; 里指出来。
+- 一个作者自己给出的例外。原文没有就写「原文未给例外」。
+- 一个原文没讨论、但拿到<mark>{{我的领域}}</mark>会失真的地方。这一条标明是外推，不是作者的话。
+
+&lt;text&gt;
+<mark>{{相关章节}}</mark>
+&lt;/text&gt;</pre>
+  <p class="tags"><span>李继刚</span><span>读书</span><span>边界</span></p>
+  <a class="src" href="https://developer.volcengine.com/articles/7472971569728323611">李继刚谈提示词的公开整理</a>
+</article>
+</section>
+<section data-practice-section id="canvas">
+<h2><span class="sec">CANVAS</span>商业模式九宫格</h2>
+<p class="note">用 Osterwalder 的商业模式画布看一家公司。九格是客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。格子里只写材料支撑得住的句子。</p>
+<article class="prompt" id="canvas-nine" data-cat="canvas">
+  <div class="prompt-top">
+    <h3>按九格填写，并分开已写明和未写明</h3>
+    <button type="button" class="copy" data-copy="prompt-canvas-nine" data-label="复制" aria-label="复制：按九格填写，并分开已写明和未写明">复制</button>
+  </div>
+  <p class="role">你有财报、产品页、访谈或新闻，想看这家公司怎么把价值和收入接起来。</p>
+  <p>商业模式画布把一家公司收成九个固定格子，便于跨公司比较。固定格子来自 Strategyzer 公布的 Business Model Canvas。没有来源的格子留空，避免用行业常识写成该公司的事实。</p>
+  <pre id="prompt-canvas-nine">请用商业模式画布的九个格子，描述<mark>{{公司或产品名}}</mark>在<mark>{{时间范围}}</mark>的商业模式。
+
+九格依次是：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。
+
+每一格都分成两列：
+- 已写明：只写 &lt;sources&gt; 里能对上的内容，并注明来源名称。
+- 未写明：这一格还缺什么才算证据。不要用行业常识填空。
+
+来源互相冲突时，在同一格里并列，不要合成一个故事。
+最后用 5 行写：哪几格彼此咬合，哪一格最弱。这里的弱是指来源没写，不是指公司做得差。
+
+&lt;sources&gt;
+<mark>{{财报、产品页、访谈或新闻。每份写标题和日期}}</mark>
+&lt;/sources&gt;</pre>
+  <p class="tags"><span>商业模式</span><span>九宫格</span><span>公司</span></p>
+  <a class="src" href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a>
+</article>
+<article class="prompt" id="canvas-hypothesis" data-cat="canvas">
+  <div class="prompt-top">
+    <h3>材料很少时，把假设单独标出</h3>
+    <button type="button" class="copy" data-copy="prompt-canvas-hypothesis" data-label="复制" aria-label="复制：材料很少时，把假设单独标出">复制</button>
+  </div>
+  <p class="role">你只有几段公开信息，九格填不满，但仍想看出哪里只是猜测。</p>
+  <p>画布上的句子一旦不标假设，就会被后面的分析当成事实。数字没有出处就留空。</p>
+  <pre id="prompt-canvas-hypothesis">我只有这些公开信息，不够填满商业模式画布的九格。请先标出哪些格能写，哪些格只能是假设。
+
+公司：<mark>{{名称}}</mark>
+时间：<mark>{{时间范围}}</mark>
+信息：
+<mark>{{粘贴}}</mark>
+
+输出：
+1. 能写的格子。句子后面用来源里的原意。九格名称使用：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。
+2. 假设。每一条以「假设：」开头，并写需要哪一类证据才能把它移进「能写」。
+3. 不要补收入数字、用户规模或毛利率。材料没有就留空。</pre>
+  <p class="tags"><span>商业模式</span><span>假设</span><span>待核</span></p>
+  <a class="src" href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a>
+</article>
+<article class="prompt" id="canvas-compare" data-cat="canvas">
+  <div class="prompt-top">
+    <h3>用同一套九格对照两家</h3>
+    <button type="button" class="copy" data-copy="prompt-canvas-compare" data-label="复制" aria-label="复制：用同一套九格对照两家">复制</button>
+  </div>
+  <p class="role">两家公司要放在一起看，而且你有各自的材料。</p>
+  <p>对照时最容易写成高下判断。这里只允许写出材料直接支持的差别，并要指出价值主张的差别取决于哪一格的证据。</p>
+  <pre id="prompt-canvas-compare">用同一套九格，对照<mark>{{公司A}}</mark>和<mark>{{公司B}}</mark>。时间都限定在<mark>{{时间范围}}</mark>。
+
+九格是：客户细分、价值主张、渠道通路、客户关系、收入来源、核心资源、关键业务、重要合作、成本结构。
+每一格一行，三列：A、B、这一格上的差别是否被材料直接支持。
+材料不支持的差别写「不能由现有材料推出」。
+不要写谁更优秀。最后只回答：两家价值主张的差异，取决于哪一格的证据。
+
+&lt;sources&gt;
+<mark>{{两家材料分开标题}}</mark>
+&lt;/sources&gt;</pre>
+  <p class="tags"><span>商业模式</span><span>对照</span><span>九宫格</span></p>
+  <a class="src" href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a>
+</article>
+</section>
+<section data-practice-section id="notebooklm">
+<h2><span class="sec">NOTEBOOK</span>用 NotebookLM 拆书或研究</h2>
+<p class="note">NotebookLM 的帮助页标题现为 Gemini Notebook。先上传来源，再把提示词贴进聊天；音频类提示贴进 Audio Overview 的提示框。聊天只用当前勾选的来源，并给出引用。来源种类、数量和 Studio 里的按钮名称以你打开时的说明为准。</p>
+<article class="prompt" id="nlm-ground" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>上传之后，先定回答规则</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-ground" data-label="复制" aria-label="复制：上传之后，先定回答规则">复制</button>
+  </div>
+  <p class="role">笔记本里已经有来源。把它作为第一次提问，用来确认覆盖范围。</p>
+  <p>Google 说明聊天回答来自己选来源，并用引用标出原文；来源之外的创作类要求可能直接无法回答。先问覆盖了什么，比直接要结论更不容易越过材料。</p>
+  <pre id="prompt-nlm-ground">这份笔记本只讨论已经上传、并且当前勾选的来源。之后每次回答都遵守：
+
+- 只用这些来源。来源里没有的，回答「来源未写」。
+- 每个判断给出引用，让我能点回原文。
+- 来源互相冲突时并列，不要调和成一个说法。
+- 不要替作者增加结论，也不要续写来源里没有的内容。
+
+先用 8 行以内说明：这些来源各自是什么、覆盖到哪里、明显没覆盖什么。这一次不要回答具体问题。
+这次先看的范围：<mark>{{全部已勾选，或写出要核对的来源名称}}</mark></pre>
+  <p class="tags"><span>NotebookLM</span><span>引用</span><span>来源</span></p>
+  <a class="src" href="https://support.google.com/notebooklm/answer/16164461?hl=en">Gemini Notebook · 了解产品</a>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Gemini Notebook · 聊天</a>
+</article>
+<article class="prompt" id="nlm-book" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>拆一本书的观点和章节</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-book" data-label="复制" aria-label="复制：拆一本书的观点和章节">复制</button>
+  </div>
+  <p class="role">你把一本书的 PDF、分章文档或可靠摘录放进了同一个笔记本。</p>
+  <p>拆书仍限制在来源和引用里。章节职责、例子和概念分开，避免一份无法核对的读后感。Google 的 Studio 也能生成学习指南或简报；那份成品仍要回到聊天里的引用核对。</p>
+  <pre id="prompt-nlm-book">请拆《<mark>{{书名}}</mark>》。只用本笔记本里这本书的来源，并让每一步都能点回原文。
+
+按顺序回答：
+1. 全书要读者接受的判断，最多 3 条。
+2. 这些判断分别主要出现在哪些章节或来源。
+3. 作者用来支撑的例子。每个例子写它支撑的是哪一条，不要只复述情节。
+4. 反复出现的概念，最多 8 个，写作者的用法。
+5. 作者划出的边界，以及来源完全没写的问题。
+
+不要评价这本书值不值得读。</pre>
+  <p class="tags"><span>NotebookLM</span><span>拆书</span><span>观点</span></p>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16206563?hl=en">Gemini Notebook · 新建笔记本</a>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Gemini Notebook · 聊天</a>
+</article>
+<article class="prompt" id="nlm-apply" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>只在来源允许的地方应用</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-apply" data-label="复制" aria-label="复制：只在来源允许的地方应用">复制</button>
+  </div>
+  <p class="role">书已经在笔记本里，你想看某个观点能不能用到自己的情况。</p>
+  <p>NotebookLM 的聊天被来源约束。应用题如果写成「作者会建议你」，就会越过引用。这里只区分直接说过、条件不符，以及来源没讨论。</p>
+  <pre id="prompt-nlm-apply">基于这本笔记本里《<mark>{{书名}}</mark>》的来源，看它能不能用到我的情况。
+
+我的情况：<mark>{{谁、约束、要做的决定}}</mark>
+
+请分开写，并附上能点开的引用：
+- 来源里直接说过、而且条件相符的用法。
+- 条件不符、所以不能直接用的观点。
+- 来源没讨论、如果要用就必须另外查证的一点。
+
+不要写「作者会建议你」。</pre>
+  <p class="tags"><span>NotebookLM</span><span>拆书</span><span>应用</span></p>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16179559?hl=en">Gemini Notebook · 聊天</a>
+</article>
+<article class="prompt" id="nlm-topic" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>用多份来源研究一个主题</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-topic" data-label="复制" aria-label="复制：用多份来源研究一个主题">复制</button>
+  </div>
+  <p class="role">笔记本里放了论文、报道、官方说明或多位作者的材料，你要做一个决定。</p>
+  <p>Google 说明每个笔记本彼此独立，聊天只用这个笔记本里勾选的来源。研究题因此要明确写出一致、分歧和没有来源回答的问题，并避免编造下一份该读的具体链接。</p>
+  <pre id="prompt-nlm-topic">我用这个笔记本研究：<mark>{{主题}}</mark>
+我要做的决定：<mark>{{决定}}</mark>
+
+请只根据当前勾选的来源回答：
+1. 来源之间一致的事实。每条给引用。
+2. 真正的分歧，写明来自哪几份来源。
+3. 没有一份来源回答、但会影响决定的问题，最多 5 个。
+4. 我下一步应该补进笔记本的来源类型。不要编造具体链接、书名或论文标题。
+
+如果现有来源不足以把事实和观点分开，直接说不足。</pre>
+  <p class="tags"><span>NotebookLM</span><span>研究</span><span>多来源</span></p>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16206563?hl=en">Gemini Notebook · 新建笔记本</a>
+  <a class="src" href="https://support.google.com/notebooklm/answer/16164461?hl=en">Gemini Notebook · 了解产品</a>
+</article>
+<article class="prompt" id="nlm-audio" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>给音频概览的聚焦提示</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-audio" data-label="复制" aria-label="复制：给音频概览的聚焦提示">复制</button>
+  </div>
+  <p class="role">在 Studio 里生成 Audio Overview 时，贴进那个提示框，而不是贴进聊天。</p>
+  <p>Google 说明音频概览可以选择 Deep Dive、Brief、Critique 或 Debate，并可以用一段提示指定重点和听众。它同时写明音频由模型生成，可能有错误。听完要用聊天回到引用。</p>
+  <pre id="prompt-nlm-audio">用<mark>{{Deep Dive、Brief、Critique 或 Debate}}</mark>讨论已上传的来源。
+听众是<mark>{{例如已经读过一遍、想核对论证的人}}</mark>。
+重点只放在：<mark>{{例如作者的核心论证和它依赖的条件}}</mark>。
+不要讲来源里没有的背景，不要给行动建议。
+提到概念时，说它在来源里的用法，而不是通用定义。</pre>
+  <p class="tags"><span>NotebookLM</span><span>音频</span><span>Studio</span></p>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16212820?hl=en">Gemini Notebook · Audio Overview</a>
+</article>
+<article class="prompt" id="nlm-save" data-cat="notebooklm">
+  <div class="prompt-top">
+    <h3>把核对过的内容收成可再用来源</h3>
+    <button type="button" class="copy" data-copy="prompt-nlm-save" data-label="复制" aria-label="复制：把核对过的内容收成可再用来源">复制</button>
+  </div>
+  <p class="role">聊完一轮，准备把笔记保存下来，并再加入来源，供下一轮只引用这份笔记。</p>
+  <p>新建笔记本的说明里，笔记可以留在 Studio。把笔记收成「支持、分歧、未写」三类后再存成来源，下一轮就不会把聊天里的发挥重新当成原文。</p>
+  <pre id="prompt-nlm-save">把我们这一轮已经核对过的内容收成一份笔记。我会把它再存成来源。
+
+只写三类，并保留引用：
+- 来源支持的判断
+- 来源之间的分歧
+- 来源未写的问题
+
+不要加入新的解释。篇幅控制在我能复读的一页。主题是<mark>{{主题或书名}}</mark>。</pre>
+  <p class="tags"><span>NotebookLM</span><span>笔记</span><span>复核</span></p>
+  <a class="src" href="https://support.google.com/gemininotebook/answer/16206563?hl=en">Gemini Notebook · 新建笔记本</a>
+</article>
+</section>
+<footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
+</div>
+<script>
+(function () {
+  var input = document.getElementById('practice-q');
+  var empty = document.getElementById('practice-empty');
+  var count = document.getElementById('practice-count');
+  var buttons = document.querySelectorAll('[data-practice-filter]');
+  var filter = 'all';
+  function apply() {
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var n = 0;
+    document.querySelectorAll('article.prompt').forEach(function (card) {
+      var cat = card.getAttribute('data-cat');
+      var catOk = filter === 'all' || cat === filter;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !(catOk && textOk);
+      if (!card.hidden) n += 1;
+    });
+    document.querySelectorAll('[data-practice-section]').forEach(function (section) {
+      section.hidden = !section.querySelector('article.prompt:not([hidden])');
+    });
+    var jump = document.querySelector('.eval-jump');
+    var how = document.getElementById('how');
+    var narrowed = !!(q || filter !== 'all');
+    if (jump) jump.hidden = narrowed;
+    if (how) how.hidden = narrowed;
+    if (empty) empty.hidden = n !== 0;
+    if (count) count.textContent = '显示 ' + n + ' 条';
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      filter = button.getAttribute('data-practice-filter');
+      buttons.forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  if (input) {
+    if (input.form) input.form.addEventListener('submit', function (event) { event.preventDefault(); });
+    input.addEventListener('input', apply);
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var node = document.getElementById(button.getAttribute('data-copy'));
+      if (!node) return;
+      var text = node.textContent;
+      var label = button.getAttribute('data-label') || '复制';
+      function show(message, state) {
+        button.textContent = message;
+        if (state) button.setAttribute('data-state', state);
+        else button.removeAttribute('data-state');
+        window.setTimeout(function () {
+          button.textContent = label;
+          button.removeAttribute('data-state');
+        }, 1600);
+      }
+      function copied() { show('已复制', 'copied'); }
+      function failed() {
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        show('请手动复制');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied).catch(function () {
+          if (fallbackCopy(text)) copied();
+          else failed();
+        });
+      } else if (fallbackCopy(text)) copied();
+      else failed();
+    });
+  });
+})();
+</script>
+</body>
+</html>
