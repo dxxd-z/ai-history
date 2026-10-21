@@ -110,10 +110,100 @@ function validatePublishWhitelist(errors) {
   if (text.includes('inbox/')) errors.push('publish-site.js 不应复制 inbox');
 }
 
+function validateUrl(value) {
+  return typeof value === 'string' && /^https?:\/\//.test(value);
+}
+
+function validateNv(errors, ids) {
+  const rel = 'archive/nv.json';
+  const data = readJson(rel);
+  if (data.id !== 'nv') errors.push(`${rel} 的 id 必须是 nv`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf || '')) errors.push(`${rel} 缺少 asOf`);
+  for (const key of ['kicker', 'name', 'title', 'summary', 'scope', 'watch']) {
+    if (!data[key] || typeof data[key] !== 'string') errors.push(`${rel} 缺少 ${key}`);
+  }
+  const seen = new Set();
+  function takeId(id, where) {
+    if (!id || !ID_RE.test(id)) errors.push(`${where} 缺少合法 id`);
+    else if (seen.has(id)) errors.push(`${where} 的 id 与已有条目重复：${id}`);
+    else seen.add(id);
+  }
+  if (!Array.isArray(data.layers) || data.layers.length < 4) errors.push(`${rel} 缺少 layers`);
+  (data.layers || []).forEach((item, index) => {
+    const where = `${rel} layers[${index}]`;
+    takeId(item.id, where);
+    if (!item.title || !item.body) errors.push(`${where} 缺少 title 或 body`);
+  });
+  if (!Array.isArray(data.families) || !data.families.length) errors.push(`${rel} 缺少 families`);
+  (data.families || []).forEach((family, index) => {
+    const where = `${rel} families[${index}]`;
+    takeId(family.id, where);
+    for (const key of ['sec', 'name', 'summary']) {
+      if (!family[key]) errors.push(`${where} 缺少 ${key}`);
+    }
+    if (!Array.isArray(family.items) || !family.items.length) errors.push(`${where} 没有条目`);
+    (family.items || []).forEach((item, itemIndex) => {
+      const itemWhere = `${where} items[${itemIndex}]`;
+      takeId(item.id, itemWhere);
+      for (const key of ['name', 'role', 'what', 'source']) {
+        if (!item[key]) errors.push(`${itemWhere} 缺少 ${key}`);
+      }
+      if (item.source && !validateUrl(item.source)) errors.push(`${itemWhere} 的 source 需要是 URL`);
+      if (item.also && !validateUrl(item.also)) errors.push(`${itemWhere} 的 also 需要是 URL`);
+      if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${itemWhere} 的 pending 必须是布尔值`);
+    });
+  });
+  function validateDated(list, name, minimum) {
+    if (!Array.isArray(list) || list.length < minimum) errors.push(`${rel} 缺少 ${name}`);
+    (list || []).forEach((item, index) => {
+      const where = `${rel} ${name}[${index}]`;
+      if (!item.date || !/^\d{4}(-\d{2}-\d{2})?$/.test(item.date)) errors.push(`${where} 的 date 无法识别`);
+      for (const key of ['title', 'what', 'why']) {
+        if (!item[key]) errors.push(`${where} 缺少 ${key}`);
+      }
+      if (!item.source && !item.eventId) errors.push(`${where} 缺少 source 或 eventId`);
+      if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+      if (item.also && !validateUrl(item.also)) errors.push(`${where} 的 also 需要是 URL`);
+      if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
+      if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${where} 的 pending 必须是布尔值`);
+      if (item.dispute != null && !String(item.dispute).trim()) errors.push(`${where} 的 dispute 是空的`);
+    });
+  }
+  validateDated(data.history, 'history', 3);
+  validateDated(data.gtc, 'gtc', 8);
+  validateDated(data.roadmap, 'roadmap', 3);
+  if (!Array.isArray(data.open) || !data.open.length) errors.push(`${rel} 缺少 open`);
+  (data.open || []).forEach((item, index) => {
+    const where = `${rel} open[${index}]`;
+    takeId(item.id, where);
+    if (!item.title || !item.reason || !item.source) errors.push(`${where} 缺少 title、reason 或 source`);
+    if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+    if (item.also && !validateUrl(item.also)) errors.push(`${where} 的 also 需要是 URL`);
+  });
+}
+
+function validateCompanyLinks(errors) {
+  const dir = path.join(ROOT, 'archive', 'companies');
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith('.json')) continue;
+    const data = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+    (data.links || []).forEach((link, index) => {
+      const where = `archive/companies/${name} links[${index}]`;
+      if (!link.href || !link.label || !link.note) errors.push(`${where} 缺少 href、label 或 note`);
+      if (link.href && !/^[a-z0-9-]+\/[a-z0-9-]+\.html$/.test(link.href)) errors.push(`${where} 的 href 无法识别`);
+      if (link.href === 'nv/index.html' && !fs.existsSync(path.join(ROOT, 'archive', 'nv.json'))) {
+        errors.push(`${where} 没有 archive/nv.json`);
+      }
+    });
+  }
+}
+
 function validateAll() {
   const errors = [];
   const ids = validateHistory(errors);
   validateClaims(errors, ids);
+  validateNv(errors, ids);
+  validateCompanyLinks(errors);
   validateCoverage(errors);
   validateInbox(errors);
   validatePublishWhitelist(errors);

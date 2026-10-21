@@ -1,7 +1,14 @@
 {
   "id": "nvidia",
   "name": "NVIDIA",
-  "summary": "本档案里的 NVIDIA，是把 GPU 从图形芯片写成深度学习训练默认硬件的那条线。这里只收已经能对上全景或月志的决定，不写完整的芯片产品表。",
+  "summary": "本档案里的 NVIDIA，是把 GPU 从图形芯片写成深度学习训练默认硬件的那条线。这里只收已经能对上全景或月志的决定。历程、芯片、机架、供电和网络写在 NV 专题。",
+  "links": [
+    {
+      "href": "nv/index.html",
+      "label": "NV 专题",
+      "note": "数据中心历程、GTC 与各地分会、GPU、机架、POD、AI Factory、800 VDC、参考设计、InfiniBand 交换机和 GPU 网卡写在这里。公司页仍只保留能对上全景的决策。"
+    }
+  ],
   "focus": ["CUDA", "数据中心 GPU", "H100"],
   "decisions": [
     {

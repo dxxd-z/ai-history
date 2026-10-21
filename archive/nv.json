@@ -1,0 +1,664 @@
+{
+  "id": "nv",
+  "asOf": "2026-10-21",
+  "kicker": "NVIDIA DATA CENTER",
+  "name": "NV",
+  "title": "英伟达数据中心",
+  "summary": "这一页研究英伟达数据中心加速计算：GPU 和超级芯片怎么配对，NVLink 域怎么从 8 卡长到整机架，以及机架、POD、800 VDC、网络和 GTC 上的发布。公司档案仍只保留能对上全景的决策。",
+  "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。大会一节只收新闻稿或博文写明会场的数据中心发布，没有对上的年份不补。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
+  "layers": [
+    {
+      "id": "chip",
+      "title": "芯片",
+      "body": "GPU、CPU、NVLink 交换芯片、ConnectX 网卡、BlueField DPU、Quantum InfiniBand 交换机和 Spectrum 以太网交换机是不同的芯片。网卡不是 GPU，交换机也不是机架。"
+    },
+    {
+      "id": "names",
+      "title": "一对名字",
+      "body": "同一代先拆四件事：哪颗是 GPU，哪颗是 CPU 加 GPU 的超级芯片，主机是 Grace 还是 x86，卡在不在 NVLink 域里。B200、GB200、DGX B200、H200 和 L40S 按这四件事分开，不并成一个型号。"
+    },
+    {
+      "id": "board",
+      "title": "板卡域",
+      "body": "NVL 后面的数字是一个 NVLink 域里的 GPU 个数，不是机柜个数。HGX B300 NVL16 是 16 卡域。NVL72 才是一个机架里的 72 卡域。"
+    },
+    {
+      "id": "rack",
+      "title": "机架",
+      "body": "GB200、GB300 表示 Grace CPU 加 Blackwell GPU。Vera Rubin 表示 Vera CPU 加 Rubin GPU。同一代里，液冷的整机架和风冷的 NVL16 服务器不要写成同一台机器。"
+    },
+    {
+      "id": "multi",
+      "title": "多机架",
+      "body": "576 这个数字出现过两次。2024 年是 8 台 DGX GB200 用 NVLink 连成 576 个 Blackwell GPU。2026 年 3 月的博文再用 NVL576 指 8 个装有 Rubin Ultra 的 MGX 机架。代数不同。"
+    },
+    {
+      "id": "pod-scale",
+      "title": "POD",
+      "body": "Vera Rubin POD 是一组分工不同的机架：计算、低延迟推理、CPU 沙箱、上下文存储和网络。它不是把 NVL72 复制多份。"
+    },
+    {
+      "id": "factory",
+      "title": "工厂",
+      "body": "MGX 是给合作伙伴的机架参考设计。DGX 是英伟达自己的整机，SuperPOD 是多机架集群参考。DSX 是数据中心那一层的设计框架，DSX POD 是其中工厂预制的集装箱实现，不是另一种 GPU。AI Factory 是这层设施的用途说法，供电柜写在后面的 POWER，不另造一个产品名。"
+    }
+  ],
+  "families": [
+    {
+      "id": "gpu",
+      "sec": "GPU",
+      "name": "GPU 与配套 CPU",
+      "summary": "数据中心同时有两条线。一条用 NVLink 把 GPU 收成域，从 8 卡服务器收到整机架。另一条是不进这个域的通用卡，用来做推理、图形和较小的模型。H200 仍是 Hopper，换的是显存，不是下一代架构。",
+      "items": [
+        {
+          "id": "h200",
+          "name": "H200",
+          "role": "Hopper 的 HBM3e 版本",
+          "what": "2023 年 11 月 13 日在 SC23 发布。新闻稿写它是第一款使用 HBM3e 的 GPU，141 GB、4.8 TB/s，并拿这些数字和 A100 比。HGX H200 有四路和八路，和 HGX H100 的硬件与软件兼容，出货写成 2024 年第二季度。产品页写的也是 141 GB、4.8 TB/s，但把容量说成将近 H100 的两倍。比较对象见待核，本页只采用绝对数字。",
+          "pending": true,
+          "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+          "also": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        {
+          "id": "b200",
+          "name": "B200 与 GB200",
+          "role": "GPU，以及 Grace 加两颗 GPU",
+          "what": "2024 年 3 月 18 日的新闻稿把 B200 写成 Blackwell GPU。GB200 超级芯片是两颗 B200 加一颗 Grace，中间用 900 GB/s 的 NVLink-C2C 相连。同一天的 DGX 新闻稿另写风冷 DGX B200：8 颗 Blackwell GPU 加两颗第五代 Intel Xeon，主机不是 Grace。三个名字不能互换。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+        },
+        {
+          "id": "l40s",
+          "name": "L40S",
+          "role": "Ada 上的通用数据中心卡",
+          "what": "2023 年 8 月 8 日在 SIGGRAPH 发布，基于 Ada Lovelace，每卡 48 GB。新闻稿把它放进 OVX 服务器，一机最多 8 卡，用途写成 AI 训练和推理，以及三维、视频和 Omniverse。它没有被写成 NVLink 机架里的一员。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-global-data-center-system-manufacturers-to-supercharge-generative-ai-and-industrial-digitalization"
+        },
+        {
+          "id": "b300",
+          "name": "B300",
+          "role": "Blackwell Ultra",
+          "what": "2025 年 3 月 18 日，英伟达把 Blackwell Ultra 分成两条系统。GB300 NVL72 是液冷机架，72 个 Blackwell Ultra GPU 加 36 个 Grace CPU。HGX B300 NVL16 是另一条，风冷 DGX B300 用的是这个 16 卡 NVLink 域。B300 因此不是 NVL72 的别名。",
+          "source": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories"
+        },
+        {
+          "id": "rubin",
+          "name": "Rubin GPU",
+          "role": "Vera Rubin 平台的 GPU",
+          "what": "技术博文把 Rubin 写成使用 HBM4 的新 GPU，并给出最高 288 GB HBM4、聚合带宽最高 22 TB/s。NVLink 6 的双向带宽写成每 GPU 3.6 TB/s，对照表里 Blackwell 是 1.8 TB/s。这些都是英伟达给出的上限。",
+          "source": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+        },
+        {
+          "id": "vera",
+          "name": "Vera CPU",
+          "role": "机架里的主机 CPU",
+          "what": "同一篇博文写 Vera 有 88 个自研 Olympus 核，兼容 Arm。第二代 NVLink-C2C 以 1.8 TB/s 把 Vera 和 Rubin 连成一致内存。它既可以给 Rubin 当主机，也可以单独做成 CPU 机架。",
+          "source": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+        },
+        {
+          "id": "rubin-cpx",
+          "name": "Rubin CPX",
+          "role": "超长上下文变体，规格未写开",
+          "what": "2025 年 10 月 13 日的 OCP 博文把 Rubin CPX 写成 Vera Rubin NVL72 计算托盘上的模块，并另写了 Vera Rubin NVL72 CPX，说它们沿用同一套 MGX 机架占地。博文没有给出核心数或显存。编辑注记写明，Vera Rubin NVL144 这个名字已改成 Vera Rubin NVL72。",
+          "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/"
+        },
+        {
+          "id": "rubin-ultra",
+          "name": "Rubin Ultra",
+          "role": "Kyber 首先搭配的下一代 GPU",
+          "what": "2026 年 3 月 16 日的博文写，Vera Rubin Ultra 的 NVLink 域可以是 NVL72、NVL144 或 NVL576。NVL576 由 8 个 MGX NVL 机架组成，每架 72 个 Rubin Ultra，机架之间用铜和直接光连接。Polyphe 是用 GB200 搭的内部原型，不是在售产品。再往后的架构名字写成 Feynman，没有芯片规格。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        }
+      ]
+    },
+    {
+      "id": "racks",
+      "sec": "RACK",
+      "name": "NVL72 与 Kyber 机架",
+      "summary": "NVL72 是一个机架内部的 72 GPU NVLink 域。三代机架的外形可以沿用，里面的 GPU、网卡和交换世代并不相同。Kyber 是下一代机架，两篇英伟达文章对它的规模写法不一致。",
+      "items": [
+        {
+          "id": "gb200-nvl72",
+          "name": "GB200 NVL72",
+          "role": "2024 年发布的第一代 NVL72",
+          "what": "2024 年 3 月 18 日的新闻稿把它写成 36 个 Grace Blackwell 超级芯片。每颗超级芯片是两颗 B200 加一颗 Grace。整柜因此是 72 个 Blackwell GPU 和 36 个 Grace CPU，用第五代 NVLink 相连，并配备 BlueField-3。技术博文再写 NVL36：一柜 36 个 GPU、9 个双路计算节点。NVL72 可以是一柜 72 个 GPU、18 个双路节点，也可以是两柜、18 个单路节点。同日宣布的横向扩展是 Quantum-X800 InfiniBand 和 Spectrum-X800 以太网，速率最高 800 Gb/s。出货年写在路标。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+          "also": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/"
+        },
+        {
+          "id": "gb300-nvl72",
+          "name": "GB300 NVL72",
+          "role": "Blackwell Ultra 机架",
+          "what": "2025 年 3 月 18 日的 DGX 新闻稿写明：一台 DGX GB300 有 72 个 Blackwell Ultra GPU、36 个 Grace CPU，仍用第五代 NVLink，配 72 个 ConnectX-8 SuperNIC（最高 800 Gb/s）和 18 个 BlueField-3，横向扩展可选 Quantum-X800 或 Spectrum-X 以太网。NVL72 参考架构把单个计算托盘写成 4 个 Blackwell Ultra GPU、2 个 Grace、4 个 ConnectX-8 和 1 个 BlueField-3。四卡聚合显存见页尾待核，出货年写在路标。",
+          "source": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories",
+          "also": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+        },
+        {
+          "id": "vera-rubin-nvl72",
+          "name": "Vera Rubin NVL72",
+          "role": "第三代 MGX 上的 Rubin 机架",
+          "what": "2026 年 3 月 16 日的博文写：72 个 Rubin GPU、36 个 Vera CPU、18 个计算托盘、9 个 NVLink 交换托盘，放在单宽的第三代 MGX 机架里。每个计算托盘两颗超级芯片，经 PCB 中板连到前仓的 8 个 ConnectX-9 SuperNIC 和 1 个 BlueField-4。NVLink 6 写成每 GPU 3.6 TB/s、整柜 scale-up 带宽 260 TB/s；72 乘 3.6 约等于 260，所以这是把每张卡的端口带宽加总，不是机柜对外带宽。博文写当时已进入全面生产，并按 2026 年下半年出货推进。本页没有采用更晚的句子来宣布客户出货已经完成。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "kyber",
+          "name": "Kyber",
+          "role": "Oberon 之后的下一代机架",
+          "what": "2025 年 10 月 13 日的 OCP 博文把 Kyber 称为 Oberon 的后继：计算刀片像书架一样竖放，一柜最多 18 片，NVLink 交换刀片经无缆中板放在背后，并改用 800 VDC；文中写它到 2027 年容纳 576 个 Rubin Ultra GPU。2026 年 3 月 16 日的博文改写成：Kyber 先把单柜 NVLink 域加倍到 144 GPU，首先以 Vera Rubin Ultra NVL144 出现，客户另有 NVL72 和 NVL576 两种域；Kyber NVL1152 被写成再下一代、面向 Feynman 的全互联。两篇都是英伟达的文本，单柜 GPU 数不能合成一个数字。",
+          "pending": true,
+          "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/",
+          "also": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        }
+      ]
+    },
+    {
+      "id": "pod",
+      "sec": "POD",
+      "name": "Vera Rubin POD",
+      "summary": "2026 年 3 月 16 日的博文把 POD 定义成五种机架、七类芯片，共用第三代 MGX 的电力、液冷和机械包络。文中举例的一个 POD 是 40 个机架、1152 个 Rubin GPU。这是一个组成例子，不是唯一尺寸。",
+      "items": [
+        {
+          "id": "pod-nvl72",
+          "name": "计算：Vera Rubin NVL72",
+          "role": "POD 里的主计算柜",
+          "what": "博文把它写成四条扩展定律的计算引擎：预训练、后训练、测试时扩展和智能体扩展，72 个 GPU 经 NVLink 铜缆背板看成一个 GPU。托盘和网卡数字见上一节，这里不重复。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "groq-lpx",
+          "name": "Groq 3 LPX",
+          "role": "低延迟推理柜",
+          "what": "同一篇把 Groq 3 写成 Vera Rubin 平台的第七类芯片。LPX 机架每柜 256 个 LPU，用片上 SRAM，经芯片直连铜缆背板连成一个推理引擎，再和 Vera Rubin NVL72 搭配。博文写多柜仍可保持芯片直连。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "vera-cpu-rack",
+          "name": "Vera CPU 机架",
+          "role": "智能体沙箱与强化学习",
+          "what": "博文写这种液冷机架最多放 256 个 Vera CPU，用来跑强化学习环境和智能体沙箱。它使用 MGX ETL 机架上的 Spectrum-X 以太网铜缆背板，不走 NVL72 那条 NVLink 背板。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "stx",
+          "name": "BlueField-4 STX",
+          "role": "上下文存储柜",
+          "what": "博文把 STX 写成存放 KV cache 的机架，上面跑称为 CMX 的上下文存储，并用 Spectrum-X 以太网向外扩展。BlueField-4 封装里的 CPU 究竟是 Grace 还是 Vera，两篇博文不一致，见页尾待核。",
+          "pending": true,
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "spx",
+          "name": "Spectrum-6 SPX",
+          "role": "POD 的网络柜",
+          "what": "博文写 SPX 负责机架之间的东西向和南北向流量，柜内可以配置成 Spectrum-X 以太网，也可以配置成 Quantum-X800 InfiniBand。其中的 Spectrum-6 交换机写成 102.4 Tb/s、512 条 200 Gb/s 通道，并使用共封装光学，用来替换可插拔光模块。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "sec": "REFERENCE",
+      "name": "MGX、DGX 与 DSX",
+      "summary": "参考设计回答的是谁来造、造成什么样、造到哪一层。MGX 停在机架。DGX 是英伟达品牌的整机，SuperPOD 把多台整机收成集群。DSX 再往上收到电力、冷却和厂房控制。DSX POD 是 DSX 的一种实现，不是必选项。",
+      "items": [
+        {
+          "id": "mgx",
+          "name": "MGX",
+          "role": "合作伙伴用的机架参考",
+          "what": "2026 年 3 月的博文把第三代 MGX 写成 19 英寸单宽机架。计算托盘和 NVLink 交换托盘无缆、无软管、无风扇，背后最多四个预先验证的铜缆匣。NVL 柜走 NVLink 背板，ETL 柜走 Spectrum-X 以太网或芯片直连背板，机械、电力和液冷包络相同，进水温度按 45°C 设计。博文写 2024 年 Blackwell 是第一代量产的机架级系统，并把设计贡献给了 OCP。2025 年 10 月的 OCP 博文写 GB300 NVL72 与 Vera Rubin NVL72 沿用同一占地。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/",
+          "also": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/"
+        },
+        {
+          "id": "dgx-b200",
+          "name": "DGX B200",
+          "role": "风冷的 8 卡 Blackwell",
+          "what": "2024 年 3 月 18 日的 DGX 新闻稿把它写成传统机架里的风冷机器：8 颗 Blackwell GPU，加两颗第五代 Intel Xeon。它也可以收成 SuperPOD。主机是 x86，不是 GB200 里的 Grace，也不是后来的 B300 NVL16。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+        },
+        {
+          "id": "dgx",
+          "name": "DGX 与 DGX SuperPOD",
+          "role": "英伟达自有整机和集群",
+          "what": "2024 年 3 月 18 日，DGX GB200 就是一台 72 GPU 的液冷机架。DGX SuperPOD 由八台或更多这样的系统组成。八台可以用 NVLink 把 576 个 Blackwell GPU 连成一块共享内存，再经 Quantum InfiniBand 继续扩大。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+        },
+        {
+          "id": "dgx-b300",
+          "name": "DGX GB300 与 DGX B300",
+          "role": "Blackwell Ultra 的两种整机",
+          "what": "2025 年 3 月 18 日的新闻稿把液冷 DGX GB300 写成 Grace Blackwell Ultra 机架，把风冷 DGX B300 写成 B300 NVL16。B300 这一代 SuperPOD 的参考架构改用 MGX 机柜和直流母线，并写明单柜功耗超过 50 kW。",
+          "source": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories",
+          "also": "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/dgx-superpod-architecture.html"
+        },
+        {
+          "id": "dsx",
+          "name": "DSX",
+          "role": "从芯片到电网的工厂框架",
+          "what": "2026 年 3 月的博文把 Vera Rubin DSX 写成合作设计的蓝图，把芯片、系统、网络、存储、电力、冷却和厂房控制收成一套架构。2026 年 10 月 21 日的博文再界定：DSX 是这一层的总框架，客户和合作伙伴可以做成不同的物理形态。它不是一款 GPU，也不是 DSG。",
+          "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+        },
+        {
+          "id": "dsx-pod",
+          "name": "DSX POD",
+          "role": "工厂预制的集装箱实现",
+          "what": "2026 年 10 月 21 日的技术博文把 DSX POD 写成 DSX 的一种实现：合作伙伴在工厂把机架级系统装进标准化集装箱，完成关键验证后再运输，到现场后接到已经准备好的基础、电力和外部连接。设计范围包括机柜布局、结构载荷、电力、液冷、布线、维护通道、可靠性和验证，并对齐 Vera Rubin 的机架。博文写明，集装箱不是每座 AI 工厂的必选项，传统机房和现场集成仍然保留。同一天的 GTC Berlin 新闻稿把发布场写成柏林，准备好的场地从六个月缩短到最短 14 天，并写合作伙伴于 2027 年初交付。本页没有出货数量或售价。",
+          "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "sec": "POWER",
+      "name": "AI Factory 与 800 VDC",
+      "summary": "AI Factory 是英伟达描述数据中心用途的说法，不是一款 GPU。800 VDC 是机架直流从 54 V 往上走的设计。sidecar、side power rack 和 800 VDC power rack 在公开文本里指同一类过渡供电柜，本页不把三个名字写成三款 SKU。",
+      "items": [
+        {
+          "id": "ai-factory",
+          "name": "AI Factory",
+          "role": "把数据中心说成工厂",
+          "what": "TechCrunch 在 2024 年 3 月 19 日记录 GTC 之后的访谈。黄仁勋说，这些机房可以叫做 AI factories：进去的原料是数据和电，出来的是 data tokens；数据中心过去记在成本里，工厂则是会赚钱的东西。这是访谈里的用途比喻，不是规格。2026 年 10 月 21 日的博文把 DSX POD 写成 NVIDIA DSX AI Factory Platform 支持的多种实现之一。",
+          "source": "https://techcrunch.com/2024/03/19/nvidia-ai-factory-gtc-2024/",
+          "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+        },
+        {
+          "id": "hvdc-800",
+          "name": "800 VDC",
+          "role": "机架直流从 54 V 往上走",
+          "what": "2025 年 5 月 20 日的技术博文写，当时机架用 54 V 直流，GB200 和 GB300 NVL72 最多八个电源架。同一电压放到 Kyber 的兆瓦级，电源架会占到最高 64 U，计算托盘放不下。博文写，一台 1 MW 机架若仍用 54 V，铜母排最高 200 kg；一座 1 GW 数据中心仅机架母排就最高 200,000 kg。正文把园区边界的变换写成 13.8 kV 交流经工业整流直接变成 800 V 直流。行内母线从 415 VAC 改成 800 VDC 后，同导体可多送 85% 电力，铜用量减少 45%。计算柜接受两根 800 V 导体，再在柜内 DC/DC 降到 GPU 的 12 V。同一篇写，全规模 800 VDC 数据中心生产与 Kyber 机架同在 2027 年，并从 2027 年起支持 1 MW 及以上的 IT 机架。2026 年 8 月另有一套分步日程，两套年份都留着。",
+          "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"
+        },
+        {
+          "id": "sidecar",
+          "name": "sidecar 与 side power rack",
+          "role": "过渡用的独立供电柜",
+          "what": "2025 年 5 月的博文把 GTC 展出的装置写成 an 800 V sidecar，用来给单个 Kyber 机架里的 576 个 Rubin Ultra GPU 供电；另一种写法是每个计算柜配一台专用电源柜。576 卡和后来的 Kyber 文本冲突，单柜规模仍见待核。白皮书里的 800 VDC side power rack 是一台专用柜，内放整流器和 PDU，在每个机架旁把交流变成直流，面向已有机房的白区改造。它多一次变换，白皮书写明这不是端到端最优，等上游更高密度的整流到位后可以换掉。同一篇写，IT 柜支持多种接地，以便沿用 ±400 V 设备。sidecar、side power rack 和 2026 年 8 月的 800 VDC power rack，本页按同一类过渡供电柜来读；三篇没有写成同一个产品名。",
+          "pending": true,
+          "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/",
+          "also": "https://dam-cdn.nvd.orangelogic.com/AssetLink/qq0vy0u48xfr0c81i2m1781pwea64n8v.pdf"
+        },
+        {
+          "id": "power-path",
+          "name": "已有机房的三步供电",
+          "role": "交流、混合、原生 800 VDC",
+          "what": "2026 年 8 月 11 日的博文写，DSX 参考设计把路径收成从今天的交流、到混合、再到原生 800 VDC。兼容 MGX 的 800 VDC power rack 写在 2026 年下半年：插入现有交流设施，在行内向计算柜送出 800 V 直流，不改建筑电气系统。行级电源中心预计 2027 年可用，用架空 800 VDC 母线，一行最高 2 MW。新建厂房再用 DC power block，把电网电力一步变成 800 V 直流，并写成中压直接变换。博文写英伟达与 Google、Microsoft 经 OCP 一起做这套架构，2026 年 3 月有联合白皮书，2026 年 7 月有 LVDC Solid-State Transformer Specification v0.3，并写超过 80 家设备厂商已在按规范做产品。这些日期只属于这篇。",
+          "source": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
+        }
+      ]
+    },
+    {
+      "id": "fabric",
+      "sec": "FABRIC",
+      "name": "InfiniBand、以太网与 GPU 网卡",
+      "summary": "机架内部的 scale-up 走 NVLink，域有多大由 NVSwitch 决定。机架之间的 scale-out 才是 InfiniBand 或以太网。ConnectX 是插在 GPU 一侧的网卡，Quantum 是 InfiniBand 交换机，Spectrum 是以太网交换机，BlueField 是卸基础设施的 DPU。",
+      "items": [
+        {
+          "id": "nvswitch",
+          "name": "NVSwitch",
+          "role": "把一个 NVLink 域连起来的交换芯片",
+          "what": "2018 年 3 月 27 日的新闻稿写，NVSwitch 让最多 16 颗 Tesla V100 同时互联，DGX-2 是第一台使用它的系统。2024 年 3 月 18 日的新闻稿把第五代 NVLink 写成连接 GB200 NVL72 里的 72 个 GPU。域变大时换的是交换和机架，不是把网卡当成 NVLink。",
+          "source": "https://nvidianews.nvidia.com/news/nvidia-boosts-worlds-leading-deep-learning-computing-platform-bringing-10x-performance-gain-in-six-months",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+        },
+        {
+          "id": "quantum-2",
+          "name": "Quantum-2",
+          "role": "H100 SuperPOD 的 InfiniBand",
+          "what": "DGX SuperPOD 的 H100 文档写，这一代计算网络用 Quantum-2，速率最高 400 Gb/s，代号 NDR400。它对应的是 8 卡服务器横向扩展，不是 NVL72 机架内部的 NVLink。",
+          "source": "https://docs.nvidia.com/dgx-superpod/faq/latest/dgx-superpod.html"
+        },
+        {
+          "id": "quantum-x800",
+          "name": "Quantum-X800",
+          "role": "800 Gb/s InfiniBand 平台",
+          "what": "产品页把 Quantum-X800 写成端到端 800 Gb/s 平台，交换机单台 144 个 800 Gb/s 端口，带 SHARP v4。同一页列出的网卡是 ConnectX-8 和 ConnectX-9，并写 SuperNIC 最高可以给每 GPU 提供 1.6 Tb/s。GB200、GB300 和 Vera Rubin 的新闻稿都把这代交换机当作机架之间的可选项。",
+          "source": "https://www.nvidia.com/en-us/networking/products/infiniband/quantum-x800/"
+        },
+        {
+          "id": "connectx-8",
+          "name": "ConnectX-8",
+          "role": "GB300 NVL72 的 GPU 网卡",
+          "what": "2025 年 3 月 18 日的新闻稿写，每台 DGX GB300 有 72 个 ConnectX-8 SuperNIC，与 GPU 一比一，速率最高 800 Gb/s。NVL72 参考架构把同一代网卡写成每个计算托盘 4 个 ConnectX-8。存储和带内管理另走 BlueField-3，不占用这些计算网口。",
+          "source": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories",
+          "also": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+        },
+        {
+          "id": "connectx-9",
+          "name": "ConnectX-9",
+          "role": "Vera Rubin NVL72 的 GPU 网卡",
+          "what": "2026 年 3 月的博文写，每个 Vera Rubin 计算托盘的前仓放 8 个 ConnectX-9 SuperNIC。产品页也把 Vera Rubin NVL72 的横向扩展网卡写成 ConnectX-9。OCP 博文另写过 ConnectX-9 800GB/s，和 Quantum-X800 页上「每 GPU 最高 1.6 Tb/s」不是同一个口径，端口速率见待核，这里不折算。",
+          "pending": true,
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "bluefield-3",
+          "name": "BlueField-3",
+          "role": "GB200 与 GB300 机架的 DPU",
+          "what": "2024 年的 GB200 NVL72 新闻稿把 BlueField-3 写成云网络、可组合存储和安全卸载。2025 年的 DGX GB300 新闻稿把数量写成每台系统 18 个。",
+          "source": "https://nvidianews.nvidia.com/news/blackwell-ultra-dgx-superpod-supercomputer-ai-factories",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+        },
+        {
+          "id": "bluefield-4",
+          "name": "BlueField-4",
+          "role": "Vera Rubin 的 DPU",
+          "what": "芯片博文把 BlueField-4 写成双芯片封装：一颗 64 核 Grace CPU，加一颗 ConnectX-9。2026 年 3 月 16 日的 POD 博文则写它组合的是 Vera CPU 和 ConnectX-9。计算托盘上的数量是每盘 1 个。CPU 那颗是哪一代，本页不代选。",
+          "pending": true,
+          "source": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+        },
+        {
+          "id": "spectrum-6",
+          "name": "Spectrum-6 与 Spectrum-X",
+          "role": "以太网这一侧",
+          "what": "Spectrum-X 是以太网平台的名字，Spectrum-6 是 2026 年博文里的交换机芯片。SPX 网络柜可以把 Spectrum-6 配成以太网，也可以改配 Quantum-X800 InfiniBand。不要把 Spectrum-X800（2024 年随 Blackwell 宣布的 800 Gb/s 以太网）和 Spectrum-6（102.4 Tb/s、共封装光学）写成同一台交换机。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2006",
+      "title": "CUDA，GPU 可以做通用计算",
+      "what": "全景记 NVIDIA 发布 CUDA。数据中心后来卖的是能跑 CUDA 的加速卡，不是另一套指令集。",
+      "why": "没有这层编程接口，后面的 DGX 和整机架就没有可写的软件。",
+      "eventId": "2006-nvidia-cuda-gpu"
+    },
+    {
+      "date": "2016-04-05",
+      "title": "DGX-1 与 Tesla P100",
+      "what": "新闻稿发布 DGX-1：8 颗 Tesla P100，每颗 16 GB，NVLink 用 Hybrid Cube Mesh，机箱 3U、3200 W。网络是四路 100 Gb InfiniBand，另有两路 10 GbE。美国一般供货写在当年 6 月，其他地区从第三季度开始。",
+      "why": "数据中心第一次按一台深度学习超算来卖。单位仍是 8 卡服务器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer"
+    },
+    {
+      "date": "2017-05-10",
+      "title": "Volta、Tesla V100 与 Tensor Core",
+      "what": "新闻稿发布 Volta 和 Tesla V100：640 个 Tensor Core，HBM2 带宽 900 GB/s。NVLink 写成连接 GPU、以及 GPU 与 CPU 时，吞吐最高是上一代的两倍。",
+          "why": "训练从通用 CUDA 核走到专用 Tensor Core。这一天写的是芯片，不是新的整机形态。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+    },
+    {
+      "date": "2020-05-14",
+      "title": "A100 全面生产并出货",
+      "what": "新闻稿写，基于 Ampere 的 A100 已全面生产，并向全球客户出货。标题称它是英伟达第一颗弹性、可多实例的 GPU。同一天宣布的 DGX A100 用 8 颗 A100，经 NVLink 互联，并写明可以向英伟达和获准的合作伙伴立即获得。",
+      "why": "Hopper 之前的默认训练单位仍是这台 8 卡 DGX。H100 及以后留在路标，不在历程里重复。",
+      "source": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
+    }
+  ],
+  "gtc": [
+    {
+      "date": "2014-03-25",
+      "title": "GTC 圣何塞：宣布 NVLink",
+      "what": "新闻稿写，计划把高速互联 NVLink 做进后续 GPU，并写进预计 2016 年推出的 Pascal。这一天是计划，不是出货。",
+      "why": "后来机架里的 NVLink 域，名字从这场主会的互联计划开始。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-high-speed-gpu-interconnect-helping-pave-the-way-to-exascale-computing"
+    },
+    {
+      "date": "2016-04-05",
+      "title": "GTC 2016：DGX-1 与 Tesla P100",
+      "what": "新闻稿抬头写 GPU Technology Conference 2016。发布的是 8 卡 DGX-1 和 Tesla P100。规格在历程里。",
+      "why": "主会第一次把深度学习整机和 Pascal 数据中心卡放在同一天。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer"
+    },
+    {
+      "date": "2016-09-12",
+      "title": "GTC China：Tesla P4 与 P40",
+      "what": "新闻稿抬头写 GTC China。P40 是 24 GB、250 W，计划 10 月供货；P4 是 8 GB，功耗从 50 W 起，计划 11 月供货。同一天还发布 TensorRT。",
+      "why": "中国分会单独发布推理卡。这不是把主会上的 P100 换一个名字。",
+      "source": "https://nvidianews.nvidia.com/news/new-nvidia-pascal-gpus-accelerate-deep-learning-inference"
+    },
+    {
+      "date": "2017-05-10",
+      "title": "GTC：Volta 与 Tesla V100",
+      "what": "新闻稿写黄仁勋在 GTC 主题演讲上发布 Volta。芯片规格在历程里。",
+      "why": "Tensor Core 的数据中心卡是这场主会的发布。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+    },
+    {
+      "date": "2018-03-27",
+      "title": "GTC 2018：DGX-2、NVSwitch 与 V100 32 GB",
+      "what": "新闻稿写这些消息在 GTC 2018 发布。DGX-2 用 16 颗 Tesla V100，并第一次带上 NVSwitch。Tesla V100 的显存写成 32 GB。",
+      "why": "8 卡 DGX-1 之外出现 16 卡服务器，交换芯片第一次进整机。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-boosts-worlds-leading-deep-learning-computing-platform-bringing-10x-performance-gain-in-six-months"
+    },
+    {
+      "date": "2018-09-12",
+      "title": "GTC Japan：Tesla T4",
+      "what": "新闻稿抬头写 GTC Japan。T4 基于 Turing，320 个 Tensor Core、2560 个 CUDA 核，75 W 的小尺寸 PCIe。新闻稿写下的峰值是 FP16 65 teraflops、INT8 130 TOPS、INT4 260 TOPS。同一天还有 TensorRT 5。",
+      "why": "日本分会发布的是推理卡，不是把 3 月的 DGX-2 再讲一遍。",
+      "source": "https://nvidianews.nvidia.com/news/new-nvidia-data-center-inference-platform-to-fuel-next-wave-of-ai-powered-services"
+    },
+    {
+      "date": "2020-05-14",
+      "title": "GTC 2020：A100 与 DGX A100",
+      "what": "新闻稿抬头写 GTC 2020。A100 全面生产并出货，同一天的 DGX A100 是 8 卡。规格在历程里。",
+      "why": "线上主会仍是 Ampere 的发布场。",
+      "source": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
+    },
+    {
+      "date": "2021-04-12",
+      "title": "GTC：Grace，以及带 BlueField-2 的 DGX SuperPOD",
+      "what": "新闻稿抬头写 GTC。Grace 是英伟达第一颗数据中心 CPU，基于 Arm，供货写成预计 2023 年初。同一天另一篇写，下一代 DGX SuperPOD 带 BlueField-2，由 20 台或更多 DGX A100 组成，第二季度供货。",
+      "why": "主会同时发布自有数据中心 CPU，和 A100 集群上的 DPU。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-cpu-for-giant-ai-and-high-performance-computing-workloads",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-announces-new-dgx-superpod-the-first-cloud-native-multi-tenant-supercomputer-opening-world-of-ai-to-enterprise"
+    },
+    {
+      "date": "2022-03-22",
+      "title": "GTC：Hopper 与 H100",
+      "what": "新闻稿抬头写 GTC。发布 Hopper 和 H100。后来的系统规格在路标里。",
+      "why": "路标上的 H100 就是这场主会。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+      "eventId": "h100-2022"
+    },
+    {
+      "date": "2023-03-21",
+      "title": "GTC：L4、L40、H100 NVL 与 Grace Hopper",
+      "what": "新闻稿抬头写 GTC，并写当天发布四条推理平台：L4、L40、带 94 GB 内存的 H100 NVL，以及 Grace Hopper。Grace Hopper 的 CPU 与 GPU 之间写成 900 GB/s 的 NVLink-C2C。",
+      "why": "推理卡和 Grace Hopper 组合在主会上分开命名。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-inference-platforms-for-large-language-models-and-generative-ai-workloads"
+    },
+    {
+      "date": "2023-05-28",
+      "title": "COMPUTEX 台北：DGX GH200",
+      "what": "新闻稿抬头写 COMPUTEX，地点在新闻稿日期旁。DGX GH200 用 NVLink Switch 把 256 颗 GH200 Grace Hopper 超级芯片连成一台大内存超算。这不是冠名 GTC 的分会。",
+      "why": "台北这场主题演讲发布的是 Grace Hopper 的多机系统。1 exaflop 和 144 TB 是标题里的英伟达口径，不在这里重复成已复核规格。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-dgx-gh200-ai-supercomputer"
+    },
+    {
+      "date": "2024-03-18",
+      "title": "GTC：Blackwell、GB200 NVL72 与 Quantum-X800",
+      "what": "新闻稿抬头写 GTC。发布 Blackwell 平台、72 GPU 液冷机架，以及 Quantum-X800。同一天的 DGX 新闻稿还发布风冷 DGX B200：8 颗 Blackwell 加两颗第五代 Xeon。机架规格在路标里。",
+      "why": "整柜 NVL72 和风冷 8 卡机是这场主会的两台机器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+    },
+    {
+      "date": "2025-03-18",
+      "title": "GTC：Blackwell Ultra、GB300 NVL72 与 B300 NVL16",
+      "what": "新闻稿抬头写 GTC。发布 Blackwell Ultra。液冷 GB300 NVL72 和风冷 B300 NVL16 的差别在产品卡里。",
+      "why": "B300 的两种域在同一场主会分开。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning"
+    },
+    {
+      "date": "2025-06-11",
+      "title": "GTC Paris：DGX Cloud Lepton",
+      "what": "新闻稿抬头写 NVIDIA GTC Paris at VivaTech。宣布扩展 DGX Cloud Lepton，并把欧洲云厂商提供的 Blackwell 等 GPU 写进这个计算市场。",
+      "why": "巴黎分会发布的是接入现有 GPU 的云市场，不是新的机架。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-dgx-cloud-lepton-connects-europes-developers-to-global-nvidia-compute-ecosystem"
+    },
+    {
+      "date": "2026-03-16",
+      "title": "GTC 2026：Vera Rubin POD",
+      "what": "技术博文定义五种机架，文末写 Join us for NVIDIA GTC 2026，标签里有 GTC 2026。博文没有写会议城市，也没有写会期起止。",
+      "why": "主会这一场把 Vera Rubin 的机架收成一篇。规格在 POD 和路标里。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "date": "2026-05-31",
+      "title": "GTC Taipei：DGX Station for Windows",
+      "what": "新闻稿抬头写 NVIDIA GTC Taipei。DGX Station for Windows 基于 GB300 Grace Blackwell Ultra Desktop Superchip，到货写成 2026 年第四季度，伙伴包括 ASUS、Dell、GIGABYTE、HP、MSI 和 Supermicro。新闻稿把它写成可在本地运行最高一万亿参数的模型，这是英伟达口径。",
+      "why": "台北分会发布的是桌边 GB300 整机。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-dgx-station-for-windows-puts-a-trillion-parameter-ai-supercomputer-on-every-enterprise-desk"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "GTC Berlin：DSX POD",
+      "what": "新闻稿抬头写 GTC Berlin。DSX POD 是 Vera Rubin AI 工厂的集装箱参考设计，出厂前完成集成和验证。准备好的场地从六个月缩短到最短 14 天。标题点名 Bull、Dell Technologies、HPE、Lenovo、Schneider Electric 和 Vertiv 等，并写 2027 年初全球交付。技术博文同一天已经写过参考设计，集装箱不是强制形态。",
+      "why": "柏林分会给同一份参考设计补上会场、工期和伙伴交付窗口。交付数量仍然没有。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment",
+      "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+    }
+  ],
+  "roadmap": [
+    {
+      "date": "2022-03-22",
+      "title": "Hopper H100",
+      "what": "GTC 发布 Hopper 和 H100。后来的 H100 DGX SuperPOD 用 Quantum-2，计算网络最高 400 Gb/s。",
+      "why": "NVL72 之前的数据中心默认单位仍是 8 卡服务器，横向扩展靠 InfiniBand，而不是整柜 NVLink。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+      "eventId": "h100-2022"
+    },
+    {
+      "date": "2023-08-08",
+      "title": "发布 L40S",
+      "what": "SIGGRAPH 上把 L40S 放进 OVX 服务器：Ada Lovelace，每卡 48 GB，一机最多 8 卡，同时覆盖生成式 AI 和图形。",
+      "why": "数据中心不只有 NVLink 机架。这张卡走的是通用服务器。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-global-data-center-system-manufacturers-to-supercharge-generative-ai-and-industrial-digitalization"
+    },
+    {
+      "date": "2023-11-13",
+      "title": "发布 H200",
+      "what": "SC23 发布 HGX H200。H200 仍是 Hopper，新闻稿写 141 GB HBM3e、4.8 TB/s，四路和八路板，并与 HGX H100 兼容。出货写成 2024 年第二季度。",
+      "why": "同架构换显存会得到一个新型号。把它写成 H100 的下一代架构，会把 Hopper 和 Blackwell 并错。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform"
+    },
+    {
+      "date": "2024-03-18",
+      "title": "发布 Blackwell、GB200 NVL72 和 Quantum-X800",
+      "what": "新闻稿宣布 72 个 Blackwell GPU 加 36 个 Grace CPU 的液冷机架，以及最高 800 Gb/s 的 Quantum-X800 和 Spectrum-X800。DGX SuperPOD 可以用八台 DGX GB200 把 576 个 GPU 经 NVLink 连在一起。同一天另有风冷 DGX B200：8 颗 Blackwell 加两颗第五代 Xeon。",
+      "why": "数据中心的售卖单位从 8 卡服务器抬到整柜。这一天是发布，不是出货。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing"
+    },
+    {
+      "date": "2024",
+      "title": "GB200 NVL72 出货",
+      "what": "2026 年 3 月的技术博文回顾：第一批 GB200 NVL72 机架在 2024 年出货。",
+      "why": "出货年写在后文的回顾里，本页没有单独的出货新闻日期。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "date": "2025-03-18",
+      "title": "发布 Blackwell Ultra、GB300 NVL72 和 B300 NVL16",
+      "what": "同一天宣布液冷 GB300 NVL72、风冷 HGX B300 NVL16，以及 DGX GB300 上的 72 个 ConnectX-8 和 18 个 BlueField-3。",
+      "why": "B300 同时存在 72 卡机架和 16 卡服务器。只说 B300 而不说域的大小，会对错系统。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning"
+    },
+    {
+      "date": "2025",
+      "title": "GB300 NVL72 出货",
+      "what": "2026 年 3 月的技术博文回顾：GB300 NVL72 在 2025 年出货。",
+      "why": "和 GB200 一样，本页采用的是回顾句，没有单独的首批客户日期。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "date": "2025-05-20",
+      "title": "800 VDC 与 sidecar 写成下一座工厂的供电",
+      "what": "技术博文把当时的机架写成 54 V 直流，把目标写成园区侧 800 VDC，并记录 GTC 展出的 800 V sidecar。全规模生产写成与 Kyber 同在 2027 年。",
+      "why": "供电第一次单独成篇。单柜 576 卡只属于这篇和同年 10 月的 OCP 博文，后来的文本改过。",
+      "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"
+    },
+    {
+      "date": "2025-10-13",
+      "title": "OCP 上的 Kyber、800 VDC 和 Rubin CPX",
+      "what": "博文把 Kyber 写成 Oberon 的后继，到 2027 年容纳 576 个 Rubin Ultra GPU，刀片竖放，并改用 800 VDC。同一篇把 Vera Rubin NVL144 改名为 Vera Rubin NVL72，并点名 Rubin CPX。",
+      "why": "这是 Kyber 的前一种公开定义。2026 年 3 月的博文改写了单柜规模，两篇都保留。",
+      "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/"
+    },
+    {
+      "date": "2026-03-16",
+      "title": "Vera Rubin POD、第三代 MGX 和 DSX 蓝图",
+      "what": "博文定义五种机架，写 Vera Rubin NVL72 已全面生产、按 2026 年下半年出货推进，并把 Kyber 改写成单柜 144 GPU 的 NVL144，另给 NVL72、NVL576 和面向 Feynman 的 NVL1152。",
+      "why": "这一天把芯片、机架和工厂蓝图收成同一篇。出货完成与否，这篇只写到「按计划推进」。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "date": "2026-07-06",
+      "title": "Kyber 日程出现第三方延期说法",
+      "what": "Tom's Hardware 援引 SemiAnalysis：Kyber NVL144 要到 2028 年，原因是正交背板。英伟达回复 “Our roadmap is intact.”，没有说明这句指原日程还是已经改过的日程。",
+      "why": "延期不是英伟达的产品定义。在英伟达把单柜 GPU 数和年份写进同一篇之前，路标只保留冲突，不选边。",
+      "pending": true,
+      "dispute": "第三方写延期超过 12 个月，并说过渡方案 NVL72x2 被取消。英伟达没有逐项确认或否认。",
+      "source": "https://www.tomshardware.com/pc-components/gpus/nvidias-kyber-rack-for-rubin-ultra-slips-to-2028"
+    },
+    {
+      "date": "2026-08-11",
+      "title": "已有机房分三步接到 800 VDC",
+      "what": "博文把路径写成交流、混合、原生 800 VDC。800 VDC power rack 按 2026 年下半年，行级电源中心按 2027 年、一行最高 2 MW，新建厂房再用直流电源块。",
+      "why": "这是另一套日程。不把它和 2025 年 5 月「全规模与 Kyber 同在 2027」合成一条。",
+      "source": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "发布 DSX POD 参考设计",
+      "what": "技术博文把 DSX POD 写成工厂预制的集装箱实现：出厂前完成关键验证，现场再接电力和外部连接，并对齐 Vera Rubin 机架。集装箱不是强制形态。同一天的 GTC Berlin 新闻稿写最短 14 天、2027 年初交付。",
+      "why": "DSX 从蓝图落到一种可重复的物理实现。这一天仍然没有交付数量。",
+      "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment"
+    }
+  ],
+  "open": [
+    {
+      "id": "h200-baseline",
+      "title": "H200 的显存倍数相对谁",
+      "reason": "2023 年 11 月 13 日的新闻稿写 141 GB、4.8 TB/s，并和 A100 比成将近两倍容量、2.4 倍带宽。产品页写同样的 141 GB、4.8 TB/s，但把容量说成将近 H100 的两倍、带宽 1.4 倍。绝对数字相同，比较对象不同，本页不选一个倍数。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+      "also": "https://www.nvidia.com/en-us/data-center/h200/"
+    },
+    {
+      "id": "kyber-size",
+      "title": "Kyber 单柜到底是 144 卡还是 576 卡",
+      "reason": "2025 年 10 月的 OCP 博文写 2027 年一柜 576 个 Rubin Ultra。2026 年 3 月的博文写单柜先到 144 卡，576 卡是八个机架。2026 年 7 月的第三方报道写 NVL144 延期到 2028，英伟达只回复路线图完好。三个说法同时留着。",
+      "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/",
+      "also": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "id": "gb300-hbm",
+      "title": "GB300 四卡托盘的聚合显存",
+      "reason": "同一套 NVL72 参考架构里，组件页把 4 个 B300 写成聚合 1152 GB HBM3，节点配置附录写成聚合 720 GB HBM3。本页因此不记 B300 的单卡显存。",
+      "source": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+      "also": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/appendix-node-configurations.html"
+    },
+    {
+      "id": "bluefield-cpu",
+      "title": "BlueField-4 里的 CPU 是 Grace 还是 Vera",
+      "reason": "芯片博文写 64 核 Grace 加 ConnectX-9。同日更新过的 POD 博文写 Vera CPU 加 ConnectX-9。封装里的 CPU 代际未定。",
+      "source": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+      "also": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "id": "connectx-9-rate",
+      "title": "ConnectX-9 的端口速率",
+      "reason": "OCP 博文写 ConnectX-9 800GB/s。Quantum-X800 产品页写 SuperNIC 最高给每 GPU 1.6 Tb/s，没有单独标出 Vera Rubin 托盘的端口。GB 和 Gb 差八倍，本页不把前一个数改写成 800 Gb/s。",
+      "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/",
+      "also": "https://www.nvidia.com/en-us/networking/products/infiniband/quantum-x800/"
+    },
+    {
+      "id": "rubin-shipped",
+      "title": "Vera Rubin NVL72 是否已经交付给客户",
+      "reason": "2026 年 3 月 16 日的博文写全面生产，并按 2026 年下半年出货推进。截到 2026 年 10 月 21 日，本页没有采用一条更晚的英伟达句子来确认客户出货已经完成。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "id": "power-dates",
+      "title": "800 VDC 全规模是 2027 年，还是 2026 年先有过渡柜",
+      "reason": "2025 年 5 月 20 日的博文写全规模 800 VDC 生产与 Kyber 同在 2027 年，并从 2027 年起支持 1 MW 机架。2026 年 8 月 11 日的博文写 800 VDC power rack 按 2026 年下半年进入现有交流机房，行级电源中心按 2027 年。两篇都保留，不合成一条供电路标。",
+      "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/",
+      "also": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
+    }
+  ],
+  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。GTC 2026 主会的城市和会期，3 月 16 日的博文没有写。DSX POD 目前是参考设计，不要补交付数量。"
+}

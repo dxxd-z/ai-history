@@ -425,6 +425,7 @@ const newHtml = `<!DOCTYPE html>
     <a href="ai-history.html">全景</a>
     <a href="year/index.html">年内</a>
     <a href="companies/index.html">公司</a>
+    <a href="nv/index.html">NV</a>
     <a href="products/index.html" aria-current="page">产品</a>
     <a href="research/index.html">前沿</a>
     <a href="people/index.html">人物</a>
