@@ -187,7 +187,7 @@ function eventCard(item) {
   <div>
     <h3>${esc(item.title || item.name)}</h3>
     <p>${esc(item.why || item.note || item.what || '')}</p>
-    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>\n    ` : ''}${item.dispute ? `<p class="note">争议：${esc(item.dispute)}</p>\n    ` : ''}${sourceLine(item.source)}${panorama ? `\n    ${panorama}` : ''}
+    ${item.what && item.why ? `<p class="note">${esc(item.what)}</p>\n    ` : ''}${item.dispute ? `<p class="note">争议：${esc(item.dispute)}</p>\n    ` : ''}${sourceLines(item)}${panorama ? `\n    ${panorama}` : ''}
   </div>
 </li>`;
 }
@@ -318,6 +318,7 @@ function nvPage(topic) {
     ['layers', '怎么读'],
     ...topic.families.map(family => [family.id, family.name]),
     ...((topic.history || []).length ? [['history', '历程']] : []),
+    ...((topic.gtc || []).length ? [['gtc', '大会']] : []),
     ['roadmap', '路标'],
     ['open', '待核'],
   ].map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join('');
@@ -331,6 +332,11 @@ function nvPage(topic) {
     ? `<h2 id="history"><span class="sec">HISTORY</span>关键历程</h2>
 <p class="note">收到 A100 为止。Hopper 及以后留在路标，同一条发布不写两遍。</p>
 <ol class="tl">${topic.history.map(eventCard).join('')}</ol>`
+    : '';
+  const gtc = (topic.gtc || []).length
+    ? `<h2 id="gtc"><span class="sec">GTC</span>大会与各地分会</h2>
+<p class="note">只收新闻稿或技术博文写明是 GTC 主会、冠名 GTC 的分会，或写明城市的主题演讲。规格仍在产品卡和路标里。没有对上稿子的年份不补。</p>
+<ol class="tl">${topic.gtc.map(eventCard).join('')}</ol>`
     : '';
   return shell({
     title: `${topic.title} · NV 专题`,
@@ -347,6 +353,7 @@ function nvPage(topic) {
 <div class="grid-3">${layers}</div>
 ${families}
 ${history}
+${gtc}
 <h2 id="roadmap"><span class="sec">ROADMAP</span>路标</h2>
 <p class="note">只记已经写进英伟达公开文本的节点。出货年如果只出现在后来的回顾句里，就按回顾句的年份写，不补成某一天。</p>
 <ol class="tl">${topic.roadmap.map(eventCard).join('')}</ol>
@@ -1427,7 +1434,7 @@ writePage('companies/index.html', shell({
   current: 'companies/index.html',
   kicker: 'COMPANIES',
   heading: '先看公司怎么做决定',
-  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。数据中心的历程、产品、机架、供电和网络写在 NV 专题。',
+  lede: '前沿实验室仍是前七家。NVIDIA 与华为记算力落点：决策写在这里，能对上全景的条目链回同一条事件。数据中心的历程、GTC、产品、机架、供电和网络写在 NV 专题。',
   body: companies.map((company, index) => `<a class="entry" href="${esc(company.id)}.html"><span class="idx">${String(index + 1).padStart(2, '0')}</span>${logoChip(company, '../')}<span><h2>${esc(company.name)}</h2><p>${esc(company.summary)}</p></span></a>`).join('')
     + `<h2><span class="sec">DEFERRED</span>先不做公司全文的</h2><ul class="deferred">${JSON.parse(fs.readFileSync(path.join(ROOT, 'archive', 'coverage.json'), 'utf8')).deferred.map(item => `<li><b>${esc(item.title)}</b> ${esc(item.reason)}</li>`).join('')}</ul>`,
 }));

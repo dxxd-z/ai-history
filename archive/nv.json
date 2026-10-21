@@ -4,8 +4,8 @@
   "kicker": "NVIDIA DATA CENTER",
   "name": "NV",
   "title": "英伟达数据中心",
-  "summary": "这一页研究英伟达数据中心加速计算：从 CUDA 和 DGX-1 到现在的 GPU、配套 CPU、机架、POD、参考设计、800 VDC 供电，以及 InfiniBand、以太网和 GPU 网卡。公司档案仍只保留能对上全景的决策。",
-  "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
+  "summary": "这一页研究英伟达数据中心加速计算：从 CUDA 和 DGX-1 到现在的 GPU、配套 CPU、机架、POD、参考设计、800 VDC 供电、InfiniBand 与 GPU 网卡，以及 GTC 主会和各地分会的产品发布。公司档案仍只保留能对上全景的决策。",
+  "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。大会一节只收新闻稿或博文写明会场的数据中心发布，没有对上的年份不补。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
   "layers": [
     {
       "id": "chip",
@@ -205,8 +205,9 @@
           "id": "dsx-pod",
           "name": "DSX POD",
           "role": "工厂预制的集装箱实现",
-          "what": "2026 年 10 月 21 日的技术博文把 DSX POD 写成 DSX 的一种实现：合作伙伴在工厂把机架级系统装进标准化集装箱，完成关键验证后再运输，到现场后接到已经准备好的基础、电力和外部连接。设计范围包括机柜布局、结构载荷、电力、液冷、布线、维护通道、可靠性和验证，并对齐 Vera Rubin 的机架。博文写明，集装箱不是每座 AI 工厂的必选项，传统机房和现场集成仍然保留。本页没有出货数量或售价。",
-          "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+          "what": "2026 年 10 月 21 日的技术博文把 DSX POD 写成 DSX 的一种实现：合作伙伴在工厂把机架级系统装进标准化集装箱，完成关键验证后再运输，到现场后接到已经准备好的基础、电力和外部连接。设计范围包括机柜布局、结构载荷、电力、液冷、布线、维护通道、可靠性和验证，并对齐 Vera Rubin 的机架。博文写明，集装箱不是每座 AI 工厂的必选项，传统机房和现场集成仍然保留。同一天的 GTC Berlin 新闻稿把发布场写成柏林，准备好的场地从六个月缩短到最短 14 天，并写合作伙伴于 2027 年初交付。本页没有出货数量或售价。",
+          "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/",
+          "also": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment"
         }
       ]
     },
@@ -341,6 +342,130 @@
       "source": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
     }
   ],
+  "gtc": [
+    {
+      "date": "2014-03-25",
+      "title": "GTC 圣何塞：宣布 NVLink",
+      "what": "新闻稿写，计划把高速互联 NVLink 做进后续 GPU，并写进预计 2016 年推出的 Pascal。这一天是计划，不是出货。",
+      "why": "后来机架里的 NVLink 域，名字从这场主会的互联计划开始。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-high-speed-gpu-interconnect-helping-pave-the-way-to-exascale-computing"
+    },
+    {
+      "date": "2016-04-05",
+      "title": "GTC 2016：DGX-1 与 Tesla P100",
+      "what": "新闻稿抬头写 GPU Technology Conference 2016。发布的是 8 卡 DGX-1 和 Tesla P100。规格在历程里。",
+      "why": "主会第一次把深度学习整机和 Pascal 数据中心卡放在同一天。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer"
+    },
+    {
+      "date": "2016-09-12",
+      "title": "GTC China：Tesla P4 与 P40",
+      "what": "新闻稿抬头写 GTC China。P40 是 24 GB、250 W，计划 10 月供货；P4 是 8 GB，功耗从 50 W 起，计划 11 月供货。同一天还发布 TensorRT。",
+      "why": "中国分会单独发布推理卡。这不是把主会上的 P100 换一个名字。",
+      "source": "https://nvidianews.nvidia.com/news/new-nvidia-pascal-gpus-accelerate-deep-learning-inference"
+    },
+    {
+      "date": "2017-05-10",
+      "title": "GTC：Volta 与 Tesla V100",
+      "what": "新闻稿写黄仁勋在 GTC 主题演讲上发布 Volta。芯片规格在历程里。",
+      "why": "Tensor Core 的数据中心卡是这场主会的发布。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+    },
+    {
+      "date": "2018-03-27",
+      "title": "GTC 2018：DGX-2、NVSwitch 与 V100 32 GB",
+      "what": "新闻稿写这些消息在 GTC 2018 发布。DGX-2 用 16 颗 Tesla V100，并第一次带上 NVSwitch。Tesla V100 的显存写成 32 GB。",
+      "why": "8 卡 DGX-1 之外出现 16 卡服务器，交换芯片第一次进整机。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-boosts-worlds-leading-deep-learning-computing-platform-bringing-10x-performance-gain-in-six-months"
+    },
+    {
+      "date": "2018-09-12",
+      "title": "GTC Japan：Tesla T4",
+      "what": "新闻稿抬头写 GTC Japan。T4 基于 Turing，320 个 Tensor Core、2560 个 CUDA 核，75 W 的小尺寸 PCIe。新闻稿写下的峰值是 FP16 65 teraflops、INT8 130 TOPS、INT4 260 TOPS。同一天还有 TensorRT 5。",
+      "why": "日本分会发布的是推理卡，不是把 3 月的 DGX-2 再讲一遍。",
+      "source": "https://nvidianews.nvidia.com/news/new-nvidia-data-center-inference-platform-to-fuel-next-wave-of-ai-powered-services"
+    },
+    {
+      "date": "2020-05-14",
+      "title": "GTC 2020：A100 与 DGX A100",
+      "what": "新闻稿抬头写 GTC 2020。A100 全面生产并出货，同一天的 DGX A100 是 8 卡。规格在历程里。",
+      "why": "线上主会仍是 Ampere 的发布场。",
+      "source": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
+    },
+    {
+      "date": "2021-04-12",
+      "title": "GTC：Grace，以及带 BlueField-2 的 DGX SuperPOD",
+      "what": "新闻稿抬头写 GTC。Grace 是英伟达第一颗数据中心 CPU，基于 Arm，供货写成预计 2023 年初。同一天另一篇写，下一代 DGX SuperPOD 带 BlueField-2，由 20 台或更多 DGX A100 组成，第二季度供货。",
+      "why": "主会同时发布自有数据中心 CPU，和 A100 集群上的 DPU。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-cpu-for-giant-ai-and-high-performance-computing-workloads",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-announces-new-dgx-superpod-the-first-cloud-native-multi-tenant-supercomputer-opening-world-of-ai-to-enterprise"
+    },
+    {
+      "date": "2022-03-22",
+      "title": "GTC：Hopper 与 H100",
+      "what": "新闻稿抬头写 GTC。发布 Hopper 和 H100。后来的系统规格在路标里。",
+      "why": "路标上的 H100 就是这场主会。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+      "eventId": "h100-2022"
+    },
+    {
+      "date": "2023-03-21",
+      "title": "GTC：L4、L40、H100 NVL 与 Grace Hopper",
+      "what": "新闻稿抬头写 GTC，并写当天发布四条推理平台：L4、L40、带 94 GB 内存的 H100 NVL，以及 Grace Hopper。Grace Hopper 的 CPU 与 GPU 之间写成 900 GB/s 的 NVLink-C2C。",
+      "why": "推理卡和 Grace Hopper 组合在主会上分开命名。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-inference-platforms-for-large-language-models-and-generative-ai-workloads"
+    },
+    {
+      "date": "2023-05-28",
+      "title": "COMPUTEX 台北：DGX GH200",
+      "what": "新闻稿抬头写 COMPUTEX，地点在新闻稿日期旁。DGX GH200 用 NVLink Switch 把 256 颗 GH200 Grace Hopper 超级芯片连成一台大内存超算。这不是冠名 GTC 的分会。",
+      "why": "台北这场主题演讲发布的是 Grace Hopper 的多机系统。1 exaflop 和 144 TB 是标题里的英伟达口径，不在这里重复成已复核规格。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-dgx-gh200-ai-supercomputer"
+    },
+    {
+      "date": "2024-03-18",
+      "title": "GTC：Blackwell、GB200 NVL72 与 Quantum-X800",
+      "what": "新闻稿抬头写 GTC。发布 Blackwell 平台、72 GPU 液冷机架，以及 Quantum-X800。机架规格在路标里。",
+      "why": "整柜 NVL72 的发布场是这场主会。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+    },
+    {
+      "date": "2025-03-18",
+      "title": "GTC：Blackwell Ultra、GB300 NVL72 与 B300 NVL16",
+      "what": "新闻稿抬头写 GTC。发布 Blackwell Ultra。液冷 GB300 NVL72 和风冷 B300 NVL16 的差别在产品卡里。",
+      "why": "B300 的两种域在同一场主会分开。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning"
+    },
+    {
+      "date": "2025-06-11",
+      "title": "GTC Paris：DGX Cloud Lepton",
+      "what": "新闻稿抬头写 NVIDIA GTC Paris at VivaTech。宣布扩展 DGX Cloud Lepton，并把欧洲云厂商提供的 Blackwell 等 GPU 写进这个计算市场。",
+      "why": "巴黎分会发布的是接入现有 GPU 的云市场，不是新的机架。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-dgx-cloud-lepton-connects-europes-developers-to-global-nvidia-compute-ecosystem"
+    },
+    {
+      "date": "2026-03-16",
+      "title": "GTC 2026：Vera Rubin POD",
+      "what": "技术博文定义五种机架，文末写 Join us for NVIDIA GTC 2026，标签里有 GTC 2026。博文没有写会议城市，也没有写会期起止。",
+      "why": "主会这一场把 Vera Rubin 的机架收成一篇。规格在 POD 和路标里。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+    },
+    {
+      "date": "2026-05-31",
+      "title": "GTC Taipei：DGX Station for Windows",
+      "what": "新闻稿抬头写 NVIDIA GTC Taipei。DGX Station for Windows 基于 GB300 Grace Blackwell Ultra Desktop Superchip，到货写成 2026 年第四季度，伙伴包括 ASUS、Dell、GIGABYTE、HP、MSI 和 Supermicro。新闻稿把它写成可在本地运行最高一万亿参数的模型，这是英伟达口径。",
+      "why": "台北分会发布的是桌边 GB300 整机。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-dgx-station-for-windows-puts-a-trillion-parameter-ai-supercomputer-on-every-enterprise-desk"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "GTC Berlin：DSX POD",
+      "what": "新闻稿抬头写 GTC Berlin。DSX POD 是 Vera Rubin AI 工厂的集装箱参考设计，出厂前完成集成和验证。准备好的场地从六个月缩短到最短 14 天。标题点名 Bull、Dell Technologies、HPE、Lenovo、Schneider Electric 和 Vertiv 等，并写 2027 年初全球交付。技术博文同一天已经写过参考设计，集装箱不是强制形态。",
+      "why": "柏林分会给同一份参考设计补上会场、工期和伙伴交付窗口。交付数量仍然没有。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment",
+      "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+    }
+  ],
   "roadmap": [
     {
       "date": "2022-03-22",
@@ -418,9 +543,10 @@
     {
       "date": "2026-10-21",
       "title": "发布 DSX POD 参考设计",
-      "what": "技术博文把 DSX POD 写成工厂预制的集装箱实现：出厂前完成关键验证，现场再接电力和外部连接，并对齐 Vera Rubin 机架。集装箱不是强制形态。",
-      "why": "DSX 从蓝图落到一种可重复的物理实现。这一天没有给出交付数量。",
-      "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+      "what": "技术博文把 DSX POD 写成工厂预制的集装箱实现：出厂前完成关键验证，现场再接电力和外部连接，并对齐 Vera Rubin 机架。集装箱不是强制形态。同一天的 GTC Berlin 新闻稿写最短 14 天、2027 年初交付。",
+      "why": "DSX 从蓝图落到一种可重复的物理实现。这一天仍然没有交付数量。",
+      "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/",
+      "also": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment"
     }
   ],
   "open": [
@@ -466,5 +592,5 @@
       "also": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
     }
   ],
-  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。DSX POD 目前是参考设计，不要补交付数量。"
+  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。GTC 2026 主会的城市和会期，3 月 16 日的博文没有写。DSX POD 目前是参考设计，不要补交付数量。"
 }

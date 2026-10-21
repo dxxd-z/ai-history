@@ -163,12 +163,14 @@ function validateNv(errors, ids) {
       }
       if (!item.source && !item.eventId) errors.push(`${where} 缺少 source 或 eventId`);
       if (item.source && !validateUrl(item.source)) errors.push(`${where} 的 source 需要是 URL`);
+      if (item.also && !validateUrl(item.also)) errors.push(`${where} 的 also 需要是 URL`);
       if (item.eventId && !ids.has(item.eventId)) errors.push(`${where} 找不到全景事件：${item.eventId}`);
       if (item.pending != null && typeof item.pending !== 'boolean') errors.push(`${where} 的 pending 必须是布尔值`);
       if (item.dispute != null && !String(item.dispute).trim()) errors.push(`${where} 的 dispute 是空的`);
     });
   }
   validateDated(data.history, 'history', 3);
+  validateDated(data.gtc, 'gtc', 8);
   validateDated(data.roadmap, 'roadmap', 3);
   if (!Array.isArray(data.open) || !data.open.length) errors.push(`${rel} 缺少 open`);
   (data.open || []).forEach((item, index) => {
