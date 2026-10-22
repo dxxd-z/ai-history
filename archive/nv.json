@@ -4,7 +4,7 @@
   "kicker": "NVIDIA DATA CENTER",
   "name": "NV",
   "title": "英伟达数据中心",
-  "summary": "这一页研究英伟达数据中心加速计算：GPU 和超级芯片怎么配对，NVLink 域怎么从 8 卡长到整机架，以及机架、POD、800 VDC、网络和 GTC 上的发布。公司档案仍只保留能对上全景的决策。",
+  "summary": "这一页研究英伟达数据中心加速计算：GPU 和超级芯片怎么配对，NVLink 域怎么从 8 卡长到整机架，以及机架、POD、800 VDC、网络和 GTC 上的发布。页首的 GPU 路标把正在发货、已经出过货和后续批量分开，并标出算力精度和功耗上限。公司档案仍只保留能对上全景的决策。",
   "scope": "游戏卡、汽车、机器人和 CUDA 软件栈不在这里展开。历程收到 A100 为止，H100 及以后只出现在路标。大会一节只收新闻稿或博文写明会场的数据中心发布，没有对上的年份不补。公开新闻稿、技术博文和文档里没有名为 DSG 的数据中心产品。邻近的公开名字是 DGX（英伟达自有整机）和 DSX（从芯片到电网的工厂参考设计）。新闻稿里的性能倍数、「最高」带宽，以及供电博文里的铜重和百分比，是英伟达自己的口径，本页不把它写成已经独立复核的结论。",
   "layers": [
     {
@@ -512,6 +512,131 @@
       "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
     }
   ],
+  "gpuRoadmap": {
+    "title": "GPU 路标",
+    "note": "只收 SXM 和整机架 NVLink 这条 GPU 线。算力、显存和功耗是英伟达自己的峰值或上限。稠密、稀疏和 Transformer Engine 分开写，FP8 不和 NVFP4 画成同一根柱。出货用稿子里的那一句，本页不做 2026 年的销量审计。L40S 是 Ada 通用卡，不在这张图上。",
+    "scaleWatts": 1400,
+    "scaleNote": "功耗轨道满刻度 1,400 W，只点出稿子里的上限。没有功耗数字的行不画轨道，不当成 0 W。B200 的两道刻度来自两篇文本。",
+    "bands": [
+      {
+        "id": "now",
+        "label": "当前写明正在发货",
+        "note": "只有这一行的产品页用了 Shipping Now 和 Available Now。它是 8 卡风冷系统，不是 Rubin。"
+      },
+      {
+        "id": "shipped",
+        "label": "已经出过货",
+        "note": "回顾句，或写明开始出货的年份。没有 2026 年的批量审计，不把这三行写成当前主力。"
+      },
+      {
+        "id": "next",
+        "label": "后续批量",
+        "note": "出货窗口写过，或年份仍冲突。不算已经确认交给客户。"
+      }
+    ],
+    "rows": [
+      {
+        "id": "map-b300",
+        "band": "now",
+        "now": true,
+        "pending": true,
+        "name": "B300",
+        "form": "Blackwell Ultra · SXM",
+        "status": "DGX B300 产品页写 Systems Are Shipping Now，以及 Available Now。GB300 NVL72 的回顾句是 2025 年出货。正在发货的这句指 8 卡风冷整机，整机约 14 kW，不是单卡。",
+        "memory": "单卡不取定值。芯片对照表写上限 288 GB HBM3E、8 TB/s。DGX B300 写 8 卡共 2.1 TB。托盘聚合见待核。",
+        "compute": "芯片对照表：FP8 稠密 | 稀疏 5 | 10 PFLOPS。NVFP4 稠密 | 稀疏 15 | 20 PFLOPS。稀疏峰值仍是 20，稠密从 Blackwell 的 10 增到 15。",
+        "power": "芯片对照表最高 1,400 W。约 14 kW 是 DGX B300 整机。",
+        "powerMarks": [{ "watts": 1400, "label": "1,400 W" }],
+        "sources": [
+          "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+          "https://www.nvidia.com/en-us/data-center/dgx-b300/",
+          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        ]
+      },
+      {
+        "id": "map-h100",
+        "band": "shipped",
+        "name": "H100",
+        "form": "Hopper · SXM",
+        "status": "2022 年 3 月 22 日发布。产品页仍列 SXM。没有 2026 年的在售句。",
+        "memory": "80 GB HBM3，3.35 TB/s。",
+        "compute": "FP8 稠密 | 稀疏 2 | 4 PFLOPS。产品页另写 FP8 Tensor 3,958 TFLOPS，脚注为含稀疏。",
+        "power": "最高 700 W，可配置。",
+        "powerMarks": [{ "watts": 700, "label": "700 W" }],
+        "sources": [
+          "https://www.nvidia.com/en-us/data-center/h100/",
+          "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
+        ]
+      },
+      {
+        "id": "map-h200",
+        "band": "shipped",
+        "name": "H200",
+        "form": "Hopper · SXM",
+        "status": "2023 年 11 月 13 日的新闻稿写 2024 年第二季度开始出货。算力与 H100 SXM 相同，变的是显存。",
+        "memory": "141 GB HBM3e，4.8 TB/s。",
+        "compute": "FP8 稠密 | 稀疏 2 | 4 PFLOPS。产品页的 SXM 同样是 FP8 Tensor 3,958 TFLOPS，脚注为含稀疏。",
+        "power": "SXM 最高 700 W，可配置。",
+        "powerMarks": [{ "watts": 700, "label": "700 W" }],
+        "sources": [
+          "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+          "https://www.nvidia.com/en-us/data-center/h200/",
+          "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
+        ]
+      },
+      {
+        "id": "map-b200",
+        "band": "shipped",
+        "pending": true,
+        "name": "B200",
+        "form": "Blackwell · SXM",
+        "status": "GB200 NVL72 的回顾句是 2024 年出货。风冷 DGX B200 是 8 卡加两颗 Xeon，不是这颗 GPU 的别名。",
+        "memory": "两处不一致：HGX 参考架构 180 GB HBM3e；芯片对照表 192 GB HBM3E。带宽都写到 8 TB/s。",
+        "compute": "芯片对照表：FP8 稠密 | 稀疏 5 | 10 PFLOPS。NVFP4 稠密 | 稀疏 10 | 20 PFLOPS。",
+        "power": "两处不一致：HGX 写每 GPU 可配到 1 kW；芯片对照表写最高 1,200 W。",
+        "powerMarks": [
+          { "watts": 1000, "label": "1 kW" },
+          { "watts": 1200, "label": "1,200 W" }
+        ],
+        "sources": [
+          "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+          "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html",
+          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        ]
+      },
+      {
+        "id": "map-rubin",
+        "band": "next",
+        "pending": true,
+        "name": "Rubin",
+        "form": "Vera Rubin · 单卡",
+        "status": "2026 年 3 月 16 日写全面生产，按 2026 年下半年出货推进。截至 2026 年 10 月 21 日，没有更晚的句子确认客户已经收到。",
+        "memory": "最高 288 GB HBM4，聚合带宽最高 22 TB/s。",
+        "compute": "NVFP4 推理最高 50 PFLOPS，脚注是 Transformer Engine。训练 35 PFLOPS，脚注是稠密。不能和 B300 的 15 | 20 直接比。",
+        "power": "单卡功耗未写。",
+        "sources": [
+          "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        ]
+      },
+      {
+        "id": "map-rubin-ultra",
+        "band": "next",
+        "pending": true,
+        "name": "Rubin Ultra",
+        "form": "Kyber 首先搭配",
+        "status": "2025 年 10 月写 2027 年一柜 576 卡。2026 年 3 月改成单柜先到 144 卡。2026 年 7 月第三方写延期到 2028，英伟达只回复路线图完好。",
+        "memory": "单卡显存未写。",
+        "compute": "单卡算力未写。",
+        "power": "单卡功耗未写。",
+        "sources": [
+          "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/",
+          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/",
+          "https://www.tomshardware.com/pc-components/gpus/nvidias-kyber-rack-for-rubin-ultra-slips-to-2028"
+        ]
+      }
+    ]
+  },
   "roadmap": [
     {
       "date": "2022-03-22",
@@ -626,9 +751,16 @@
       "also": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
     },
     {
+      "id": "b200-spec",
+      "title": "B200 的显存和功耗",
+      "reason": "HGX 参考架构表 1 写 B200 SXM 180 GB HBM3e、带宽最高 8 TB/s，并写每 GPU 可配到 1 kW。Blackwell Ultra 博文的芯片对照表写 Blackwell 最高 192 GB HBM3E、最高 1,200 W。两篇都是英伟达文本。GPU 路标并列这两道刻度，不取一个数。",
+      "source": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html",
+      "also": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
+    },
+    {
       "id": "gb300-hbm",
-      "title": "GB300 四卡托盘的聚合显存",
-      "reason": "同一套 NVL72 参考架构里，组件页把 4 个 B300 写成聚合 1152 GB HBM3，节点配置附录写成聚合 720 GB HBM3。本页因此不记 B300 的单卡显存。",
+      "title": "B300 的单卡显存",
+      "reason": "同一套 NVL72 参考架构里，组件页把 4 个 B300 写成聚合 1152 GB HBM3，节点配置附录写成聚合 720 GB HBM3。单卡显存不取定值。芯片对照表的上限和 DGX B300 的 8 卡总量写在 GPU 路标那一行，并链到各自的页面。",
       "source": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
       "also": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/appendix-node-configurations.html"
     },
@@ -660,5 +792,5 @@
       "also": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
     }
   ],
-  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。GTC 2026 主会的城市和会期，3 月 16 日的博文没有写。DSX POD 目前是参考设计，不要补交付数量。"
+  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、B200 的 180 GB 与 192 GB、B300 的单卡显存、Rubin 的单卡功耗、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。GTC 2026 主会的城市和会期，3 月 16 日的博文没有写。DSX POD 目前是参考设计，不要补交付数量。"
 }

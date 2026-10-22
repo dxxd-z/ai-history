@@ -307,15 +307,77 @@ function sourceLines(item) {
   return [item.source, item.also].filter(Boolean).map(source => sourceLine(source)).join('');
 }
 
+function gpuRoadmapFigure(spec) {
+  const head = `<div class="gpu-head" aria-hidden="true"><span>GPU</span><span>出货</span><span>显存</span><span>算力</span><span>功耗</span></div>`;
+  const bands = spec.bands.map(band => {
+    const rows = spec.rows.filter(row => row.band === band.id).map(row => {
+      const marks = (row.powerMarks || []).map(mark => {
+        const left = (mark.watts / spec.scaleWatts) * 100;
+        return `<i class="tick" style="left:${left.toFixed(2)}%"></i>`;
+      }).join('');
+      const track = marks ? `<span class="track" aria-hidden="true">${marks}</span>` : '';
+      const badge = row.now ? '<span class="now">页面写正在发货</span>' : '';
+      const sources = row.sources.map(source => sourceLine(source)).join('');
+      return `<div class="gpu-row" id="${esc(row.id)}">
+  <div class="gpu-namecell"><p class="gpu-name">${esc(row.name)}${pending(row)}</p><p class="gpu-form">${esc(row.form)}</p>${badge}</div>
+  <div><p class="k">出货</p><p>${esc(row.status)}</p></div>
+  <div><p class="k">显存</p><p>${esc(row.memory)}</p></div>
+  <div><p class="k">算力</p><p>${esc(row.compute)}</p></div>
+  <div><p class="k">功耗</p><p>${esc(row.power)}</p>${track}</div>
+  ${sources}
+</div>`;
+    }).join('');
+    return `<section class="gpu-band" data-band="${esc(band.id)}">
+  <header><h3>${esc(band.label)}</h3><p>${esc(band.note)}</p></header>
+  ${head}
+  ${rows}
+</section>`;
+  }).join('');
+  return `<figure class="gpu-map" aria-label="${esc(spec.title)}">
+  <figcaption>${esc(spec.note)}</figcaption>
+  ${bands}
+  <p class="map-scale">${esc(spec.scaleNote)}</p>
+</figure>`;
+}
+
 const NV_STYLE = `
 .jump{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:18px;font-family:var(--serif)}
 .jump a{color:var(--tx2);border-bottom:1px solid var(--acc);text-decoration:none}
 .jump a:hover{color:var(--acc)}
+.gpu-map{margin-top:14px}
+.gpu-map>figcaption{color:var(--tx2);font-size:.92rem}
+.gpu-band{margin-top:22px;padding-left:14px}
+.gpu-band[data-band="now"]{border-left:3px solid var(--acc)}
+.gpu-band[data-band="shipped"]{border-left:3px solid var(--deep)}
+.gpu-band[data-band="next"]{border-left:3px solid var(--tx3)}
+.gpu-band>header{display:flex;gap:12px 22px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.gpu-band h3{font-family:var(--serif);font-size:1.12rem;font-weight:650}
+.gpu-band header p{color:var(--tx3);font-size:.82rem;max-width:40rem}
+.gpu-head,.gpu-row{display:grid;grid-template-columns:7.6rem minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.2fr) minmax(0,1fr);gap:8px 14px;align-items:start}
+.gpu-head{margin-top:12px;font-family:var(--display);font-size:.72rem;letter-spacing:.12em;color:var(--acc)}
+.gpu-row{padding:14px 0 10px;border-top:1px solid var(--line)}
+.gpu-row .src{grid-column:1 / -1;margin-top:2px}
+.gpu-name{font-family:var(--serif);font-size:1.12rem;font-weight:650;line-height:1.35}
+.gpu-form{color:var(--tx3);font-size:.82rem}
+.now{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:.68rem;letter-spacing:.06em;color:#f7f1e4;background:var(--acc);padding:1px 6px}
+.gpu-row .k{display:none}
+.track{position:relative;display:block;height:8px;margin-top:8px;background:var(--bg2);border-radius:99px}
+.tick{position:absolute;top:-3px;width:2px;height:14px;margin-left:-1px;background:var(--deep)}
+.gpu-band[data-band="now"] .tick{background:var(--acc)}
+.map-scale{margin-top:12px;color:var(--tx3);font-size:.78rem}
+@media(max-width:1000px){
+  .gpu-head{display:none}
+  .gpu-row{grid-template-columns:1fr 1fr}
+  .gpu-namecell,.gpu-row .src{grid-column:1 / -1}
+  .gpu-row .k{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
+}
+@media(max-width:640px){.gpu-row{grid-template-columns:1fr}}
 `;
 
 function nvPage(topic) {
   const jumps = [
     ['layers', '怎么读'],
+    ['gpu-roadmap', 'GPU 路标'],
     ...topic.families.map(family => [family.id, family.name]),
     ...((topic.history || []).length ? [['history', '历程']] : []),
     ...((topic.gtc || []).length ? [['gtc', '大会']] : []),
@@ -351,6 +413,8 @@ function nvPage(topic) {
 <nav class="jump" aria-label="本页章节">${jumps}</nav>
 <h2 id="layers"><span class="sec">HOW TO READ</span>怎么读一个名字</h2>
 <div class="grid-3">${layers}</div>
+<h2 id="gpu-roadmap"><span class="sec">GPU ROADMAP</span>${esc(topic.gpuRoadmap.title)}</h2>
+${gpuRoadmapFigure(topic.gpuRoadmap)}
 ${families}
 ${history}
 ${gtc}

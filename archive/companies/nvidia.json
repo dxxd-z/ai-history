@@ -6,7 +6,7 @@
     {
       "href": "nv/index.html",
       "label": "NV 专题",
-      "note": "数据中心历程、GTC 与各地分会、GPU、机架、POD、AI Factory、800 VDC、参考设计、InfiniBand 交换机和 GPU 网卡写在这里。公司页仍只保留能对上全景的决策。"
+      "note": "数据中心历程、GTC 与各地分会、GPU 路标、机架、POD、AI Factory、800 VDC、参考设计、InfiniBand 交换机和 GPU 网卡写在这里。公司页仍只保留能对上全景的决策。"
     }
   ],
   "focus": ["CUDA", "数据中心 GPU", "H100"],
