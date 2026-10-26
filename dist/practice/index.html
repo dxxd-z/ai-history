@@ -108,17 +108,17 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <div>
     <p class="eyebrow">PRACTICE</p>
     <div class="title-row"><h1>先换场景，再复制提示词</h1></div>
-    <p class="sub">按通用、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、吸收了哪份公开说明，以及可以直接复制的模板。花括号里的字先换成你的内容。</p>
+    <p class="sub">按通用、判断、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、依据哪份公开说明，以及可以直接复制的提示词。花括号里的字先换成你的内容。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">25</p>
+  <p class="hero-year" aria-hidden="true">31</p>
 </section>
-<div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-practice-filter="all" aria-pressed="true">全部</button><button type="button" data-practice-filter="general" aria-pressed="false">通用</button><button type="button" data-practice-filter="research" aria-pressed="false">研究</button><button type="button" data-practice-filter="book" aria-pressed="false">读书</button><button type="button" data-practice-filter="canvas" aria-pressed="false">九宫格</button><button type="button" data-practice-filter="notebooklm" aria-pressed="false">NotebookLM</button></div>
+<div class="filters" role="toolbar" aria-label="按场景筛选"><button type="button" data-practice-filter="all" aria-pressed="true">全部</button><button type="button" data-practice-filter="general" aria-pressed="false">通用</button><button type="button" data-practice-filter="judgment" aria-pressed="false">判断</button><button type="button" data-practice-filter="research" aria-pressed="false">研究</button><button type="button" data-practice-filter="book" aria-pressed="false">读书</button><button type="button" data-practice-filter="canvas" aria-pressed="false">九宫格</button><button type="button" data-practice-filter="notebooklm" aria-pressed="false">NotebookLM</button></div>
 <form class="eval-find" role="search">
   <label for="practice-q">查提示词</label>
-  <input id="practice-q" type="search" placeholder="例如 九宫格、引用、NotebookLM、压缩" autocomplete="off">
+  <input id="practice-q" type="search" placeholder="例如 苏格拉底、九宫格、事实核查、压缩" autocomplete="off">
 </form>
-<p id="practice-count" class="note" aria-live="polite">显示 25 条</p>
-<nav class="eval-jump" aria-label="实务目录"><a class="jump-sec" href="#how">用法</a><a href="#fill-slots">先换掉占位符</a><a href="#no-invention">材料里没有的，让它标明缺口</a><a href="#reasoning-plain">推理模型写完成标准，不写「逐步思考」</a><a href="#not-original">这些是整理出的模板</a><a class="jump-sec" href="#general">通用</a><a href="#clear-brief">把一件事说清楚</a><a href="#tagged-context">材料在前，问题在后</a><a href="#few-shot">照着例子做</a><a href="#reasoning-goal">只写完成标准</a><a href="#compress-draft">把草稿压成一条提示词</a><a href="#one-change">一次只推进一件事</a><a href="#cite-only">只根据材料回答</a><a href="#revise-check">先列问题，再改一版</a><a class="jump-sec" href="#research">深入研究一个主题</a><a href="#research-brief">先写研究任务书</a><a href="#source-matrix">把材料做成对照表</a><a href="#tutor-loop">讲完就考，先不给答案</a><a href="#research-memo">收成下次能接着用的一页</a><a class="jump-sec" href="#book">读一本书</a><a href="#book-core">抓住核心观点和论证</a><a href="#book-apply">把观点用到一个具体情况</a><a href="#book-quiz">用题目检查自己读懂没有</a><a href="#book-limits">只看一个观点的边界</a><a class="jump-sec" href="#canvas">商业模式九宫格</a><a href="#canvas-nine">按九格填写，并分开已写明和未写明</a><a href="#canvas-hypothesis">材料很少时，把假设单独标出</a><a href="#canvas-compare">用同一套九格对照两家</a><a class="jump-sec" href="#notebooklm">用 NotebookLM 拆书或研究</a><a href="#nlm-ground">上传之后，先定回答规则</a><a href="#nlm-book">拆一本书的观点和章节</a><a href="#nlm-apply">只在来源允许的地方应用</a><a href="#nlm-topic">用多份来源研究一个主题</a><a href="#nlm-audio">给音频概览的聚焦提示</a><a href="#nlm-save">把核对过的内容收成可再用来源</a></nav>
+<p id="practice-count" class="note" aria-live="polite">显示 31 条</p>
+<nav class="eval-jump" aria-label="实务目录"><a class="jump-sec" href="#how">用法</a><a href="#fill-slots">先换掉占位符</a><a href="#no-invention">材料里没有的，让它标明缺口</a><a href="#reasoning-plain">推理模型写完成标准，不写「逐步思考」</a><a href="#not-original">这些是整理出的模板</a><a class="jump-sec" href="#general">通用</a><a href="#clear-brief">把一件事说清楚</a><a href="#tagged-context">材料在前，问题在后</a><a href="#few-shot">照着例子做</a><a href="#reasoning-goal">只写完成标准</a><a href="#compress-draft">把草稿压成一条提示词</a><a href="#one-change">一次只推进一件事</a><a href="#cite-only">只根据材料回答</a><a href="#revise-check">先列问题，再改一版</a><a class="jump-sec" href="#judgment">先把问题问准</a><a href="#socratic-inquiry">苏格拉底提问</a><a href="#fable-concept">寓言写作</a><a href="#cross-axis">纵横分析法</a><a href="#fact-check">事实核查</a><a href="#expert-panel">专家会诊</a><a href="#steelman">双向钢人论证</a><a class="jump-sec" href="#research">深入研究一个主题</a><a href="#research-brief">先写研究任务书</a><a href="#source-matrix">把材料做成对照表</a><a href="#tutor-loop">讲完就考，先不给答案</a><a href="#research-memo">收成下次能接着用的一页</a><a class="jump-sec" href="#book">读一本书</a><a href="#book-core">抓住核心观点和论证</a><a href="#book-apply">把观点用到一个具体情况</a><a href="#book-quiz">用题目检查自己读懂没有</a><a href="#book-limits">只看一个观点的边界</a><a class="jump-sec" href="#canvas">商业模式九宫格</a><a href="#canvas-nine">按九格填写，并分开已写明和未写明</a><a href="#canvas-hypothesis">材料很少时，把假设单独标出</a><a href="#canvas-compare">用同一套九格对照两家</a><a class="jump-sec" href="#notebooklm">用 NotebookLM 拆书或研究</a><a href="#nlm-ground">上传之后，先定回答规则</a><a href="#nlm-book">拆一本书的观点和章节</a><a href="#nlm-apply">只在来源允许的地方应用</a><a href="#nlm-topic">用多份来源研究一个主题</a><a href="#nlm-audio">给音频概览的聚焦提示</a><a href="#nlm-save">把核对过的内容收成可再用来源</a></nav>
 <p id="practice-empty" class="note" hidden>没有匹配的提示词。可以换一个场景，或少打几个字。</p>
 <section id="how">
 <h2><span class="sec">HOW TO USE</span>怎么用这一页</h2>
@@ -140,7 +140,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </article>
 <article class="eval" id="not-original">
   <h3>这些是整理出的模板</h3>
-  <p>每条按公开指南里的做法写成可复用的场景提示词，并在卡片上注明吸收了哪一份说明。它们不是 OpenAI、Anthropic、Google 发布的官方模板，也不是李继刚或 Karpathy 的原提示词。产品界面、来源上限和按钮名称会变，以你打开时的说明为准。</p>
+  <p>每条都在卡片上注明依据的公开说明。通用、研究、读书、九宫格和 NotebookLM 按这些说明整理成场景提示词，不是 OpenAI、Anthropic、Google 发布的官方模板，也不是李继刚或 Karpathy 的原提示词。判断一组里，苏格拉底提问、寓言写作、纵横分析、事实核查和专家会诊收录自数字生命卡兹克的公开文章，方便直接复制；双向钢人按钢人论证写成，分别把当前想法和反对它的最强论证说完。产品界面、来源上限和按钮名称会变，以你打开时的说明为准。</p>
   
 </article>
 </section>
@@ -336,6 +336,204 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <mark>{{贴上草稿}}</mark></pre>
   <p class="tags"><span>Anthropic</span><span>改稿</span><span>检查</span></p>
   <a class="src" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude · Prompting best practices</a>
+</article>
+</section>
+<section data-practice-section id="judgment">
+<h2><span class="sec">JUDGMENT</span>先把问题问准</h2>
+<p class="note">问题还没问准时，先问诊、用寓言理解、做横纵研究、核查、会诊或钢人，再决定要不要给方案。信息不够时只追问一个会改变结论的问题。</p>
+<article class="prompt" id="socratic-inquiry" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>苏格拉底提问</h3>
+    <button type="button" class="copy" data-copy="prompt-socratic-inquiry" data-label="复制" aria-label="复制：苏格拉底提问">复制</button>
+  </div>
+  <p class="role">你知道自己卡住了，但说不清到底卡在哪。这一轮先不要建议。</p>
+  <p>数字生命卡兹克在 2026-08-24 的公开文章里给出这条苏格拉底式问诊：先不要建议，一次只问一个问题，最多六个，把可验证的事实、解释、价值判断和目标分开，信息够了就停。问诊方法也可对照批判性思维基金会对苏格拉底提问的说明：提问要有系统，并检查主张是否站得住。下面按文章收录，方便直接复制。</p>
+  <pre id="prompt-socratic-inquiry">我的困惑是：<mark>{{尽量具体地描述发生了什么、你怎么理解，以及你卡在哪里}}</mark>。先不要给建议。请对我进行一次苏格拉底式问诊，通过最多6个问题，帮我找到真正值得回答的问题。
+请遵守这些规则：
+1.每次只问一个问题，根据我的回答决定下一问，不要提前给我一整套问卷；
+2.优先区分我说的是可验证的事实、对事实的解释、价值判断，还是我希望实现的目标；
+3.检查关键词是否含糊、我默认了哪些前提、证据来自哪里、有没有相反解释，以及结论成立或不成立分别意味着什么；
+4.每次提问前，用一句话说明上一条回答让你更新了什么判断；
+5.只问可能改变结论的问题。信息足够时立刻停止，不必凑满6个。
+问诊结束后，请整理出：
+1.我最开始问的问题；
+2.我真正想解决的问题；
+3.已经确认的事实；
+4.仍未验证的假设；
+5.最可能改变结论的关键变量；
+6.一个准确、具体、可以继续行动的新问题。
+等我确认这个新问题以后，再给出你的判断、理由和下一步行动。</pre>
+  <p class="tags"><span>判断</span><span>苏格拉底</span><span>提问</span></p>
+  <a class="src" href="https://www.uisdc.com/twelve-essential-prompts">数字生命卡兹克 · 12 个常用提示词</a>
+  <a class="src" href="https://www.criticalthinking.org/pages/the-role-of-socratic-questioning-in-thinking-and-learning/522">批判性思维基金会 · Socratic Questioning</a>
+</article>
+<article class="prompt" id="fable-concept" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>寓言写作</h3>
+    <button type="button" class="copy" data-copy="prompt-fable-concept" data-label="复制" aria-label="复制：寓言写作">复制</button>
+  </div>
+  <p class="role">想用一则短故事把一个概念讲明白，又不想直接下定义。</p>
+  <p>数字生命卡兹克在 2026-05-25 的公开文章里给出这条寓言写作提示词。文章写，它从一次访谈里听到用寓言讲概念的用法，并加上了意象、地名、结构、角色和开头的防套式清单，以及理解检验和迁移检验。访谈原话未在此核对。下面按文章收录，把要讲的概念填进花括号。</p>
+  <pre id="prompt-fable-concept"># 寓言写作 Prompt
+围绕 **<mark>{{概念}}</mark>** 这个概念，写一则寓言来完整地解释它。要像真正的寓言那样间接讲，不要直接点破。
+---
+## 一、寓言体感
+- **篇幅**：1000字以内。真正的寓言是精炼的，靠一个核心场景、一两次转折把意思撑起来，不需要铺陈。
+- **世界观**：故事是虚构的，可以拟人化——动物、植物、器物开口说话都行；可以发生在一个不写实的小世界里，也可以落在一个看似日常的微观场景中。
+- **角色**：不超过三个，最好两个。它们之间的关系或互动本身就要承载寓意。
+- **揭示节奏**：全程不出现概念名称，不使用该领域术语。只在接近结尾时，才让读者隐约意识到讲的是什么。
+- **叙事纪律**：让情节和细节本身承载意义，不要让角色跳出来当解说员。
+---
+## 二、防套路自检
+动笔前先过一遍以下清单，逐项避开。
+### 意象黑名单
+钟、河流、镜子、迷宫、织布机、地图、灯塔、棋盘、回声、影子、沙漏、风、蜡烛、种子、桥、星辰、蝴蝶、蛛网。
+### 地名黑名单
+不要写“回声城”“记忆之村”“遗忘之海”“寂静谷”这类过度文艺化的虚构地名。给个普通地理名词，或者干脆不命名。
+### 结构黑名单
+- 旅行者求教智者
+- 村庄异象→众人顿悟
+- 孩童一句话点醒大人
+- 师徒辩难
+- 临终遗言
+### 角色黑名单
+钟表匠、图书管理员、隐士、说书人、老船夫、酿酒师、铁匠、抄经人。
+### 开头黑名单
+不要写“从前有个地方……”“某天某人遇见某事……”“在很远的山里……”这种起手式。直接进入场景。
+---
+## 三、切入角度
+鼓励以下方向优先考虑，可以组合使用：
+- **非人类视角**：一件工具、一只动物、一种植物、一个机构在自述。
+- **具体的现代职业和场景**：理赔员、电梯保养工、菜市场摊主、夜班护士、外卖站长、二手房中介、分拣员……
+- **微观尺度**：一次交易、一次门诊、一通电话、一次拆卸，内部发生的事。
+核心原则：让故事的具体性把概念裹住。
+---
+## 四、输出格式
+### 第一部分：寓言正文
+直接输出故事，不加标题、不加引导语。
+### 第二部分：概念解析
+另起一段，完成以下内容：
+1. 讲清楚这个概念叫什么、属于哪个流派或学科、核心定义是什么。
+2. 逐一对应：故事里的哪些元素映射到概念的哪个部分。
+### 第三部分：检验问题
+向我提两个问题：
+1. **理解检验**：检验我是否真正理解了概念的核心，而不只是记住了表面的故事情节。问题要具体可答。
+2. **迁移检验**：检验我是否能把这个概念迁移到相关领域，让我自己举例回答。问题要具体可答。
+&gt; 不要写成“你怎么看待这个概念”这样空泛的开放题。</pre>
+  <p class="tags"><span>判断</span><span>寓言</span><span>学习</span></p>
+  <a class="src" href="https://www.uisdc.com/fable-learning-method">数字生命卡兹克 · 寓言写作</a>
+</article>
+<article class="prompt" id="cross-axis" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>纵横分析法</h3>
+    <button type="button" class="copy" data-copy="prompt-cross-axis" data-label="复制" aria-label="复制：纵横分析法">复制</button>
+  </div>
+  <p class="role">要系统看清一个产品、公司、人物、技术、行业或事件。用能联网检索的模型。</p>
+  <p>数字生命卡兹克在 2026-08-24 的公开文章里把横纵分析法收成一条研究提示词：纵向看诞生、转折和路径依赖，横向用同一套维度比较，再合起来判断未来路径。证据规则要求一手来源、就近注明来源和日期，事实、推断和观点分开，冲突并列，没有证据就写「暂未核实」。文章末尾还要求 10000～30000 字。这一条不写字数，只保留「语言尽量通俗，不要堆砌资料」。</p>
+  <pre id="prompt-cross-axis">研究对象是：<mark>{{产品、公司、人物、技术、行业或事件}}</mark>。
+请使用横纵分析法，对它完成一份可追溯的深度研究。研究截止时间为执行当天。
+纵向分析：
+1.它在什么背景和需求下诞生，关键推动者是谁；
+2.它经历了哪些重要转折、成功和失败；
+3.哪些早期选择变成了今天的能力、路径依赖或包袱。
+横向分析：
+1.选择最值得比较的对象，并说明为什么选它们；
+2.用统一维度比较各自的强项、短板和独特性；
+3.解释用户、客户或市场为什么选择它，又为什么放弃它。
+把两条轴合起来，继续判断：
+1.过去形成的能力、路径依赖和约束会怎样影响未来；
+2.未来最可能出现哪3条路径；
+3.每条路径出现的前提和预警信号是什么。
+请遵守这些证据规则：
+1.优先使用官方资料、原始数据、论文、财报和访谈等一手来源；
+2.重要结论就近标注来源与日期；
+3.事实、推断和观点分开写；
+4.遇到冲突信息时并列呈现，找不到证据时明确写“暂未核实”。
+最后按以下顺序输出：核心结论、关键时间线、横向对比表、详细分析、未来判断、仍待确认的问题。
+报告语言尽量通俗，不要堆砌资料。</pre>
+  <p class="tags"><span>判断</span><span>研究</span><span>横纵分析</span></p>
+  <a class="src" href="https://www.uisdc.com/twelve-essential-prompts">数字生命卡兹克 · 12 个常用提示词</a>
+  <a class="src" href="https://github.com/KKKKhazix/khazix-skills">Khazix · khazix-skills</a>
+</article>
+<article class="prompt" id="fact-check" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>事实核查</h3>
+    <button type="button" class="copy" data-copy="prompt-fact-check" data-label="复制" aria-label="复制：事实核查">复制</button>
+  </div>
+  <p class="role">一段观点、数据或方案看起来很确定，你要先核对再相信。用能联网检索的模型。</p>
+  <p>数字生命卡兹克在 2026-08-24 的公开文章里给出这条事实核查：先把说法拆成可验证的事实、由事实推出的结论，以及价值判断，再按五档标记事实，并检查这些事实能否推出当前结论。不开联网时，模型容易凭记忆把说法标成已证实。</p>
+  <pre id="prompt-fact-check">我要核查的说法是：<mark>{{粘贴观点、结论、数据或方案}}</mark>。
+请先把它拆成：
+1.可以被外部验证的事实；
+2.从事实推出的结论；
+3.其中包含的价值判断。
+对于事实部分，请联网核查来源、样本、时间和完整上下文，并标记为：
+1.已证实；
+2.基本成立，但需要收窄；
+3.存在争议；
+4.证据不足；
+5.明显错误。
+在假设相关事实成立的情况下，继续检查：
+1.这些事实能否推出当前结论；
+2.是否藏着未经验证的假设；
+3.是否混淆相关性和因果关系；
+4.是否遗漏了其他解释或关键信息；
+5.结论在什么条件下成立或失效。
+最后请输出：
+1.哪些事实可信，哪些需要修正；
+2.推理链中最关键的漏洞；
+3.补强后的最合理版本；
+4.我目前可以相信到什么程度。</pre>
+  <p class="tags"><span>判断</span><span>核查</span><span>证据</span></p>
+  <a class="src" href="https://www.uisdc.com/twelve-essential-prompts">数字生命卡兹克 · 12 个常用提示词</a>
+  <a class="src" href="https://www.ifcncodeofprinciples.poynter.org/the-commitments">IFCN · Code of Principles</a>
+</article>
+<article class="prompt" id="expert-panel" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>专家会诊</h3>
+    <button type="button" class="copy" data-copy="prompt-expert-panel" data-label="复制" aria-label="复制：专家会诊">复制</button>
+  </div>
+  <p class="role">问题跨了几个专业，单一角色的方案容易漏掉风险。</p>
+  <p>数字生命卡兹克在 2026-08-24 的公开文章里给出这条专家会诊：先选三种真正互补的视角，各自重写问题并指出别人容易忽略的风险，再互相质疑，最后才给方案。不要选三个相近身份，也不要模仿真实人物。信息不够时只问一个最关键的问题。</p>
+  <pre id="prompt-expert-panel">我的问题是：<mark>{{问题、已知事实、目标和现实约束}}</mark>。先不要直接给方案。
+请为这个问题选择3种真正互补的专业视角，并说明每种视角为什么必要。
+让每种视角分别回答：
+1.它怎样重新定义这个问题；
+2.它最推荐的解决路径；
+3.其他视角最容易忽略的风险；
+4.什么新证据会让它改变判断。
+然后让三种视角互相质疑，找出：
+1.共同认可的事实；
+2.真正的分歧；
+3.分歧背后的不同假设。
+最后请综合输出：
+1.综合后最推荐的方案；
+2.适用条件；
+3.最大风险；
+4.退出条件；
+5.第一步行动。
+不要选择三个高度相似的身份，也不要模仿或编造真实人物的观点。
+信息不足时，先只问我一个最关键的问题。</pre>
+  <p class="tags"><span>判断</span><span>会诊</span><span>方案</span></p>
+  <a class="src" href="https://www.uisdc.com/twelve-essential-prompts">数字生命卡兹克 · 12 个常用提示词</a>
+</article>
+<article class="prompt" id="steelman" data-cat="judgment">
+  <div class="prompt-top">
+    <h3>双向钢人论证</h3>
+    <button type="button" class="copy" data-copy="prompt-steelman" data-label="复制" aria-label="复制：双向钢人论证">复制</button>
+  </div>
+  <p class="role">你已经有一个想法，想先把支持和反对都说到最强，再决定。</p>
+  <p>钢人论证是把一个主张说到最强再回应。Chana Messinger 在 2012-12-07 的文章里把这种做法称作 steelmanning。这一条按这个做法写成：先重述真正要解决的问题，再分别给出支持当前想法、以及反对它的最强论证，然后只问一个会改变结论的问题。数字生命卡兹克 2026-08-24 的文章里另有一版，面向两个选项。这里收录的是支持与反对当前想法的这一版。</p>
+  <pre id="prompt-steelman">先别急着回答，也别默认我已经把问题想清楚。
+请先对这个问题做一次详细思考的“双向钢人论证”：
+1.用最完整、最有力的方式，重述我真正想解决的问题。
+2.使用钢人论证法分别给出支持我当前想法、以及反对它的最强论证。
+3.找出双方真正的分歧，以及最可能改变结论的关键变量。
+4.只问我一个最关键的问题。等我回答后，再给出明确判断、理由和下一步行动。
+我的问题是：<mark>{{粘贴你的问题}}</mark></pre>
+  <p class="tags"><span>判断</span><span>钢人</span><span>决策</span></p>
+  <a class="src" href="https://themerelyreal.wordpress.com/2012/12/07/steelmanning/">Chana Messinger · Steelmanning</a>
+  <a class="src" href="https://www.uisdc.com/twelve-essential-prompts">数字生命卡兹克 · 12 个常用提示词</a>
 </article>
 </section>
 <section data-practice-section id="research">
