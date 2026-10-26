@@ -1108,14 +1108,14 @@ ${group.items.map(item => practiceArticle(item, group.id)).join('\n')}
     current: 'practice/index.html',
     kicker: 'PRACTICE',
     heading: '先换场景，再复制提示词',
-    lede: '按通用、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、吸收了哪份公开说明，以及可以直接复制的模板。花括号里的字先换成你的内容。',
+    lede: '按通用、判断、研究、读书、商业模式九宫格和 NotebookLM 分开。每条都写了什么时候用、依据哪份公开说明，以及可以直接复制的提示词。花括号里的字先换成你的内容。',
     mark: String(prompts.length),
     extraStyle: PRACTICE_STYLE,
     extraScript: PRACTICE_SCRIPT,
     body: `<div class="filters" role="toolbar" aria-label="按场景筛选">${filters}</div>
 <form class="eval-find" role="search">
   <label for="practice-q">查提示词</label>
-  <input id="practice-q" type="search" placeholder="例如 九宫格、引用、NotebookLM、压缩" autocomplete="off">
+  <input id="practice-q" type="search" placeholder="例如 苏格拉底、九宫格、事实核查、压缩" autocomplete="off">
 </form>
 <p id="practice-count" class="note" aria-live="polite">显示 ${prompts.length} 条</p>
 <nav class="eval-jump" aria-label="实务目录">${jump.join('')}</nav>
