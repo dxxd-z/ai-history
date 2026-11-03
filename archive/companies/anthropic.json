@@ -96,6 +96,13 @@
       "what": "多方消息披露其 Q3 营收达 168 亿美元并实现季度盈利；向美国国会递交前沿 AI 安全立法草案（以 10 亿美元重大损害划定红线）；内部开发并全面迁移至定制代码版本控制系统 Scion，以支撑 AI Agent 每日超 3 万次代码合并。",
       "why": "高营收与高估值背景下，主动通过立法游说设立行业安全门槛，同时研发流程已高度被自身 Agent 工具重塑。",
       "source": "https://www.anthropic.com/news"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "message threads 进入公测",
+      "what": "官方文章称对话发过一次之后，后续请求只送新增内容。对多数 Claude Code 用户默认开启后，50 万到 100 万 token 的请求，首 token 时间的中位数大约下降 35%。同一页写它也在 AWS、Microsoft Foundry，以及 Google Cloud 上由 Anthropic 运营的 Claude 上可用。",
+      "why": "长程代理的等待时间被记成传输问题：不必每轮重发整段历史。35% 是官方文章里的中位数，不是独立复测。",
+      "source": "https://claude.com/resources/articles/message-threads"
     }
   ],
   "people": [

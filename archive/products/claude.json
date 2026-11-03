@@ -66,7 +66,13 @@
       "name": "Claude Haiku 5.5",
       "note": "面向高通量、成本敏感任务，并作为 Opus 5.5 与 Sonnet 5.5 的子代理。同日 Sonnet 5.5 缓存读取降至 $0.10 每百万 token。",
       "source": "https://www.anthropic.com/claude-haiku-5-5"
+    },
+    {
+      "date": "2026-11-02",
+      "name": "message threads 公测",
+      "note": "不是新模型。官方文章称后续请求只送新增内容，并对多数 Claude Code 用户默认开启。50 万到 100 万 token 请求的首 token 时间中位数大约下降 35%，这是该文里的数字。同一页写 AWS、Microsoft Foundry 和 Google Cloud 上由 Anthropic 运营的 Claude 也能用。",
+      "source": "https://claude.com/resources/articles/message-threads"
     }
   ],
-  "watch": "Claude 5.5 系列在 2026 年秋季完成了大中小三档型号补齐。当前的核心观察点是：出口管制和国家安全审查如何持续影响其前沿版本的全球可用性，以及子 Agent 协作机制在复杂任务中的实际成本表现。"
+  "watch": "5.5 系列的三档型号已经补齐。11 月 2 日开始要看的是长会话不必重发历史之后，子代理的等待时间和账单有没有一起变化。出口管制对前沿版本的影响仍留在 6 月和 9 月的记录里。"
 }

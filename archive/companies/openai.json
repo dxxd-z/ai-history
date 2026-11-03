@@ -75,6 +75,27 @@
       "what": "官方宣布 GPT-6 全球全量面向全体免费与付费用户开放；正式推出 ChatGPT 原生对话视觉广告格式；以 4 亿美元全股票收购数据流创企 Pathway，年化收入预期调整至约 500 亿美元。",
       "why": "模型在完成全面普及后，商业化重心正式转向会话内广告分发与数据基础设施整合。",
       "source": "https://openai.com/index/chatgpt-october-2026-updates"
+    },
+    {
+      "date": "2026-10-26",
+      "title": "发布 GPT-6.1 Terra",
+      "what": "API 更新日志写 10 月 26 日放出 gpt-6.1-terra。标准价每百万 token 输入 $1、缓存输入 $0.05、输出 $5。官方页称面向视觉推理、计算机使用和文书，并写它达到网络安全 Critical。Plus、Pro、Enterprise、Edu 可在 ChatGPT Work 和 Codex 使用。",
+      "why": "计算机使用被放进中价档：发布页称同样的用量额度能比 GPT-6.1 Sol 和 GPT-6 Astra 覆盖更多任务。",
+      "source": "https://openai.com/index/introducing-gpt-6-1-terra"
+    },
+    {
+      "date": "2026-10-30",
+      "title": "GPT-6 Rosalind 只向获批机构开放",
+      "what": "API 更新日志写 gpt-6-rosalind 用于生命科学研究中的生物推理和科学工具，访问限于通过 Rosalind Research 受信访问、获批做内部研究的机构。这条没有公开单价。",
+      "why": "科学专用型号和 9 月 8 日的 gpt-rosalind-research 分开记。没有单价，就不放进可调用对照。",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "公布 Grid Protectors",
+      "what": "未来算力园区在电网承压时降低用电。起点写在佐治亚。Effingham 园区承诺支付所需的基础设施和用电服务成本；与 Georgia Power 的协议包含最高 1,000 兆瓦的灵活需求响应。",
+      "why": "算力承载从芯片和合同，写到用电高峰时可以削减的负荷。家庭户数的对照是官方换算，不另核。",
+      "source": "https://openai.com/index/grid-protectors-program"
     }
   ],
   "people": [
