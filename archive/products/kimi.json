@@ -2,7 +2,7 @@
   "id": "kimi",
   "name": "Kimi",
   "maker": "月之暗面 Moonshot AI",
-  "summary": "Kimi 是月之暗面的对话产品。档案从 2023 年 10 月的长文本内测记起，再接到 2026 年的 Kimi K3。发布方所说的参数量和注意力机制，没有在这里另核。",
+  "summary": "Kimi 是月之暗面的对话产品。档案从 2023 年 10 月的长文本内测记起，再接到 2026 年的 Kimi K3 和 K3.1 Pro。发布方所说的参数量和注意力机制，没有在这里另核。",
   "versions": [
     {
       "date": "2023-10-09",
@@ -17,7 +17,13 @@
       "name": "Kimi K3",
       "note": "月志记稀疏 MoE、约 104 万 token 上下文，以及 7 月 27 日完整权重上线 Hugging Face。参数、榜单分数和商业分成条款以月志为准。",
       "source": "events/2026-07.md"
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Kimi K3.1 Pro",
+      "note": "博客页 dateModified 为 2026-10-24。正文称 K3.1 Pro 与 Highspeed 当天可在 Kimi.ai、Kimi Work、Kimi Code 和 API 使用，并写成 K3 的后训练版本。平台首页标准价每百万 token 输入 $2、缓存命中 $0.20、输出 $10。完整权重写明 11 月 4 日前放出。截至 11 月 3 日还没有看到可下载权重。博客自报 Terminal-Bench 4.0 为 65.7%，用的是 Claude Code 测试框架。",
+      "source": "https://www.kimi.ai/blog/kimi-k3-1-pro"
     }
   ],
-  "watch": "开放权重的商业条款是否继续把高收入分发方排除在普通许可之外。"
+  "watch": "K3.1 Pro 已经在产品和 API 上。要看的是 11 月 4 日前说好的完整权重是否放出，以及放出时的许可是否仍把高收入分发方排除在普通条款之外。"
 }

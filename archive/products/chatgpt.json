@@ -76,7 +76,13 @@
       "name": "GPT-6 全量上线、ChatGPT Slides 与会话视觉广告",
       "note": "官方宣布 GPT-6 全球全量推向全部免费与付费用户，替代此前基座。上线 ChatGPT Slides 原生支持协作幻灯片制作与多端导出；正式推出保护对话隐私的会话内原生视觉广告格式。",
       "source": "https://openai.com/index/chatgpt-october-2026-updates"
+    },
+    {
+      "date": "2026-10-26",
+      "name": "GPT-6.1 Terra",
+      "note": "API 名 gpt-6.1-terra。标准价每百万 token $1 / $5，缓存输入 $0.05。官方页称面向视觉推理、计算机使用和文书，并写达到网络安全 Critical。ChatGPT Work 与 Codex 给 Plus、Pro、Enterprise、Edu。",
+      "source": "https://openai.com/index/introducing-gpt-6-1-terra"
     }
   ],
-  "watch": "10 月中旬 GPT-6 全量覆盖免费用户并正式开启商业化会话广告与幻灯片原生产品化。后续观察其在千亿级 token 消耗下的商业化变现与周活粘性。"
+  "watch": "10 月 26 日的 GPT-6.1 Terra 把计算机使用放进 $1 / $5 这一档。后续看它是否进入免费 ChatGPT，以及 10 月 30 日只向获批机构开放的 GPT-6 Rosalind 会不会写出公开单价。"
 }

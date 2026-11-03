@@ -57,7 +57,13 @@
       "name": "全局算力过载中断与 API 全额退费补偿",
       "note": "10 月首周 OpenRouter 数据显示以 DeepSeek 为首的国产模型单周 token 调用达 86.74 万亿；10 月 15 日因全球需求剧增与算力承载极限导致全端服务中断近 5 小时，官方致歉并全额退费补偿 10 月 8 日至 14 日 API 消耗额度。",
       "source": "https://www.deepseek.com/news/service-update-2026-10"
+    },
+    {
+      "date": "2026-10-31",
+      "name": "dsh-superagent 研究原型",
+      "note": "仓库说明写明不是 DeepSeek 正式产品。MIT 许可。面向一个 GitHub 仓库，可选接入飞书；有人请求或团队规则允许时才动手。公开代码与内部版本、以及同名设计文里尚未实现的部分，都不相同。",
+      "source": "https://github.com/deepseek-ai/dsh-superagent-prototype"
     }
   ],
-  "watch": "10 月中旬的宕机与全额退费直接反映了超高调用量与有限算力供给之间的张力。后续观察点在于其国产集群的跨地域调度冗余能力，以及具身智能（Winverse AI）新方向的技术迁移。"
+  "watch": "10 月中旬的宕机与全额退费仍是算力承载的记录。10 月 31 日的 dsh-superagent 只记成研究原型，不记成正式产品。具身智能（Winverse AI）仍是另一条尚未展开的线。"
 }

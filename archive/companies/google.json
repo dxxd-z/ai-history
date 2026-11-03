@@ -89,6 +89,20 @@
       "what": "正式发布 100 万上下文的前沿模型 gemini-4-argon，全面落地 API 与搜索生态；宣布 11 月起仅 $19.99/月及以上订阅可访问 Pro/Argon。",
       "why": "前沿旗舰模型与高通量快模型的产品隔离与商业化阶梯进一步收窄加固。",
       "source": "https://blog.google/technology/ai/gemini-4-argon"
+    },
+    {
+      "date": "2026-10-27",
+      "title": "公布 Genie 4 研究预览",
+      "what": "DeepMind 博客称 Genie 4 能同时生成画面、声音和对话，先给受信任测试者。稍后的入口写的是 Google AI Ultra 的 Project Genie，以及 Gemini API 与 AI Studio 的早期合作方。",
+      "why": "世界模拟仍停在研究预览。博文自己写下，会话变长或反复改提示后，画面和物体一致性会漂移。",
+      "source": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "宣布 Gemini 4 Carbon，先不公开",
+      "what": "博客称这是网络安全和长程任务上更强的一档。引入价与 Argon 相同，每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。先给一部分网络防御方，再经 Fairwind 给受信任合作方。",
+      "why": "更强的一档没有直接进公开 API。截至 11 月 3 日，定价页仍只有 Argon。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
     }
   ],
   "people": [

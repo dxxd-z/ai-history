@@ -51,7 +51,13 @@
       "name": "Gemini 4 Argon",
       "note": "正式发布新一代前沿模型 gemini-4-argon，具备 100 万 token 上下文，专攻高难度编码、高等数学与多步骤 Agent 任务，全面进入 API、Studio 与 Search。宣布 11 月起 Pro 及 Argon 仅向 $19.99/月及以上订阅开放。",
       "source": "https://blog.google/technology/ai/gemini-4-argon"
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Gemini 4 Carbon（已宣布，未进公开 API）",
+      "note": "博客称面向网络安全和长程任务，引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-03，Gemini API 定价页没有这个型号。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
     }
   ],
-  "watch": "10 月中旬发布 Gemini 4 Argon 并上调高级模型订阅门槛后，Gemini 形成了底层 Argon/Pro 高端与 Flash/Flash-Lite 高通量明确分层。重点关注工作代理跨软件调用与 1M 上下文长程推理表现。"
+  "watch": "Argon 仍是定价页上的公开旗舰，引入价写到 11 月 30 日。Carbon 已宣布但还不能按公开 API 调用。Genie 4 停在研究预览，不记成 Gemini 的一个型号。"
 }

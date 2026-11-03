@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "status": "open",
-  "asOf": "2026-10-16",
-  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-10-16，收录经核对的官方发布与关键进展",
+  "asOf": "2026-11-03",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-11-03，只收录已经打开的官方发布；没有月志",
   "title": "从堆资源走到算总账",
-  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开，目前看到的是小模型继续降价，以及把模型收进工作代理。这一季还没有月志，不能写成已经收束。",
+  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月 24 日至 11 月 3 日已经打开的官方发布是三件事：能调用的中价模型把计算机使用做便宜，开放权重的后训练版本先上产品和 API、权重仍待放出，以及更强的模型先不公开、只给防御方。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
   "fullLog": "events/ai-2026.html",
   "directions": [
@@ -48,7 +48,7 @@
     {
       "id": "Q4",
       "name": "小模型降价、工作代理与算力承载边界",
-      "body": "季度进行到 10 月 16 日。Haiku 5.5 补齐小模型档位，Sonnet 5.5 缓存读取降至 $0.10。Google 发布 Gemini 4 Argon 并推出跨应用的 Gemini agent；OpenAI 全面推开 GPT-6、上线 Slides 与原生视觉广告；DeepSeek 遭遇算力承载极限宕机并退费，同时领投具身智能 Winverse AI。11 月和 12 月还没有记录。"
+      "body": "季度进行到 11 月 3 日。10 月上旬仍是 Haiku 5.5、Gemini agent、GPT-6 全量和 DeepSeek 宕机退费。10 月 24 日 Kimi 博客页记 K3.1 Pro 已上产品和 API，完整权重写明 11 月 4 日前放出。10 月 26 日 GPT-6.1 Terra 以每百万 token $1 / $5 进入 ChatGPT Work、Codex 和 API。10 月 27 日 Genie 4 以研究预览公布。10 月 28 日 Gemini 4 Carbon 宣布，先给一部分网络防御方。10 月 30 日 GPT-6 Rosalind 只向获批机构开放。10 月 31 日 DeepSeek 放出 dsh-superagent，并写明不是正式产品。11 月 2 日 Claude message threads 公测，OpenAI 公布 Grid Protectors。12 月还没有记录。"
     }
   ],
   "keyEvents": [
@@ -184,6 +184,54 @@
       "title": "DeepSeek 领投具身智能 Winverse 并应对算力过载宕机",
       "why": "4 亿美元领投具身智能初创团队，同周因单周数百亿 token 访问峰值导致服务中断 5 小时，官方承诺全额退费补偿。",
       "source": "https://www.deepseek.com/news/service-update-2026-10"
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Kimi K3.1 Pro 上线产品与 API",
+      "why": "博客页的 dateModified 是 2026-10-24。正文称 K3.1 Pro 与 Highspeed 当天可在 Kimi.ai、Kimi Work、Kimi Code 和 API 使用，并把它写成 K3 的后训练版本。完整权重写明 11 月 4 日前放出。截至 11 月 3 日，开放方式仍按尚未看到可下载权重来记。平台首页标准价是每百万 token 输入 $2、缓存命中 $0.20、输出 $10。",
+      "source": "https://www.kimi.ai/blog/kimi-k3-1-pro"
+    },
+    {
+      "date": "2026-10-26",
+      "title": "OpenAI 发布 GPT-6.1 Terra",
+      "why": "API 更新日志写 10 月 26 日放出 gpt-6.1-terra。官方页称它面向视觉推理、计算机使用和文书，标准价每百万 token 输入 $1、缓存输入 $0.05、输出 $5，并称这是 GPT-5.6 Terra 与 GPT-6.1 Sol 标准价的一半。同一页写它达到网络安全 Critical，并维持为 GPT-6 Astra 做的防护。Plus、Pro、Enterprise、Edu 可在 ChatGPT Work 和 Codex 使用。",
+      "source": "https://openai.com/index/introducing-gpt-6-1-terra"
+    },
+    {
+      "date": "2026-10-27",
+      "title": "DeepMind 公布 Genie 4 研究预览",
+      "why": "官方博客称 Genie 4 能同时生成画面、声音和对话，并开始向受信任测试者放出研究预览。消费者和开发者的入口写的是稍后：Google AI Ultra 的 Project Genie，以及 Gemini API 与 AI Studio 的早期合作方。博文同时写下短时会话之外画面和物体一致性仍会漂移。",
+      "source": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Google 宣布 Gemini 4 Carbon，先不公开",
+      "why": "博客称这是网络安全和长程任务上更强的一档，并写引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。放出顺序写明先给一部分网络防御方，再经 Fairwind 给受信任合作方，之后才到开发者、企业和消费者。截至 11 月 3 日，Gemini API 定价页没有这个型号。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+    },
+    {
+      "date": "2026-10-30",
+      "title": "GPT-6 Rosalind 进入获批机构",
+      "why": "API 更新日志写 gpt-6-rosalind 面向生命科学研究中的生物推理和科学工具使用，只给通过 Rosalind Research 受信访问、获批做内部研究的机构。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档价格挪过来。",
+      "source": "https://developers.openai.com/api/docs/changelog"
+    },
+    {
+      "date": "2026-10-31",
+      "title": "DeepSeek 放出 dsh-superagent 研究原型",
+      "why": "deepseek-ai/dsh-superagent-prototype 的说明写明：只供研究参考，不是 DeepSeek 正式产品，许可为 MIT。它面向一个 GitHub 仓库，可选接入飞书；有人请求或团队自己的规则允许时才动手。公开代码写明与内部版本、以及同名设计文里的部分设想并不相同。",
+      "source": "https://github.com/deepseek-ai/dsh-superagent-prototype"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Claude message threads 公测",
+      "why": "官方文章称这项能力已在 Claude Platform 公测：对话发过一次之后，后续请求只送新增内容。对多数 Claude Code 用户默认开启后，50 万到 100 万 token 的请求，首 token 时间的中位数大约下降 35%。同一页写它也在 AWS、Microsoft Foundry，以及 Google Cloud 上由 Anthropic 运营的 Claude 上可用。过期时间写在平台更新日志，不写在这一条。",
+      "source": "https://claude.com/resources/articles/message-threads"
+    },
+    {
+      "date": "2026-11-02",
+      "title": "OpenAI 公布 Grid Protectors",
+      "why": "官方页把这项计划写成：未来算力园区在电网承压时降低用电。起点写在佐治亚。Effingham 园区承诺支付项目所需的基础设施和用电服务成本；与 Georgia Power 的协议包含最高 1,000 兆瓦的灵活需求响应。家庭户数的对照是官方换算，这里不另核。",
+      "source": "https://openai.com/index/grid-protectors-program"
     }
   ]
 }

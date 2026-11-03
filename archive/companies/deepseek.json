@@ -75,6 +75,13 @@
       "what": "从新一轮超百亿美元融资中拨出 4 亿美元领投前腾讯具身大模型科学家胡瀚创立的 Winverse AI；10 月 15 日因全球需求暴涨导致服务中断近 5 小时，官方宣布全额退费补偿 10 月 8 日至 14 日 API 消耗。",
       "why": "在算力供给面临极端峰值压力的同时，战略重心开始向物理世界具身智能延伸布局。",
       "source": "https://www.deepseek.com/news/service-update-2026-10"
+    },
+    {
+      "date": "2026-10-31",
+      "title": "放出 dsh-superagent 研究原型",
+      "what": "GitHub 仓库 deepseek-ai/dsh-superagent-prototype。说明写明只供研究参考，不是正式产品，许可为 MIT。它面向一个 GitHub 仓库，可选接入飞书；有人请求或团队自己的规则允许时才动手。",
+      "why": "编码代理被做成可以监听仓库的原型，同时公开文本把「不是产品」写在前面。公开代码与内部版本并不相同。",
+      "source": "https://github.com/deepseek-ai/dsh-superagent-prototype"
     }
   ],
   "people": [

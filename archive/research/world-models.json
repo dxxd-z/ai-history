@@ -56,6 +56,13 @@
       "what": "发布专为自动驾驶和具身机器人打造的 Cosmos 物理世界基础模型，具备物理动力学加速与确定性仿真能力。",
       "why": "底层算力巨头将物理世界模型标准化为工业级机器人训练与合成数据基础设施。",
       "source": "events/2026-03.md"
+    },
+    {
+      "date": "2026-10-27",
+      "title": "DeepMind 公布 Genie 4 研究预览",
+      "what": "官方博客称 Genie 4 能同时生成画面、声音和对话，先向受信任测试者放出。稍后的入口写的是 Google AI Ultra 的 Project Genie，以及 Gemini API 与 AI Studio 的早期合作方。",
+      "why": "交互式世界模拟又往前放了一步，但仍是预览。博文写下短时会话之外，画面细节、物体恒存、物理交互、文字和长期一致性都还在研究中。",
+      "source": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
     }
   ],
   "institutions": [
