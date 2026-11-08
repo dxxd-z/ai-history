@@ -128,13 +128,13 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../nv/index.html">NV</a><a href="../products/index.html">产品</a><a href="../models/index.html" aria-current="page">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a><a href="../practice/index.html">实务</a></nav>
 <section class="hero">
   <div>
-    <p class="eyebrow">MODELS · 截至 2026-11-03</p>
+    <p class="eyebrow">MODELS · 截至 2026-11-08</p>
     <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
     <p class="sub">顶部的表把名称、上下文、最大输出，以及每百万 token 的缓存、输入、输出排在一起。点价格列时从高到低排。强调色标出 OpenAI、Anthropic、Gemini 里标准输入价最高的型号。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。</p>
   </div>
   <p class="hero-year" aria-hidden="true">28</p>
 </section>
-<p class="note">对照停在 2026-11-03。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
+<p class="note">对照停在 2026-11-08。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
 <h2><span class="sec">COMPARE</span>对照</h2>
 <p class="note">价格列是缓存、输入、输出。点这三列时从高到低排。强调色是 OpenAI、Anthropic、Gemini 里标准输入价最高的型号，价格相同的都标上。有峰谷时主档用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
 <div class="compare-wrap"><table class="compare">
@@ -149,14 +149,14 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <td class="num">12.8 万</td>
   <td class="num">$0.05</td><td class="num">$1</td><td class="num">$5</td>
   <td>闭源</td>
-</tr><tr data-id="kimi-k3-1-pro" data-access="closed" data-scene="frontier" data-date="2026-10-24" data-name="Kimi K3.1 Pro" data-price="2" data-cache="0.2" data-output="10" data-context="1048576">
+</tr><tr data-id="kimi-k3-1-pro" data-access="open-weights" data-scene="frontier" data-date="2026-10-24" data-name="Kimi K3.1 Pro" data-price="2" data-cache="0.2" data-output="10" data-context="1048576">
   <td class="name"><a href="#kimi-k3-1-pro">Kimi K3.1 Pro</a></td>
   <td class="who">月之暗面 Moonshot AI</td>
   <td>2026-10-24</td>
   <td class="num">104.9 万</td>
   <td class="num">默认 13.1 万</td>
   <td class="num">$0.20</td><td class="num">$2</td><td class="num">$10</td>
-  <td>闭源</td>
+  <td>开放权重</td>
 </tr><tr data-id="minimax-m3-1-flash" data-access="closed" data-scene="agent" data-date="2026-10-19" data-name="MiniMax M3.1 Flash" data-price="0.15" data-cache="0.015" data-output="0.6" data-context="1000000">
   <td class="name"><a href="#minimax-m3-1-flash">MiniMax M3.1 Flash</a></td>
   <td class="who">MiniMax（稀宇科技）</td>
@@ -400,14 +400,14 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <a class="src" href="https://openai.com/index/introducing-gpt-6-1-terra">https://openai.com/index/introducing-gpt-6-1-terra</a>
   </div>
 </details>
-</article><article class="model" id="kimi-k3-1-pro" data-access="closed" data-scene="frontier" data-date="2026-10-24" data-name="Kimi K3.1 Pro" data-price="2" data-cache="0.2" data-output="10" data-context="1048576">
+</article><article class="model" id="kimi-k3-1-pro" data-access="open-weights" data-scene="frontier" data-date="2026-10-24" data-name="Kimi K3.1 Pro" data-price="2" data-cache="0.2" data-output="10" data-context="1048576">
 <details>
   <summary>
     <span class="name">Kimi K3.1 Pro</span>
     <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $2<br><span class="k">缓存</span> $0.20<br><span class="k">输出</span> $10</span>
     <span class="who">月之暗面 Moonshot AI</span>
     <span class="meta-line">2026-10-24</span>
-    <span class="meta-line">闭源</span>
+    <span class="meta-line">开放权重 · 修改版 MIT</span>
     <span class="ctx"><span class="k">上下文</span>104.9 万</span>
     <span class="chev">详情</span>
   </summary>
@@ -417,9 +417,9 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p><span class="field">最大输出</span>默认 13.1 万</p>
     
     <p class="note">定价说明写窗口 1,048,576，不按长度分档。调用说明写 max_completion_tokens 默认 131,072，最高可调到整个窗口。</p>
-    <p class="note">平台首页的标准价，模型名 kimi-k3.1-pro。缓存是命中价，缓存写入 $2。定价说明写写入按 5 分钟和 1 小时两档计，首页没有分开标这两档，这里不补。Highspeed 是另一档：输入 $4、缓存命中 $0.20、缓存写入 $4、输出 $20。Batch 为标准价的 60%。博客称开放权重，并写完整权重 11 月 4 日前放出。截至 2026-11-03 还没有看到可下载权重，开放方式仍记闭源。</p>
+    <p class="note">平台首页的标准价，模型名 kimi-k3.1-pro。缓存是命中价，缓存写入 $2。定价说明写写入按 5 分钟和 1 小时两档计，首页没有分开标这两档，这里不补。Highspeed 是另一档：输入 $4、缓存命中 $0.20、缓存写入 $4、输出 $20。Batch 为标准价的 60%。截至 2026-11-08，moonshotai/Kimi-K3.1-Pro 不设门禁，有 96 个 safetensors 分片。许可要求：提供模型服务且连续 12 个月合计收入超过 2000 万美元须另签协议；月活超过 1 亿或月收入超过 2000 万美元须在界面展示 Kimi K3.1-Pro。</p>
     
-    <p class="links"><span class="field">链接</span><a href="https://platform.kimi.ai/">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a><a href="../evals/index.html#terminal-bench">评测说明</a></p>
+    <p class="links"><span class="field">链接</span><a href="https://platform.kimi.ai/">定价</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">权重</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a><a href="../evals/index.html#terminal-bench">评测说明</a></p>
     <a class="src" href="https://www.kimi.ai/blog/kimi-k3-1-pro">https://www.kimi.ai/blog/kimi-k3-1-pro</a>
   </div>
 </details>
@@ -1023,7 +1023,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </details>
 </article></div>
 <h2><span class="sec">DEFERRED</span>先不放进当前表</h2>
-<ul class="deferred"><li id="gemini-4-carbon"><b>Gemini 4 Carbon</b> 2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-03，Gemini API 定价页没有这个型号。博客写的引入价不放进可调用对照。</li><li id="gpt-6-rosalind"><b>GPT-6 Rosalind</b> 2026-10-30 的 API 更新日志写出 gpt-6-rosalind，只向获批的 Rosalind Research 机构开放。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档 $5 / $25 挪过来。</li><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-6-1-astra"><b>GPT-6.1 Astra</b> 9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4 preview</b> 8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
+<ul class="deferred"><li id="gemini-4-carbon"><b>Gemini 4 Carbon</b> 2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-08，Gemini API 定价页没有这个型号，页脚写最后更新 2026-10-30 UTC。博客写的引入价不放进可调用对照。</li><li id="gpt-6-rosalind"><b>GPT-6 Rosalind</b> 2026-10-30 的 API 更新日志写出 gpt-6-rosalind，只向获批的 Rosalind Research 机构开放。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档 $5 / $25 挪过来。</li><li id="gpt-6-cyber"><b>GPT-6 Cyber</b> 2026-11-05 的 API 更新日志写出 gpt-6-cyber，官方页写先给一部分获批的 Daybreak Red 客户。公告和更新日志都没有公开单价。</li><li id="gemini-omni-1-2-flash"><b>Gemini Omni 1.2 Flash</b> 2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。11 月 8 日的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash。</li><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-6-1-astra"><b>GPT-6.1 Astra</b> 9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4</b> 11 月 4 日新闻稿称正式版已上 API，价格写成大约每百万 token 输入 $0.90、缓存 $0.045、输出 $2.70，并写权重随后几天放出。截至 2026-11-08，公开核对到的仍是 8 月的 tencent/Hy4-preview。大约数不放进对照。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
 <script>
