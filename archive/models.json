@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-03",
+  "asOf": "2026-11-08",
   "unit": "美元 / 百万 token",
   "reading": [
     {
@@ -126,7 +126,8 @@
       "company": "月之暗面 Moonshot AI",
       "productHref": "products/kimi.html",
       "released": "2026-10-24",
-      "access": "closed",
+      "access": "open-weights",
+      "license": "修改版 MIT",
       "scene": "frontier",
       "bestFor": "编码、三维制作、金融研究和长程任务。官方把它写成 K3 的后训练版本，也是目前最强的 3T 级型号。",
       "context": {
@@ -157,13 +158,17 @@
             "text": "$10"
           }
         ],
-        "note": "平台首页的标准价，模型名 kimi-k3.1-pro。缓存是命中价，缓存写入 $2。定价说明写写入按 5 分钟和 1 小时两档计，首页没有分开标这两档，这里不补。Highspeed 是另一档：输入 $4、缓存命中 $0.20、缓存写入 $4、输出 $20。Batch 为标准价的 60%。博客称开放权重，并写完整权重 11 月 4 日前放出。截至 2026-11-03 还没有看到可下载权重，开放方式仍记闭源。"
+        "note": "平台首页的标准价，模型名 kimi-k3.1-pro。缓存是命中价，缓存写入 $2。定价说明写写入按 5 分钟和 1 小时两档计，首页没有分开标这两档，这里不补。Highspeed 是另一档：输入 $4、缓存命中 $0.20、缓存写入 $4、输出 $20。Batch 为标准价的 60%。截至 2026-11-08，moonshotai/Kimi-K3.1-Pro 不设门禁，有 96 个 safetensors 分片。许可要求：提供模型服务且连续 12 个月合计收入超过 2000 万美元须另签协议；月活超过 1 亿或月收入超过 2000 万美元须在界面展示 Kimi K3.1-Pro。"
       },
       "source": "https://www.kimi.ai/blog/kimi-k3-1-pro",
       "links": [
         {
           "label": "定价",
           "href": "https://platform.kimi.ai/"
+        },
+        {
+          "label": "权重",
+          "href": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
         },
         {
           "label": "文字 Arena",
@@ -1975,12 +1980,22 @@
     {
       "id": "gemini-4-carbon",
       "title": "Gemini 4 Carbon",
-      "reason": "2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-03，Gemini API 定价页没有这个型号。博客写的引入价不放进可调用对照。"
+      "reason": "2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-08，Gemini API 定价页没有这个型号，页脚写最后更新 2026-10-30 UTC。博客写的引入价不放进可调用对照。"
     },
     {
       "id": "gpt-6-rosalind",
       "title": "GPT-6 Rosalind",
       "reason": "2026-10-30 的 API 更新日志写出 gpt-6-rosalind，只向获批的 Rosalind Research 机构开放。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档 $5 / $25 挪过来。"
+    },
+    {
+      "id": "gpt-6-cyber",
+      "title": "GPT-6 Cyber",
+      "reason": "2026-11-05 的 API 更新日志写出 gpt-6-cyber，官方页写先给一部分获批的 Daybreak Red 客户。公告和更新日志都没有公开单价。"
+    },
+    {
+      "id": "gemini-omni-1-2-flash",
+      "title": "Gemini Omni 1.2 Flash",
+      "reason": "2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。11 月 8 日的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash。"
     },
     {
       "id": "fable-5",
@@ -2009,8 +2024,8 @@
     },
     {
       "id": "hy4",
-      "title": "腾讯混元 Hy4 preview",
-      "reason": "8 月 28 日只记下开放权重和输出价 $2.501。输入价和场景没有写全。"
+      "title": "腾讯混元 Hy4",
+      "reason": "11 月 4 日新闻稿称正式版已上 API，价格写成大约每百万 token 输入 $0.90、缓存 $0.045、输出 $2.70，并写权重随后几天放出。截至 2026-11-08，公开核对到的仍是 8 月的 tencent/Hy4-preview。大约数不放进对照。"
     },
     {
       "id": "gemini-3-7-flash",

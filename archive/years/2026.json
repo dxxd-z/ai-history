@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "status": "open",
-  "asOf": "2026-11-03",
-  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-11-03，只收录已经打开的官方发布；没有月志",
+  "asOf": "2026-11-08",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-11-08，只收录已经打开、并核对过官方页面的发布；没有月志",
   "title": "从堆资源走到算总账",
-  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月 24 日至 11 月 3 日已经打开的官方发布是三件事：能调用的中价模型把计算机使用做便宜，开放权重的后训练版本先上产品和 API、权重仍待放出，以及更强的模型先不公开、只给防御方。这一季还没有月志，不能写成已经收束。",
+  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月下旬到 11 月 3 日，能调用的中价模型把计算机使用做便宜，更强的型号先不公开、只给防御方。11 月 4 日至 8 日核对过的官方页面又是三件事：Kimi K3.1 Pro 的权重可以公开下载，GPT-6 Cyber 仍只给获批的 Daybreak Red，视频和图像生成各自放出可调用的新一档。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
   "fullLog": "events/ai-2026.html",
   "directions": [
@@ -48,7 +48,7 @@
     {
       "id": "Q4",
       "name": "小模型降价、工作代理与算力承载边界",
-      "body": "季度进行到 11 月 3 日。10 月上旬仍是 Haiku 5.5、Gemini agent、GPT-6 全量和 DeepSeek 宕机退费。10 月 24 日 Kimi 博客页记 K3.1 Pro 已上产品和 API，完整权重写明 11 月 4 日前放出。10 月 26 日 GPT-6.1 Terra 以每百万 token $1 / $5 进入 ChatGPT Work、Codex 和 API。10 月 27 日 Genie 4 以研究预览公布。10 月 28 日 Gemini 4 Carbon 宣布，先给一部分网络防御方。10 月 30 日 GPT-6 Rosalind 只向获批机构开放。10 月 31 日 DeepSeek 放出 dsh-superagent，并写明不是正式产品。11 月 2 日 Claude message threads 公测，OpenAI 公布 Grid Protectors。12 月还没有记录。"
+      "body": "季度进行到 11 月 8 日。10 月上旬仍是 Haiku 5.5、Gemini agent、GPT-6 全量和 DeepSeek 宕机退费。10 月 24 日 Kimi 博客页记 K3.1 Pro 已上产品和 API。10 月 26 日 GPT-6.1 Terra 以每百万 token $1 / $5 进入 ChatGPT Work、Codex 和 API。10 月 27 日 Genie 4 以研究预览公布。10 月 28 日 Gemini 4 Carbon 宣布，先给一部分网络防御方。10 月 30 日 GPT-6 Rosalind 只向获批机构开放。10 月 31 日 DeepSeek 放出 dsh-superagent，并写明不是正式产品。11 月 2 日 Claude message threads 公测，OpenAI 公布 Grid Protectors。11 月 4 日 Images 2.6 进入 ChatGPT、Codex 和 API，OpenAI 宣布将收购 Pierre，交割尚未完成；腾讯新闻稿称 Hy4 已上 API，权重写明随后几天放出。11 月 5 日 GPT-6 Cyber 进入获批的 Daybreak Red，Google 博客称 Gemini Omni 1.2 Flash 全面可用。同日前后，Kimi K3.1 Pro 的 96 个权重分片可以公开下载。Gemini API 定价页仍没有 Carbon。12 月还没有记录。"
     }
   ],
   "keyEvents": [
@@ -188,7 +188,7 @@
     {
       "date": "2026-10-24",
       "title": "Kimi K3.1 Pro 上线产品与 API",
-      "why": "博客页的 dateModified 是 2026-10-24。正文称 K3.1 Pro 与 Highspeed 当天可在 Kimi.ai、Kimi Work、Kimi Code 和 API 使用，并把它写成 K3 的后训练版本。完整权重写明 11 月 4 日前放出。截至 11 月 3 日，开放方式仍按尚未看到可下载权重来记。平台首页标准价是每百万 token 输入 $2、缓存命中 $0.20、输出 $10。",
+      "why": "博客页的 dateModified 是 2026-10-24。正文称 K3.1 Pro 与 Highspeed 当天可在 Kimi.ai、Kimi Work、Kimi Code 和 API 使用，并把它写成 K3 的后训练版本。完整权重写明 11 月 4 日前放出。平台首页标准价是每百万 token 输入 $2、缓存命中 $0.20、输出 $10。权重是否已经可以下载，记在 11 月 5 日那一条。",
       "source": "https://www.kimi.ai/blog/kimi-k3-1-pro"
     },
     {
@@ -206,7 +206,7 @@
     {
       "date": "2026-10-28",
       "title": "Google 宣布 Gemini 4 Carbon，先不公开",
-      "why": "博客称这是网络安全和长程任务上更强的一档，并写引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。放出顺序写明先给一部分网络防御方，再经 Fairwind 给受信任合作方，之后才到开发者、企业和消费者。截至 11 月 3 日，Gemini API 定价页没有这个型号。",
+      "why": "博客称这是网络安全和长程任务上更强的一档，并写引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。放出顺序写明先给一部分网络防御方，再经 Fairwind 给受信任合作方，之后才到开发者、企业和消费者。截至 11 月 8 日，Gemini API 定价页仍没有这个型号，页脚写最后更新 2026-10-30 UTC。",
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
     },
     {
@@ -232,6 +232,42 @@
       "title": "OpenAI 公布 Grid Protectors",
       "why": "官方页把这项计划写成：未来算力园区在电网承压时降低用电。起点写在佐治亚。Effingham 园区承诺支付项目所需的基础设施和用电服务成本；与 Georgia Power 的协议包含最高 1,000 兆瓦的灵活需求响应。家庭户数的对照是官方换算，这里不另核。",
       "source": "https://openai.com/index/grid-protectors-program"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Images 2.6 进入 ChatGPT、Codex 和 API",
+      "why": "官方页称当天全球可用，覆盖全部订阅档。API 型号是 gpt-image-2.6-flare 与 gpt-image-2.6-sunburst，并写支持 GIF、SVG 和 markup 编辑。官方称生成比此前快 50%，每周约产生 40 亿张图。单价写在另一页，这条不搬数字。",
+      "source": "https://openai.com/index/introducing-images-2-6/"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "OpenAI 宣布将收购 Pierre，交割尚未完成",
+      "why": "公告写将收购 Code Storage 和一组开源 Git 工具的开发方，用来扩展 Codex 里浏览、对比和审阅代码的能力。开源项目写明继续开源。交割写明受惯常条件和监管批准约束；交割前两家公司保持独立。公告没有写交易金额。",
+      "source": "https://openai.com/index/openai-to-acquire-pierre/"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "腾讯新闻稿称 Hy4 已上 API，权重仍写随后放出",
+      "why": "新闻稿称 Hy4 已进入腾讯云 TokenHub、WorkBuddy、CodeBuddy、元宝等产品，并首次写入视觉理解与计算机使用。价格写成与 preview 相同的大约数：每百万 token 输入约 $0.90、缓存输入约 $0.045、输出约 $2.70。TokenHub 五折写到 12 月 31 日。权重和系统卡写明随后几天放出。截至 11 月 8 日，公开核对到的仍是 8 月的 tencent/Hy4-preview，大约数不放进可调用对照。",
+      "source": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Kimi K3.1 Pro 权重可以公开下载",
+      "why": "Hugging Face 记录 moonshotai/Kimi-K3.1-Pro 创建于 2026-11-02，最近修改于 2026-11-05。截至 2026-11-08，仓库不设门禁，列出 96 个 safetensors 分片，首个分片可以解析下载。模型卡写总参数 2.8T、每 token 激活 104B、上下文 1,048,576，权重为 MXFP4、激活为 MXFP8。许可文本是带附加条件的 MIT：提供模型服务且连续 12 个月合计收入超过 2000 万美元须另签协议；月活超过 1 亿或月收入超过 2000 万美元须在界面展示 Kimi K3.1-Pro。内部使用、官方产品和认证推理伙伴不触发这两条。博客页仍写权重将于 11 月 4 日前放出，本条不把某一小时写成已经核对过的发布时间。",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "date": "2026-11-05",
+      "title": "GPT-6 Cyber 进入获批的 Daybreak Red",
+      "why": "API 更新日志写 11 月 5 日放出 gpt-6-cyber。官方页称它在 Preparedness Framework 中的网络安全级别为 Critical，高于 GPT-5.6 Cyber 的 High。ExploitGym 写为 48.5%，对照 GPT-5.6 Cyber 的 32.1%。访问写明先给一部分获批的 Daybreak Red 客户，经 API 和 Codex 使用，并写将逐步扩到全部 Daybreak Red。公告和更新日志都没有公开单价，不放进可调用对照。",
+      "source": "https://openai.com/index/introducing-gpt-6-cyber/"
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Gemini Omni 1.2 Flash 写成全面可用",
+      "why": "Google 博客称它已在 Gemini API 与 Gemini for business 全面可用。原生视频从 10 秒写到 15 秒，并可以多轮对话修改同一段片子。720p 写成每秒 $0.07，比 Omni 1.1 低 30%。11 月 8 日抓取的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash，页脚写最后更新 2026-10-30 UTC，其中 720p 的约数是每秒 $0.10。视频按秒计费，不放进文本模型对照。",
+      "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
     }
   ]
 }

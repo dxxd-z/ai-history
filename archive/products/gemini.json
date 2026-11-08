@@ -55,9 +55,15 @@
     {
       "date": "2026-10-28",
       "name": "Gemini 4 Carbon（已宣布，未进公开 API）",
-      "note": "博客称面向网络安全和长程任务，引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-03，Gemini API 定价页没有这个型号。",
+      "note": "博客称面向网络安全和长程任务，引入价与 Argon 相同：每百万 token 输入 $2、输出 $10，缓存输入为输入价的 5%。先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-08，Gemini API 定价页没有这个型号，页脚写最后更新 2026-10-30 UTC。",
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Gemini Omni 1.2 Flash",
+      "note": "博客称已在 Gemini API 与 Gemini for business 全面可用。原生视频写到 15 秒，720p 每秒 $0.07。11 月 8 日的开发者定价页仍只列出 gemini-omni-1.1-flash。这是视频型号，不放进文本模型对照。",
+      "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
     }
   ],
-  "watch": "Argon 仍是定价页上的公开旗舰，引入价写到 11 月 30 日。Carbon 已宣布但还不能按公开 API 调用。Genie 4 停在研究预览，不记成 Gemini 的一个型号。"
+  "watch": "Argon 仍是定价页上的公开旗舰，引入价写到 11 月 30 日。Carbon 已宣布但还不能按公开 API 调用。Omni 1.2 Flash 的博客单价和定价页还没对齐。Genie 4 停在研究预览，不记成 Gemini 的一个型号。"
 }
