@@ -4,7 +4,12 @@
   "logo": "assets/logos/openai.svg",
   "logoSource": "来源：aihot.news /model-providers/openai.svg，品牌 logo 版权归各公司所有",
   "summary": "本档案里的 OpenAI，是从 GPT-1 的生成式预训练走到 ChatGPT、工具调用和推理时计算，再在 2026 年进入上市通道和自研推理芯片的那条线。这里不是工商登记，条目都回到历史分期或 2026 年月志。",
-  "focus": ["生成式预训练", "ChatGPT 与产品化", "推理时计算", "上市与自研推理芯片"],
+  "focus": [
+    "生成式预训练",
+    "ChatGPT 与产品化",
+    "推理时计算",
+    "上市与自研推理芯片"
+  ],
   "decisions": [
     {
       "date": "2019-02 至 2019-11",
@@ -117,6 +122,20 @@
       "what": "API 更新日志写 gpt-6-cyber。官方页称网络安全级别为 Critical，ExploitGym 为 48.5%，对照 GPT-5.6 Cyber 的 32.1%。先给一部分获批客户，经 API 和 Codex 使用。公告没有公开单价。",
       "why": "更强的网络安全型号继续停在受信访问里，不进入公开价目。",
       "source": "https://openai.com/index/introducing-gpt-6-cyber/"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "发布 GPT-6.2 Astra 与 Sol",
+      "what": "官方页写两者进入 ChatGPT Work、Codex 和 API。Astra 标准价每百万 token 输入 $8、缓存输入 $0.40、输出 $40；Sol 为 $2 / $0.10 / $10。同一页写两者达到网络安全 Critical。",
+      "why": "公开旗舰从 GPT-6 / 6.1 换到 6.2，同时把标准价再压一档。",
+      "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "与 AWS 扩大合作，写下 GPT-6.2 Cyber",
+      "what": "合作页写合格 AWS 客户可通过 Daybreak 使用现有 Cyber / Sol / Luna；GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。没有公开单价。",
+      "why": "更强的网络安全型号继续停在受信访问和云合作里，不进入公开价目。",
+      "source": "https://openai.com/index/openai-aws-reinvent-2026"
     }
   ],
   "people": [

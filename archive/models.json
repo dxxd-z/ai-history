@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-08",
+  "asOf": "2026-12-03",
   "unit": "美元 / 百万 token",
   "reading": [
     {
@@ -42,6 +42,492 @@
     }
   ],
   "models": [
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-11-17",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "最难的专业项目、科学终端工作、幻灯片与表格，以及长程智能体。官方把它写成 GPT-6 Astra 的下一档，输入和输出标准价低 20%，缓存输入折扣更深。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。知识截止日期写 2026-05-18。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 8,
+        "cache": 0.4,
+        "output": 40,
+        "display": "$8 / $40",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$8"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.40"
+          },
+          {
+            "label": "输出",
+            "text": "$40"
+          }
+        ],
+        "note": "2026-11-17 进入 API，模型名 gpt-6.2-astra。ChatGPT Work 与 Codex 给 Plus、Pro、Enterprise、Edu。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入和缓存 2 倍、输出 1.5 倍。缓存是读取价。30 分钟缓存写入 $10，12 小时 $20，长上下文调整前。Batch 是标准价的一半。Fast 是标准价的 2 倍。Ultrafast 到 2027-02-28 是标准价的 3 倍，之后是 6 倍。发布页写它达到网络安全 Critical，并达到 AI 自我改进 High。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$8",
+            "cache": "$0.40",
+            "output": "$40"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$16",
+            "cache": "$0.80",
+            "output": "$60"
+          }
+        ]
+      },
+      "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gpt-6-2-astra"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#terminal-bench"
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-11-09",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "最难的编码、金融与科学长程任务。官方把它写成公开可用的最强档，并建议多数日常工作仍从 Opus 5.5 起。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号总览写 100 万窗口、最大输出 128K。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 8,
+        "cache": 0.2,
+        "output": 40,
+        "display": "$8 / $40",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$8"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.20"
+          },
+          {
+            "label": "输出",
+            "text": "$40"
+          }
+        ],
+        "note": "标准价。5 分钟缓存写入 $10，1 小时写入 $16。缓存命中是输入价的 0.025 倍。可选 fast mode：输入 $16、输出 $80。Batch 输入 $4、输出 $20。"
+      },
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/claude-fable-5-2"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "company": "OpenAI",
+      "companyHref": "companies/openai.html",
+      "productHref": "products/chatgpt.html",
+      "released": "2026-11-17",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "日常编码、文书和多步智能体。官方把它写成 GPT-6.1 Sol 的升级，并保持同一档标准价。",
+      "context": {
+        "tokens": 1050000,
+        "label": "105 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。知识截止日期写 2026-06-01。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 2,
+        "cache": 0.1,
+        "output": 10,
+        "display": "$2 / $10",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$2"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.10"
+          },
+          {
+            "label": "输出",
+            "text": "$10"
+          }
+        ],
+        "note": "2026-11-17 进入 API，模型名 gpt-6.2-sol。ChatGPT Work 与 Codex 给 Plus、Pro、Enterprise、Edu。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入和缓存 2 倍、输出 1.5 倍。缓存是读取价。30 分钟缓存写入 $2.50，12 小时 $5。Batch 是标准价的一半。Fast 是标准价的 2 倍。Ultrafast 到 2027-02-28 是标准价的 3 倍，之后是 6 倍。发布页写它达到网络安全 Critical。",
+        "bands": [
+          {
+            "label": "不超过 272K",
+            "input": "$2",
+            "cache": "$0.10",
+            "output": "$10"
+          },
+          {
+            "label": "超过 272K",
+            "input": "$4",
+            "cache": "$0.20",
+            "output": "$15"
+          }
+        ]
+      },
+      "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#deepswe"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "company": "Google / Google DeepMind",
+      "companyHref": "companies/google.html",
+      "productHref": "products/gemini.html",
+      "released": "2026-11-10",
+      "access": "closed",
+      "scene": "frontier",
+      "bestFor": "复杂软件工程、长程智能体、科学推理与网络安全相关工作。官方把它写成比 Argon 更强的一档。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "output": 1048576,
+        "outputLabel": "最长可到整窗",
+        "note": "定价页写统一 1,048,576 窗口，并支持长解码直到整窗。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 4,
+        "cache": 0.2,
+        "output": 20,
+        "display": "$4 / $20",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$4"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.20"
+          },
+          {
+            "label": "输出",
+            "text": "$20"
+          }
+        ],
+        "note": "付费档当前价。2026-11-10 放开公开调用时引入价与 Argon 相同，写到 2026-11-30：输入 $2、缓存 $0.10、输出 $10。2026-12-01 起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存。不在免费档。",
+        "bands": [
+          {
+            "label": "至 2026-11-30",
+            "input": "$2",
+            "cache": "$0.10",
+            "output": "$10"
+          },
+          {
+            "label": "2026-12-01 起",
+            "input": "$4",
+            "cache": "$0.20",
+            "output": "$20"
+          }
+        ]
+      },
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gemini-4-carbon"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "company": "Google / Google DeepMind",
+      "companyHref": "companies/google.html",
+      "productHref": "products/gemini.html",
+      "released": "2026-11-18",
+      "access": "closed",
+      "scene": "agent",
+      "bestFor": "复杂软件工程、知识工作与科学流程，需要较快走完整段任务时。官方把它放在 Carbon 与 Hydrogen 之间。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "output": 1048576,
+        "outputLabel": "最长可到整窗",
+        "note": "定价页写统一 1,048,576 窗口，并支持长解码直到整窗。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 3,
+        "cache": 0.15,
+        "output": 15,
+        "display": "$3 / $15",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$3"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.15"
+          },
+          {
+            "label": "输出",
+            "text": "$15"
+          }
+        ],
+        "note": "付费档标准价。定价页写明只有隐式缓存。不在免费档。"
+      },
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gemini-4-neon"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "company": "Google / Google DeepMind",
+      "companyHref": "companies/google.html",
+      "productHref": "products/gemini.html",
+      "released": "2026-11-12",
+      "access": "closed",
+      "scene": "volume",
+      "bestFor": "日常编码与智能体执行。官方把它写成可与 Carbon、Argon 搭配的高通量执行档，并进入含免费档在内的产品面。",
+      "context": {
+        "tokens": 1048576,
+        "label": "104.9 万",
+        "output": 1048576,
+        "outputLabel": "最长可到整窗",
+        "note": "定价页写统一 1,048,576 窗口，并支持长解码直到整窗。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 1.5,
+        "cache": 0.075,
+        "output": 7.5,
+        "display": "$1.50 / $7.50",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$1.50"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.075"
+          },
+          {
+            "label": "输出",
+            "text": "$7.50"
+          }
+        ],
+        "note": "付费档标准价。免费档写 Free of charge。定价页写明只有隐式缓存。"
+      },
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Artificial Analysis",
+          "href": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "name": "Claude Mythos 5.2",
+      "company": "Anthropic",
+      "companyHref": "companies/anthropic.html",
+      "productHref": "products/claude.html",
+      "released": "2026-11-09",
+      "access": "closed",
+      "scene": "unspecified",
+      "bestFor": "与 Fable 5.2 共享底层，访问走生命科学与网络核验。专门场景没有另写。",
+      "context": {
+        "tokens": 1000000,
+        "label": "100 万",
+        "output": 128000,
+        "outputLabel": "12.8 万",
+        "note": "定价页把它和 Fable 5.2 列在同一档 100 万窗口里，单次输出最高 128K。"
+      },
+      "price": {
+        "kind": "io",
+        "currency": "USD",
+        "input": 8,
+        "cache": 0.2,
+        "output": 40,
+        "display": "$8 / $40",
+        "rows": [
+          {
+            "label": "输入",
+            "text": "$8"
+          },
+          {
+            "label": "缓存",
+            "text": "$0.20"
+          },
+          {
+            "label": "输出",
+            "text": "$40"
+          }
+        ],
+        "note": "定价页与 Fable 5.2 同一行，写入价和 fast mode 也相同。访问仍是限量。"
+      },
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "links": [
+        {
+          "label": "定价",
+          "href": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "label": "文字 Arena",
+          "href": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "前端 Arena",
+          "href": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "评测说明",
+          "href": "evals/index.html#chatbot-arena"
+        }
+      ]
+    },
     {
       "id": "gpt-6-1-terra",
       "name": "GPT-6.1 Terra",
@@ -268,25 +754,25 @@
       "price": {
         "kind": "io",
         "currency": "USD",
-        "input": 2,
-        "cache": 0.1,
-        "output": 10,
-        "display": "$2 / $10",
+        "input": 4,
+        "cache": 0.2,
+        "output": 20,
+        "display": "$4 / $20",
         "rows": [
           {
             "label": "输入",
-            "text": "$2"
+            "text": "$4"
           },
           {
             "label": "缓存",
-            "text": "$0.10"
+            "text": "$0.20"
           },
           {
             "label": "输出",
-            "text": "$10"
+            "text": "$20"
           }
         ],
-        "note": "付费档标准价，写到 2026-11-30。12 月 1 日起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存，不支持显式缓存。11 月起每月 $19.99 及以上才能用 Pro 与 Argon，那是订阅门槛，不是 token 单价。10 月 28 日宣布的 Gemini 4 Carbon 还没有出现在这份定价页上，不放进对照表。",
+        "note": "付费档当前价。引入价 $2 / $10 写到 2026-11-30；2026-12-01 起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存。定价页同时写 Argon 已弃用：2026-12-15 起 AI Studio 不可再选，API 请求自动改道 gemini-4-carbon，并按 Carbon 计费。",
         "bands": [
           {
             "label": "至 2026-11-30",
@@ -1978,9 +2464,19 @@
   ],
   "deferred": [
     {
-      "id": "gemini-4-carbon",
-      "title": "Gemini 4 Carbon",
-      "reason": "2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-08，Gemini API 定价页没有这个型号，页脚写最后更新 2026-10-30 UTC。博客写的引入价不放进可调用对照。"
+      "id": "hy4-flash",
+      "title": "腾讯混元 Hy4 Flash",
+      "reason": "2026-11-17 前后放出开放权重。本表只跟已经核过的百万 token 公开单价；Flash 的 API 价没有按同一标准写入。"
+    },
+    {
+      "id": "gemini-4-live",
+      "title": "Gemini 4 Live 与 Live Translate",
+      "reason": "2026-12-02 进入 Gemini Live API。计费按文本 token 与按分钟音频拆开，不是这张文本对照表的单一输入/输出单价。"
+    },
+    {
+      "id": "gpt-6-2-cyber",
+      "title": "GPT-6.2 Cyber",
+      "reason": "2026-12-01 的 OpenAI 与 AWS 合作页写它即将进入 Bedrock，并给合格客户早期访问。公告和定价页都没有公开单价，也没有写出可调用的 API 名。"
     },
     {
       "id": "gpt-6-rosalind",
@@ -1995,7 +2491,7 @@
     {
       "id": "gemini-omni-1-2-flash",
       "title": "Gemini Omni 1.2 Flash",
-      "reason": "2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。11 月 8 日的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash。"
+      "reason": "2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。"
     },
     {
       "id": "fable-5",
@@ -2025,7 +2521,7 @@
     {
       "id": "hy4",
       "title": "腾讯混元 Hy4",
-      "reason": "11 月 4 日新闻稿称正式版已上 API，价格写成大约每百万 token 输入 $0.90、缓存 $0.045、输出 $2.70，并写权重随后几天放出。截至 2026-11-08，公开核对到的仍是 8 月的 tencent/Hy4-preview。大约数不放进对照。"
+      "reason": "11 月 4 日新闻稿称正式版已上 API，价格写成大约数。11 月 17 日前后放出的是 Hy4 Flash 权重仓库，不是把那一档大约数核成可调用对照。正式版 Hy4 的公开单价仍未按对照表标准写入。"
     },
     {
       "id": "gemini-3-7-flash",

@@ -4,7 +4,13 @@
   "logo": "assets/logos/google.svg",
   "logoSource": "来源：aihot.news /model-providers/google.svg，品牌 logo 版权归各公司所有",
   "summary": "本档案里的 Google，从 2014 年收购 DeepMind、2015 年自研 TPU 与开源 TensorFlow，到 2017 年提出奠定全行业的 Transformer，再到 Gemini 系列多模态、百万上下文，以及 2026 年押注 Anthropic 算力、推出支持自主模型路由的 Gemini agent。",
-  "focus": ["Transformer 与核心架构", "自研算力（TPU）", "AlphaFold 与科学智能", "Gemini 多模态与长上下文", "Agent 与模型路由"],
+  "focus": [
+    "Transformer 与核心架构",
+    "自研算力（TPU）",
+    "AlphaFold 与科学智能",
+    "Gemini 多模态与长上下文",
+    "Agent 与模型路由"
+  ],
   "decisions": [
     {
       "date": "2014-01-26",
@@ -110,6 +116,34 @@
       "what": "原生视频写到 15 秒，可以多轮对话修改同一段片子。720p 写成每秒 $0.07，比 Omni 1.1 低 30%。博客称已在 Gemini API 与 Gemini for business 全面可用。",
       "why": "视频生成被写成可调用的生产档。博客写 720p 每秒 $0.07；11 月 8 日的开发者定价页仍只列出 1.1，约数是每秒 $0.10。两条官方页面还没对齐，博客单价不放进文本模型对照。",
       "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Gemini 4 Carbon 放开公开调用",
+      "what": "博客称 Carbon 进入付费 API、AI Studio、Gemini for business，并滚动给 Ultra。引入价写到 11 月 30 日。",
+      "why": "10 月只给防御方的更强一档，开始进入可调用的公开产品面。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "发布 Gemini 4 Hydrogen",
+      "what": "博客称面向日常编码与智能体流程，并进入含免费档在内的产品面。付费档 $1.50 / $7.50。",
+      "why": "Gemini 4 补上高通量执行档，而不只留旗舰。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "发布 Gemini 4 Neon",
+      "what": "博客称面向复杂工程与知识工作。付费档 $3 / $15。",
+      "why": "在 Carbon 与 Hydrogen 之间补上中间一档。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "放出 Gemini 4 Live 与 Live Translate",
+      "what": "博客与更新日志写两者进入 Gemini Live API，并滚动进入应用与会议产品。按文本与按分钟计费拆开。",
+      "why": "实时语音和同传被写成新一代 Live 型号，而不是旧 Live 的小改。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
     }
   ],
   "people": [

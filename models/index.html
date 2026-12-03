@@ -128,20 +128,76 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../nv/index.html">NV</a><a href="../products/index.html">产品</a><a href="../models/index.html" aria-current="page">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a><a href="../practice/index.html">实务</a></nav>
 <section class="hero">
   <div>
-    <p class="eyebrow">MODELS · 截至 2026-11-08</p>
+    <p class="eyebrow">MODELS · 截至 2026-12-03</p>
     <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
     <p class="sub">顶部的表把名称、上下文、最大输出，以及每百万 token 的缓存、输入、输出排在一起。点价格列时从高到低排。强调色标出 OpenAI、Anthropic、Gemini 里标准输入价最高的型号。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">28</p>
+  <p class="hero-year" aria-hidden="true">35</p>
 </section>
-<p class="note">对照停在 2026-11-08。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
+<p class="note">对照停在 2026-12-03。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
 <h2><span class="sec">COMPARE</span>对照</h2>
 <p class="note">价格列是缓存、输入、输出。点这三列时从高到低排。强调色是 OpenAI、Anthropic、Gemini 里标准输入价最高的型号，价格相同的都标上。有峰谷时主档用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
 <div class="compare-wrap"><table class="compare">
 <thead><tr>
 <th>模型</th><th>公司</th><th><button type="button" data-sort="date" aria-pressed="true">发布</button></th><th><button type="button" data-sort="context" aria-pressed="false">上下文</button></th><th>最大输出</th><th><button type="button" data-sort="cache" aria-pressed="false">缓存</button></th><th><button type="button" data-sort="price" aria-pressed="false">输入</button></th><th><button type="button" data-sort="output" aria-pressed="false">输出</button></th><th>开放</th>
 </tr></thead>
-<tbody><tr data-id="gpt-6-1-terra" data-access="closed" data-scene="agent" data-date="2026-10-26" data-name="GPT-6.1 Terra" data-price="1" data-cache="0.05" data-output="5" data-context="1050000">
+<tbody><tr data-id="gpt-6-2-astra" data-access="closed" data-scene="frontier" data-date="2026-11-17" data-name="GPT-6.2 Astra" data-price="8" data-cache="0.4" data-output="40" data-context="1050000">
+  <td class="name"><a href="#gpt-6-2-astra">GPT-6.2 Astra</a></td>
+  <td class="who">OpenAI</td>
+  <td>2026-11-17</td>
+  <td class="num">105 万</td>
+  <td class="num">12.8 万</td>
+  <td class="num">$0.40</td><td class="num">$8</td><td class="num">$40</td>
+  <td>闭源</td>
+</tr><tr data-id="claude-fable-5-2" data-access="closed" data-scene="frontier" data-date="2026-11-09" data-name="Claude Fable 5.2" data-price="8" data-cache="0.2" data-output="40" data-context="1000000">
+  <td class="name"><a href="#claude-fable-5-2">Claude Fable 5.2</a></td>
+  <td class="who">Anthropic</td>
+  <td>2026-11-09</td>
+  <td class="num">100 万</td>
+  <td class="num">12.8 万</td>
+  <td class="num">$0.20</td><td class="num">$8</td><td class="num">$40</td>
+  <td>闭源</td>
+</tr><tr data-id="gpt-6-2-sol" data-access="closed" data-scene="agent" data-date="2026-11-17" data-name="GPT-6.2 Sol" data-price="2" data-cache="0.1" data-output="10" data-context="1050000">
+  <td class="name"><a href="#gpt-6-2-sol">GPT-6.2 Sol</a></td>
+  <td class="who">OpenAI</td>
+  <td>2026-11-17</td>
+  <td class="num">105 万</td>
+  <td class="num">12.8 万</td>
+  <td class="num">$0.10</td><td class="num">$2</td><td class="num">$10</td>
+  <td>闭源</td>
+</tr><tr data-id="gemini-4-carbon" class="top" data-access="closed" data-scene="frontier" data-date="2026-11-10" data-name="Gemini 4 Carbon" data-price="4" data-cache="0.2" data-output="20" data-context="1048576">
+  <td class="name"><a href="#gemini-4-carbon">Gemini 4 Carbon</a></td>
+  <td class="who">Google / Google DeepMind</td>
+  <td>2026-11-10</td>
+  <td class="num">104.9 万</td>
+  <td class="num">最长可到整窗</td>
+  <td class="num">$0.20</td><td class="num">$4</td><td class="num">$20</td>
+  <td>闭源</td>
+</tr><tr data-id="gemini-4-neon" data-access="closed" data-scene="agent" data-date="2026-11-18" data-name="Gemini 4 Neon" data-price="3" data-cache="0.15" data-output="15" data-context="1048576">
+  <td class="name"><a href="#gemini-4-neon">Gemini 4 Neon</a></td>
+  <td class="who">Google / Google DeepMind</td>
+  <td>2026-11-18</td>
+  <td class="num">104.9 万</td>
+  <td class="num">最长可到整窗</td>
+  <td class="num">$0.15</td><td class="num">$3</td><td class="num">$15</td>
+  <td>闭源</td>
+</tr><tr data-id="gemini-4-hydrogen" data-access="closed" data-scene="volume" data-date="2026-11-12" data-name="Gemini 4 Hydrogen" data-price="1.5" data-cache="0.075" data-output="7.5" data-context="1048576">
+  <td class="name"><a href="#gemini-4-hydrogen">Gemini 4 Hydrogen</a></td>
+  <td class="who">Google / Google DeepMind</td>
+  <td>2026-11-12</td>
+  <td class="num">104.9 万</td>
+  <td class="num">最长可到整窗</td>
+  <td class="num">$0.075</td><td class="num">$1.50</td><td class="num">$7.50</td>
+  <td>闭源</td>
+</tr><tr data-id="claude-mythos-5-2" data-access="closed" data-scene="unspecified" data-date="2026-11-09" data-name="Claude Mythos 5.2" data-price="8" data-cache="0.2" data-output="40" data-context="1000000">
+  <td class="name"><a href="#claude-mythos-5-2">Claude Mythos 5.2</a></td>
+  <td class="who">Anthropic</td>
+  <td>2026-11-09</td>
+  <td class="num">100 万</td>
+  <td class="num">12.8 万</td>
+  <td class="num">$0.20</td><td class="num">$8</td><td class="num">$40</td>
+  <td>闭源</td>
+</tr><tr data-id="gpt-6-1-terra" data-access="closed" data-scene="agent" data-date="2026-10-26" data-name="GPT-6.1 Terra" data-price="1" data-cache="0.05" data-output="5" data-context="1050000">
   <td class="name"><a href="#gpt-6-1-terra">GPT-6.1 Terra</a></td>
   <td class="who">OpenAI</td>
   <td>2026-10-26</td>
@@ -165,13 +221,13 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <td class="num">未记</td>
   <td class="num">$0.015</td><td class="num">$0.15</td><td class="num">$0.60</td>
   <td>闭源</td>
-</tr><tr data-id="gemini-4-argon" class="top" data-access="closed" data-scene="agent" data-date="2026-10-14" data-name="Gemini 4 Argon" data-price="2" data-cache="0.1" data-output="10" data-context="1048576">
+</tr><tr data-id="gemini-4-argon" class="top" data-access="closed" data-scene="agent" data-date="2026-10-14" data-name="Gemini 4 Argon" data-price="4" data-cache="0.2" data-output="20" data-context="1048576">
   <td class="name"><a href="#gemini-4-argon">Gemini 4 Argon</a></td>
   <td class="who">Google / Google DeepMind</td>
   <td>2026-10-14</td>
   <td class="num">104.9 万</td>
   <td class="num">6.6 万</td>
-  <td class="num">$0.10</td><td class="num">$2</td><td class="num">$10</td>
+  <td class="num">$0.20</td><td class="num">$4</td><td class="num">$20</td>
   <td>闭源</td>
 </tr><tr data-id="claude-haiku-5-5" data-access="closed" data-scene="volume" data-date="2026-10-07" data-name="Claude Haiku 5.5" data-price="0.1" data-cache="0.01" data-output="0.5" data-context="1000000">
   <td class="name"><a href="#claude-haiku-5-5">Claude Haiku 5.5</a></td>
@@ -375,9 +431,170 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <input id="model-q" type="search" placeholder="例如 Astra、DeepSeek、开放权重" autocomplete="off">
 </form>
 <div class="filters" role="toolbar" aria-label="排序"><button type="button" data-sort="date" aria-pressed="true">按发布时间</button><button type="button" data-sort="context" aria-pressed="false">按上下文</button><button type="button" data-sort="price" aria-pressed="false">按输入价从高到低</button></div>
-<p id="model-count" class="note" aria-live="polite">显示 28 个</p>
+<p id="model-count" class="note" aria-live="polite">显示 35 个</p>
 <p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
-<div class="model-list"><article class="model" id="gpt-6-1-terra" data-access="closed" data-scene="agent" data-date="2026-10-26" data-name="GPT-6.1 Terra" data-price="1" data-cache="0.05" data-output="5" data-context="1050000">
+<div class="model-list"><article class="model" id="gpt-6-2-astra" data-access="closed" data-scene="frontier" data-date="2026-11-17" data-name="GPT-6.2 Astra" data-price="8" data-cache="0.4" data-output="40" data-context="1050000">
+<details>
+  <summary>
+    <span class="name">GPT-6.2 Astra</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $8<br><span class="k">缓存</span> $0.40<br><span class="k">输出</span> $40</span>
+    <span class="who">OpenAI</span>
+    <span class="meta-line">2026-11-17</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>105 万</span>
+    <span class="chev">详情 · 含分档</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>最难的专业项目、科学终端工作、幻灯片与表格，以及长程智能体。官方把它写成 GPT-6 Astra 的下一档，输入和输出标准价低 20%，缓存输入折扣更深。</p>
+    <p><span class="field">最大输出</span>12.8 万</p>
+    <table class="bands"><thead><tr><th>分档</th><th>输入</th><th>缓存</th><th>输出</th></tr></thead><tbody><tr><td>不超过 272K</td><td>$8</td><td>$0.40</td><td>$40</td></tr><tr><td>超过 272K</td><td>$16</td><td>$0.80</td><td>$60</td></tr></tbody></table>
+    <p class="note">型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。知识截止日期写 2026-05-18。</p>
+    <p class="note">2026-11-17 进入 API，模型名 gpt-6.2-astra。ChatGPT Work 与 Codex 给 Plus、Pro、Enterprise、Edu。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入和缓存 2 倍、输出 1.5 倍。缓存是读取价。30 分钟缓存写入 $10，12 小时 $20，长上下文调整前。Batch 是标准价的一半。Fast 是标准价的 2 倍。Ultrafast 到 2027-02-28 是标准价的 3 倍，之后是 6 倍。发布页写它达到网络安全 Critical，并达到 AI 自我改进 High。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gpt-6-2-astra">Artificial Analysis</a><a href="../evals/index.html#terminal-bench">评测说明</a></p>
+    <a class="src" href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">https://openai.com/index/introducing-gpt-6-2-astra-sol/</a>
+  </div>
+</details>
+</article><article class="model" id="claude-fable-5-2" data-access="closed" data-scene="frontier" data-date="2026-11-09" data-name="Claude Fable 5.2" data-price="8" data-cache="0.2" data-output="40" data-context="1000000">
+<details>
+  <summary>
+    <span class="name">Claude Fable 5.2</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $8<br><span class="k">缓存</span> $0.20<br><span class="k">输出</span> $40</span>
+    <span class="who">Anthropic</span>
+    <span class="meta-line">2026-11-09</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>100 万</span>
+    <span class="chev">详情</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>最难的编码、金融与科学长程任务。官方把它写成公开可用的最强档，并建议多数日常工作仍从 Opus 5.5 起。</p>
+    <p><span class="field">最大输出</span>12.8 万</p>
+    
+    <p class="note">型号总览写 100 万窗口、最大输出 128K。</p>
+    <p class="note">标准价。5 分钟缓存写入 $10，1 小时写入 $16。缓存命中是输入价的 0.025 倍。可选 fast mode：输入 $16、输出 $80。Batch 输入 $4、输出 $20。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://platform.claude.com/docs/en/about-claude/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/claude-fable-5-2">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://www.anthropic.com/claude-fable-and-mythos-5-2">https://www.anthropic.com/claude-fable-and-mythos-5-2</a>
+  </div>
+</details>
+</article><article class="model" id="gpt-6-2-sol" data-access="closed" data-scene="agent" data-date="2026-11-17" data-name="GPT-6.2 Sol" data-price="2" data-cache="0.1" data-output="10" data-context="1050000">
+<details>
+  <summary>
+    <span class="name">GPT-6.2 Sol</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $2<br><span class="k">缓存</span> $0.10<br><span class="k">输出</span> $10</span>
+    <span class="who">OpenAI</span>
+    <span class="meta-line">2026-11-17</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>105 万</span>
+    <span class="chev">详情 · 含分档</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/openai.html">OpenAI</a><a class="src" href="../products/chatgpt.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>日常编码、文书和多步智能体。官方把它写成 GPT-6.1 Sol 的升级，并保持同一档标准价。</p>
+    <p><span class="field">最大输出</span>12.8 万</p>
+    <table class="bands"><thead><tr><th>分档</th><th>输入</th><th>缓存</th><th>输出</th></tr></thead><tbody><tr><td>不超过 272K</td><td>$2</td><td>$0.10</td><td>$10</td></tr><tr><td>超过 272K</td><td>$4</td><td>$0.20</td><td>$15</td></tr></tbody></table>
+    <p class="note">型号页写窗口 1,050,000、最大输入 922,000、最大输出 128,000。知识截止日期写 2026-06-01。</p>
+    <p class="note">2026-11-17 进入 API，模型名 gpt-6.2-sol。ChatGPT Work 与 Codex 给 Plus、Pro、Enterprise、Edu。表上是不超过 272K 输入的标准价。超过 272K 时整次请求按输入和缓存 2 倍、输出 1.5 倍。缓存是读取价。30 分钟缓存写入 $2.50，12 小时 $5。Batch 是标准价的一半。Fast 是标准价的 2 倍。Ultrafast 到 2027-02-28 是标准价的 3 倍，之后是 6 倍。发布页写它达到网络安全 Critical。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gpt-6-2-sol">Artificial Analysis</a><a href="../evals/index.html#deepswe">评测说明</a></p>
+    <a class="src" href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">https://openai.com/index/introducing-gpt-6-2-astra-sol/</a>
+  </div>
+</details>
+</article><article class="model" id="gemini-4-carbon" data-access="closed" data-scene="frontier" data-date="2026-11-10" data-name="Gemini 4 Carbon" data-price="4" data-cache="0.2" data-output="20" data-context="1048576">
+<details>
+  <summary>
+    <span class="name">Gemini 4 Carbon</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $4<br><span class="k">缓存</span> $0.20<br><span class="k">输出</span> $20</span>
+    <span class="who">Google / Google DeepMind</span>
+    <span class="meta-line">2026-11-10</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>104.9 万</span>
+    <span class="chev">详情 · 含分档</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>复杂软件工程、长程智能体、科学推理与网络安全相关工作。官方把它写成比 Argon 更强的一档。</p>
+    <p><span class="field">最大输出</span>最长可到整窗</p>
+    <table class="bands"><thead><tr><th>分档</th><th>输入</th><th>缓存</th><th>输出</th></tr></thead><tbody><tr><td>至 2026-11-30</td><td>$2</td><td>$0.10</td><td>$10</td></tr><tr><td>2026-12-01 起</td><td>$4</td><td>$0.20</td><td>$20</td></tr></tbody></table>
+    <p class="note">定价页写统一 1,048,576 窗口，并支持长解码直到整窗。</p>
+    <p class="note">付费档当前价。2026-11-10 放开公开调用时引入价与 Argon 相同，写到 2026-11-30：输入 $2、缓存 $0.10、输出 $10。2026-12-01 起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存。不在免费档。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://ai.google.dev/gemini-api/docs/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gemini-4-carbon">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/</a>
+  </div>
+</details>
+</article><article class="model" id="gemini-4-neon" data-access="closed" data-scene="agent" data-date="2026-11-18" data-name="Gemini 4 Neon" data-price="3" data-cache="0.15" data-output="15" data-context="1048576">
+<details>
+  <summary>
+    <span class="name">Gemini 4 Neon</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $3<br><span class="k">缓存</span> $0.15<br><span class="k">输出</span> $15</span>
+    <span class="who">Google / Google DeepMind</span>
+    <span class="meta-line">2026-11-18</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>104.9 万</span>
+    <span class="chev">详情</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>复杂软件工程、知识工作与科学流程，需要较快走完整段任务时。官方把它放在 Carbon 与 Hydrogen 之间。</p>
+    <p><span class="field">最大输出</span>最长可到整窗</p>
+    
+    <p class="note">定价页写统一 1,048,576 窗口，并支持长解码直到整窗。</p>
+    <p class="note">付费档标准价。定价页写明只有隐式缓存。不在免费档。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://ai.google.dev/gemini-api/docs/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gemini-4-neon">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/</a>
+  </div>
+</details>
+</article><article class="model" id="gemini-4-hydrogen" data-access="closed" data-scene="volume" data-date="2026-11-12" data-name="Gemini 4 Hydrogen" data-price="1.5" data-cache="0.075" data-output="7.5" data-context="1048576">
+<details>
+  <summary>
+    <span class="name">Gemini 4 Hydrogen</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $1.50<br><span class="k">缓存</span> $0.075<br><span class="k">输出</span> $7.50</span>
+    <span class="who">Google / Google DeepMind</span>
+    <span class="meta-line">2026-11-12</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>104.9 万</span>
+    <span class="chev">详情</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/google.html">Google / Google DeepMind</a><a class="src" href="../products/gemini.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>日常编码与智能体执行。官方把它写成可与 Carbon、Argon 搭配的高通量执行档，并进入含免费档在内的产品面。</p>
+    <p><span class="field">最大输出</span>最长可到整窗</p>
+    
+    <p class="note">定价页写统一 1,048,576 窗口，并支持长解码直到整窗。</p>
+    <p class="note">付费档标准价。免费档写 Free of charge。定价页写明只有隐式缓存。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://ai.google.dev/gemini-api/docs/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/</a>
+  </div>
+</details>
+</article><article class="model" id="claude-mythos-5-2" data-access="closed" data-scene="unspecified" data-date="2026-11-09" data-name="Claude Mythos 5.2" data-price="8" data-cache="0.2" data-output="40" data-context="1000000">
+<details>
+  <summary>
+    <span class="name">Claude Mythos 5.2</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $8<br><span class="k">缓存</span> $0.20<br><span class="k">输出</span> $40</span>
+    <span class="who">Anthropic</span>
+    <span class="meta-line">2026-11-09</span>
+    <span class="meta-line">闭源</span>
+    <span class="ctx"><span class="k">上下文</span>100 万</span>
+    <span class="chev">详情</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span><a href="../companies/anthropic.html">Anthropic</a><a class="src" href="../products/claude.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>与 Fable 5.2 共享底层，访问走生命科学与网络核验。专门场景没有另写。</p>
+    <p><span class="field">最大输出</span>12.8 万</p>
+    
+    <p class="note">定价页把它和 Fable 5.2 列在同一档 100 万窗口里，单次输出最高 128K。</p>
+    <p class="note">定价页与 Fable 5.2 同一行，写入价和 fast mode 也相同。访问仍是限量。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://platform.claude.com/docs/en/about-claude/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
+    <a class="src" href="https://www.anthropic.com/claude-fable-and-mythos-5-2">https://www.anthropic.com/claude-fable-and-mythos-5-2</a>
+  </div>
+</details>
+</article><article class="model" id="gpt-6-1-terra" data-access="closed" data-scene="agent" data-date="2026-10-26" data-name="GPT-6.1 Terra" data-price="1" data-cache="0.05" data-output="5" data-context="1050000">
 <details>
   <summary>
     <span class="name">GPT-6.1 Terra</span>
@@ -446,11 +663,11 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <a class="src" href="https://www.minimax.io/blog/minimax-m31f">https://www.minimax.io/blog/minimax-m31f</a>
   </div>
 </details>
-</article><article class="model" id="gemini-4-argon" data-access="closed" data-scene="agent" data-date="2026-10-14" data-name="Gemini 4 Argon" data-price="2" data-cache="0.1" data-output="10" data-context="1048576">
+</article><article class="model" id="gemini-4-argon" data-access="closed" data-scene="agent" data-date="2026-10-14" data-name="Gemini 4 Argon" data-price="4" data-cache="0.2" data-output="20" data-context="1048576">
 <details>
   <summary>
     <span class="name">Gemini 4 Argon</span>
-    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $2<br><span class="k">缓存</span> $0.10<br><span class="k">输出</span> $10</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $4<br><span class="k">缓存</span> $0.20<br><span class="k">输出</span> $20</span>
     <span class="who">Google / Google DeepMind</span>
     <span class="meta-line">2026-10-14</span>
     <span class="meta-line">闭源</span>
@@ -463,7 +680,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p><span class="field">最大输出</span>6.6 万</p>
     <table class="bands"><thead><tr><th>分档</th><th>输入</th><th>缓存</th><th>输出</th></tr></thead><tbody><tr><td>至 2026-11-30</td><td>$2</td><td>$0.10</td><td>$10</td></tr><tr><td>2026-12-01 起</td><td>$4</td><td>$0.20</td><td>$20</td></tr></tbody></table>
     <p class="note">官方窗口 1,048,576，输入和输出共用。默认同步最大输出 65,536。长解码可以把输出放到整个窗口。</p>
-    <p class="note">付费档标准价，写到 2026-11-30。12 月 1 日起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存，不支持显式缓存。11 月起每月 $19.99 及以上才能用 Pro 与 Argon，那是订阅门槛，不是 token 单价。10 月 28 日宣布的 Gemini 4 Carbon 还没有出现在这份定价页上，不放进对照表。</p>
+    <p class="note">付费档当前价。引入价 $2 / $10 写到 2026-11-30；2026-12-01 起输入 $4、缓存 $0.20、输出 $20。定价页写明只有隐式缓存。定价页同时写 Argon 已弃用：2026-12-15 起 AI Studio 不可再选，API 请求自动改道 gemini-4-carbon，并按 Carbon 计费。</p>
     
     <p class="links"><span class="field">链接</span><a href="https://ai.google.dev/gemini-api/docs/pricing">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/gemini-4-argon">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
     <a class="src" href="https://blog.google/technology/ai/gemini-4-argon">https://blog.google/technology/ai/gemini-4-argon</a>
@@ -1023,7 +1240,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 </details>
 </article></div>
 <h2><span class="sec">DEFERRED</span>先不放进当前表</h2>
-<ul class="deferred"><li id="gemini-4-carbon"><b>Gemini 4 Carbon</b> 2026-10-28 宣布，先给一部分网络防御方，再经 Fairwind 给受信任合作方。截至 2026-11-08，Gemini API 定价页没有这个型号，页脚写最后更新 2026-10-30 UTC。博客写的引入价不放进可调用对照。</li><li id="gpt-6-rosalind"><b>GPT-6 Rosalind</b> 2026-10-30 的 API 更新日志写出 gpt-6-rosalind，只向获批的 Rosalind Research 机构开放。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档 $5 / $25 挪过来。</li><li id="gpt-6-cyber"><b>GPT-6 Cyber</b> 2026-11-05 的 API 更新日志写出 gpt-6-cyber，官方页写先给一部分获批的 Daybreak Red 客户。公告和更新日志都没有公开单价。</li><li id="gemini-omni-1-2-flash"><b>Gemini Omni 1.2 Flash</b> 2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。11 月 8 日的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash。</li><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-6-1-astra"><b>GPT-6.1 Astra</b> 9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4</b> 11 月 4 日新闻稿称正式版已上 API，价格写成大约每百万 token 输入 $0.90、缓存 $0.045、输出 $2.70，并写权重随后几天放出。截至 2026-11-08，公开核对到的仍是 8 月的 tencent/Hy4-preview。大约数不放进对照。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
+<ul class="deferred"><li id="hy4-flash"><b>腾讯混元 Hy4 Flash</b> 2026-11-17 前后放出开放权重。本表只跟已经核过的百万 token 公开单价；Flash 的 API 价没有按同一标准写入。</li><li id="gemini-4-live"><b>Gemini 4 Live 与 Live Translate</b> 2026-12-02 进入 Gemini Live API。计费按文本 token 与按分钟音频拆开，不是这张文本对照表的单一输入/输出单价。</li><li id="gpt-6-2-cyber"><b>GPT-6.2 Cyber</b> 2026-12-01 的 OpenAI 与 AWS 合作页写它即将进入 Bedrock，并给合格客户早期访问。公告和定价页都没有公开单价，也没有写出可调用的 API 名。</li><li id="gpt-6-rosalind"><b>GPT-6 Rosalind</b> 2026-10-30 的 API 更新日志写出 gpt-6-rosalind，只向获批的 Rosalind Research 机构开放。这条没有公开单价。9 月 8 日的 gpt-rosalind-research 是另一个型号，不把那一档 $5 / $25 挪过来。</li><li id="gpt-6-cyber"><b>GPT-6 Cyber</b> 2026-11-05 的 API 更新日志写出 gpt-6-cyber，官方页写先给一部分获批的 Daybreak Red 客户。公告和更新日志都没有公开单价。</li><li id="gemini-omni-1-2-flash"><b>Gemini Omni 1.2 Flash</b> 2026-11-05 的 Google 博客称全面可用，720p 每秒 $0.07。这是视频按秒计费，不是这张文本对照表的单价。</li><li id="fable-5"><b>Claude Fable 5 与 Mythos 5</b> 2026-06-09 发布，6 月 12 日全球下线。当前表只留 9 月的 5.1。</li><li id="gpt-6-1-astra"><b>GPT-6.1 Astra</b> 9 月月志写原定 10 月发布，月底因未达自身安全与对齐标准取消。当前表不留这个名字。</li><li id="gpt-5-6"><b>GPT-5.6 Sol / Terra / Luna</b> 9 月 22 日已有 GPT-6 的对应档。旧价留在产品档案，不占当前对照。</li><li id="llama-4"><b>Llama 4 Scout 与 Maverick</b> 产品档案的最新 Llama 仍停在 2025-04-05。2026 年没有新的 Llama 旗舰记录，不放进当前表。</li><li id="muse-glimmer"><b>Muse Glimmer</b> Apache 2.0 的本地小模型，从 Muse Spark 1.2 蒸馏而来。它不是这张表要跟的前沿档。</li><li id="hy4"><b>腾讯混元 Hy4</b> 11 月 4 日新闻稿称正式版已上 API，价格写成大约数。11 月 17 日前后放出的是 Hy4 Flash 权重仓库，不是把那一档大约数核成可调用对照。正式版 Hy4 的公开单价仍未按对照表标准写入。</li><li id="gemini-3-7-flash"><b>Gemini 3.7 Flash 的 $0.75 / $3.75</b> 这是 8 月 13 日那一档的价格。9 月 2 日已经有 Gemini 3.8 Flash，旧价不能挪到新名字上。</li></ul>
 <footer>条目回到本档案已有来源。标成待核的句子，引用前再核对。</footer>
 </div>
 <script>

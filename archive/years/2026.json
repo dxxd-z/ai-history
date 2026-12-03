@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "status": "open",
-  "asOf": "2026-11-08",
-  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-11-08，只收录已经打开、并核对过官方页面的发布；没有月志",
+  "asOf": "2026-12-03",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-12-03，只收录已经打开、并核对过官方页面的发布；没有月志",
   "title": "从堆资源走到算总账",
-  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月下旬到 11 月 3 日，能调用的中价模型把计算机使用做便宜，更强的型号先不公开、只给防御方。11 月 4 日至 8 日核对过的官方页面又是三件事：Kimi K3.1 Pro 的权重可以公开下载，GPT-6 Cyber 仍只给获批的 Daybreak Red，视频和图像生成各自放出可调用的新一档。这一季还没有月志，不能写成已经收束。",
+  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月下旬到 11 月 8 日，能调用的中价模型把计算机使用做便宜，更强的型号先不公开、只给防御方。11 月 9 日起核对过的官方页面又是几件事：Claude Fable 5.2 降价进公开档，Gemini 4 Carbon 放开调用，并陆续补上 Hydrogen 与 Neon；OpenAI 放出 GPT-6.2 Astra 与 Sol。12 月初引入价到期，Argon 与 Carbon 回到同档公开价，同时 OpenAI 与 AWS 写下 GPT-6.2 Cyber 的早期访问，Google 放出 Gemini 4 Live。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
   "fullLog": "events/ai-2026.html",
   "directions": [
@@ -47,8 +47,8 @@
     },
     {
       "id": "Q4",
-      "name": "小模型降价、工作代理与算力承载边界",
-      "body": "季度进行到 11 月 8 日。10 月上旬仍是 Haiku 5.5、Gemini agent、GPT-6 全量和 DeepSeek 宕机退费。10 月 24 日 Kimi 博客页记 K3.1 Pro 已上产品和 API。10 月 26 日 GPT-6.1 Terra 以每百万 token $1 / $5 进入 ChatGPT Work、Codex 和 API。10 月 27 日 Genie 4 以研究预览公布。10 月 28 日 Gemini 4 Carbon 宣布，先给一部分网络防御方。10 月 30 日 GPT-6 Rosalind 只向获批机构开放。10 月 31 日 DeepSeek 放出 dsh-superagent，并写明不是正式产品。11 月 2 日 Claude message threads 公测，OpenAI 公布 Grid Protectors。11 月 4 日 Images 2.6 进入 ChatGPT、Codex 和 API，OpenAI 宣布将收购 Pierre，交割尚未完成；腾讯新闻稿称 Hy4 已上 API，权重写明随后几天放出。11 月 5 日 GPT-6 Cyber 进入获批的 Daybreak Red，Google 博客称 Gemini Omni 1.2 Flash 全面可用。同日前后，Kimi K3.1 Pro 的 96 个权重分片可以公开下载。Gemini API 定价页仍没有 Carbon。12 月还没有记录。"
+      "name": "公开旗舰换代、引入价到期与实时语音",
+      "body": "季度进行到 12 月 3 日。10 月到 11 月 8 日仍是 Haiku 5.5、Gemini agent、GPT-6 全量、K3.1 Pro、Terra、Genie 4、Carbon 受限放出、Rosalind、Cyber、Images 2.6 与 Omni 1.2 Flash。11 月 9 日 Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2，公开标准价每百万 token 输入 $8、输出 $40。11 月 10 日 Google 博客称 Gemini 4 Carbon 对开发者、企业和 Ultra 用户放开。11 月 12 日放出 Gemini 4 Hydrogen，付费档 $1.50 / $7.50。11 月 17 日 OpenAI 发布 GPT-6.2 Astra（$8 / $40）与 Sol（$2 / $10）。同日前后，腾讯放出 Hy4 Flash 开放权重。11 月 18 日放出 Gemini 4 Neon，付费档 $3 / $15。12 月 1 日起 Argon 与 Carbon 的引入价结束，定价页写成 $4 / $20；同日 OpenAI 与 AWS 合作页写 GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。12 月 2 日 Google 放出 Gemini 4 Live 与 Live Translate。定价页还写 Argon 自 12 月 15 日起弃用并改道 Carbon。"
     }
   ],
   "keyEvents": [
@@ -268,6 +268,54 @@
       "title": "Gemini Omni 1.2 Flash 写成全面可用",
       "why": "Google 博客称它已在 Gemini API 与 Gemini for business 全面可用。原生视频从 10 秒写到 15 秒，并可以多轮对话修改同一段片子。720p 写成每秒 $0.07，比 Omni 1.1 低 30%。11 月 8 日抓取的 Gemini API 定价页仍只列出 gemini-omni-1.1-flash，页脚写最后更新 2026-10-30 UTC，其中 720p 的约数是每秒 $0.10。视频按秒计费，不放进文本模型对照。",
       "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Claude Fable 5.2 与 Mythos 5.2 发布",
+      "why": "官方页写两者是同一底层。Fable 5.2 进入公开档；Mythos 5.2 仍走生命科学与网络核验。标准价每百万 token 输入 $8、缓存命中 $0.20、输出 $40，并写可选 fast mode 为 $16 / $80。型号页写窗口 100 万、最大输出 128K。",
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Gemini 4 Carbon 放开公开调用",
+      "why": "Google 博客称 Carbon 进入付费 Gemini API、AI Studio、Gemini for business，并滚动给 Google AI Ultra。引入价仍写到 11 月 30 日：每百万 token 输入 $2、输出 $10。12 月 1 日起定价页写成 $4 / $20，缓存 $0.20。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Gemini 4 Hydrogen 发布",
+      "why": "博客称面向日常编码与智能体流程，并进入含免费档在内的 Gemini 产品面。付费档定价页写每百万 token 输入 $1.50、缓存 $0.075、输出 $7.50，窗口 100 万。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "OpenAI 发布 GPT-6.2 Astra 与 Sol",
+      "why": "官方页写两者进入 ChatGPT Work、Codex 和 API。Astra 标准价每百万 token 输入 $8、缓存输入 $0.40、输出 $40；Sol 沿用 GPT-6.1 Sol 的 $2 / $0.10 / $10。型号页窗口均为 1,050,000。同一页写两者达到网络安全 Critical。",
+      "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "腾讯放出 Hy4 Flash 开放权重",
+      "why": "GitHub 与 Hugging Face 写出 tencent/Hy4-flash、Hy4-flash-FP8 与 Hy4-flash-base。模型卡写总参数约 220B、每 token 激活约 12B，上下文 1,048,576。11 月 4 日新闻稿里的 Hy4 正式版单价仍是大约数，不把 Flash 或正式版写进可调用对照。",
+      "source": "https://huggingface.co/tencent/Hy4-flash"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Gemini 4 Neon 发布",
+      "why": "博客称面向复杂软件工程、知识工作与科学流程。付费档定价页写每百万 token 输入 $3、缓存 $0.15、输出 $15，窗口 100 万。不在免费档。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "OpenAI 与 AWS 扩大合作，写下 GPT-6.2 Cyber",
+      "why": "官方合作页写合格 AWS 客户已可通过 Daybreak Red 使用 GPT-6 Cyber，并通过 Daybreak Blue 使用 GPT-6 Sol 与 Luna；GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。公告没有公开单价，也不写可调用的 API 名。同页写 OpenAI 出资最高 2500 万美元 AWS 积分。",
+      "source": "https://openai.com/index/openai-aws-reinvent-2026"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Gemini 4 Live 与 Live Translate 放出",
+      "why": "Google 博客与 AI Studio 更新日志写 gemini-4-live 与 gemini-4-live-translate 进入 Gemini Live API。Live 可按文本与按分钟计费；Translate 是语音按分钟/按 token。这类单价不放进文本模型对照。",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
     }
   ]
 }
