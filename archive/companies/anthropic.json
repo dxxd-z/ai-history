@@ -4,7 +4,12 @@
   "logo": "assets/logos/anthropic.svg",
   "logoSource": "来源：aihot.news /model-providers/anthropic.svg，品牌 logo 版权归各公司所有",
   "summary": "本档案里的 Anthropic，从 2023 年 3 月的初代 Claude 和宪法式 AI，走到 Claude Code、Agent Skills，再在 2026 年同时面对单季盈利、秘密递交 S-1，以及已商用模型被出口管制下线。",
-  "focus": ["宪法式 AI 与分级发布", "Claude Code 与 Agent 标准", "算力绑定", "上市与出口管制"],
+  "focus": [
+    "宪法式 AI 与分级发布",
+    "Claude Code 与 Agent 标准",
+    "算力绑定",
+    "上市与出口管制"
+  ],
   "decisions": [
     {
       "date": "2023-03-14",
@@ -103,6 +108,13 @@
       "what": "官方文章称对话发过一次之后，后续请求只送新增内容。对多数 Claude Code 用户默认开启后，50 万到 100 万 token 的请求，首 token 时间的中位数大约下降 35%。同一页写它也在 AWS、Microsoft Foundry，以及 Google Cloud 上由 Anthropic 运营的 Claude 上可用。",
       "why": "长程代理的等待时间被记成传输问题：不必每轮重发整段历史。35% 是官方文章里的中位数，不是独立复测。",
       "source": "https://claude.com/resources/articles/message-threads"
+    },
+    {
+      "date": "2026-11-09",
+      "title": "发布 Claude Fable 5.2 与 Mythos 5.2",
+      "what": "官方页写两者是同一底层。Fable 进入公开档；Mythos 走核验项目。标准价每百万 token 输入 $8、输出 $40，并提供 fast mode。",
+      "why": "公开最强档从 5.1 的 $10 / $50 降到 $8 / $40，同时把访问边界继续写进核验计划。",
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
     }
   ],
   "people": [

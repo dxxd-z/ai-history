@@ -4,7 +4,11 @@
   "maker": "Anthropic",
   "summary": "Claude 是 Anthropic 旗下面向大众、开发者与企业的旗舰大模型与会话产品（含 Claude.ai、Claude API 与移动端）。从 2023 年宪法式 AI 的初代 Claude，到 Claude 3 的 Opus/Sonnet/Haiku 三档分级、Claude 3.5 Sonnet 的 Artifacts 画布与 Computer Use，再到 2026 年混合推理 3.7、ASL-3 级的 Claude 4，以及 Claude 5.5 系列（Opus 5.5 / Sonnet 5.5 / Haiku 5.5）。终端命令行工具已在 Claude Code 专档单列。",
   "detail": [
-    {"href": "products/claude-code.html", "label": "Claude Code 档案", "note": "终端软件工程代理专属产品页"}
+    {
+      "href": "products/claude-code.html",
+      "label": "Claude Code 档案",
+      "note": "终端软件工程代理专属产品页"
+    }
   ],
   "versions": [
     {
@@ -72,7 +76,13 @@
       "name": "message threads 公测",
       "note": "不是新模型。官方文章称后续请求只送新增内容，并对多数 Claude Code 用户默认开启。50 万到 100 万 token 请求的首 token 时间中位数大约下降 35%，这是该文里的数字。同一页写 AWS、Microsoft Foundry 和 Google Cloud 上由 Anthropic 运营的 Claude 也能用。",
       "source": "https://claude.com/resources/articles/message-threads"
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Claude Fable 5.2 与 Mythos 5.2",
+      "note": "官方页写两者同一底层。Fable 公开可用，标准价 $8 / $40；Mythos 走核验。可选 fast mode $16 / $80。窗口 100 万，最大输出 128K。",
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
     }
   ],
-  "watch": "5.5 系列的三档型号已经补齐。11 月 2 日开始要看的是长会话不必重发历史之后，子代理的等待时间和账单有没有一起变化。出口管制对前沿版本的影响仍留在 6 月和 9 月的记录里。"
+  "watch": "5.2 把公开最强档的标准价降到 $8 / $40。后续看 Mythos 核验范围会不会扩大，以及 Opus 5.5 是否继续作为日常默认。"
 }
