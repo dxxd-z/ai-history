@@ -2,7 +2,7 @@
   "id": "claude",
   "name": "Claude",
   "maker": "Anthropic",
-  "summary": "Claude 是 Anthropic 旗下面向大众、开发者与企业的旗舰大模型与会话产品（含 Claude.ai、Claude API 与移动端）。从 2023 年宪法式 AI 的初代 Claude，到 Claude 3 的 Opus/Sonnet/Haiku 三档分级、Claude 3.5 Sonnet 的 Artifacts 画布与 Computer Use，再到 2026 年混合推理 3.7、ASL-3 级的 Claude 4，以及 Claude 5.5 系列（Opus 5.5 / Sonnet 5.5 / Haiku 5.5）。终端命令行工具已在 Claude Code 专档单列。",
+  "summary": "Claude 是 Anthropic 旗下面向大众、开发者与企业的旗舰大模型与会话产品（含 Claude.ai、Claude API 与移动端）。从 2023 年宪法式 AI 的初代 Claude，到 Claude 3 的 Opus/Sonnet/Haiku 三档分级、Claude 3.5 Sonnet 的 Artifacts 画布与 Computer Use，再到 2026 年混合推理 3.7、ASL-3 级的 Claude 4、Claude 5.5 系列（Opus 5.5 / Sonnet 5.5 / Haiku 5.5），以及 11 月的 Claude Fable 5.2 与受限版 Mythos 5.2。终端命令行工具已在 Claude Code 专档单列。",
   "detail": [
     {
       "href": "products/claude-code.html",
