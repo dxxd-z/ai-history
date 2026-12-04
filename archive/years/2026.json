@@ -48,7 +48,7 @@
     {
       "id": "Q4",
       "name": "公开旗舰换代、引入价到期与实时语音",
-      "body": "季度进行到 12 月 3 日。10 月到 11 月 8 日仍是 Haiku 5.5、Gemini agent、GPT-6 全量、K3.1 Pro、Terra、Genie 4、Carbon 受限放出、Rosalind、Cyber、Images 2.6 与 Omni 1.2 Flash。11 月 9 日 Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2，公开标准价每百万 token 输入 $8、输出 $40。11 月 10 日 Google 博客称 Gemini 4 Carbon 对开发者、企业和 Ultra 用户放开。11 月 12 日放出 Gemini 4 Hydrogen，付费档 $1.50 / $7.50。11 月 17 日 OpenAI 发布 GPT-6.2 Astra（$8 / $40）与 Sol（$2 / $10）。同日前后，腾讯放出 Hy4 Flash 开放权重。11 月 18 日放出 Gemini 4 Neon，付费档 $3 / $15。12 月 1 日起 Argon 与 Carbon 的引入价结束，定价页写成 $4 / $20；同日 OpenAI 与 AWS 合作页写 GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。12 月 2 日 Google 放出 Gemini 4 Live 与 Live Translate。定价页还写 Argon 自 12 月 15 日起弃用并改道 Carbon。"
+      "body": "季度进行到 12 月 3 日。10 月到 11 月 8 日仍是 Haiku 5.5、Gemini agent、GPT-6 全量、K3.1 Pro、Terra、Genie 4、Carbon 受限放出、Rosalind、Cyber、Images 2.6 与 Omni 1.2 Flash。11 月 9 日 Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2，公开标准价每百万 token 输入 $8、输出 $40。11 月 10 日 Google 博客称 Gemini 4 Carbon 对开发者、企业和 Ultra 用户放开。11 月 12 日放出 Gemini 4 Hydrogen，付费档 $1.50 / $7.50。11 月 17 日 OpenAI 发布 GPT-6.2 Astra（$8 / $40）与 Sol（$2 / $10）。同日前后，腾讯放出 Hy4 Flash 开放权重。11 月 18 日放出 Gemini 4 Neon，付费档 $3 / $15。12 月 1 日起 Argon 与 Carbon 的引入价结束，定价页写成 $4 / $20；同日 OpenAI 与 AWS 合作页写 GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。12 月 2 日 Google 放出 Gemini 4 Live 与 Live Translate。定价页还写 Argon 自 12 月 15 日起弃用并改道 Carbon。 11 月 16 日 NVIDIA 在 SC26 宣布 Rubin HPC。12 月 1 日 GTC 华盛顿讲话称 Vera Rubin 已交付客户，并点名 Kyber Galaxy 与休斯敦 DSX POD 制造。"
     }
   ],
   "keyEvents": [
@@ -316,6 +316,18 @@
       "title": "Gemini 4 Live 与 Live Translate 放出",
       "why": "Google 博客与 AI Studio 更新日志写 gemini-4-live 与 gemini-4-live-translate 进入 Gemini Live API。Live 可按文本与按分钟计费；Translate 是语音按分钟/按 token。这类单价不放进文本模型对照。",
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "NVIDIA 在 SC26 宣布 Rubin HPC",
+      "why": "官方博文把它写成 Vera Rubin 平台上面向仿真与科学工程的新 GPU，单卡 CUDA 核超过 50,000，可用时间写成 2028 年。未写开的显存和功耗不补。",
+      "source": "https://blogs.nvidia.com/blog/rubin-hpc/"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "GTC 华盛顿：Vera Rubin 交付口径与 Kyber Galaxy",
+      "why": "讲话称 Vera Rubin 已交付客户，并写每月出货超过 1,000 机架；宣布与 SpaceX 合作的轨道版 NVL72（Kyber Galaxy），发射写成 2027 年；并写 Foxconn 休斯敦工厂率先制造 DSX POD 集装箱。产量句是英伟达口径。",
+      "source": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
     }
   ]
 }

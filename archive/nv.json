@@ -1,6 +1,6 @@
 {
   "id": "nv",
-  "asOf": "2026-10-21",
+  "asOf": "2026-12-03",
   "kicker": "NVIDIA DATA CENTER",
   "name": "NV",
   "title": "英伟达数据中心",
@@ -108,6 +108,13 @@
           "role": "Kyber 首先搭配的下一代 GPU",
           "what": "2026 年 3 月 16 日的博文写，Vera Rubin Ultra 的 NVLink 域可以是 NVL72、NVL144 或 NVL576。NVL576 由 8 个 MGX NVL 机架组成，每架 72 个 Rubin Ultra，机架之间用铜和直接光连接。Polyphe 是用 GB200 搭的内部原型，不是在售产品。再往后的架构名字写成 Feynman，没有芯片规格。",
           "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+        },
+        {
+          "id": "rubin-hpc",
+          "name": "Rubin HPC",
+          "role": "Vera Rubin 平台上的科学计算 GPU",
+          "what": "2026 年 11 月 16 日在 SC26 宣布。博文把它写成面向仿真、数据处理、科学工程与分析工作负载的新 GPU，单卡 CUDA 核超过 50,000，并写第七代 NVLink。可用时间写成 2028 年。本页不补未写开的显存和功耗。",
+          "source": "https://blogs.nvidia.com/blog/rubin-hpc/"
         }
       ]
     },
@@ -137,8 +144,9 @@
           "id": "vera-rubin-nvl72",
           "name": "Vera Rubin NVL72",
           "role": "第三代 MGX 上的 Rubin 机架",
-          "what": "2026 年 3 月 16 日的博文写：72 个 Rubin GPU、36 个 Vera CPU、18 个计算托盘、9 个 NVLink 交换托盘，放在单宽的第三代 MGX 机架里。每个计算托盘两颗超级芯片，经 PCB 中板连到前仓的 8 个 ConnectX-9 SuperNIC 和 1 个 BlueField-4。NVLink 6 写成每 GPU 3.6 TB/s、整柜 scale-up 带宽 260 TB/s；72 乘 3.6 约等于 260，所以这是把每张卡的端口带宽加总，不是机柜对外带宽。博文写当时已进入全面生产，并按 2026 年下半年出货推进。本页没有采用更晚的句子来宣布客户出货已经完成。",
-          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+          "what": "2026 年 3 月 16 日的博文写：72 个 Rubin GPU、36 个 Vera CPU、18 个计算托盘、9 个 NVLink 交换托盘，放在单宽的第三代 MGX 机架里。每个计算托盘两颗超级芯片，经 PCB 中板连到前仓的 8 个 ConnectX-9 SuperNIC 和 1 个 BlueField-4。NVLink 6 写成每 GPU 3.6 TB/s、整柜 scale-up 带宽 260 TB/s；72 乘 3.6 约等于 260，所以这是把每张卡的端口带宽加总，不是机柜对外带宽。博文写当时已进入全面生产，并按 2026 年下半年出货推进。2026 年 12 月 1 日 GTC 华盛顿的讲话称 Vera Rubin 从第一台量产机架到交付客户用了一个月，现已进入各大超大规模与主要 neocloud，并写每月出货超过 1,000 机架。本页把后一句记成英伟达口径，不做独立销量审计。",
+          "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/",
+          "also": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
         },
         {
           "id": "kyber",
@@ -376,7 +384,7 @@
       "date": "2017-05-10",
       "title": "Volta、Tesla V100 与 Tensor Core",
       "what": "新闻稿发布 Volta 和 Tesla V100：640 个 Tensor Core，HBM2 带宽 900 GB/s。NVLink 写成连接 GPU、以及 GPU 与 CPU 时，吞吐最高是上一代的两倍。",
-          "why": "训练从通用 CUDA 核走到专用 Tensor Core。这一天写的是芯片，不是新的整机形态。",
+      "why": "训练从通用 CUDA 核走到专用 Tensor Core。这一天写的是芯片，不是新的整机形态。",
       "source": "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
     },
     {
@@ -510,6 +518,14 @@
       "why": "柏林分会给同一份参考设计补上会场、工期和伙伴交付窗口。交付数量仍然没有。",
       "source": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment",
       "also": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "GTC 华盛顿：Vera Rubin 交付口径与 Kyber Galaxy",
+      "what": "会场写在华盛顿特区，会期 11 月 30 日至 12 月 3 日。12 月 1 日的博文记录 Ian Buck 的讲话：Vera Rubin 从第一台量产机架到交付客户用了一个月，现已进入各大超大规模与主要 neocloud，并写每月出货超过 1,000 机架。同一场宣布 NVIDIA Kyber Galaxy——与 SpaceX 改过的完整 Vera Rubin NVL72，面向轨道计算，发射写成 2027 年；并称 Foxconn 休斯敦工厂将率先制造 DSX POD 集装箱。同场还点名 Vera RTX PRO Server、已经出货的 Groq 3 LPX，以及与 Cerebras 的推理拆分合作。机架数量和「最快爬坡」是英伟达口径。",
+      "why": "华盛顿分会第一次用讲话把 Vera Rubin 写成已经交付客户，并补上轨道版机架和美国本土 DSX POD 制造落点。",
+      "source": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
+      "also": "https://blogs.nvidia.com/gtc-washington-dc-2026-news/"
     }
   ],
   "gpuRoadmap": {
@@ -546,7 +562,12 @@
         "memory": "单卡不取定值。芯片对照表写上限 288 GB HBM3E、8 TB/s。DGX B300 写 8 卡共 2.1 TB。托盘聚合见待核。",
         "compute": "芯片对照表：FP8 稠密 | 稀疏 5 | 10 PFLOPS。NVFP4 稠密 | 稀疏 15 | 20 PFLOPS。稀疏峰值仍是 20，稠密从 Blackwell 的 10 增到 15。",
         "power": "芯片对照表最高 1,400 W。约 14 kW 是 DGX B300 整机。",
-        "powerMarks": [{ "watts": 1400, "label": "1,400 W" }],
+        "powerMarks": [
+          {
+            "watts": 1400,
+            "label": "1,400 W"
+          }
+        ],
         "sources": [
           "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
           "https://www.nvidia.com/en-us/data-center/dgx-b300/",
@@ -562,7 +583,12 @@
         "memory": "80 GB HBM3，3.35 TB/s。",
         "compute": "FP8 稠密 | 稀疏 2 | 4 PFLOPS。产品页另写 FP8 Tensor 3,958 TFLOPS，脚注为含稀疏。",
         "power": "最高 700 W，可配置。",
-        "powerMarks": [{ "watts": 700, "label": "700 W" }],
+        "powerMarks": [
+          {
+            "watts": 700,
+            "label": "700 W"
+          }
+        ],
         "sources": [
           "https://www.nvidia.com/en-us/data-center/h100/",
           "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
@@ -577,7 +603,12 @@
         "memory": "141 GB HBM3e，4.8 TB/s。",
         "compute": "FP8 稠密 | 稀疏 2 | 4 PFLOPS。产品页的 SXM 同样是 FP8 Tensor 3,958 TFLOPS，脚注为含稀疏。",
         "power": "SXM 最高 700 W，可配置。",
-        "powerMarks": [{ "watts": 700, "label": "700 W" }],
+        "powerMarks": [
+          {
+            "watts": 700,
+            "label": "700 W"
+          }
+        ],
         "sources": [
           "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
           "https://www.nvidia.com/en-us/data-center/h200/",
@@ -595,8 +626,14 @@
         "compute": "芯片对照表：FP8 稠密 | 稀疏 5 | 10 PFLOPS。NVFP4 稠密 | 稀疏 10 | 20 PFLOPS。",
         "power": "两处不一致：HGX 写每 GPU 可配到 1 kW；芯片对照表写最高 1,200 W。",
         "powerMarks": [
-          { "watts": 1000, "label": "1 kW" },
-          { "watts": 1200, "label": "1,200 W" }
+          {
+            "watts": 1000,
+            "label": "1 kW"
+          },
+          {
+            "watts": 1200,
+            "label": "1,200 W"
+          }
         ],
         "sources": [
           "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
@@ -610,13 +647,14 @@
         "pending": true,
         "name": "Rubin",
         "form": "Vera Rubin · 单卡",
-        "status": "2026 年 3 月 16 日写全面生产，按 2026 年下半年出货推进。截至 2026 年 10 月 21 日，没有更晚的句子确认客户已经收到。",
+        "status": "2026 年 3 月 16 日写全面生产，按 2026 年下半年出货推进。2026 年 12 月 1 日 GTC 华盛顿讲话称已交付客户，并写每月出货超过 1,000 机架。产量句是英伟达口径，本页不做独立审计。",
         "memory": "最高 288 GB HBM4，聚合带宽最高 22 TB/s。",
         "compute": "NVFP4 推理最高 50 PFLOPS，脚注是 Transformer Engine。训练 35 PFLOPS，脚注是稠密。不能和 B300 的 15 | 20 直接比。",
         "power": "单卡功耗未写。",
         "sources": [
           "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
-          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+          "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/",
+          "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
         ]
       },
       {
@@ -733,6 +771,20 @@
       "why": "DSX 从蓝图落到一种可重复的物理实现。这一天仍然没有交付数量。",
       "source": "https://developer.nvidia.com/blog/achieve-productive-ai-capacity-faster-and-more-predictably-with-nvidia-dsx-pod/",
       "also": "https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "SC26 宣布 Rubin HPC",
+      "what": "博文宣布 Vera Rubin 平台上的 Rubin HPC GPU，面向仿真与科学工程，单卡 CUDA 核超过 50,000，可用时间写成 2028 年。",
+      "why": "科学计算 GPU 单独成名。它不改写 NVL72 的交付口径，也不补未写开的显存和功耗。",
+      "source": "https://blogs.nvidia.com/blog/rubin-hpc/"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "GTC 华盛顿：Vera Rubin 交付口径、Kyber Galaxy 与休斯敦 DSX POD",
+      "what": "讲话称 Vera Rubin 已交付客户，每月出货超过 1,000 机架；宣布与 SpaceX 合作的 Kyber Galaxy 轨道版 NVL72，发射写成 2027 年；并写 Foxconn 休斯敦工厂率先制造 DSX POD 集装箱。",
+      "why": "交付口径从「按计划推进」改成英伟达自己的客户与产量说法。轨道机架和制造落点是新名字，不是新的单卡规格。",
+      "source": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
     }
   ],
   "open": [
@@ -780,9 +832,10 @@
     },
     {
       "id": "rubin-shipped",
-      "title": "Vera Rubin NVL72 是否已经交付给客户",
-      "reason": "2026 年 3 月 16 日的博文写全面生产，并按 2026 年下半年出货推进。截到 2026 年 10 月 21 日，本页没有采用一条更晚的英伟达句子来确认客户出货已经完成。",
-      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
+      "title": "Vera Rubin NVL72 的客户交付数量如何核",
+      "reason": "2026 年 3 月 16 日的博文写全面生产，并按 2026 年下半年出货推进。2026 年 12 月 1 日 GTC 华盛顿讲话称已交付客户、进入各大超大规模与主要 neocloud，并写每月出货超过 1,000 机架。本页采用后一句作为英伟达口径，没有独立客户名单或第三方出货审计。",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/",
+      "also": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
     },
     {
       "id": "power-dates",
@@ -792,5 +845,5 @@
       "also": "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/"
     }
   ],
-  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户出货、B200 的 180 GB 与 192 GB、B300 的单卡显存、Rubin 的单卡功耗、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。GTC 2026 主会的城市和会期，3 月 16 日的博文没有写。DSX POD 目前是参考设计，不要补交付数量。"
+  "watch": "下一次改这页，先看英伟达有没有用同一篇文字写死这些事：Kyber 单柜 GPU 数和年份、BlueField-4 的 CPU、Vera Rubin NVL72 的客户名单或可核产量、B200 的 180 GB 与 192 GB、B300 的单卡显存、Rubin 与 Rubin HPC 的单卡功耗、三个供电柜名字是否收成一个产品名，以及 2025 年 5 月和 2026 年 8 月两套供电年份是否还同时有效。Kyber Galaxy 目前只记成轨道版 NVL72 的名字，不要补未写开的载荷规格。DSX POD 目前是参考设计加制造落点，不要补交付数量。"
 }
