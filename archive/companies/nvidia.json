@@ -40,5 +40,12 @@
       "source": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
     }
   ],
-  "people": []
+  "people": [
+    {
+      "name": "黄仁勋",
+      "role": "NVIDIA 创始人、总裁兼 CEO",
+      "note": "官方人物页口径。2026 年 11 月曾公告辞职，同月 23 日董事会恢复职务。算力与 GTC 细节写在 NV 专题。",
+      "source": "https://nvidianews.nvidia.com/bios/jensen-huang"
+    }
+  ]
 }

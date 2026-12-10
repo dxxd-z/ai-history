@@ -1,0 +1,55 @@
+{
+  "id": "jensen-huang",
+  "name": "黄仁勋",
+  "nameEn": "Jensen Huang",
+  "tags": ["意见领袖", "前沿实践者"],
+  "role": "NVIDIA 创始人、总裁兼 CEO（官方人物页口径）",
+  "summary": "把 GPU 与 CUDA 写成深度学习默认算力的那条线的负责人。2026 年档案里他反复出现在 CES、GTC、出口管制与对 OpenAI 投资的公开口径中。11 月曾短暂辞职，同月董事会恢复其职务。",
+  "bio": "NVIDIA 官方人物页写他 1993 年创立公司，现任总裁、首席执行官与董事。公司档案把他写成把 GPU 从图形芯片接到深度学习训练默认硬件的那条线。NV 专题记他在 2024 年 GTC 后访谈里把数据中心比作 AI factories。2026 年 1 月 CES 宣布 Vera Rubin 全面量产；3 月摩根士丹利科技大会称对 OpenAI 的 300 亿美元投资「可能是最后一笔」；同月 GTC 给出 Blackwell 与 Vera Rubin 累计订单展望。11 月 12 日董事会公告他辞去总裁、CEO 与董事；11 月 23 日董事会一致决定恢复上述职务。本页不把人物页上的奖项名单逐条展开。",
+  "achievements": [
+    {
+      "text": "2006 年全景记 NVIDIA 发布 CUDA，使 GPU 可做通用计算。这是公司产品节点，人物页把它放进他领导的加速计算路线。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2022 年 3 月 22 日 GTC 发布 Hopper 与 H100。公司档案把这一天写成面向大模型训练与推理的硬件节点。",
+      "source": "archive/companies/nvidia.json"
+    },
+    {
+      "text": "2026 年 1 月 CES 宣布 Vera Rubin 平台进入全面量产；6 月 GTC Taipei 再确认量产与 POD 组成。月志把这些写成公司 CEO 的发布口径。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "text": "2026 年 11 月 23 日董事会公告恢复其总裁、CEO 与董事职务。此前 11 月 12 日曾公告辞职并由 Colette Kress 任临时 CEO。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+    }
+  ],
+  "views": [
+    {
+      "text": "2024 年 3 月 19 日 TechCrunch 记录的 GTC 后访谈里，他把机房比作 AI factories：进去的是数据和电，出来的是 data tokens。NV 专题标明这是用途比喻，不是规格。",
+      "source": "archive/nv.json"
+    },
+    {
+      "text": "2026 年 3 月 5 日在摩根士丹利科技大会上确认已完成对 OpenAI 的 300 亿美元投资，并称这「可能是最后一笔」；此前设想的更大投资框架已搁置，原因转述为「他们即将上市」。",
+      "source": "events/2026-03.md"
+    },
+    {
+      "text": "2026 年 9 月 6 日转发 GPT-6 Astra 相关讨论时写「AGI has arrived」。月志同时记下 Gary Marcus 的反驳：既无证据也无定义。本页只记转发句，不把它写成已证实的 AGI 定义。",
+      "source": "events/2026-09.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "官方人物页仍写他领导加速计算与生成式 AI 平台。公司页 2026-12-01 记 GTC 华盛顿的 Vera Rubin 交付口径，细节在 NV 专题。",
+      "source": "https://nvidianews.nvidia.com/bios/jensen-huang"
+    },
+    {
+      "text": "11 月恢复职务的新闻稿写明：针对外国情报活动报道的独立董事调查仍继续；另设国家安全与出口管制委员会，并招聘首席合规官。本页不把调查结论写成已结束。",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+    }
+  ],
+  "links": [
+    { "href": "companies/nvidia.html", "label": "NVIDIA 公司档案" },
+    { "href": "nv/index.html", "label": "NV 专题" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "zhang-peng",
+  "name": "张鹏",
+  "nameEn": "Zhang Peng",
+  "tags": ["前沿实践者"],
+  "role": "智谱 AI CEO",
+  "summary": "公司档案把他写成商业化与上市落地的负责人。2026 年智谱华章港交所挂牌与 GLM-5 系列发布写在月志，技术路线仍主要记在唐杰条目。",
+  "bio": "智谱公司人物栏写他推动商业化落地、产业生态合作，领导公司完成港交所上市与前沿算力集群部署。2026 年 1 月 8 日月志记智谱华章在港交所主板挂牌；此后 GLM-5、GLM-5.1、GLM-5.2、GLM-5.3 等发布写在公司与月志，月志通常点公司名而不逐条点 CEO 名。本页不把他写成 GLM 架构论文的作者；首席科学家条目见唐杰。",
+  "achievements": [
+    {
+      "text": "公司档案把他的职务范围写成商业化、产业合作、港交所上市与算力集群部署。",
+      "source": "archive/companies/zhipu.json"
+    },
+    {
+      "text": "2026 年 1 月 8 日智谱华章港交所挂牌。月志称上市首日涨 13.17%，市值接近 580 亿港元；商业模式以 MaaS 为主。",
+      "source": "events/2026-01.md"
+    }
+  ],
+  "views": [],
+  "directions": [
+    {
+      "text": "公司决策线是 GLM 系列的商业化与开源发布节奏。个人研究课题不另补。",
+      "source": "archive/companies/zhipu.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/zhipu.html", "label": "智谱公司档案" },
+    { "href": "products/glm.html", "label": "GLM 产品档案" },
+    { "href": "people/index.html#tang-jie", "label": "唐杰" }
+  ]
+}

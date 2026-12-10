@@ -1,0 +1,39 @@
+{
+  "id": "yang-zhilin",
+  "name": "杨植麟",
+  "nameEn": "Yang Zhilin",
+  "tags": ["前沿实践者", "意见领袖"],
+  "role": "月之暗面（Moonshot AI）创始人；Kimi 产品线负责人（公开报道口径）",
+  "summary": "档案里 Kimi 长上下文与开放权重产品线的创办方代表。2026 年 3 月月志把他写成谈 AI 研究方式变化的发言人；模型节点仍以产品与月志为准。",
+  "bio": "产品档案把 Kimi 写成月之暗面的对话产品，从 2023 年 10 月长文本内测接到 2026 年的 Kimi K3 与 K3.1 Pro。公开报道与《财富》中国 40 位 40 岁以下商界精英条目写他为月之暗面创始人兼首席执行官。月志 2026 年 3 月 25 日把他列为「AI 研究将发生重大变化，每个研究员配备大量 AI Token」的发言人，但该条没有展开引文与来源链接。本页不把未核验的融资估值写成已公告事实。",
+  "achievements": [
+    {
+      "text": "产品档案记 2023 年 10 月 9 日 Kimi Chat 内测，宣传口径约 20 万汉字上下文。创办人身份以公开报道为准。",
+      "source": "archive/products/kimi.json"
+    },
+    {
+      "text": "2026 年 1 月 27 日月之暗面开源 Kimi K2.5，主打可调度约 100 个专业分身、并行工具调用的「集群式作战」。同期融资数字见月志，不上升为个人成就清单。",
+      "source": "events/2026-01.md"
+    },
+    {
+      "text": "2026 年 7 月产品档案记 Kimi K3；10–11 月 K3.1 Pro 上线并放出可下载权重。参数与许可以产品页和月志为准。",
+      "source": "archive/products/kimi.json"
+    }
+  ],
+  "views": [
+    {
+      "text": "2026 年 3 月 25 日月志条目：「AI 研究将发生重大变化，每个研究员配备大量 AI Token」。原讲话全文与场合未在本档案展开，标为待核。",
+      "source": "events/2026-03.md",
+      "pending": true
+    }
+  ],
+  "directions": [
+    {
+      "text": "产品线上仍是长上下文与 Agent 集群能力的 Kimi 系列；K3.1 Pro 权重可下载后的许可门槛与定价写在产品档案。",
+      "source": "archive/products/kimi.json"
+    }
+  ],
+  "links": [
+    { "href": "products/kimi.html", "label": "Kimi 产品档案" }
+  ]
+}

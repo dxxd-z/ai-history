@@ -1,0 +1,36 @@
+{
+  "id": "mark-zuckerberg",
+  "name": "马克·扎克伯格",
+  "nameEn": "Mark Zuckerberg",
+  "tags": ["意见领袖", "前沿实践者"],
+  "role": "Meta 创始人兼 CEO",
+  "summary": "公司档案把他写成坚持前沿模型开放权重、推动 Llama 生态与算力投入的负责人。2026 年 8 月在 Muse Glimmer 开放权重同日发表长文，呼吁放松训练数据与蒸馏限制。",
+  "bio": "公司人物栏写他坚持前沿模型开放权重战略，推动 Llama 生态及巨额算力投入，并主导收购 Manus（后受阻）。2026 年 8 月 10 日月志记 Meta 发布 30B 稠密多模态模型 Muse Glimmer，采用纯 Apache 2.0；同日他发表长文，呼吁美国政策放松训练数据与蒸馏的限制。杨立昆离职与 AMI Labs 创立写在另一人条目，不并入本页履历。",
+  "achievements": [
+    {
+      "text": "公司档案把他记为 Llama 开放权重路线与算力投入的推动者；收购 Manus 记在公司决策，并注明后受阻。",
+      "source": "archive/companies/meta.json"
+    },
+    {
+      "text": "2026 年 8 月 10 日 Meta 发布 Muse Glimmer：自 Llama 4 以来首个开放权重模型，也是首次使用 OSI 认可的标准开源协议。月志把同日政策长文记在他名下。",
+      "source": "events/2026-08.md"
+    }
+  ],
+  "views": [
+    {
+      "text": "2026 年 8 月 10 日长文主张美国政策放松训练数据与蒸馏限制。月志只记主张本身，没有逐字引语。",
+      "source": "events/2026-08.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "公司决策线仍是开放权重与超级智能实验室产品（Muse 等）。个人课题不另补档案外的访谈。",
+      "source": "archive/companies/meta.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/meta.html", "label": "Meta 公司档案" },
+    { "href": "products/llama.html", "label": "Llama 产品档案" },
+    { "href": "products/muse.html", "label": "Muse 产品档案" }
+  ]
+}
