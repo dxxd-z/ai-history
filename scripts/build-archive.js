@@ -1475,9 +1475,11 @@ const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 
 const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi', 'muse', 'dots', 'cue', 'gemini-agent', 'claude-duet', 'aws-quick']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 const people = byPreferred(readJsonDir('people'), [
-  'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio',
-  'yann-lecun', 'demis-hassabis', 'ilya-sutskever', 'dario-amodei',
-  'liang-wenfeng', 'tang-jie', 'john-jumper', 'noam-shazeer', 'sergey-levine', 'hu-han', 'elon-musk',
+  'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio', 'geoffrey-hinton',
+  'yann-lecun', 'demis-hassabis', 'ilya-sutskever', 'dario-amodei', 'sam-altman',
+  'jensen-huang', 'mark-zuckerberg', 'sundar-pichai', 'mira-murati',
+  'liang-wenfeng', 'yang-zhilin', 'tang-jie', 'zhang-peng',
+  'john-jumper', 'noam-shazeer', 'sergey-levine', 'hu-han', 'elon-musk',
 ]);
 if (!years.length) throw new Error('archive/years 为空');
 if (!people.length) throw new Error('archive/people 为空');
@@ -1539,7 +1541,7 @@ writePage('people/index.html', shell({
   current: 'people/index.html',
   kicker: 'PEOPLE',
   heading: '人物志',
-  lede: '收仍在公开做研究、教学或实验室的人。Andrej Karpathy、李飞飞这一类，既有自己的技术路线，也持续把判断说出来。点开卡片，看简历生平、关键成就、关键观点和当前研究方向。',
+  lede: '收仍在公开做研究、教学、实验室或前沿公司决策的人。研究者、实验室创办者和关键 CEO 分栏对照：技术路线、公开判断与能对上月志的职务写在同一张卡片里。',
   mark: String(people.length).padStart(2, '0'),
   extraStyle: PEOPLE_STYLE,
   extraScript: PEOPLE_SCRIPT,

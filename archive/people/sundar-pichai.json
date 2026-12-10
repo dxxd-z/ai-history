@@ -1,0 +1,35 @@
+{
+  "id": "sundar-pichai",
+  "name": "桑达尔·皮查伊",
+  "nameEn": "Sundar Pichai",
+  "tags": ["意见领袖", "前沿实践者"],
+  "role": "Alphabet 与 Google CEO",
+  "summary": "公司档案把他写成 AI-first、整合 Brain 与 DeepMind、推动 TPU 与 Gemini 落地的负责人。2026 年 2 月财报电话会确认谷歌成为苹果多年期 AI 合作的首选云伙伴。",
+  "bio": "Google 公司人物栏写他主导全面转向 AI-first，整合 Google Brain 与 DeepMind，推动 TPU 集群与 Gemini 产品落地。DeepMind 的研究主线仍写在德米斯·哈萨比斯条目。2026 年 2 月 15 日月志记苹果确认与谷歌达成多年期深度 AI 合作，下一代 Apple Foundation Models 将基于 Gemini；皮查伊在财报电话会上称谷歌已成为苹果的首选云服务合作伙伴。",
+  "achievements": [
+    {
+      "text": "公司档案把他记为 AI-first 战略、Brain 与 DeepMind 整合，以及 TPU 与 Gemini 落地的推动者。",
+      "source": "archive/companies/google.json"
+    },
+    {
+      "text": "2026 年 2 月苹果确认与谷歌的多年期 AI 合作；月志引他在 2 月 15 日财报电话会上的表态：谷歌已成为苹果首选云服务合作伙伴。",
+      "source": "events/2026-02.md"
+    }
+  ],
+  "views": [
+    {
+      "text": "能归到他名下的公开表态是苹果合作里的「首选云服务合作伙伴」一句。更宽的战略表述以公司档案为准，不另补演讲。",
+      "source": "events/2026-02.md"
+    }
+  ],
+  "directions": [
+    {
+      "text": "公司决策线仍是 Gemini 产品与云上的模型分发。个人研究课题不单列。",
+      "source": "archive/companies/google.json"
+    }
+  ],
+  "links": [
+    { "href": "companies/google.html", "label": "Google 公司档案" },
+    { "href": "products/gemini.html", "label": "Gemini 产品档案" }
+  ]
+}

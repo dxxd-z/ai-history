@@ -1,0 +1,43 @@
+{
+  "id": "sam-altman",
+  "name": "山姆·奥特曼",
+  "nameEn": "Sam Altman",
+  "tags": ["意见领袖", "前沿实践者"],
+  "role": "OpenAI CEO（公司公开文本口径）",
+  "summary": "OpenAI 公开文本称其为 CEO。2026 年档案能对上的个人节点，主要是诉讼出庭记录、联合国安理会发言，以及公司把 GPT-6 Astra 写成「AGI era」的发布线。本页不补持股与案情进展。",
+  "bio": "2025 年 5 月 7 日 OpenAI 领导层公告写明：他仍是 OpenAI CEO，直接统领 Research、Compute 与 Applications。2026 年 9 月 23 日公司页把他写成在联合国安理会就人工智能发言的 OpenAI CEO。月志 4 月 28 日记 OpenAI 对 Altman、Brockman、OpenAI 与微软的诉讼开庭，剩余指控为违反慈善信托与不当得利；公司档案在人物栏只保留这条诉讼记录，并写明不以该条补写职务。人物志单独建档时，职务用来自公司公开文本的 CEO 口径，诉讼细节仍不展开。",
+  "achievements": [
+    {
+      "text": "2025 年 5 月公司公告写他继续担任 OpenAI CEO，并引入 Applications CEO Fidji Simo；Research、Compute 与 Safety Systems 仍直接向他汇报。",
+      "source": "https://openai.com/index/leadership-expansion-with-fidji-simo/"
+    },
+    {
+      "text": "2026 年 9 月 GPT-6 Astra 发布线达到 Preparedness Framework 网络安全 Critical 级别；官方博客写下「Welcome to the AGI era」。月志把总裁 Greg Brockman 的「代际跃迁」说法记在同一条，不改写成 Altman 个人论文。",
+      "source": "events/2026-09.md"
+    },
+    {
+      "text": "2026 年 9 月 23 日以 OpenAI CEO 身份在联合国安理会就人工智能发言。公司页摘要写他谈及扩大机会、把强大系统置于人类控制之下，以及安全方面的国际合作。",
+      "source": "https://openai.com/index/sam-altman-un-security-council-remarks/"
+    }
+  ],
+  "views": [
+    {
+      "text": "联合国安理会发言的公司摘要：强调 AI 扩大机会的潜力，同时要把强大系统置于人类控制之下，并需要国际合作处理安全问题。本页不另引演讲全文。",
+      "source": "https://openai.com/index/sam-altman-un-security-council-remarks/"
+    }
+  ],
+  "directions": [
+    {
+      "text": "2025 年领导层公告写他将加大对 Research、Compute 与 Safety Systems 的投入，并继续对关键公司决策保持参与。2026 年档案没有把他的个人研究课题单列。",
+      "source": "https://openai.com/index/leadership-expansion-with-fidji-simo/"
+    },
+    {
+      "text": "4 月诉讼记录仍在月志里。公司人物栏写明不以该条补写职务、持股和案情进展；本页同样不把未核验的案情写成已结案。",
+      "source": "events/2026-04.md"
+    }
+  ],
+  "links": [
+    { "href": "companies/openai.html", "label": "OpenAI 公司档案" },
+    { "href": "products/chatgpt.html", "label": "ChatGPT 产品档案" }
+  ]
+}

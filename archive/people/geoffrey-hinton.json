@@ -1,0 +1,43 @@
+{
+  "id": "geoffrey-hinton",
+  "name": "杰弗里·辛顿",
+  "nameEn": "Geoffrey Hinton",
+  "tags": ["意见领袖", "原创思想者"],
+  "role": "多伦多大学荣誉教授；2024 年诺贝尔物理学奖得主",
+  "summary": "反向传播、玻尔兹曼机与深度信念网络这条连接主义主线的核心作者之一。2024 年与 Hopfield 同获诺贝尔物理学奖；近年公开呼吁加强 AI 安全研究。",
+  "bio": "全景把他写进 1980 年代到 2010 年代的多条节点：1985 年前后的玻尔兹曼机、1986 年与 Rumelhart、Williams 的反向传播论文、2006 年深度信念网络与 Science 上的深度自编码器，以及指导 AlexNet。诺贝尔奖官网记获奖时隶属多伦多大学，获奖理由是使人工神经网络机器学习成为可能的奠基性发现与发明。多伦多大学新闻写他为计算机科学 University Professor Emeritus；2023 年初离开 Google 后把公开精力放在风险与安全讨论上。2026 年档案没有新的个人论文条目。",
+  "achievements": [
+    {
+      "text": "1986 年与 Rumelhart、Williams 在《Nature》发表反向传播论文，用链式法则把误差回传并用梯度下降更新权重。",
+      "source": "history/era-2.json"
+    },
+    {
+      "text": "2006 年提出深度信念网络的快速学习算法，并有意使用 deep learning 一词。同年与 Salakhutdinov 在《Science》展示深度自编码器降维。",
+      "source": "history/era-3.json"
+    },
+    {
+      "text": "2012 年指导 Alex Krizhevsky、Ilya Sutskever 的 AlexNet 夺得 ILSVRC-2012。档案所记 top-5 错误率 15.3%。",
+      "source": "history/era-4.json"
+    },
+    {
+      "text": "2024 年与 John Hopfield 同获诺贝尔物理学奖，表彰使人工神经网络机器学习成为可能的奠基工作。诺贝尔奖官网单独点名玻尔兹曼机。",
+      "source": "https://www.nobelprize.org/prizes/physics/2024/hinton/facts/"
+    }
+  ],
+  "views": [
+    {
+      "text": "多伦多大学整理的获奖记者会上，他把 AI 比作智力上的工业革命：许多方面会极好，但也必须担心系统失控。他呼吁优秀年轻研究者投入 AI 安全，并主张政府迫使大公司提供算力设施支持这类研究。",
+      "source": "https://www.utoronto.ca/news/his-words-geoffrey-hinton-reflects-his-nobel-prize-win"
+    }
+  ],
+  "directions": [
+    {
+      "text": "公开方向是 AI 安全与可控性，而不是再发一条新的训练算法路线。2026 年人物志没有把他写成某一实验室的现任首席科学家。",
+      "source": "https://www.utoronto.ca/news/geoffrey-hinton-wins-nobel-prize"
+    }
+  ],
+  "links": [
+    { "href": "people/index.html#ilya-sutskever", "label": "伊利亚·苏茨克维" },
+    { "href": "research/asi-labs.html", "label": "超级智能与安全" }
+  ]
+}

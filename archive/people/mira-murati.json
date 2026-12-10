@@ -1,0 +1,35 @@
+{
+  "id": "mira-murati",
+  "name": "米拉·穆拉蒂",
+  "nameEn": "Mira Murati",
+  "tags": ["前沿实践者", "意见领袖"],
+  "role": "Thinking Machines Lab 创始人兼 CEO；档案记为前 OpenAI CTO",
+  "summary": "曾任 OpenAI CTO，并在 2023 年董事会动荡期间短暂代理 CEO。2025 年 2 月创立 Thinking Machines Lab，公开目标是让前沿系统更可理解、可定制。",
+  "bio": "2023 年 11 月 29 日 OpenAI 公告写她在 Altman 回归后回到 CTO 职务，并曾在过渡期担任 CEO。路透社 2025 年 2 月 18 日报道：她当天推出 Thinking Machines Lab，任 CEO，团队约 30 人，来自 OpenAI、Meta、Mistral 等。公司官网写使命是缩小科学界对前沿系统的理解差距，并让系统更可定制；页脚年份为 2026。本档案 2026 月志没有为她单列事件，产品名与融资数字不以二手榜单补写。",
+  "achievements": [
+    {
+      "text": "2023 年 11 月 OpenAI 公告确认她在过渡期任 CEO，Altman 回归后回到 CTO。",
+      "source": "https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/"
+    },
+    {
+      "text": "2025 年 2 月 18 日创立 Thinking Machines Lab 并任 CEO。路透社写公司目标是构建编码人类价值、应用面更广的系统。",
+      "source": "https://www.reuters.com/technology/artificial-intelligence/former-openai-technology-chief-mira-muratis-ai-startup-taps-top-researchers-2025-02-18/"
+    }
+  ],
+  "views": [
+    {
+      "text": "Thinking Machines Lab 官网把缺口写成三句：科学界对前沿系统的理解滞后；训练知识集中在少数实验室；系统仍难按个人需求与价值定制。本页按官网转述，不另找语录。",
+      "source": "https://thinkingmachines.ai/"
+    }
+  ],
+  "directions": [
+    {
+      "text": "官网方向是研究与产品共设：提高模型智能、重视基础设施、推进多模态，并以经验迭代方式做安全。具体产品发布日与开放权重名称，本档案尚未单列，不补。",
+      "source": "https://thinkingmachines.ai/"
+    }
+  ],
+  "links": [
+    { "href": "companies/openai.html", "label": "OpenAI 公司档案" },
+    { "href": "research/asi-labs.html", "label": "超级智能与安全" }
+  ]
+}
