@@ -128,13 +128,13 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
 <nav class="sitenav" aria-label="档案分区"><a href="../ai-history.html">全景</a><a href="../year/index.html">年内</a><a href="../companies/index.html">公司</a><a href="../nv/index.html">NV</a><a href="../products/index.html">产品</a><a href="../models/index.html" aria-current="page">模型</a><a href="../research/index.html">前沿</a><a href="../people/index.html">人物</a><a href="../evals/index.html">评测</a><a href="../papers/index.html">论文</a><a href="../study/index.html">精进</a><a href="../practice/index.html">实务</a></nav>
 <section class="hero">
   <div>
-    <p class="eyebrow">MODELS · 截至 2026-12-03</p>
+    <p class="eyebrow">MODELS · 截至 2026-12-04</p>
     <div class="title-row"><h1>跟当前还在对照的型号</h1></div>
     <p class="sub">顶部的表把名称、上下文、最大输出，以及每百万 token 的缓存、输入、输出排在一起。点价格列时从高到低排。强调色标出 OpenAI、Anthropic、Gemini 里标准输入价最高的型号。卡片只露名称、上下文和主档价格，点开才是峰谷、长度分档和来源。链接指到 Arena、Artificial Analysis 和本档案的评测页。这一页不抄榜上的名次。</p>
   </div>
-  <p class="hero-year" aria-hidden="true">35</p>
+  <p class="hero-year" aria-hidden="true">36</p>
 </section>
-<p class="note">对照停在 2026-12-03。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
+<p class="note">对照停在 2026-12-04。之后的发布还没写进来。改型号时编辑 <code>archive/models.json</code>，再运行 <code>npm run build</code>。</p>
 <h2><span class="sec">COMPARE</span>对照</h2>
 <p class="note">价格列是缓存、输入、输出。点这三列时从高到低排。强调色是 OpenAI、Anthropic、Gemini 里标准输入价最高的型号，价格相同的都标上。有峰谷时主档用离峰未命中，有长度或日期分界时用当前仍在写的那一档。点模型名打开下面的卡片。窄屏可以横向滑动，模型名留在左侧。</p>
 <div class="compare-wrap"><table class="compare">
@@ -413,6 +413,14 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <td class="num">未记</td>
   <td class="num">$0.06</td><td class="num">$0.30</td><td class="num">$1.20</td>
   <td>开放权重</td>
+</tr><tr data-id="qwen4-35b-a3b" data-access="open-weights" data-scene="volume" data-date="2026-12-04" data-name="Qwen4-35B-A3B" data-price="0.06" data-cache="0.003" data-output="0.36" data-context="1000000">
+  <td class="name"><a href="#qwen4-35b-a3b">Qwen4-35B-A3B</a></td>
+  <td class="who">阿里云 / 阿里巴巴</td>
+  <td>2026-12-04</td>
+  <td class="num">100 万</td>
+  <td class="num">未记</td>
+  <td class="num">$0.003</td><td class="num">$0.06</td><td class="num">$0.36</td>
+  <td>开放权重</td>
 </tr><tr data-id="kimi-k3" data-access="open-weights" data-scene="frontier" data-date="2026-07-16" data-name="Kimi K3" data-price="3" data-cache="0.3" data-output="15" data-context="1040000">
   <td class="name"><a href="#kimi-k3">Kimi K3</a></td>
   <td class="who">月之暗面 Moonshot AI</td>
@@ -431,7 +439,7 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
   <input id="model-q" type="search" placeholder="例如 Astra、DeepSeek、开放权重" autocomplete="off">
 </form>
 <div class="filters" role="toolbar" aria-label="排序"><button type="button" data-sort="date" aria-pressed="true">按发布时间</button><button type="button" data-sort="context" aria-pressed="false">按上下文</button><button type="button" data-sort="price" aria-pressed="false">按输入价从高到低</button></div>
-<p id="model-count" class="note" aria-live="polite">显示 35 个</p>
+<p id="model-count" class="note" aria-live="polite">显示 36 个</p>
 <p id="model-empty" class="note" hidden>没有对上的型号。可以换一个词，或看页尾没有放进当前表的名字。</p>
 <div class="model-list"><article class="model" id="gpt-6-2-astra" data-access="closed" data-scene="frontier" data-date="2026-11-17" data-name="GPT-6.2 Astra" data-price="8" data-cache="0.4" data-output="40" data-context="1050000">
 <details>
@@ -1213,6 +1221,29 @@ footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--ink);color:va
     <p class="note">6 月 12 日权重上线。月志把许可写成「MIT 式」，没有点名许可证全文，所以这里不标 MIT。发布记录在 events/2026-06.md。</p>
     <p class="links"><span class="field">链接</span><a href="https://platform.minimax.io/docs/pricing/overview">定价</a><a href="https://arena.ai/leaderboard/chat/text">文字 Arena</a><a href="https://arena.ai/leaderboard/code/webdev">前端 Arena</a><a href="https://artificialanalysis.ai/models/minimax-m3">Artificial Analysis</a><a href="../evals/index.html#chatbot-arena">评测说明</a></p>
     <a class="src" href="../events/2026-06.md">events/2026-06.md</a>
+  </div>
+</details>
+</article><article class="model" id="qwen4-35b-a3b" data-access="open-weights" data-scene="volume" data-date="2026-12-04" data-name="Qwen4-35B-A3B" data-price="0.06" data-cache="0.003" data-output="0.36" data-context="1000000">
+<details>
+  <summary>
+    <span class="name">Qwen4-35B-A3B</span>
+    <span class="face-price"><span class="k">每百万 token</span><br><span class="k">输入</span> $0.06<br><span class="k">缓存</span> $0.003<br><span class="k">输出</span> $0.36</span>
+    <span class="who">阿里云 / 阿里巴巴</span>
+    <span class="meta-line">2026-12-04</span>
+    <span class="meta-line">开放权重</span>
+    <span class="ctx"><span class="k">上下文</span>100 万</span>
+    <span class="chev">详情</span>
+  </summary>
+  <div class="detail">
+    <p class="who"><span class="field">公司</span>阿里云 / 阿里巴巴<a class="src" href="../products/qwen.html">产品档案</a></p>
+    <p><span class="field">最佳场景</span>型号页写开源档、稀疏 MoE，面向需要长上下文与低激活成本的调用。更大的 Qwen4-Max 没有按同一标准写入本表。</p>
+    
+    
+    <p class="note">型号页写上下文 1,000,000 token。思考模式与非思考模式的最大输入/输出分列，同一次请求不能两边都顶满。</p>
+    <p class="note">取国际区 Singapore 部署范围的公开原价：输入 $0.06、输出 $0.36、缓存命中 $0.003。显式缓存创建另列，不并进主三档。其他区域的 $0.057 / $0.339 不挪到这一格。</p>
+    
+    <p class="links"><span class="field">链接</span><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b">型号页</a><a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">更新日志</a></p>
+    <a class="src" href="https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b">https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b</a>
   </div>
 </details>
 </article><article class="model" id="kimi-k3" data-access="open-weights" data-scene="frontier" data-date="2026-07-16" data-name="Kimi K3" data-price="3" data-cache="0.3" data-output="15" data-context="1040000">

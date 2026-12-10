@@ -54,6 +54,13 @@
       "what": "与英伟达、微软等联署《Open Weights and American AI Leadership》，呼吁政策制定者避免过早限制或禁止 open-weight 模型。",
       "why": "开放权重从单纯技术选型上升为地缘政治与产业博弈的核心议题。",
       "source": "events/2026-07.md"
+    },
+    {
+      "date": "2026-10-12",
+      "title": "发布 Muse Wonder",
+      "what": "档案已核的型号页称 Muse Wonder 进入 Meta Model API 与 Muse Code，API 名 muse-wonder-1.0，上下文 100 万 token，闭源。Muse Wonder Full 是另一条订阅档，没有百万 token 单价。",
+      "why": "Meta 在 Llama 开放权重线之外，又立起一条面向个人超级智能叙事的闭源 Muse 产品面。两条线不要混写成同一次发布。",
+      "source": "https://research.meta.ai/blog/muse-wonder"
     }
   ],
   "people": [

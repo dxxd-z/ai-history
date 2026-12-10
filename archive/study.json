@@ -69,6 +69,13 @@
   ],
   "paths": [
     {
+      "id": "path-history",
+      "level": "intro",
+      "title": "先把来龙去脉读顺",
+      "plain": "不写代码也能走这条。先用发展全景分清寒冬、深度学习、缩放和换轴，再用年内发展看 2026 的账单落在谁身上；接着用论文页钉住机制，用模型页核对当下价格与开放方式。缺编程基础时，再回到「先看见，再动手」。",
+      "reads": ["archive-panorama", "archive-year", "archive-papers", "archive-models", "archive-nv", "bitter-lesson"]
+    },
+    {
       "id": "path-intro",
       "level": "intro",
       "title": "先看见，再动手",
@@ -702,6 +709,105 @@
           "use": "读表格型和策略梯度的基础章。遇到语言模型论文里的缩写，再回到定义。",
           "limit": "书是经典控制。它不证明给语言模型加强化学习就会得到可靠智能体。",
           "source": "http://incompleteideas.net/book/the-book-2nd.html"
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "sec": "ARCHIVE",
+      "title": "本站档案怎么读",
+      "question": "先用这些页把来龙去脉读顺，再去追新闻和动手写代码。",
+      "items": [
+        {
+          "id": "archive-panorama",
+          "title": "发展全景",
+          "kind": "网站",
+          "level": "intro",
+          "lang": "中文",
+          "who": "本站",
+          "why": "1943 年以来的长时段入口。寒冬、深度学习、缩放律、换轴和 2026 的外力约束，先在这里分清。",
+          "use": "先看阶段与关键时刻，再展开阅读手记。标注待核的条目，引用前要复核。",
+          "limit": "1–9 月事件在时间线里；10 月以来核对过的发布先去「年内发展」，不要在全景里假装已经收束。",
+          "source": "https://github.com/dxxd-z/ai-history/blob/main/README.md",
+          "links": [
+            { "label": "打开发展全景", "href": "../ai-history.html" }
+          ]
+        },
+        {
+          "id": "archive-year",
+          "title": "年内发展",
+          "kind": "网站",
+          "level": "intro",
+          "lang": "中文",
+          "who": "本站",
+          "why": "进行中年份的判断层：总论、方向、季度与重点事件。用来看这一年的账单落在谁身上。",
+          "use": "先读 thesis 与 directions，再对照 keyEvents。没有月志的月份，只信已打开的官方页。",
+          "limit": "年内页不是百科。未核对的第三方榜单和传闻不自动写入。",
+          "source": "https://github.com/dxxd-z/ai-history/blob/main/README.md",
+          "links": [
+            { "label": "打开年内发展", "href": "../year/index.html" }
+          ]
+        },
+        {
+          "id": "archive-papers",
+          "title": "论文精读",
+          "kind": "网站",
+          "level": "intro",
+          "lang": "中文",
+          "who": "本站",
+          "why": "只收改变运行机制的文献。每条写它建立了什么、读哪里、推不出什么。",
+          "use": "按预训练、后训练、工具与智能体分组读。判断块用来把几篇串成一条前景判断。",
+          "limit": "月志里的发布稿不自动进这一页。榜分去评测页。",
+          "source": "https://github.com/dxxd-z/ai-history/blob/main/README.md",
+          "links": [
+            { "label": "打开论文页", "href": "../papers/index.html" },
+            { "label": "打开评测页", "href": "../evals/index.html" }
+          ]
+        },
+        {
+          "id": "archive-models",
+          "title": "模型对照",
+          "kind": "网站",
+          "level": "intro",
+          "lang": "中文",
+          "who": "本站",
+          "why": "跟到档案截止日期仍在对照的型号：开放方式、场景和百万 token 价格。",
+          "use": "先分清输入、缓存、输出三档，再看开放权重还是闭源。没有官方数字的格子写未记。",
+          "limit": "视频按秒计费、订阅价和未公开单价的型号，不硬塞进这张表。",
+          "source": "https://github.com/dxxd-z/ai-history/blob/main/README.md",
+          "links": [
+            { "label": "打开模型页", "href": "../models/index.html" }
+          ]
+        },
+        {
+          "id": "archive-nv",
+          "title": "NV 专题",
+          "kind": "网站",
+          "level": "mid",
+          "lang": "中文",
+          "who": "本站",
+          "why": "英伟达数据中心的历程、GTC、GPU 路标、机架与供电。训练侧的固定负债，细节在这里。",
+          "use": "先分清 GPU、超级芯片、整机和 PCIe 卡，再读路标与 GTC。两篇稿子打架的规格留在待核。",
+          "limit": "公司页不写芯片产品表。产量与交付口径以英伟达公开文本为准，不做独立销量审计。",
+          "source": "https://github.com/dxxd-z/ai-history/blob/main/README.md",
+          "links": [
+            { "label": "打开 NV", "href": "../nv/index.html" }
+          ]
+        },
+        {
+          "id": "bitter-lesson",
+          "title": "The Bitter Lesson",
+          "kind": "网站",
+          "level": "intro",
+          "lang": "英文",
+          "who": "Richard S. Sutton",
+          "why": "用一篇短文提醒：长期压过手工知识的，是能随算力扩展的学习与搜索。读完历史后再读它，不容易把每一次发布当成换代。",
+          "use": "读完全文。把它当成选择研究赌注的启发式，再回到论文页看机制链。",
+          "limit": "它不指定下一次该扩展参数、数据、推理时计算还是工具环境。",
+          "source": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+          "links": [
+            { "label": "论文页里的条目", "href": "../papers/index.html#bitter-lesson" }
+          ]
         }
       ]
     },
