@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "status": "open",
-  "asOf": "2026-12-03",
-  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-12-03，只收录已经打开、并核对过官方页面的发布；没有月志",
+  "asOf": "2026-12-04",
+  "coverage": "1–9 月完整月志 183 条。Q4 截至 2026-12-04，只收录已经打开、并核对过官方页面的发布；没有月志",
   "title": "从堆资源走到算总账",
-  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月下旬到 11 月 8 日，能调用的中价模型把计算机使用做便宜，更强的型号先不公开、只给防御方。11 月 9 日起核对过的官方页面又是几件事：Claude Fable 5.2 降价进公开档，Gemini 4 Carbon 放开调用，并陆续补上 Hydrogen 与 Neon；OpenAI 放出 GPT-6.2 Astra 与 Sol。12 月初引入价到期，Argon 与 Carbon 回到同档公开价，同时 OpenAI 与 AWS 写下 GPT-6.2 Cyber 的早期访问，Google 放出 Gemini 4 Live。这一季还没有月志，不能写成已经收束。",
+  "thesis": "前九个月不是九段并列的行情，而是一条从堆资源走到算总账的弧线。Q1 把算力和资本绑死，Q2 用平台之争和出口管制把绑定变成约束，Q3 用价格和治理把账单摊开。净变化是：算力从可以随时调整的运营成本，变成不能反悔的固定负债。Q4 从 10 月打开。上旬是小模型继续降价，以及把模型收进工作代理。10 月下旬到 11 月 8 日，能调用的中价模型把计算机使用做便宜，更强的型号先不公开、只给防御方。11 月 9 日起核对过的官方页面又是几件事：Claude Fable 5.2 降价进公开档，Gemini 4 Carbon 放开调用，并陆续补上 Hydrogen 与 Neon；OpenAI 放出 GPT-6.2 Astra 与 Sol。12 月初引入价到期，Argon 与 Carbon 回到同档公开价，同时 OpenAI 与 AWS 写下 GPT-6.2 Cyber 的早期访问，Google 放出 Gemini 4 Live。12 月 4 日，阿里云型号页写出 Qwen4-35B-A3B 开源档的公开价。这一季还没有月志，不能写成已经收束。",
   "source": "events/README.md",
   "fullLog": "events/ai-2026.html",
   "directions": [
@@ -20,13 +20,23 @@
     },
     {
       "title": "价格与开放权重",
-      "body": "8 月 17 日前后，中国厂商涨价、美国厂商降价被记成唯一分水岭。9 月 DeepSeek 又以极低价格回到战场。开放权重和价格战是这一年还没走完的方向。",
-      "source": "events/README.md"
+      "body": "8 月 17 日前后，中国厂商涨价、美国厂商降价被记成唯一分水岭。9 月 DeepSeek 又以极低价格回到战场。12 月 4 日 Qwen4-35B-A3B 把开源档的公开输入价压到每百万 token $0.06。开放权重和价格战是这一年还没走完的方向。",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
     },
     {
       "title": "公开市场检验",
       "body": "OpenAI 与 Anthropic 在 6 月相继秘密递交 S-1。档案把上市窗口记成市场预期中的 2026 年秋季，财务细节当时并未公开。跨年时要把「递交」和「是否上市」分开归档。",
       "source": "events/2026-06.md"
+    },
+    {
+      "title": "Agent 成为默认产品面",
+      "body": "年内已经能核对的线，不再只是聊天框：Gemini agent、计算机使用、编码代理、受限放出的防御档，以及研究原型里的仓库智能体，都把「会做」写成产品入口。还要分清正式产品和写明仅供研究的原型。",
+      "source": "events/README.md"
+    },
+    {
+      "title": "推理账单与固定算力负债",
+      "body": "训练合同把算力写成多年期负债；推理侧则用峰谷价、缓存命中、引入价到期和低激活开源档，把每一次调用的账单摊开。看趋势时要同时问：谁锁住了训练，谁在压推理单价。",
+      "source": "events/README.md"
     }
   ],
   "quarters": [
@@ -47,8 +57,8 @@
     },
     {
       "id": "Q4",
-      "name": "公开旗舰换代、引入价到期与实时语音",
-      "body": "季度进行到 12 月 3 日。10 月到 11 月 8 日仍是 Haiku 5.5、Gemini agent、GPT-6 全量、K3.1 Pro、Terra、Genie 4、Carbon 受限放出、Rosalind、Cyber、Images 2.6 与 Omni 1.2 Flash。11 月 9 日 Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2，公开标准价每百万 token 输入 $8、输出 $40。11 月 10 日 Google 博客称 Gemini 4 Carbon 对开发者、企业和 Ultra 用户放开。11 月 12 日放出 Gemini 4 Hydrogen，付费档 $1.50 / $7.50。11 月 17 日 OpenAI 发布 GPT-6.2 Astra（$8 / $40）与 Sol（$2 / $10）。同日前后，腾讯放出 Hy4 Flash 开放权重。11 月 18 日放出 Gemini 4 Neon，付费档 $3 / $15。12 月 1 日起 Argon 与 Carbon 的引入价结束，定价页写成 $4 / $20；同日 OpenAI 与 AWS 合作页写 GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。12 月 2 日 Google 放出 Gemini 4 Live 与 Live Translate。定价页还写 Argon 自 12 月 15 日起弃用并改道 Carbon。 11 月 16 日 NVIDIA 在 SC26 宣布 Rubin HPC。12 月 1 日 GTC 华盛顿讲话称 Vera Rubin 已交付客户，并点名 Kyber Galaxy 与休斯敦 DSX POD 制造。"
+      "name": "公开旗舰换代、引入价到期与开放权重再压价",
+      "body": "季度进行到 12 月 4 日。10 月到 11 月 8 日仍是 Haiku 5.5、Gemini agent、GPT-6 全量、K3.1 Pro、Terra、Genie 4、Carbon 受限放出、Rosalind、Cyber、Images 2.6 与 Omni 1.2 Flash。11 月 9 日 Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2，公开标准价每百万 token 输入 $8、输出 $40。11 月 10 日 Google 博客称 Gemini 4 Carbon 对开发者、企业和 Ultra 用户放开。11 月 12 日放出 Gemini 4 Hydrogen，付费档 $1.50 / $7.50。11 月 17 日 OpenAI 发布 GPT-6.2 Astra（$8 / $40）与 Sol（$2 / $10）。同日前后，腾讯放出 Hy4 Flash 开放权重。11 月 18 日放出 Gemini 4 Neon，付费档 $3 / $15。12 月 1 日起 Argon 与 Carbon 的引入价结束，定价页写成 $4 / $20；同日 OpenAI 与 AWS 合作页写 GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。12 月 2 日 Google 放出 Gemini 4 Live 与 Live Translate。定价页还写 Argon 自 12 月 15 日起弃用并改道 Carbon。11 月 16 日 NVIDIA 在 SC26 宣布 Rubin HPC。12 月 1 日 GTC 华盛顿讲话称 Vera Rubin 已交付客户，并点名 Kyber Galaxy 与休斯敦 DSX POD 制造。12 月 4 日阿里云型号页写出 Qwen4-35B-A3B：开源档、35B 总参 / 约 3B 激活、100 万上下文，国际区公开输入价 $0.06。"
     }
   ],
   "keyEvents": [
@@ -328,6 +338,12 @@
       "title": "GTC 华盛顿：Vera Rubin 交付口径与 Kyber Galaxy",
       "why": "讲话称 Vera Rubin 已交付客户，并写每月出货超过 1,000 机架；宣布与 SpaceX 合作的轨道版 NVL72（Kyber Galaxy），发射写成 2027 年；并写 Foxconn 休斯敦工厂率先制造 DSX POD 集装箱。产量句是英伟达口径。",
       "source": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Qwen4-35B-A3B 开源档进入公开对照",
+      "why": "阿里云 Model Studio 型号页与更新日志写它是通义千问旗舰系列的开源版本：稀疏 MoE、35B 总参、约 3B 激活、100 万上下文；国际区公开价每百万 token 输入 $0.06、输出 $0.36。更大的 Qwen4-Max 若没有同等公开价，不自动并进可调用对照。",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
     }
   ]
 }
