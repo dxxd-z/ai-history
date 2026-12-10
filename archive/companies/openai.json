@@ -131,11 +131,25 @@
       "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
     },
     {
+      "date": "2026-09-29",
+      "title": "发布 Dots",
+      "what": "官方页宣布 ChatGPT 里的 always-on 个人 Agent：自有云电脑，插件生态写超过 4,000 应用；先向合格市场的 Pro 与 Business Premium 推出。",
+      "why": "OpenAI 把「会做」从会话工具收成常驻个人 Agent 产品面。",
+      "source": "https://openai.com/index/introducing-dots/"
+    },
+    {
       "date": "2026-12-01",
       "title": "与 AWS 扩大合作，写下 GPT-6.2 Cyber",
       "what": "合作页写合格 AWS 客户可通过 Daybreak 使用现有 Cyber / Sol / Luna；GPT-6.2 Cyber 即将进入 Bedrock，并给合格客户早期访问。没有公开单价。",
       "why": "更强的网络安全型号继续停在受信访问和云合作里，不进入公开价目。",
       "source": "https://openai.com/index/openai-aws-reinvent-2026"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Dots 扩到全球 Plus",
+      "what": "官方页写 Dots 进入全球 ChatGPT Plus，并扩到 EEA、英国与瑞士；Enterprise 写出试用截止与计费起始日。",
+      "why": "个人 Agent 从高阶订阅下沉到更广的付费档。",
+      "source": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
     }
   ],
   "people": [

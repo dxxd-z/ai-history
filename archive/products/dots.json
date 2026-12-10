@@ -1,0 +1,30 @@
+{
+  "id": "dots",
+  "name": "Dots",
+  "maker": "OpenAI",
+  "summary": "Dots 是 ChatGPT 里的 always-on 个人 Agent：自带云电脑与浏览器，可连接大量应用，在后台做只读主动研究，写操作前按规则征求批准。它和 ChatGPT 主对话、Codex 任务用量分开记账。",
+  "versions": [
+    {
+      "date": "2026-09-29",
+      "name": "Introducing dots",
+      "what": "OpenAI 宣布 Dots：由 GPT-6 Astra 驱动，自有云电脑，插件生态写超过 4,000 应用；可在 ChatGPT、Slack、Teams 触达。当日起在合格市场向 Pro、Business Premium 推出，Enterprise 需管理员打开 beta。",
+      "why": "OpenAI 把「会做」从会话内工具，收成常驻的个人 Agent 产品面，并预告组织内的 specialist dots。",
+      "source": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "date": "2026-11-03",
+      "name": "底层型号扩到 GPT-6.1 Terra",
+      "what": "Introducing dots 页更新：Dots 可按任务段调用 GPT-6.1 Terra，并沿用为 GPT-6 Astra 做的防护。",
+      "why": "常驻 Agent 开始按子任务换型号，而不是整条产品线绑死一个旗舰名。",
+      "source": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "date": "2026-12-02",
+      "name": "Dots 扩到全球 Plus",
+      "what": "官方页写 Dots 进入全球 ChatGPT Plus，并扩到 EEA、英国与瑞士；Plus、Pro、Business Standard/Premium 可用，Enterprise 默认开启。Enterprise 团队可免费试用至 2027-01-13，2027-01-14 起计费。",
+      "why": "个人 Agent 从高阶订阅默认能力，下沉到更广的付费档，并把企业试用窗口写死。",
+      "source": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    }
+  ],
+  "watch": "specialist dots 与 Microsoft Agent 365 仍是试点口径。Codex / ChatGPT Work 里由 Dot 发起的任务仍计入既有用量。"
+}
