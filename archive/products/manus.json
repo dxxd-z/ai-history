@@ -2,7 +2,7 @@
   "id": "manus",
   "name": "Manus",
   "maker": "档案记为总部在新加坡的通用自主 Agent 公司",
-  "summary": "Manus 的产品版本序列还不在本档案里。现在能核对的是 2026 年的收购与叫停，以及创始人在交易当时的一句话。版本号要等有来源的发布记录再补，不在这里编。",
+  "summary": "Manus 是通用自主 Agent 产品线。2026 年先记下收购与叫停；同年 9 月放出 Manus 2.0（Cascade 编排、Studio、云电脑与自动化），并另开个人 Agent 应用 Cue。Cue 的版本节点写在独立产品档。",
   "versions": [
     {
       "date": "2026-01-02",
@@ -15,6 +15,13 @@
       "name": "中国外资安审办禁止这笔投资",
       "note": "交易规模在这条记录里写作逾 20 亿美元。禁止决定作出后，1 月的收购不能再写成已经完成。",
       "source": "events/2026-04.md"
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Manus 2.0",
+      "what": "官方博客宣布 Manus 2.0：Cascade 编排、可购云电脑、事件触发 Automations，以及升级后的 Manus Studio（含 Video Editor 与 Game Dev）。同日推出独立个人 Agent 应用 Cue。",
+      "why": "收购被叫停之后，Manus 仍以独立产品线推进：从「交一个任务」扩到可编辑的创作工作区，并把带身份的个人 Agent 拆到 Cue。",
+      "source": "https://manus.im/blog/introducing-manus-2-0"
     }
   ],
   "people": [
@@ -25,5 +32,5 @@
       "source": "events/2026-01.md"
     }
   ],
-  "watch": "后续如果 Manus 继续独立发布版本，记到这份档案，并在跨年时把仍然成立的结论收进发展全景。被叫停的收购本身已经会随 2026 年事件进入全景时间线。"
+  "watch": "Cue 的邀请码早期访问与 iOS 上架进度见 Cue 产品档。跨年时把仍然成立的收购边界与 2.0 产品线一并收进发展全景。"
 }

@@ -1,0 +1,23 @@
+{
+  "id": "gemini-agent",
+  "name": "Gemini agent / minis",
+  "maker": "Google",
+  "summary": "Gemini agent 是 Google 面向工作区的通用 Agent：给目标而不是逐步指令，跨 Workspace 应用执行。minis 是在此之上的专项 Agent——个人 mini 挂在个人身份下，团队 mini 有独立 Workspace 账号与邮箱。它和 Gemini 聊天型号页分开记。",
+  "versions": [
+    {
+      "date": "2026-10-08",
+      "name": "Gemini at Work：推出 Gemini agent",
+      "what": "Gemini at Work 2026 主题演讲稿介绍单一工作代理：一个提示框处理提问、文书和代码，并在 Workspace 里沿用同一套记忆与控制；文中写可以在 Gemini 与 Claude 之间选择底层模型。",
+      "why": "Google 把 Workspace 里的助手，从应用内副驾驶推进到跨应用的结果导向 Agent。",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    },
+    {
+      "date": "2026-12-09",
+      "name": "minis 预览与全球扩容",
+      "what": "Workspace 与 Cloud 博客同日宣布：Gemini agent 向各类规模组织全球分阶段放开，并优化到 Gemini 4 Neon；引入 minis（个人 / 团队）预览。团队 mini 有独立 Workspace 账号与 name@agents.yourcompany.com 邮箱，默认零私有数据权限。",
+      "why": "个人 always-on Agent 之外，企业侧开始用「有独立身份的同事 Agent」解决跨人交接，并把身份边界写成产品架构。",
+      "source": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+    }
+  ],
+  "watch": "个人 mini 与多用户协作写明随后数周滚动放出。席位是否另计、桌面原生端上线时间以当页为准。"
+}

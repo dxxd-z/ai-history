@@ -1,0 +1,23 @@
+{
+  "id": "claude-duet",
+  "name": "Claude Duet",
+  "maker": "Anthropic",
+  "summary": "Claude Duet 是 Anthropic 的主动式个人 Agent 研究预览：独立 App，承接 Claude 账号的记忆、技能与连接器，自带云虚拟机与浏览器，会主动送来晨报与待办，敏感动作先征求批准。",
+  "versions": [
+    {
+      "date": "2026-10-21",
+      "name": "研究预览开放候补",
+      "what": "Changelog 与介绍文写 Claude Duet 进入研究预览：Pro / Max / Ultra，先从美国开始候补；可在 claude.ai 与 iOS / Android 独立 App 使用。预览期与 Claude 共用用量限额，后台巡检也计入。底层写 Claude Opus 5.5。",
+      "why": "Anthropic 在 Claude Code / Computer Use 之外，补上一条面向个人与小企业主的主动 Agent 产品面。",
+      "source": "https://claude.com/changelog/claude-duet-research-preview"
+    },
+    {
+      "date": "2026-10-23",
+      "name": "安全与隐私说明更新",
+      "what": "介绍文更新日期写继续加强防护，并链到安全、隐私与安全设计说明。产品页写明当前开放区域含美国、印度、印尼、巴西与日本；Team / Enterprise 尚未纳入。",
+      "why": "研究预览把能力边界和区域边界写在同一条产品线上，避免把候补当成全面可用。",
+      "source": "https://claude.com/resources/articles/claude-duet"
+    }
+  ],
+  "watch": "仍是研究预览：可能误判紧急度，且尚不能展示浏览器画面。Team / Enterprise 与主 Claude App 的合并时间表未写死。"
+}

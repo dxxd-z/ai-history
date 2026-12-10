@@ -1,0 +1,16 @@
+{
+  "id": "cue",
+  "name": "Cue",
+  "maker": "Manus",
+  "summary": "Cue 是 Manus 的独立个人 Agent 应用：每个 Agent 可有自己的邮箱、电话、钱包与电脑，可在你下线后继续工作，也可在群聊里互相交接。它和 Manus 2.0 / Studio 共用基础设施，但产品入口分开。",
+  "versions": [
+    {
+      "date": "2026-09-28",
+      "name": "Cue 与 Manus 2.0 同日放出",
+      "what": "Manus 博客在介绍 Manus 2.0 时宣布 Cue：独立 App，早期访问需邀请码（文中举例 MEETCUE）；网页、桌面与移动可用，iOS 写明仍待 App Store 审核。每个 Agent 可有邮箱、电话、钱包与电脑。",
+      "why": "在 Meta Muse、OpenAI Dots 之后，独立 Agent 公司把「数字身份」写成默认产品：不只是云会话，而是可通讯、可支付的主体。",
+      "source": "https://manus.im/blog/introducing-manus-2-0"
+    }
+  ],
+  "watch": "帮助中心与 cue.im 写明可经 Apple Messages、WhatsApp 聊天。审批边界、费率与区域以当页为准；收购被叫停之后，Cue 仍按 Manus 独立产品线归档。"
+}

@@ -1472,7 +1472,7 @@ function modelsPage(data) {
 
 const years = readJsonDir('years');
 const companies = byPreferred(readJsonDir('companies'), ['openai', 'anthropic', 'google', 'deepseek', 'meta', 'xai', 'zhipu', 'nvidia', 'huawei']);
-const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi']);
+const products = byPreferred(readJsonDir('products'), ['chatgpt', 'claude', 'gemini', 'deepseek', 'llama', 'claude-code', 'cursor', 'copilot', 'grok', 'glm', 'manus', 'qwen', 'kimi', 'muse', 'dots', 'cue', 'gemini-agent', 'claude-duet', 'aws-quick']);
 const research = byPreferred(readJsonDir('research'), ['world-models', 'asi-labs', 'embodied-ai', 'ai-for-science', 'neuromorphic', 'autonomous-labs']);
 const people = byPreferred(readJsonDir('people'), [
   'andrej-karpathy', 'fei-fei-li', 'andrew-ng', 'yoshua-bengio',

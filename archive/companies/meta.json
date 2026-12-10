@@ -3,8 +3,8 @@
   "name": "Meta (Meta AI)",
   "logo": "assets/logos/meta.svg",
   "logoSource": "来源：aihot.news /model-providers/meta.svg，品牌 logo 版权归各公司所有",
-  "summary": "本档案里的 Meta，是以开放权重（Open Weights）主导开源模型格局的巨头。从 LLaMA 与 Llama 2 的商用许可开放冲击闭源定价，到 Llama 3/4 持续追赶前沿，再到 2026 年尝试收购 Manus 探索可分发 Agent（后被叫停）、联合 25 家机构联署公开信捍卫开放权重。",
-  "focus": ["开放权重（Open Weights）战略", "Llama 模型家族", "可分发 Agent 探索与跨境监管", "开放权重治理与政治博弈"],
+  "summary": "本档案里的 Meta，是以开放权重（Open Weights）主导开源模型格局的巨头。从 LLaMA 与 Llama 2 的商用许可开放冲击闭源定价，到 Llama 3/4 持续追赶前沿，再到 2026 年尝试收购 Manus（后被叫停）、发布消费级个人 Agent Muse，并联合 25 家机构联署公开信捍卫开放权重。",
+  "focus": ["开放权重（Open Weights）战略", "Llama 模型家族", "Muse 个人 Agent", "可分发 Agent 探索与跨境监管"],
   "decisions": [
     {
       "date": "2022-09",
@@ -56,10 +56,17 @@
       "source": "events/2026-07.md"
     },
     {
+      "date": "2026-09-08",
+      "title": "发布个人 Agent 产品 Muse",
+      "what": "新闻稿宣布 Muse：运行在 Muse Secure VM，可在 App、muse.ai 与 WhatsApp 使用；底层写 Muse Spark。美国先推，多数日常用量免费。",
+      "why": "在 Llama 开放权重线之外，Meta 把消费级 always-on Agent 做成可下载产品入口。",
+      "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+    },
+    {
       "date": "2026-10-12",
       "title": "发布 Muse Wonder",
       "what": "档案已核的型号页称 Muse Wonder 进入 Meta Model API 与 Muse Code，API 名 muse-wonder-1.0，上下文 100 万 token，闭源。Muse Wonder Full 是另一条订阅档，没有百万 token 单价。",
-      "why": "Meta 在 Llama 开放权重线之外，又立起一条面向个人超级智能叙事的闭源 Muse 产品面。两条线不要混写成同一次发布。",
+      "why": "消费级 Muse App 之外，又立起面向开发者与编码工作流的闭源旗舰型号。产品入口和型号对照不要混成同一次发布。",
       "source": "https://research.meta.ai/blog/muse-wonder"
     }
   ],

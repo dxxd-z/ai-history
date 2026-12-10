@@ -1,0 +1,23 @@
+{
+  "id": "muse",
+  "name": "Muse",
+  "maker": "Meta (Meta AI)",
+  "summary": "Muse 是 Meta 面向个人的 always-on Agent 产品线：在独立 Secure VM 上跑浏览器与连接器，主动推进目标，敏感动作先征求批准。它和 Llama 开放权重线、以及 Muse Wonder 等型号页分开记；本档只写产品入口与里程碑。",
+  "versions": [
+    {
+      "date": "2026-09-08",
+      "name": "Muse 发布",
+      "what": "Meta 新闻稿宣布 Muse：个人 Agent，运行在 Muse Secure VM，可在 Muse App、muse.ai 与 WhatsApp 对话；底层写 Muse Spark。美国先推 iOS、Android 与网页；多数日常用量免费，另有订阅档。",
+      "why": "大厂第一次把「个人超级智能」收成可下载的消费级 Agent 入口，而不只是聊天框里的工具调用。",
+      "source": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Muse Wonder 进入 API 与 Muse Code",
+      "what": "型号页称 muse-wonder-1.0 进入 Meta Model API 与 Muse Code，上下文 100 万 token，闭源。Muse Wonder Full 是订阅档，没有百万 token 单价。",
+      "why": "消费级 Muse App 之外，又立起一条面向开发者与编码工作流的闭源旗舰型号。产品入口和型号对照不要混成同一次发布。",
+      "source": "https://research.meta.ai/blog/muse-wonder"
+    }
+  ],
+  "watch": "新闻稿写稍后推出 Muse Confidential VM（用户持钥加密）。订阅价、区域扩容与眼镜入口以当页为准，未核到的数字不补。"
+}

@@ -110,6 +110,13 @@
       "source": "https://claude.com/resources/articles/message-threads"
     },
     {
+      "date": "2026-10-21",
+      "title": "Claude Duet 研究预览",
+      "what": "Changelog 宣布主动式个人 Agent App 进入候补研究预览：Pro / Max / Ultra，先从美国开始；与 Claude 共用用量限额。",
+      "why": "Anthropic 在 Claude Code 之外，补上面向个人与小企业主的 always-on Agent 产品面。",
+      "source": "https://claude.com/changelog/claude-duet-research-preview"
+    },
+    {
       "date": "2026-11-09",
       "title": "发布 Claude Fable 5.2 与 Mythos 5.2",
       "what": "官方页写两者是同一底层。Fable 进入公开档；Mythos 走核验项目。标准价每百万 token 输入 $8、输出 $40，并提供 fast mode。",

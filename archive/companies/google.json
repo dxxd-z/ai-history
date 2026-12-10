@@ -139,11 +139,25 @@
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
     },
     {
+      "date": "2026-10-08",
+      "title": "Gemini at Work：推出 Gemini agent",
+      "what": "主题演讲稿介绍单一工作代理：跨 Workspace 应用给目标、执行多步任务，并可在 Gemini 与 Claude 之间选择底层模型。",
+      "why": "Google 把 Workspace 助手从应用内副驾驶推进到跨应用的结果导向 Agent。",
+      "source": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+    },
+    {
       "date": "2026-12-02",
       "title": "放出 Gemini 4 Live 与 Live Translate",
       "what": "博客与更新日志写两者进入 Gemini Live API，并滚动进入应用与会议产品。按文本与按分钟计费拆开。",
       "why": "实时语音和同传被写成新一代 Live 型号，而不是旧 Live 的小改。",
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Gemini minis 预览与 Gemini agent 扩容",
+      "what": "Workspace 博客宣布个人 / 团队 minis 预览，团队 mini 有独立 Workspace 账号与邮箱；并扩大 Gemini agent 全球分阶段可用，优化到 Gemini 4 Neon。",
+      "why": "企业侧开始用「有独立身份的同事 Agent」解决跨人交接，并把身份边界写成产品架构。",
+      "source": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
     }
   ],
   "people": [
